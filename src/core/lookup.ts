@@ -198,7 +198,8 @@ interface Hit {
 /**
  * Best first: by tier; then a key whose spelling matches exactly (with "sh"
  * and "sz" read as š), so "sha" finds ŠA before SA; then names before values,
- * more used values, shorter keys, signs before sequences, and code point.
+ * more used values, a sign list entry before the forms OSL lists under
+ * another, shorter keys, signs before sequences, and code point.
  */
 function compare(a: Hit, b: Hit): number {
   return (
@@ -206,6 +207,7 @@ function compare(a: Hit, b: Hit): number {
     a.spelling - b.spelling ||
     (a.key.kind === "name" ? 0 : 1) - (b.key.kind === "name" ? 0 : 1) ||
     b.key.uses - a.key.uses ||
+    (a.found.formOf ? 1 : 0) - (b.found.formOf ? 1 : 0) ||
     a.key.folded.length - b.key.folded.length ||
     (a.found.kind === "sign" ? 0 : 1) - (b.found.kind === "sign" ? 0 : 1) ||
     compareChars(charsOf(a.found), charsOf(b.found))
