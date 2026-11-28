@@ -41,9 +41,10 @@ Within a tier, results are ordered by:
 1. **Exact spelling:** a key that also matches before folding away š, ṣ, ṭ and ḫ (with sh and sz read as š) comes first, so `sha` finds ŠA before SA, while `sa` finds SA before ŠA.
 2. Names before values.
 3. More used values, as counted from Oracc's glossaries ([usage-data.md](usage-data.md)): `du` finds KAK, read du₃, before the other signs with a value du with an index.
-4. Shorter keys.
-5. Signs before sequences.
-6. Code point order.
+4. Signs and sequences before their forms: OSL lists |EZEN×AN| and |EZEN.AN| as forms of |EZEN×BAD|, so `bad3` finds |EZEN×BAD| first.
+5. Shorter keys.
+6. Signs before sequences.
+7. Code point order.
 
 ## Tests
 

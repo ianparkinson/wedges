@@ -144,6 +144,19 @@ describe("search", () => {
     expect(found(used)).toEqual(["𒆕", "𒂃"])
   })
 
+  it("puts a sign before its forms that match as well", () => {
+    const signs: OslSign[] = [
+      { ...sign("𒂥", "|EZEN×AN|", ["bad₃"]), formOf: "|EZEN×BAD|" },
+      sign("𒂦", "|EZEN×BAD|", ["bad₃"]),
+    ]
+    const forms = buildIndex(new SignDatabase([], { signs, sequences: [] }))
+
+    expect(search(forms, "bad3").map((r) => charsOf(r.found))).toEqual([
+      "𒂦",
+      "𒂥",
+    ])
+  })
+
   it("stops at the limit", () => {
     expect(search(index, "a", 1)).toHaveLength(1)
   })

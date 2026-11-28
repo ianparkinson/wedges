@@ -44,6 +44,7 @@ const BEST_MATCHES: [query: string, chars: string, why: string][] = [
   ["du over du", "𒁻", "|DU&DU|, by its Unicode name"],
   ["lu2 opposing lu2", "𒈓", "|LU₂@LU₂|, by its Unicode name"],
   ["𒀭𒀭", "𒀭𒀭", "a pasted sequence"],
+  ["bad3", "𒂦", "|EZEN×BAD|, before |EZEN×AN|, which OSL lists as its form"],
 ]
 
 describe("lookup on the real data", () => {
