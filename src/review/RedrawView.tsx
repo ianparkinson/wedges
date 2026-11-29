@@ -42,7 +42,15 @@ export interface RedrawViewProps {
 /** How {@link RedrawView} lets its shapes be edited. */
 export type PictureEdit = Pick<
   EditablePictureProps,
-  "tool" | "selected" | "onSelect" | "onEdit" | "onUndo" | "onRedo" | "onDrawn"
+  | "tool"
+  | "selected"
+  | "onSelect"
+  | "drawAt"
+  | "faded"
+  | "onEdit"
+  | "onUndo"
+  | "onRedo"
+  | "onDrawn"
 >
 
 /**
@@ -171,9 +179,11 @@ export function RedrawView({
                       className={
                         edit?.selected.includes(i)
                           ? styles.selected
-                          : isAstray
-                            ? styles.astray
-                            : undefined
+                          : edit?.faded?.[i]
+                            ? styles.faded
+                            : isAstray
+                              ? styles.astray
+                              : undefined
                       }
                       onClick={
                         edit &&

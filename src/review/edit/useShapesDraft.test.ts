@@ -76,4 +76,16 @@ describe("useShapesDraft", () => {
       })
     })
   })
+
+  it("inserts shapes into a part, keeping the rest in theirs", () => {
+    const group = { kind: "group", from: "𒀀" } as const
+    const { result } = renderHook(() =>
+      useShapesDraft([a, b], [{ head: group, shapes: [0] }]),
+    )
+    act(() => result.current.setShapes([a, c, b], false, { at: 1, part: 0 }))
+    // A drag's later changes keep the new shape where it went.
+    act(() => result.current.setShapes([a, c, b], true, { at: 1, part: 0 }))
+    expect(result.current.text).toBe(`# from 𒀀\n${a}\n${c}\n# own\n${b}`)
+    expect(result.current.parts).toEqual([{ head: group, shapes: [0, 1] }])
+  })
 })
