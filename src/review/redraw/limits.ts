@@ -8,6 +8,12 @@ export interface RedrawLimits {
   readonly overlap: number
   /** The largest fraction of any one shape allowed to lie outside the ink. */
   readonly shapeOutside: number
+  /**
+   * The lowest overlap within the box around one of a sign's parts, below
+   * which the review page flags the part as out of place. The data test
+   * doesn't check it.
+   */
+  readonly partOverlap: number
 }
 
 /**
@@ -16,5 +22,5 @@ export interface RedrawLimits {
  * place.
  */
 export const redrawLimits: Readonly<Record<string, RedrawLimits>> = {
-  "noto-next": { overlap: 0.75, shapeOutside: 0.3 },
+  "noto-next": { overlap: 0.75, shapeOutside: 0.3, partOverlap: 0.65 },
 }

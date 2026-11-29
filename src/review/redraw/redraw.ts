@@ -22,6 +22,21 @@ const COVERED = 128
  */
 const ROUNDING = 0.5
 
+/**
+ * How far from every shape, in skeleton units, ink must be to count as
+ * unclaimed: far enough that a shape drawn a little narrower than the font
+ * draws it doesn't leave any.
+ */
+const UNCLAIMED_DISTANCE = 1.5
+
+/**
+ * The smallest patch of unclaimed ink worth reporting, in square units,
+ * once half a unit is trimmed from its edges, which leaves nothing of a
+ * thin sliver along a stroke. A stroke left out of a skeleton almost always
+ * leaves more, even in a small part of a compound.
+ */
+const UNCLAIMED_AREA = 8
+
 /** How well a skeleton, drawn back, covers its glyph, each from 0 to 1. */
 export interface RedrawScore {
   /** The area both cover, over the area either covers: 1 is a perfect fit. */
@@ -35,10 +50,30 @@ export interface RedrawScore {
    * for skeletons' rounding to whole units.
    */
   readonly shapesOutside: readonly number[]
+  /**
+   * Patches of ink that no shape comes near, such as a stroke the skeleton
+   * leaves out, largest first.
+   */
+  readonly unclaimed: readonly InkPatch[]
+  /**
+   * For each part asked about, the overlap within the box around its
+   * shapes, of the ink there and everything drawn there: low when the part
+   * is out of place, however little of the whole sign it is.
+   */
+  readonly partsOverlap: readonly number[]
+}
+
+/** A patch of a glyph's ink, in skeleton units. */
+export interface InkPatch {
+  /** The box around the patch. */
+  readonly box: Box
+  /** Its area, in square units, after trimming half a unit from its edges. */
+  readonly area: number
 }
 
 /**
- * Draws `shapes` in `style`, and scores them against `glyph`. Drawing uses
+ * Draws `shapes` in `style`, and scores them against `glyph`, and also each
+ * of `parts`, given as the indices of its shapes. Drawing uses
  * `OffscreenCanvas`, which tests provide in Node: see test/setup.ts.
  */
 export function redraw(
@@ -46,6 +81,7 @@ export function redraw(
   shapes: readonly Shape[],
   winkelhakenAngle: number,
   style: StrokeStyle,
+  parts: readonly (readonly number[])[] = [],
 ): RedrawScore {
   const impressions = shapes.map((shape) =>
     impression(shape, winkelhakenAngle, style),
@@ -72,6 +108,13 @@ export function redraw(
     context.stroke(outline)
   })
   const drawn = canvas.rasterize((context) => fill(context, impressions))
+  // Everything drawn, with a margin all round, for finding ink far from it.
+  const nearDrawn = canvas.rasterize((context) => {
+    fill(context, impressions)
+    context.lineWidth = 2 * UNCLAIMED_DISTANCE
+    context.lineJoin = "round"
+    context.stroke()
+  })
   const both = count(ink, drawn)
   const inkArea = count(ink)
   const drawnArea = count(drawn)
@@ -86,6 +129,14 @@ export function redraw(
         boundingBox(polygon),
       )
       return 1 - count(shape, nearInk) / Math.max(1, count(shape))
+    }),
+    unclaimed: patches(trimmed(ink, nearDrawn)),
+    partsOverlap: parts.map((indices) => {
+      const within = boundingBox(indices.flatMap((i) => impressions[i] ?? []))
+      const inkThere = count(ink, undefined, within)
+      const drawnThere = count(drawn, undefined, within)
+      const bothThere = count(ink, drawn, within)
+      return bothThere / Math.max(1, inkThere + drawnThere - bothThere)
     }),
   }
 }
@@ -182,22 +233,113 @@ function fill(context: Context, polygons: readonly Polygon[]): void {
 }
 
 /**
- * How many pixels are covered in `a`, or in both `a` and `b` when given. The
- * rasters must come from the same canvas, and `b` must hold all of `a`.
+ * How many pixels are covered in `a`, or in both `a` and `b` when given,
+ * within `within` if given. The rasters must come from the same canvas, and
+ * `b` must hold all of `a`.
  */
-function count(a: Raster, b?: Raster): number {
+function count(a: Raster, b?: Raster, within?: Box): number {
   const dx = b ? Math.round((a.box.left - b.box.left) * SCALE) : 0
   const dy = b ? Math.round((a.box.top - b.box.top) * SCALE) : 0
+  const column = (x: number) => Math.round((x - a.box.left) * SCALE)
+  const row = (y: number) => Math.round((y - a.box.top) * SCALE)
+  const left = within ? Math.max(0, column(within.left)) : 0
+  const right = within ? Math.min(a.width, column(within.right)) : a.width
+  const top = within ? Math.max(0, row(within.top)) : 0
+  const bottom = within ? Math.min(a.height, row(within.bottom)) : a.height
   let total = 0
-  for (let y = 0; y < a.height; y++) {
+  for (let y = top; y < bottom; y++) {
     // The alpha bytes of the row's first pixel in `a`, and below it in `b`.
-    let i = 4 * y * a.width + 3
-    let j = b ? 4 * ((y + dy) * b.width + dx) + 3 : 0
-    for (let x = 0; x < a.width; x++, i += 4, j += 4) {
+    let i = 4 * (y * a.width + left) + 3
+    let j = b ? 4 * ((y + dy) * b.width + dx + left) + 3 : 0
+    for (let x = left; x < right; x++, i += 4, j += 4) {
       if (a.rgba[i]! >= COVERED && (!b || b.rgba[j]! >= COVERED)) total++
     }
   }
   return total
+}
+
+/** Which pixels of a raster are set, row by row, and over what box. */
+interface Mask {
+  readonly box: Box
+  readonly width: number
+  readonly height: number
+  readonly set: Uint8Array
+}
+
+/**
+ * The pixels covered in `a` but not in `b`, less those within a pixel, half
+ * a unit, of any that aren't: what's left of the ink outside `b` once thin
+ * slivers are gone. The rasters must come from the same canvas, with the
+ * same box.
+ */
+function trimmed(a: Raster, b: Raster): Mask {
+  const { width, height } = a
+  const isSet = (i: number) =>
+    a.rgba[4 * i + 3]! >= COVERED && b.rgba[4 * i + 3]! < COVERED
+  const set = new Uint8Array(width * height)
+  for (let y = 1; y < height - 1; y++) {
+    for (let x = 1; x < width - 1; x++) {
+      const i = y * width + x
+      set[i] = Number(
+        isSet(i) &&
+          isSet(i - 1) &&
+          isSet(i + 1) &&
+          isSet(i - width) &&
+          isSet(i + width),
+      )
+    }
+  }
+  return { box: a.box, width, height, set }
+}
+
+/**
+ * The patches of a mask's set pixels, each joined edge to edge, of at least
+ * {@link UNCLAIMED_AREA}, largest first. Each box is widened by the half
+ * unit {@link trimmed} took off.
+ */
+function patches(mask: Mask): InkPatch[] {
+  const { box, width, height, set } = mask
+  const found: InkPatch[] = []
+  const seen = new Uint8Array(width * height)
+  for (let start = 0; start < set.length; start++) {
+    if (!set[start] || seen[start]) continue
+    seen[start] = 1
+    const stack = [start]
+    let pixels = 0
+    let left = width
+    let right = 0
+    let top = height
+    let bottom = 0
+    while (stack.length > 0) {
+      const i = stack.pop()!
+      const x = i % width
+      const y = (i - x) / width
+      pixels++
+      left = Math.min(left, x)
+      right = Math.max(right, x + 1)
+      top = Math.min(top, y)
+      bottom = Math.max(bottom, y + 1)
+      // Trimming leaves the outermost pixels unset, so no neighbour wraps.
+      for (const j of [i - 1, i + 1, i - width, i + width]) {
+        if (set[j] && !seen[j]) {
+          seen[j] = 1
+          stack.push(j)
+        }
+      }
+    }
+    const area = pixels / (SCALE * SCALE)
+    if (area < UNCLAIMED_AREA) continue
+    found.push({
+      box: {
+        left: box.left + (left - 1) / SCALE,
+        right: box.left + (right + 1) / SCALE,
+        top: box.top + (top - 1) / SCALE,
+        bottom: box.top + (bottom + 1) / SCALE,
+      },
+      area,
+    })
+  }
+  return found.sort((p, q) => q.area - p.area)
 }
 
 /** `box` with a pixel's margin all round, so no outline lies on its edge. */

@@ -23,6 +23,16 @@ For the score by shape, ink within half a unit of the shape counts as ink. Skele
 
 A good skeleton doesn't reach an overlap of 1, because a font's strokes don't follow the stroke style exactly. A good Noto skeleton scores about 0.85–0.95.
 
+### Flags
+
+The scores weigh every pixel alike, so in a compound, where the outer part holds most of the ink, a small inner part can be missing or out of place and the sign still score well. Leaving out a stroke that is hard to place even improves the shape scores. So the check also looks for the following, which the review page flags for a closer look:
+
+- **Unclaimed ink.** Except in a partial skeleton, a patch of ink more than 1.5 units from every shape, of at least 8 square units once half a unit is trimmed off its edges, so that thin slivers along a stroke drawn a little narrow don't count. Removing any one stroke from the Noto skeletons left such a patch 99% of the time, and 93% of the time for a stroke in the inner part of a compound.
+- **A part out of place.** For an entry with [parts](skeleton-format.md#parts-and-templates), the overlap within the box around each part's shapes, of the ink there and everything drawn there. Below the file's part limit, 0.65 for Noto, the part is flagged. Moving the inner part of generated compounds by 15% of its width brought this below 0.65 in 95% of them, but the sign's own overlap below 0.75 in only 39%.
+- **Shapes left out of a copy.** A group copied from a template, or from a sign in the same file, with fewer shapes than its source.
+
+None of these fails the data test. Noto does sometimes leave strokes out of a part, and a test that a generating script must pass rewards the script for meeting the test rather than for fitting the glyph.
+
 ### Data test
 
 `test/data/redraw.test.ts` runs the check on every sign in the skeleton files that have limits in `src/review/redraw/limits.ts`, and fails with the sign's characters and code points when one falls outside them: an overlap too low, or a shape too far outside the ink. The limits catch a stroke that is missing or in the wrong place, not one slightly off.
@@ -34,10 +44,10 @@ The review page shows every glyph in a skeleton file's font, with its skeleton d
 To open it, run `npm run dev` and go to http://localhost:5173/wedges/review.html.
 
 - **File.** Choose a skeleton file from `data/skeletons/`. The page opens `noto-next.json` by default.
-- **Tiles.** Each tile shows the glyph in grey with the skeleton's shapes over it, the sign's OSL name, and its overlap score. A shape outside the data test's limit is red. Glyphs with no skeleton have tiles too, so you can see what's left to trace. The page scores the signs a few at a time after it opens, so the scores, and any sort or filter by them, fill in over the first few seconds.
-- **Filters.** Show one group of signs by OSL name (simple, modified, compound, or not in OSL), one Unicode block, or one status: traced, untraced, reviewed, unreviewed, or failing the data test.
+- **Tiles.** Each tile shows the glyph in grey with the skeleton's shapes over it, the sign's OSL name, and its overlap score. A shape outside the data test's limit is red, a dashed red box surrounds any unclaimed ink, and ⚑ marks a sign with [flags](#flags). Glyphs with no skeleton have tiles too, so you can see what's left to trace. The page scores the signs a few at a time after it opens, so the scores, and any sort or filter by them, fill in over the first few seconds.
+- **Filters.** Show one group of signs by OSL name (simple, modified, compound, or not in OSL), one Unicode block, or one status: traced, untraced, reviewed, unreviewed, failing the data test, or flagged.
 - **Sort.** In file order, by overlap with the worst first, or by each sign's worst shape.
-- **Detail.** Select a tile to see it larger, with each shape numbered at its start and listed with how much of it lies outside the ink. Clear **Glyph** or **Skeleton**, or press G or S, to hide either. Select **Full window**, or press F, to spread the detail over the whole window, with the picture as large as fits beside the rest, for complicated signs. Editing works there too, and the detail stays full window as you move through the signs.
+- **Detail.** Select a tile to see it larger, with each shape numbered at its start and listed with how much of it lies outside the ink, each part's overlap, and the sign's flags. Clear **Glyph** or **Skeleton**, or press G or S, to hide either. Select **Full window**, or press F, to spread the detail over the whole window, with the picture as large as fits beside the rest, for complicated signs. Editing works there too, and the detail stays full window as you move through the signs.
 - **Reviewed marks.** Select **Reviewed**, or press R, to mark a sign and move on to the next. The mark records the sign's shapes, so editing the skeleton clears it. Marks are kept in your browser's local storage, not in the repo.
 - **Mark shown.** Select **Mark shown reviewed** or **Mark shown unreviewed** to mark or unmark every traced sign the filters show, including tiles not yet drawn. Each asks you to confirm with a second button, which says how many signs it will change.
 - **Edit.** In the detail, select **Edit shapes**, or **Add shapes** for a glyph with no skeleton, or press E. The picture takes the focus, so its keys work at once. The picture and scores follow every change.

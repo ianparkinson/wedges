@@ -50,4 +50,32 @@ describe("reviewSigns", () => {
     expect(signs.map((r) => r.key)).toEqual(["𒁹#0", "𒁹#1"])
     expect(signs.map(signOccurrence)).toEqual([0, 1])
   })
+
+  it("numbers each part's shapes, and counts the shapes of its source", () => {
+    const parted: SkeletonFile = {
+      ...file,
+      templates: [{ name: "frame", shapes: ["w 0 0 0 50 10", "w 9 9 0 5 2"] }],
+      skeletons: [
+        { text: "𒀀", shapes: ["w 1 1 0 9 4", "w 2 2 0 9 4", "w 3 3 0 9 4"] },
+        {
+          text: "𒁹",
+          shapes: ["k 1 1 0 5"],
+          parts: [
+            { use: "frame" },
+            { from: "𒀀", shapes: ["w 1 1 0 4 2", "w 2 2 0 4 2"] },
+            { from: "frame", shapes: ["w 0 0 0 25 5"] },
+            { shapes: ["k 9 9 0 5"] },
+          ],
+        },
+      ],
+    }
+    const [, diš] = reviewSigns(parted, testFont(), osl)
+    expect(diš!.shapes).toHaveLength(7)
+    expect(diš!.parts).toEqual([
+      { label: "template frame", shapes: [1, 2] },
+      { label: "from 𒀀", shapes: [3, 4], sourceShapes: 3 },
+      { label: "from template frame", shapes: [5], sourceShapes: 2 },
+      { label: "group 4", shapes: [6] },
+    ])
+  })
 })

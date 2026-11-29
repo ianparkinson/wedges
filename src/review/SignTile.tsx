@@ -7,6 +7,7 @@ import { isChanged } from "./compare"
 import type { StrokeStyle } from "./redraw/impression"
 import type { RedrawLimits } from "./redraw/limits"
 import type { ReviewSign } from "./reviewSigns"
+import { signFlags } from "./signFilters"
 import styles from "./SignTile.module.css"
 import { SkeletonPicture, type PictureBefore } from "./SkeletonPicture"
 import type { ComparedWith } from "./useComparison"
@@ -28,8 +29,8 @@ export interface SignTileProps {
 }
 
 /**
- * A glyph with its skeleton drawn over it, its name, and its overlap score,
- * as a button that opens the sign in detail. It draws again only when its
+ * A glyph with its skeleton drawn over it, its name, its overlap score and
+ * whether anything in it is flagged, as a button that opens the sign in detail. It draws again only when its
  * props change, since the page has hundreds.
  */
 export const SignTile = memo(function SignTile({
@@ -62,6 +63,12 @@ export const SignTile = memo(function SignTile({
     [limits, sign.score],
   )
 
+  const unclaimed = useMemo(
+    () => sign.score?.unclaimed.map((patch) => patch.box),
+    [sign.score],
+  )
+  const flagged = signFlags(sign, limits).length > 0
+
   const name = sign.name ?? codePoints(sign.text)
   const status = sign.score
     ? sign.score.overlap.toFixed(2)
@@ -78,6 +85,7 @@ export const SignTile = memo(function SignTile({
       aria-label={[
         name,
         status,
+        ...(flagged ? ["flagged"] : []),
         ...(changed ? ["changed"] : []),
         ...(isReviewed ? ["reviewed"] : []),
       ].join(", ")}
@@ -91,11 +99,13 @@ export const SignTile = memo(function SignTile({
         winkelhakenAngle={winkelhakenAngle}
         style={style}
         astray={astray}
+        unclaimed={unclaimed}
         before={before}
       />
       <span className={styles.name}>{name}</span>
       <span className={styles.score}>
         {status}
+        {flagged && <span className={styles.flagged}> ⚑</span>}
         {changed && <span className={styles.changed}> changed</span>}
         {isReviewed && <span className={styles.reviewed}> ✓</span>}
       </span>

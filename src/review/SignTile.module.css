@@ -35,3 +35,7 @@
 .changed {
   color: var(--review-before);
 }
+
+.flagged {
+  color: var(--review-missed);
+}

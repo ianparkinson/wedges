@@ -9,8 +9,8 @@ import {
   isCuneiform,
   type CuneiformBlock,
 } from "@/core/cuneiform"
-import { entryShapes } from "@/core/skeletonParts"
-import type { OslData, SkeletonFile } from "@/core/types"
+import { entryShapes, isTemplateUse, partShapes } from "@/core/skeletonParts"
+import type { OslData, SkeletonEntry, SkeletonFile } from "@/core/types"
 
 import { fontCharacters } from "./redraw/glyphs"
 import type { RedrawScore } from "./redraw/redraw"
@@ -37,6 +37,8 @@ export interface ReviewSign {
   readonly comments?: string
   /** Whether the shapes leave out strokes the format can't draw. */
   readonly partial?: boolean
+  /** The entry's parts, if it has any. */
+  readonly parts?: readonly ReviewPart[]
   /**
    * The redraw check's score, for an entry with shapes, once it has been
    * worked out: null if the font has no glyph to score against.
@@ -44,6 +46,19 @@ export interface ReviewSign {
   readonly score?: RedrawScore | null
   /** The sign in the version compared with, when the page is comparing. */
   readonly before?: Before
+}
+
+/** One of a sign's parts: a template it uses, or a group of its shapes. */
+export interface ReviewPart {
+  /** What the part is, such as "template URU frame" or "from 𒄀 GI". */
+  readonly label: string
+  /** Which of the sign's shapes are the part's, by index. */
+  readonly shapes: readonly number[]
+  /**
+   * How many shapes the group's source has, when it was copied from a
+   * template or a sign in the same file.
+   */
+  readonly sourceShapes?: number
 }
 
 /** A sign as it was in the version compared with. */
@@ -80,6 +95,7 @@ export function reviewSigns(
 
   const seen = new Map<string, number>()
   const shapesOf = entryShapes(file)
+  const partsOf = reviewParts(file, names)
   const entries = file.skeletons.map((entry) => {
     const n = seen.get(entry.text) ?? 0
     seen.set(entry.text, n + 1)
@@ -88,6 +104,7 @@ export function reviewSigns(
       shapes: shapesOf(entry),
       comments: entry.comments,
       partial: entry.partial,
+      parts: partsOf(entry),
     }
   })
 
@@ -97,6 +114,43 @@ export function reviewSigns(
     .map((c) => sign(c, signKey(c, 0)))
 
   return [...entries, ...missing]
+}
+
+/**
+ * A function giving an entry's parts as the page shows them, with each part's
+ * shapes numbered as {@link entryShapes} orders them, or undefined for an
+ * entry with no parts. A group's source is the template it names, or else the
+ * first entry for its characters.
+ */
+function reviewParts(
+  file: SkeletonFile,
+  names: ReadonlyMap<string, string>,
+): (entry: SkeletonEntry) => readonly ReviewPart[] | undefined {
+  const shapesOf = partShapes(file)
+  const entryShapesOf = entryShapes(file)
+  const templates = new Map(
+    (file.templates ?? []).map((t) => [t.name, t.shapes.length] as const),
+  )
+  const sourceShapes = (from: string) =>
+    templates.get(from) ??
+    entryShapesOf(file.skeletons.find((e) => e.text === from) ?? { text: "" })
+      ?.length
+
+  return (entry) => {
+    if (!entry.parts) return undefined
+    let next = entry.shapes?.length ?? 0
+    return entry.parts.map((part, i) => {
+      const count = shapesOf(part).length
+      const shapes = Array.from({ length: count }, (_, j) => next + j)
+      next += count
+      if (isTemplateUse(part)) return { label: `template ${part.use}`, shapes }
+      if (part.from === undefined) return { label: `group ${i + 1}`, shapes }
+      const label = templates.has(part.from)
+        ? `from template ${part.from}`
+        : ["from", part.from, names.get(part.from)].filter(Boolean).join(" ")
+      return { label, shapes, sourceShapes: sourceShapes(part.from) }
+    })
+  }
 }
 
 /** A sign's key: see {@link ReviewSign.key}. */
