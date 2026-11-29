@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest"
 
-import { compareShapes, compareTexts, sortSkeletonFile } from "./skeletonOrder"
+import {
+  compareParts,
+  compareShapes,
+  compareTexts,
+  sortSkeletonFile,
+} from "./skeletonOrder"
 import type { SkeletonFile } from "./types"
 
 describe("compareTexts", () => {
@@ -82,5 +87,60 @@ describe("sortSkeletonFile", () => {
       ...file,
       skeletons: [],
     })
+  })
+})
+
+describe("compareParts", () => {
+  it("puts templates first, by name, then groups by their first shape", () => {
+    const parts = [
+      { shapes: ["w 30 10 0 20 15"] },
+      { use: "frame 2" },
+      { shapes: ["w 20 10 0 20 15", "w 90 10 0 20 15"] },
+      { use: "frame 1" },
+    ]
+    expect(parts.toSorted(compareParts)).toEqual([
+      { use: "frame 1" },
+      { use: "frame 2" },
+      { shapes: ["w 20 10 0 20 15", "w 90 10 0 20 15"] },
+      { shapes: ["w 30 10 0 20 15"] },
+    ])
+  })
+})
+
+describe("sortSkeletonFile with parts and templates", () => {
+  const file: SkeletonFile = {
+    version: 2,
+    font: { family: "Test", version: "1", unitsPerEm: 1000, sha256: "00" },
+    wedges: "tapered",
+    headLean: 0,
+    winkelhakenAngle: 105,
+    templates: [
+      { name: "UR frame", shapes: ["w 9 0 0 5 1", "w 1 0 0 5 1"] },
+      { name: "KA frame", shapes: ["w 1 0 0 5 1"] },
+    ],
+    skeletons: [
+      {
+        text: "𒀭",
+        parts: [
+          { from: "𒀀", shapes: ["w 50 9 0 5 1", "w 40 9 0 5 1"] },
+          { use: "KA frame" },
+        ],
+      },
+    ],
+  }
+  const sorted = sortSkeletonFile(file)
+
+  it("sorts templates by name, and their shapes", () => {
+    expect(sorted.templates).toEqual([
+      { name: "KA frame", shapes: ["w 1 0 0 5 1"] },
+      { name: "UR frame", shapes: ["w 1 0 0 5 1", "w 9 0 0 5 1"] },
+    ])
+  })
+
+  it("sorts each entry's parts, and the shapes in its groups", () => {
+    expect(sorted.skeletons[0]?.parts).toEqual([
+      { use: "KA frame" },
+      { from: "𒀀", shapes: ["w 40 9 0 5 1", "w 50 9 0 5 1"] },
+    ])
   })
 })

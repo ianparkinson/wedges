@@ -9,6 +9,7 @@ import {
   isCuneiform,
   type CuneiformBlock,
 } from "@/core/cuneiform"
+import { entryShapes } from "@/core/skeletonParts"
 import type { OslData, SkeletonFile } from "@/core/types"
 
 import { fontCharacters } from "./redraw/glyphs"
@@ -78,12 +79,13 @@ export function reviewSigns(
   }
 
   const seen = new Map<string, number>()
+  const shapesOf = entryShapes(file)
   const entries = file.skeletons.map((entry) => {
     const n = seen.get(entry.text) ?? 0
     seen.set(entry.text, n + 1)
     return {
       ...sign(entry.text, signKey(entry.text, n)),
-      shapes: entry.shapes,
+      shapes: shapesOf(entry),
       comments: entry.comments,
       partial: entry.partial,
     }

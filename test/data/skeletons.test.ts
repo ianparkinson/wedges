@@ -2,7 +2,8 @@ import { Ajv2020 } from "ajv/dist/2020"
 import { describe, expect, it } from "vitest"
 
 import { parseShape } from "@/core/skeleton"
-import { compareShapes, compareTexts } from "@/core/skeletonOrder"
+import { compareParts, compareShapes, compareTexts } from "@/core/skeletonOrder"
+import { isTemplateUse } from "@/core/skeletonParts"
 import type { SkeletonFile } from "@/core/types"
 
 import schema from "../../data/schemas/skeletons.schema.json"
@@ -23,8 +24,21 @@ function tokens(shape: string): [string, ...number[]] {
 }
 
 describe.each(entries)("%s", (_, file) => {
-  const shapes = file.skeletons.flatMap((e) =>
-    (e.shapes ?? []).map((shape) => ({ text: e.text, shape })),
+  const templates = file.templates ?? []
+  // Every shape once: each template's, and each entry's own, in its groups too.
+  const shapes = [
+    ...templates.flatMap((t) =>
+      t.shapes.map((shape) => ({ text: t.name, shape })),
+    ),
+    ...file.skeletons.flatMap((e) =>
+      [
+        ...(e.shapes ?? []),
+        ...(e.parts ?? []).flatMap((p) => (isTemplateUse(p) ? [] : p.shapes)),
+      ].map((shape) => ({ text: e.text, shape })),
+    ),
+  ]
+  const uses = file.skeletons.flatMap((e) =>
+    (e.parts ?? []).filter(isTemplateUse).map((part) => part.use),
   )
 
   it("matches its schema", () => {
@@ -41,6 +55,36 @@ describe.each(entries)("%s", (_, file) => {
     for (const { text, shapes = [] } of file.skeletons) {
       expect(shapes, text).toEqual(shapes.toSorted(compareShapes))
     }
+  })
+
+  it("lists each skeleton's parts, and the shapes in each, in order", () => {
+    for (const { text, parts = [] } of file.skeletons) {
+      expect(parts, text).toEqual(parts.toSorted(compareParts))
+      for (const part of parts) {
+        if (!isTemplateUse(part)) {
+          expect(part.shapes, text).toEqual(part.shapes.toSorted(compareShapes))
+        }
+      }
+    }
+  })
+
+  it("lists templates by name, each with its shapes in order", () => {
+    const names = templates.map((t) => t.name)
+    expect(names).toEqual(names.toSorted(compareTexts))
+    for (const { name, shapes } of templates) {
+      expect(shapes, name).toEqual(shapes.toSorted(compareShapes))
+    }
+  })
+
+  it("names each template once, and uses every one", () => {
+    const names = templates.map((t) => t.name)
+    expect(new Set(names).size).toBe(names.length)
+    expect(names.filter((name) => !uses.includes(name))).toEqual([])
+  })
+
+  it("uses only templates it has", () => {
+    const names = new Set(templates.map((t) => t.name))
+    expect(uses.filter((use) => !names.has(use))).toEqual([])
   })
 
   it("writes directions from 0 to 359", () => {
@@ -89,5 +133,57 @@ describe.each(entries)("%s", (_, file) => {
     for (const { text, shape } of shapes) {
       expect(() => parseShape(shape), text).not.toThrow()
     }
+  })
+})
+
+describe("the schema", () => {
+  const validate = new Ajv2020({ allErrors: true }).compile(schema)
+  const header = {
+    version: 2,
+    font: {
+      family: "T",
+      version: "1",
+      unitsPerEm: 1000,
+      sha256: "0".repeat(64),
+    },
+    wedges: "tapered",
+    headLean: 0,
+    winkelhakenAngle: 105,
+  }
+  const withEntry = (entry: object) => ({
+    ...header,
+    templates: [{ name: "frame", shapes: ["w 0 0 0 50 10"] }],
+    skeletons: [{ text: "𒀀", ...entry }],
+  })
+
+  it("takes an entry made of parts, with no shapes of its own", () => {
+    const file = withEntry({
+      parts: [
+        { use: "frame" },
+        {
+          from: "𒀭",
+          shapes: ["w 20 20 0 9 4"],
+          comments: "Half size, without its last stroke.",
+        },
+        { shapes: ["k 30 20 0 5"] },
+      ],
+    })
+    expect(validate(file), JSON.stringify(validate.errors)).toBe(true)
+  })
+
+  it("refuses a template use with anything added", () => {
+    const file = withEntry({ parts: [{ use: "frame", shapes: ["k 1 1 0 5"] }] })
+    expect(validate(file)).toBe(false)
+  })
+
+  it("refuses a group with anything else", () => {
+    const file = withEntry({
+      parts: [{ place: [1, 1, 0, 0], shapes: ["w 20 20 0 9 4"] }],
+    })
+    expect(validate(file)).toBe(false)
+  })
+
+  it("refuses a partial entry with no shapes or parts", () => {
+    expect(validate(withEntry({ partial: true, comments: "Oval" }))).toBe(false)
   })
 })

@@ -7,6 +7,7 @@ import { maxOf } from "@/lib/numbers"
 
 import type { PreparedSample } from "./matcher/match"
 import { parseShape, prepareSkeleton } from "./skeleton"
+import { entryShapes } from "./skeletonParts"
 import {
   COMPOUND_OPERATORS,
   VARIANT_MODIFIERS,
@@ -98,7 +99,10 @@ export class SignDatabase {
   ) {
     const samples = new Map<string, PreparedSample[]>()
     for (const file of skeletonFiles) {
-      for (const { text, shapes } of file.skeletons) {
+      const shapesOf = entryShapes(file)
+      for (const entry of file.skeletons) {
+        const { text } = entry
+        const shapes = shapesOf(entry)
         if (shapes) {
           const sample = prepareSkeleton(
             shapes.map(parseShape),

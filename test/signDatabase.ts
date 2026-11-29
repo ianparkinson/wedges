@@ -1,4 +1,5 @@
 import { SignDatabase, type Sign } from "@/core/signs"
+import { entryShapes } from "@/core/skeletonParts"
 import type { Stroke } from "@/core/strokes"
 import type { OslData, SkeletonFile } from "@/core/types"
 
@@ -29,14 +30,16 @@ export function skeletonDrawings(
   db: SignDatabase,
   file: SkeletonFile = notoFile,
 ): { sign: Sign; strokes: Stroke[] }[] {
-  return file.skeletons.flatMap(({ text, shapes }) =>
-    shapes
+  const shapesOf = entryShapes(file)
+  return file.skeletons.flatMap((entry) => {
+    const shapes = shapesOf(entry)
+    return shapes
       ? [
           {
-            sign: db.sign(text)!,
+            sign: db.sign(entry.text)!,
             strokes: skeletonStrokes(shapes, file.winkelhakenAngle),
           },
         ]
-      : [],
-  )
+      : []
+  })
 }

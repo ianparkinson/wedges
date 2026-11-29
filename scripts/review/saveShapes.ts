@@ -9,7 +9,12 @@ import { join } from "node:path"
 
 import { Ajv2020 } from "ajv/dist/2020.js"
 
-import type { SkeletonFile } from "../../src/core/types"
+import { isTemplateUse } from "../../src/core/skeletonParts.ts"
+import type {
+  SkeletonEntry,
+  SkeletonFile,
+  SkeletonPart,
+} from "../../src/core/types"
 import { formatSkeletonFile } from "../skeletons/format.ts"
 
 /** New shapes for one entry in a skeleton file. */
@@ -63,8 +68,11 @@ export function readEdit(body: unknown): ShapesEdit {
 
 /**
  * The skeleton file with the edit's entry given the edit's shapes, or the
- * entry added. Throws if the entry is more than one past the file's last
- * entry for that text.
+ * entry added. The edit's shapes are every shape the sign draws, so the
+ * entry keeps a template it uses only while every one of the template's
+ * shapes is among them, and each group of its own shapes keeps those of its
+ * shapes that are. The other shapes become the entry's own. Throws if the
+ * entry is more than one past the file's last entry for that text.
  */
 export function withShapes(
   file: SkeletonFile,
@@ -81,8 +89,47 @@ export function withShapes(
   const skeletons =
     index === undefined
       ? [...file.skeletons, { text, shapes }]
-      : file.skeletons.with(index, { ...file.skeletons[index]!, shapes })
+      : file.skeletons.with(
+          index,
+          withEntryShapes(file, file.skeletons[index]!, shapes),
+        )
   return { ...file, skeletons }
+}
+
+/** `entry` drawing `shapes`, keeping what it can of its parts. */
+function withEntryShapes(
+  file: SkeletonFile,
+  entry: SkeletonEntry,
+  shapes: readonly string[],
+): SkeletonEntry {
+  const left = [...shapes]
+  /** Takes each of `wanted` that's left from `from`, and returns those it took. */
+  const take = (wanted: readonly string[], from = left) =>
+    wanted.filter((shape) => {
+      const i = from.indexOf(shape)
+      if (i >= 0) from.splice(i, 1)
+      return i >= 0
+    })
+  const templates = new Map(
+    (file.templates ?? []).map((t) => [t.name, t.shapes] as const),
+  )
+
+  const parts = (entry.parts ?? []).flatMap((part): SkeletonPart[] => {
+    if (isTemplateUse(part)) {
+      const wanted = templates.get(part.use) ?? []
+      if (take(wanted, [...left]).length < wanted.length) return []
+      take(wanted)
+      return [part]
+    }
+    const kept = take(part.shapes)
+    return kept.length > 0 ? [{ ...part, shapes: kept }] : []
+  })
+
+  return {
+    ...entry,
+    shapes: left.length > 0 ? left : undefined,
+    parts: parts.length > 0 ? parts : undefined,
+  }
 }
 
 /**

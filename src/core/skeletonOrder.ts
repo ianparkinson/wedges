@@ -1,9 +1,17 @@
 /**
- * The order of entries and shapes in a skeleton file, which
+ * The order of templates, entries, parts and shapes in a skeleton file, which
  * docs/skeleton-format.md fixes so that a tool rewriting a file changes only
  * what it must.
  */
-import type { SkeletonEntry, SkeletonFile } from "./types"
+// The Vite config loads this file, through the review page's save endpoint,
+// so this import names its file in full.
+import { isTemplateUse } from "./skeletonParts.ts"
+import type {
+  SkeletonEntry,
+  SkeletonFile,
+  SkeletonPart,
+  SkeletonTemplate,
+} from "./types"
 
 /**
  * Compares two entries' texts one code point at a time, so a sign comes
@@ -32,23 +40,59 @@ export function compareShapes(a: string, b: string): number {
 }
 
 /**
- * A skeleton file with its entries and their shapes in order. Entries with
- * the same text keep their order in the file.
+ * A skeleton file with its templates, entries, parts and shapes in order.
+ * Entries with the same text keep their order in the file.
  */
 export function sortSkeletonFile(file: SkeletonFile): SkeletonFile {
-  return {
+  const sorted = {
     ...file,
     skeletons: file.skeletons
-      .map(sortShapes)
+      .map(sortEntry)
       .toSorted((a, b) => compareTexts(a.text, b.text)),
+  }
+  return file.templates === undefined
+    ? sorted
+    : {
+        ...sorted,
+        templates: file.templates
+          .map(sortTemplate)
+          .toSorted((a, b) => compareTexts(a.name, b.name)),
+      }
+}
+
+/**
+ * Compares two of an entry's parts: templates it uses come first, by name,
+ * then groups of its own shapes, by their first shape. Expects each group's
+ * shapes to be in order already.
+ */
+export function compareParts(a: SkeletonPart, b: SkeletonPart): number {
+  if (isTemplateUse(a)) {
+    return isTemplateUse(b) ? compareTexts(a.use, b.use) : -1
+  }
+  if (isTemplateUse(b)) return 1
+  return compareShapes(a.shapes[0] ?? "", b.shapes[0] ?? "")
+}
+
+/** An entry with its shapes and parts in order. */
+function sortEntry(entry: SkeletonEntry): SkeletonEntry {
+  const { shapes, parts } = entry
+  return {
+    ...entry,
+    ...(shapes && { shapes: shapes.toSorted(compareShapes) }),
+    ...(parts && { parts: parts.map(sortPart).toSorted(compareParts) }),
   }
 }
 
-/** An entry with its shapes in order. */
-function sortShapes(entry: SkeletonEntry): SkeletonEntry {
-  return entry.shapes === undefined
-    ? entry
-    : { ...entry, shapes: entry.shapes.toSorted(compareShapes) }
+/** A part with its own shapes, if any, in order. */
+function sortPart(part: SkeletonPart): SkeletonPart {
+  return isTemplateUse(part)
+    ? part
+    : { ...part, shapes: part.shapes.toSorted(compareShapes) }
+}
+
+/** A template with its shapes in order. */
+function sortTemplate(template: SkeletonTemplate): SkeletonTemplate {
+  return { ...template, shapes: template.shapes.toSorted(compareShapes) }
 }
 
 /** A shape's op, then its numbers. */
