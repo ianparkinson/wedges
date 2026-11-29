@@ -28,3 +28,9 @@
 .selected {
   background: var(--review-selected);
 }
+
+.part {
+  padding-top: var(--space-2);
+  font-weight: normal;
+  color: var(--color-text-muted);
+}

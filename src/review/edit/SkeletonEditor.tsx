@@ -82,6 +82,18 @@ function draftPart({ use, from, shapes }: ReviewPart): DraftPart {
   }
 }
 
+/** A part of the draft, labelled as the review page labels parts. */
+function reviewPart({ head, shapes }: DraftPart, i: number): ReviewPart {
+  switch (head.kind) {
+    case "template":
+      return { label: `template ${head.name}`, shapes, use: head.name }
+    case "group":
+      return head.from === undefined
+        ? { label: `group ${i + 1}`, shapes }
+        : { label: `from ${head.from}`, shapes, from: head.from }
+  }
+}
+
 /** The drawing tools, with the keys that choose them. */
 const TOOLS: readonly { tool: EditTool; label: string; key: string }[] = [
   { tool: "select", label: "Select (V)", key: "v" },
@@ -174,6 +186,10 @@ export function SkeletonEditor({
   })
 
   const chosen = selected.filter((i) => i < draft.shapes.length)
+  const labelledParts = useMemo(
+    () => draft.parts.map(reviewPart),
+    [draft.parts],
+  )
   const toInsert = partSources.find((p) => p.label === source.trim())
 
   const remove = () => {
@@ -313,6 +329,7 @@ export function SkeletonEditor({
         <RedrawView
           text={text}
           shapes={draft.shapes}
+          parts={labelledParts}
           font={font}
           winkelhakenAngle={winkelhakenAngle}
           style={style}

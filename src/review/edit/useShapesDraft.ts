@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useMemo, useState } from "react"
 
 import {
   draftShapes,
@@ -52,7 +52,8 @@ export function useShapesDraft(
     text: formatDraft(initial, parts),
     future: [],
   }))
-  const draft = draftShapes(history.text)
+  // Read once for each text, so the parts stay the same object until it changes.
+  const draft = useMemo(() => draftShapes(history.text), [history.text])
 
   const replace = (text: string, continuing = false) =>
     setHistory((h) =>
