@@ -13,6 +13,7 @@ import { redrawLimits } from "./redraw/limits"
 import { saveShapes, skeletonFiles, useFont, useOsl } from "./reviewData"
 import styles from "./ReviewPage.module.css"
 import {
+  partSources as readPartSources,
   reviewSigns,
   signOccurrence,
   type ReviewSign,
@@ -141,6 +142,10 @@ function LoadedReview({
   const [isExpanded, setExpanded] = useState(false)
 
   const current = useMemo(() => reviewSigns(file, font, osl), [file, font, osl])
+  const partSources = useMemo(
+    () => readPartSources(file, current),
+    [file, current],
+  )
   const {
     signs: compared,
     comparedWith,
@@ -306,6 +311,7 @@ function LoadedReview({
             <SignDetail
               key={selected.key}
               sign={selected}
+              partSources={partSources}
               font={font}
               winkelhakenAngle={file.winkelhakenAngle}
               style={style}
@@ -324,12 +330,12 @@ function LoadedReview({
               onReviewedChange={(value, shapes) =>
                 markReviewed(selected, value, shapes)
               }
-              onSave={(shapes) =>
+              onSave={(saved) =>
                 saveShapes(
                   fileId,
                   selected.text,
                   signOccurrence(selected),
-                  shapes,
+                  saved,
                 )
               }
               onPrevious={() => step(-1)}

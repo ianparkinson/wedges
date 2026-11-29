@@ -65,3 +65,35 @@
 .drawing .selected {
   cursor: crosshair;
 }
+
+.group,
+.marquee {
+  fill: none;
+  stroke: var(--review-before);
+  stroke-width: 1px;
+  stroke-dasharray: 4 3;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.marquee {
+  fill: var(--review-selected);
+  fill-opacity: 0.3;
+}
+
+.corner {
+  fill: var(--color-surface);
+  stroke: var(--review-before);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+
+.corner[data-corner="0"],
+.corner[data-corner="2"] {
+  cursor: nwse-resize;
+}
+
+.corner[data-corner="1"],
+.corner[data-corner="3"] {
+  cursor: nesw-resize;
+}

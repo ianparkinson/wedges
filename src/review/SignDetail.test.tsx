@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vitest"
 
 import { testFont } from "@test/testFont"
 
+import type { SavedShapes } from "./edit/draftShapes"
 import type { ReviewSign } from "./reviewSigns"
 import { SignDetail } from "./SignDetail"
 
@@ -23,7 +24,7 @@ function renderDetail(props: Partial<Parameters<typeof SignDetail>[0]> = {}) {
     onShowSkeletonChange: vi.fn(),
     onExpandedChange: vi.fn(),
     onReviewedChange: vi.fn(),
-    onSave: vi.fn<(shapes: readonly string[]) => Promise<void>>(() =>
+    onSave: vi.fn<(saved: SavedShapes) => Promise<void>>(() =>
       Promise.resolve(),
     ),
     onPrevious: vi.fn(),
@@ -147,7 +148,10 @@ describe("SignDetail", () => {
       await userEvent.click(
         screen.getByRole("button", { name: "Save (Ctrl+Enter)" }),
       )
-      expect(onSave).toHaveBeenCalledWith(["w 22 70 270 60 4"])
+      expect(onSave).toHaveBeenCalledWith({
+        shapes: ["w 22 70 270 60 4"],
+        parts: [],
+      })
       expect(screen.queryByRole("textbox")).toBeNull()
     })
 
@@ -209,10 +213,10 @@ describe("SignDetail", () => {
       )
       screen.getByRole("application", { name: "Skeleton editor" }).focus()
       await userEvent.keyboard("{ArrowRight}{Control>}{Enter}{/Control}")
-      expect(onSave).toHaveBeenCalledWith([
-        "w 22 70 270 70 4",
-        "w 61 70 270 30 4",
-      ])
+      expect(onSave).toHaveBeenCalledWith({
+        shapes: ["w 22 70 270 70 4", "w 61 70 270 30 4"],
+        parts: [],
+      })
       expect(
         screen.queryByRole("textbox", { name: "Shapes, one to a line" }),
       ).toBeNull()

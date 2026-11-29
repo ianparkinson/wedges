@@ -14,6 +14,7 @@ import {
   pointShape,
   shapeHandles,
   snapDirection,
+  stretchShape,
   traceLeg,
   turnShape,
   widenHead,
@@ -39,6 +40,41 @@ describe("moveShape", () => {
   it("moves the start to whole units", () => {
     expect(edited(moveShape(wedge, 2.4, -3.6))).toBe("w 12 46 0 30 12")
     expect(edited(moveShape(winkelhaken, 1, 1))).toBe("k 11 51 0 14")
+  })
+})
+
+describe("stretchShape", () => {
+  const origin = { x: 0, y: 0 }
+  const vertical = parseShape("w 20 60 270 40 10")
+
+  it("scales the whole shape when stretched evenly", () => {
+    expect(edited(stretchShape(wedge, origin, 0.5, 0.5))).toBe("w 5 25 0 15 6")
+    expect(edited(stretchShape(winkelhaken, origin, 2, 2))).toBe(
+      "k 20 100 0 28",
+    )
+  })
+
+  it("stretches a wedge's length along it, and its head across it", () => {
+    expect(edited(stretchShape(wedge, origin, 2, 1))).toBe("w 20 50 0 60 12")
+    expect(edited(stretchShape(vertical, origin, 2, 1))).toBe(
+      "w 40 60 270 40 20",
+    )
+  })
+
+  it("turns a diagonal wedge to follow an uneven stretch", () => {
+    const diagonal = parseShape("w 0 0 45 10 4")
+    expect(edited(stretchShape(diagonal, origin, 1, 2))).toBe("w 0 0 63 16 6")
+  })
+
+  it("mirrors a shape stretched by a negative amount", () => {
+    expect(edited(stretchShape(wedge, { x: 50, y: 0 }, -1, 1))).toBe(
+      "w 90 50 180 30 12",
+    )
+  })
+
+  it("starts a mirrored headless line from its left end", () => {
+    const line = parseShape("w 10 20 0 30 0")
+    expect(edited(stretchShape(line, origin, -1, 1))).toBe("w -40 20 0 30 0")
   })
 })
 

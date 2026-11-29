@@ -4,15 +4,20 @@ import { beforeEach, describe, expect, it, vi } from "vitest"
 
 import { testFont } from "@test/testFont"
 
-import { SkeletonEditor } from "./SkeletonEditor"
+import type { PartSource } from "./draftShapes"
+import { SkeletonEditor, type SkeletonEditorProps } from "./SkeletonEditor"
 
 const style = { tailEnd: 2, taper: 2, legWidth: 0.2 }
 
-function renderEditor(shapes?: readonly string[]) {
+function renderEditor(
+  shapes?: readonly string[],
+  props: Partial<SkeletonEditorProps> = {},
+) {
   render(
     <SkeletonEditor
       text="𒁹"
       shapes={shapes}
+      {...props}
       font={testFont()}
       winkelhakenAngle={100}
       style={style}
@@ -47,6 +52,61 @@ describe("SkeletonEditor", () => {
 
     await userEvent.click(screen.getByRole("button", { name: "Delete (Del)" }))
     expect(text()).toBe("w 10 50 0 30 12")
+  })
+
+  it("duplicates several selected shapes as the sign's own", async () => {
+    const { text } = renderEditor(["k 60 50 0 14", "w 10 50 0 30 12"], {
+      parts: [{ label: "from 𒀀", from: "𒀀", shapes: [0] }],
+    })
+    const user = userEvent.setup()
+    await user.click(screen.getByRole("cell", { name: "k 60 50 0 14" }))
+    await user.keyboard("{Shift>}")
+    await user.click(screen.getByRole("cell", { name: "w 10 50 0 30 12" }))
+    await user.keyboard("{/Shift}")
+    await user.click(screen.getByRole("button", { name: "Duplicate (D)" }))
+    expect(text()).toBe(
+      [
+        "# from 𒀀",
+        "k 60 50 0 14",
+        "# own",
+        "w 10 50 0 30 12",
+        "k 64 46 0 14",
+        "w 14 46 0 30 12",
+      ].join("\n"),
+    )
+  })
+
+  it("selects the whole of a part, and deletes it", async () => {
+    const { text } = renderEditor(
+      ["k 60 50 0 14", "w 10 70 0 30 12", "w 10 50 0 30 12"],
+      { parts: [{ label: "from 𒀀", from: "𒀀", shapes: [0, 1] }] },
+    )
+    await userEvent.click(screen.getByRole("cell", { name: "k 60 50 0 14" }))
+    await userEvent.click(
+      screen.getByRole("button", { name: "Select part (P)" }),
+    )
+    await userEvent.click(screen.getByRole("button", { name: "Delete (Del)" }))
+    expect(text()).toBe("# from 𒀀\n# own\nw 10 50 0 30 12")
+  })
+
+  it("inserts a template's shapes as a part, selected", async () => {
+    const frame: PartSource = {
+      label: "template frame",
+      head: { kind: "template", name: "frame" },
+      shapes: ["w 0 0 0 50 10"],
+    }
+    const { text } = renderEditor(["w 10 50 0 30 12"], { partSources: [frame] })
+    await userEvent.type(
+      screen.getByRole("combobox", { name: "Part" }),
+      "template frame",
+    )
+    await userEvent.click(screen.getByRole("button", { name: "Insert part" }))
+    expect(text()).toBe(
+      "# template frame\nw 0 0 0 50 10\n# own\nw 10 50 0 30 12",
+    )
+    expect(screen.getByRole("row", { name: /w 0 0 0 50 10/ })).toHaveClass(
+      /selected/,
+    )
   })
 
   it("chooses a tool with its key, and draws a sign's first shape", async () => {

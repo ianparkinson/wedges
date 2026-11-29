@@ -1,18 +1,32 @@
 import { useState } from "react"
 
-import { draftShapes, type DraftShapes } from "./draftShapes"
+import {
+  draftShapes,
+  formatDraft,
+  type DraftPart,
+  type DraftShapes,
+  type PartHead,
+} from "./draftShapes"
 
 /** A sign's shapes being edited, as text, with its undo history. */
 export interface ShapesDraft extends DraftShapes {
-  /** The shapes as typed, one to a line. */
+  /** The shapes as typed, one to a line, under their parts' headings. */
   readonly text: string
   /** Replaces the text, as one step to undo. */
   setText: (text: string) => void
   /**
-   * Replaces the shapes. With `continuing`, as part of the step before, such
+   * Replaces the shapes, each staying in its part. Shapes beyond the old ones
+   * are the sign's own. With `continuing`, as part of the step before, such
    * as each move of a drag after the first.
    */
   setShapes: (shapes: readonly string[], continuing?: boolean) => void
+  /** Removes the shapes at these indices. */
+  remove: (indices: readonly number[]) => void
+  /**
+   * Adds a part after the others, holding `shapes`, and gives the indices
+   * the shapes will have.
+   */
+  addPart: (head: PartHead, shapes: readonly string[]) => number[]
   undo: () => void
   redo: () => void
   readonly canUndo: boolean
@@ -25,13 +39,20 @@ interface History {
   readonly future: readonly string[]
 }
 
-/** Shapes to edit, starting from `initial`, with undo and redo. */
-export function useShapesDraft(initial: readonly string[]): ShapesDraft {
-  const [history, setHistory] = useState<History>({
+/**
+ * Shapes to edit, starting from `initial`, in `parts` if given, with undo and
+ * redo.
+ */
+export function useShapesDraft(
+  initial: readonly string[],
+  parts: readonly DraftPart[] = [],
+): ShapesDraft {
+  const [history, setHistory] = useState<History>(() => ({
     past: [],
-    text: initial.join("\n"),
+    text: formatDraft(initial, parts),
     future: [],
-  })
+  }))
+  const draft = draftShapes(history.text)
 
   const replace = (text: string, continuing = false) =>
     setHistory((h) =>
@@ -44,11 +65,65 @@ export function useShapesDraft(initial: readonly string[]): ShapesDraft {
           },
     )
 
+  /** The text with `change` made to the shapes and parts it holds now. */
+  const changed =
+    (change: (now: DraftShapes) => [readonly string[], readonly DraftPart[]]) =>
+    (text: string) =>
+      formatDraft(...change(draftShapes(text)))
+
+  const replaceWith = (to: (text: string) => string, continuing = false) =>
+    setHistory((h) => {
+      const text = to(h.text)
+      return text === h.text
+        ? h
+        : {
+            past: continuing ? h.past : [...h.past, h.text],
+            text,
+            future: [],
+          }
+    })
+
   return {
-    ...draftShapes(history.text),
+    ...draft,
     text: history.text,
     setText: (text) => replace(text),
-    setShapes: (shapes, continuing) => replace(shapes.join("\n"), continuing),
+    setShapes: (shapes, continuing) =>
+      replaceWith(
+        changed(({ parts: now }) => [shapes, now]),
+        continuing,
+      ),
+    remove: (indices) => {
+      const gone = new Set(indices)
+      replaceWith(
+        changed(({ shapes, parts: now }) => {
+          // Each kept shape's new index, after those removed before it.
+          const renumbered = new Map<number, number>()
+          shapes.forEach((_, i) => {
+            if (!gone.has(i)) renumbered.set(i, renumbered.size)
+          })
+          return [
+            shapes.filter((_, i) => !gone.has(i)),
+            now.map((part) => ({
+              ...part,
+              shapes: part.shapes.flatMap((i) => renumbered.get(i) ?? []),
+            })),
+          ]
+        }),
+      )
+    },
+    addPart: (head, added) => {
+      const start = draft.parts.reduce((n, p) => n + p.shapes.length, 0)
+      replaceWith(
+        changed(({ shapes, parts: now }) => {
+          const inParts = now.reduce((n, p) => n + p.shapes.length, 0)
+          return [
+            shapes.toSpliced(inParts, 0, ...added),
+            [...now, { head, shapes: added.map((_, i) => inParts + i) }],
+          ]
+        }),
+      )
+      return added.map((_, i) => start + i)
+    },
     undo: () =>
       setHistory((h) =>
         h.past.length === 0

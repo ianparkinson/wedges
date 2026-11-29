@@ -6,7 +6,7 @@ import { boundingBox } from "@/lib/geometry"
 
 import type { Glyph } from "./glyphs"
 import { impression, type StrokeStyle } from "./impression"
-import { redraw } from "./redraw"
+import { overlapScorer, redraw } from "./redraw"
 
 const style: StrokeStyle = { tailEnd: 2, taper: 2, legWidth: 0.2 }
 
@@ -99,5 +99,19 @@ describe("redraw", () => {
     expect(placed).toBe(1)
     expect(astray).toBeLessThan(0.75)
     expect(whole).toBeGreaterThan(astray)
+  })
+})
+
+describe("overlapScorer", () => {
+  it("scores the overlap as the redraw check does", () => {
+    const glyph = glyphOf(CROSS)
+    const within = { left: -20, right: 120, top: -120, bottom: 20 }
+    const overlap = overlapScorer(glyph, 100, style, within)
+    expect(overlap(CROSS.map(parseShape))).toBe(1)
+    const shifted = ["w 16 33 0 78 15", CROSS[1]!].map(parseShape)
+    expect(overlap(shifted)).toBeCloseTo(
+      redraw(glyph, shifted, 100, style).overlap,
+      2,
+    )
   })
 })

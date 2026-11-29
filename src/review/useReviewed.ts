@@ -1,6 +1,8 @@
 import { useCallback } from "react"
 import { useLocalStorage } from "usehooks-ts"
 
+import { compareShapes } from "@/core/skeletonOrder"
+
 /** The marks for one skeleton file: which signs are reviewed, as they are now. */
 export interface ReviewedMarks {
   /** Whether the sign is marked reviewed, with these shapes. */
@@ -55,7 +57,10 @@ export function useReviewed(fileId: string): ReviewedMarks {
   return { isReviewed, setReviewed, setAllReviewed }
 }
 
-/** A sign's characters and shapes, as one string. */
+/**
+ * A sign's characters and shapes, as one string. The shapes are put in
+ * order, so a mark holds however the file splits them among parts.
+ */
 function mark(text: string, shapes: readonly string[]): string {
-  return [text, ...shapes].join("|")
+  return [text, ...shapes.toSorted(compareShapes)].join("|")
 }

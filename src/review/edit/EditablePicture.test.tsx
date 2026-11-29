@@ -9,7 +9,10 @@ import { EditablePicture, type EditTool } from "./EditablePicture"
 const style = { tailEnd: 2, taper: 2, legWidth: 0.2 }
 const shapes = ["w 10 50 0 30 12", "k 60 50 0 14"]
 
-function renderPicture(selected?: number, tool: EditTool = "select") {
+function renderPicture(
+  selected: readonly number[] = [],
+  tool: EditTool = "select",
+) {
   const handlers = {
     onSelect: vi.fn(),
     onEdit: vi.fn<(shapes: readonly string[], continuing: boolean) => void>(),
@@ -46,11 +49,83 @@ describe("EditablePicture", () => {
   it("selects a shape when it's pressed", () => {
     const { onSelect, container } = renderPicture()
     fireEvent.pointerDown(container.querySelectorAll("path")[2]!)
-    expect(onSelect).toHaveBeenCalledWith(1)
+    expect(onSelect).toHaveBeenCalledWith([1])
+  })
+
+  it("adds a shape to the selection, or takes it out, with Shift", () => {
+    const { onSelect, container } = renderPicture([0])
+    fireEvent.pointerDown(container.querySelectorAll("path")[2]!, {
+      shiftKey: true,
+    })
+    fireEvent.pointerDown(container.querySelectorAll("path")[1]!, {
+      shiftKey: true,
+    })
+    expect(onSelect.mock.calls).toEqual([[[0, 1]], [[]]])
+  })
+
+  it("selects the shapes in a box dragged across them", () => {
+    const { onSelect, picture } = renderPicture()
+    fireEvent.pointerDown(picture, { clientX: 0, clientY: -40 })
+    fireEvent.pointerMove(picture, { clientX: 40, clientY: -60 })
+    fireEvent.pointerUp(picture)
+    expect(onSelect).toHaveBeenLastCalledWith([0])
+  })
+
+  it("clears the selection when the background is pressed", () => {
+    const { onSelect, picture } = renderPicture([0, 1])
+    fireEvent.pointerDown(picture, { clientX: 100, clientY: -100 })
+    fireEvent.pointerUp(picture)
+    expect(onSelect).toHaveBeenLastCalledWith([])
+  })
+
+  it("moves the selected shapes together", () => {
+    const { onEdit, container, picture } = renderPicture([0, 1])
+    fireEvent.pointerDown(container.querySelectorAll("path")[1]!, {
+      clientX: 20,
+      clientY: -50,
+    })
+    fireEvent.pointerMove(picture, { clientX: 22, clientY: -47 })
+    expect(onEdit).toHaveBeenLastCalledWith(
+      ["w 12 47 0 30 12", "k 62 47 0 14"],
+      false,
+    )
+  })
+
+  it("stretches the selected shapes by a corner of the box around them", () => {
+    const { onEdit, container, picture } = renderPicture([0, 1])
+    const corners = container.querySelectorAll("rect[data-role=stretch]")
+    expect(corners).toHaveLength(4)
+    const left = Number(corners[0]!.getAttribute("x")) + 1.5
+    const right = Number(corners[1]!.getAttribute("x")) + 1.5
+    // Drag the top right corner twice as far from the left edge.
+    fireEvent.pointerDown(corners[1]!, { clientX: right, clientY: -60 })
+    fireEvent.pointerMove(picture, {
+      clientX: left + 2 * (right - left),
+      clientY: -60,
+    })
+    const [stretched] = onEdit.mock.calls.at(-1)!
+    expect(stretched[0]).toMatch(/^w \d+ 50 0 60 12$/)
+  })
+
+  it("moves the selected shapes together with the arrow keys", async () => {
+    const { onEdit, picture } = renderPicture([0, 1])
+    picture.focus()
+    await userEvent.keyboard("{ArrowLeft}")
+    expect(onEdit).toHaveBeenCalledWith(
+      ["w 9 50 0 30 12", "k 59 50 0 14"],
+      false,
+    )
+  })
+
+  it("selects every shape with Ctrl+A", async () => {
+    const { onSelect, picture } = renderPicture()
+    picture.focus()
+    await userEvent.keyboard("{Control>}a{/Control}")
+    expect(onSelect).toHaveBeenCalledWith([0, 1])
   })
 
   it("moves a shape dragged by its body", () => {
-    const { onEdit, container, picture } = renderPicture(0)
+    const { onEdit, container, picture } = renderPicture([0])
     const wedge = container.querySelectorAll("path")[1]!
     fireEvent.pointerDown(wedge, { clientX: 20, clientY: -50 })
     fireEvent.pointerMove(picture, { clientX: 23, clientY: -55 })
@@ -62,7 +137,7 @@ describe("EditablePicture", () => {
   })
 
   it("points a wedge by its tail-end handle, snapping to straight down", () => {
-    const { onEdit, container, picture } = renderPicture(0)
+    const { onEdit, container, picture } = renderPicture([0])
     const tail = container.querySelector("circle[data-role=point]")!
     fireEvent.pointerDown(tail, { clientX: 40, clientY: -50 })
     fireEvent.pointerMove(picture, { clientX: 13, clientY: -10 })
@@ -73,7 +148,7 @@ describe("EditablePicture", () => {
   })
 
   it("moves, turns and lengthens the selected shape with keys", async () => {
-    const { onEdit, picture } = renderPicture(0)
+    const { onEdit, picture } = renderPicture([0])
     picture.focus()
     await userEvent.keyboard("{ArrowUp}{Shift>}{ArrowRight}{/Shift}[[=")
     expect(onEdit.mock.calls.map(([s]) => s[0])).toEqual([
@@ -87,7 +162,7 @@ describe("EditablePicture", () => {
   it("keeps the arrow keys from reaching the page", async () => {
     const onPageKey = vi.fn()
     window.addEventListener("keydown", onPageKey)
-    const { picture } = renderPicture(0)
+    const { picture } = renderPicture([0])
     picture.focus()
     await userEvent.keyboard("{ArrowRight}")
     window.removeEventListener("keydown", onPageKey)
@@ -105,15 +180,12 @@ describe("EditablePicture", () => {
   })
 
   it("draws a wedge from its head to its tail end, with the sign's head width", () => {
-    const { onEdit, onSelect, onDrawn, picture } = renderPicture(
-      undefined,
-      "wedge",
-    )
+    const { onEdit, onSelect, onDrawn, picture } = renderPicture([], "wedge")
     fireEvent.pointerDown(picture, { clientX: 100, clientY: -70 })
     fireEvent.pointerMove(picture, { clientX: 100, clientY: -69 })
     fireEvent.pointerMove(picture, { clientX: 101, clientY: -30 })
     fireEvent.pointerUp(picture)
-    expect(onSelect).toHaveBeenCalledWith(2)
+    expect(onSelect).toHaveBeenCalledWith([2])
     expect(onEdit.mock.calls).toEqual([
       [[...shapes, "w 100 70 270 40 12"], false],
     ])
@@ -121,26 +193,23 @@ describe("EditablePicture", () => {
   })
 
   it("draws nothing for a wedge pressed without a drag", () => {
-    const { onEdit, onSelect, onDrawn, picture } = renderPicture(
-      undefined,
-      "wedge",
-    )
+    const { onEdit, onSelect, onDrawn, picture } = renderPicture([], "wedge")
     fireEvent.pointerDown(picture, { clientX: 100, clientY: -70 })
     fireEvent.pointerUp(picture)
     expect(onEdit).not.toHaveBeenCalled()
-    expect(onSelect).toHaveBeenLastCalledWith(undefined)
+    expect(onSelect).toHaveBeenLastCalledWith([])
     expect(onDrawn).not.toHaveBeenCalled()
   })
 
   it("places a small Winkelhaken opening right where it's pressed", () => {
-    const { onEdit, picture } = renderPicture(undefined, "winkelhaken")
+    const { onEdit, picture } = renderPicture([], "winkelhaken")
     fireEvent.pointerDown(picture, { clientX: 100, clientY: -70 })
     fireEvent.pointerUp(picture)
     expect(onEdit).toHaveBeenCalledWith([...shapes, "k 100 70 0 14"], false)
   })
 
   it("draws over a shape rather than selecting it", () => {
-    const { onEdit, container } = renderPicture(undefined, "winkelhaken")
+    const { onEdit, container } = renderPicture([], "winkelhaken")
     fireEvent.pointerDown(container.querySelectorAll("path")[1]!, {
       clientX: 20,
       clientY: -50,

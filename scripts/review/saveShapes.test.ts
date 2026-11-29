@@ -5,7 +5,12 @@ import { join } from "node:path"
 import { describe, expect, it } from "vitest"
 
 import type { SkeletonFile } from "../../src/core/types"
-import { readEdit, saveShapes, withShapes } from "./saveShapes.ts"
+import {
+  readEdit,
+  saveShapes,
+  withShapes,
+  type ShapesEdit,
+} from "./saveShapes.ts"
 
 const file: SkeletonFile = {
   version: 2,
@@ -44,6 +49,22 @@ describe("readEdit", () => {
   it("refuses an edit with no shapes", () => {
     expect(() => readEdit({ ...edit, shapes: [] })).toThrow(/No shapes/)
     expect(() => readEdit({ ...edit, shapes: [3] })).toThrow(/No shapes/)
+    expect(() => readEdit({ ...edit, shapes: [], parts: [] })).toThrow(
+      /No shapes/,
+    )
+  })
+
+  it("reads the parts, tidying their shapes", () => {
+    const parts = [
+      { use: "frame", shapes: ["w 1  2 0 9 4"] },
+      { from: "𒀭", shapes: ["k 1 2 0 5 "] },
+      { shapes: ["k 3 2 0 5"] },
+    ]
+    expect(readEdit({ ...edit, shapes: [], parts }).parts).toEqual([
+      { use: "frame", shapes: ["w 1 2 0 9 4"] },
+      { from: "𒀭", shapes: ["k 1 2 0 5"] },
+      { shapes: ["k 3 2 0 5"] },
+    ])
   })
 
   it("refuses an entry number that isn't a whole number from 0", () => {
@@ -89,40 +110,69 @@ describe("withShapes", () => {
         },
       ],
     }
-    const save = (shapes: string[]) =>
-      withShapes(grouped, { ...edit, text: "𒀀", occurrence: 0, shapes })
+    const save = (shapes: string[], parts: ShapesEdit["parts"]) =>
+      withShapes(grouped, { ...edit, text: "𒀀", occurrence: 0, shapes, parts })
         .skeletons[0]
 
-    it("keeps its parts while their shapes are unchanged", () => {
-      const shapes = [
-        "w 0 0 0 50 10",
-        "w 50 0 270 50 10",
-        "w 20 20 0 9 4",
-        "w 30 20 0 9 4",
-        "k 2 2 0 5",
-      ]
-      expect(save(shapes)).toEqual({
-        ...grouped.skeletons[0],
+    it("keeps a template use while its shapes are the template's", () => {
+      expect(
+        save(
+          ["k 2 2 0 5"],
+          [
+            { use: "frame", shapes: ["w 50 0 270 50 10", "w 0 0 0 50 10"] },
+            { from: "𒀭", shapes: ["w 20 20 0 9 4"] },
+          ],
+        ),
+      ).toEqual({
+        text: "𒀀",
         shapes: ["k 2 2 0 5"],
+        parts: [{ use: "frame" }, { from: "𒀭", shapes: ["w 20 20 0 9 4"] }],
+        comments: "Compound",
       })
     })
 
-    it("stops using a template when one of its shapes changes", () => {
-      const shapes = ["w 0 0 0 50 10", "w 51 0 270 50 10", "w 20 20 0 9 4"]
-      expect(save(shapes)).toEqual({
+    it("copies a template whose shapes have changed into a group", () => {
+      const shapes = ["w 0 0 0 50 10", "w 51 0 270 50 10"]
+      expect(save([], [{ use: "frame", shapes }])!.parts).toEqual([
+        { from: "frame", shapes },
+      ])
+    })
+
+    it("keeps a group's comments, and leaves out empty parts", () => {
+      const commented: SkeletonFile = {
+        ...grouped,
+        skeletons: [
+          {
+            text: "𒀀",
+            parts: [{ from: "𒀭", shapes: ["k 1 1 0 5"], comments: "Small" }],
+          },
+        ],
+      }
+      const saved = withShapes(commented, {
+        ...edit,
         text: "𒀀",
-        shapes: ["w 0 0 0 50 10", "w 51 0 270 50 10"],
-        parts: [{ from: "𒀭", shapes: ["w 20 20 0 9 4"] }],
-        comments: "Compound",
+        occurrence: 0,
+        shapes: [],
+        parts: [{ shapes: [] }, { from: "𒀭", shapes: ["k 2 1 0 5"] }],
+      }).skeletons[0]
+      expect(saved).toEqual({
+        text: "𒀀",
+        parts: [{ from: "𒀭", shapes: ["k 2 1 0 5"], comments: "Small" }],
       })
     })
 
     it("leaves out its shapes and parts when it has none left", () => {
-      expect(save(["k 9 9 0 5"])).toEqual({
+      expect(save(["k 9 9 0 5"], [])).toEqual({
         text: "𒀀",
         shapes: ["k 9 9 0 5"],
         comments: "Compound",
       })
+    })
+
+    it("refuses a template the file doesn't have", () => {
+      expect(() => save([], [{ use: "wall", shapes: ["k 9 9 0 5"] }])).toThrow(
+        /No template named "wall"/,
+      )
     })
   })
 

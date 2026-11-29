@@ -33,8 +33,8 @@ export function partShapes(
 }
 
 /**
- * A function giving every shape an entry in `file` draws: its own shapes,
- * then each part's, in order. It gives undefined for an entry with neither,
+ * A function giving every shape an entry in `file` draws: each part's, in
+ * order, then its own. It gives undefined for an entry with neither,
  * and throws for a part that uses a template the file doesn't have.
  */
 export function entryShapes(
@@ -44,5 +44,5 @@ export function entryShapes(
   return ({ shapes, parts }) =>
     shapes === undefined && parts === undefined
       ? undefined
-      : [...(shapes ?? []), ...(parts ?? []).flatMap(shapesOf)]
+      : [...(parts ?? []).flatMap(shapesOf), ...(shapes ?? [])]
 }
