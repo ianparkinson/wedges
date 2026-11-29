@@ -65,7 +65,13 @@ export function useScores(
         done.set(
           scoreKey(sign),
           g
-            ? redraw(g, sign.shapes!.map(parseShape), winkelhakenAngle, style)
+            ? redraw(
+                g,
+                sign.shapes!.map(parseShape),
+                winkelhakenAngle,
+                style,
+                sign.parts?.map((part) => part.shapes),
+              )
             : null,
         )
       }
@@ -94,9 +100,13 @@ export function useScores(
   }, [signs, scores])
 }
 
-/** What a score depends on, besides the font and style: the sign and its shapes. */
+/**
+ * What a score depends on, besides the font and style: the sign, its shapes
+ * and its parts.
+ */
 function scoreKey(sign: ReviewSign): string {
-  return [sign.text, ...(sign.shapes ?? [])].join("|")
+  const parts = (sign.parts ?? []).map((part) => part.shapes.join(","))
+  return [sign.text, ...(sign.shapes ?? []), ...parts].join("|")
 }
 
 /**

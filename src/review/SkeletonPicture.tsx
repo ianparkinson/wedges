@@ -5,6 +5,7 @@ import { parseShape, shapeKeyPoints } from "@/core/skeleton"
 import { boundingBox, type Box, type Point } from "@/lib/geometry"
 
 import { glyphOutline } from "./glyphOutline"
+import { InkPatches } from "./InkPatches"
 import { impression, type StrokeStyle } from "./redraw/impression"
 import styles from "./SkeletonPicture.module.css"
 import { svgPath } from "./svgPath"
@@ -27,6 +28,8 @@ export interface SkeletonPictureProps {
   style: StrokeStyle
   /** Which shapes to pick out as too far off the ink, by index. */
   astray?: readonly boolean[]
+  /** Boxes around ink that no shape covers, to pick out with the skeleton. */
+  unclaimed?: readonly Box[]
   before?: PictureBefore
   showGlyph?: boolean
   showSkeleton?: boolean
@@ -49,6 +52,7 @@ export function SkeletonPicture({
   winkelhakenAngle,
   style,
   astray,
+  unclaimed,
   before,
   showGlyph = true,
   showSkeleton = true,
@@ -99,6 +103,7 @@ export function SkeletonPicture({
             d={svgPath([outline])}
           />
         ))}
+      {showSkeleton && unclaimed && <InkPatches boxes={unclaimed} />}
       {picture.beforeGlyph && (
         <path className={styles.before} d={picture.beforeGlyph.d} />
       )}

@@ -16,6 +16,7 @@ export const STATUSES = [
   "unreviewed",
   "reviewed",
   "failing",
+  "flagged",
   "changed",
 ] as const
 
@@ -54,6 +55,8 @@ export function hasStatus(
       )
     case "failing":
       return isFailing(sign, limits)
+    case "flagged":
+      return signFlags(sign, limits).length > 0
     case "changed":
       return isChanged(sign)
     case "all":
@@ -75,6 +78,48 @@ export function isFailing(
     (!sign.partial && score.overlap < limits.overlap) ||
     score.shapesOutside.some((outside) => outside > limits.shapeOutside)
   )
+}
+
+/**
+ * What the review page asks a reviewer to check in a sign, beyond the data
+ * test's limits, as sentences: ink that no shape comes near, such as a
+ * stroke left out, except in a partial skeleton; a part that overlaps the ink around it poorly, so is
+ * likely out of place; and a group with fewer shapes than its source.
+ * Noto's glyphs sometimes do leave strokes out of a part, so none of these
+ * fails the data test.
+ */
+export function signFlags(
+  sign: ReviewSign,
+  limits: RedrawLimits | undefined,
+): string[] {
+  const flags: string[] = []
+  // A partial skeleton leaves out strokes on purpose.
+  const unclaimed = (!sign.partial && sign.score?.unclaimed) || []
+  if (unclaimed.length > 0) {
+    const largest = Math.round(unclaimed[0]!.area)
+    flags.push(
+      unclaimed.length === 1
+        ? `A patch of ink, ${largest} square units, that no shape covers.`
+        : `${unclaimed.length} patches of ink that no shape covers, the largest ${largest} square units.`,
+    )
+  }
+  for (const [i, part] of (sign.parts ?? []).entries()) {
+    const overlap = sign.score?.partsOverlap[i]
+    if (limits && overlap !== undefined && overlap < limits.partOverlap) {
+      flags.push(
+        `Part ${part.label} overlaps the ink around it only ${overlap.toFixed(2)}.`,
+      )
+    }
+    if (
+      part.sourceShapes !== undefined &&
+      part.shapes.length < part.sourceShapes
+    ) {
+      flags.push(
+        `Part ${part.label} has ${part.shapes.length} of its source's ${part.sourceShapes} shapes.`,
+      )
+    }
+  }
+  return flags
 }
 
 /** Signs in file order, or the worst first by overlap or by their worst shape. */

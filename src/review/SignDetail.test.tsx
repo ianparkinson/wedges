@@ -36,7 +36,7 @@ function renderDetail(props: Partial<Parameters<typeof SignDetail>[0]> = {}) {
       font={testFont()}
       winkelhakenAngle={100}
       style={style}
-      limits={{ overlap: 0.75, shapeOutside: 0.3 }}
+      limits={{ overlap: 0.75, shapeOutside: 0.3, partOverlap: 0.65 }}
       isReviewed={false}
       showGlyph
       showSkeleton
@@ -61,6 +61,32 @@ describe("SignDetail", () => {
   it("scores the sign against its glyph", () => {
     renderDetail()
     expect(screen.getByText(/^Overlap 0\.\d+ · missed/)).toBeVisible()
+  })
+
+  it("lists what it flags for a closer look", () => {
+    renderDetail({
+      sign: {
+        ...sign,
+        score: {
+          overlap: 0.9,
+          missed: 0.1,
+          outside: 0,
+          shapesOutside: [0, 0],
+          unclaimed: [
+            { box: { left: 0, top: 0, right: 5, bottom: 5 }, area: 20 },
+          ],
+          partsOverlap: [],
+        },
+      },
+    })
+    expect(screen.getByRole("list", { name: "Flags" })).toHaveTextContent(
+      "A patch of ink, 20 square units, that no shape covers.",
+    )
+  })
+
+  it("lists no flags for a sign that fits its glyph", () => {
+    renderDetail()
+    expect(screen.queryByRole("list", { name: "Flags" })).toBeNull()
   })
 
   it("hides the glyph or the skeleton", () => {

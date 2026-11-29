@@ -15,7 +15,14 @@ const sign: ReviewSign = {
   group: "simple",
   block: "main",
   shapes: ["w 22 70 270 70 4"],
-  score: { overlap: 0.912, missed: 0.05, outside: 0.04, shapesOutside: [0.04] },
+  score: {
+    overlap: 0.912,
+    missed: 0.05,
+    outside: 0.04,
+    shapesOutside: [0.04],
+    unclaimed: [],
+    partsOverlap: [],
+  },
 }
 
 function renderTile(props: Partial<Parameters<typeof SignTile>[0]> = {}) {

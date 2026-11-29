@@ -12,6 +12,7 @@ import type { RedrawLimits } from "./redraw/limits"
 import { RedrawView } from "./RedrawView"
 import type { ReviewSign } from "./reviewSigns"
 import styles from "./SignDetail.module.css"
+import { signFlags } from "./signFilters"
 import type { ComparedWith } from "./useComparison"
 
 /** Props for {@link SignDetail}. */
@@ -73,6 +74,7 @@ export function SignDetail({
   const before = comparedWith && isChanged(sign) ? sign.before : undefined
   const [isEditing, setEditing] = useState(false)
   const pictureClassName = isExpanded ? styles.mainPicture : undefined
+  const flags = isEditing ? [] : signFlags(sign, limits)
 
   useEffect(() => {
     if (isEditing) return
@@ -150,6 +152,7 @@ export function SignDetail({
             winkelhakenAngle={winkelhakenAngle}
             style={style}
             limits={limits}
+            parts={sign.parts}
             others={before?.shapes}
             unmatched="new"
             showGlyph={showGlyph}
@@ -162,6 +165,13 @@ export function SignDetail({
             </Button>
           </div>
         </>
+      )}
+      {flags.length > 0 && (
+        <ul className={styles.flags} aria-label="Flags">
+          {flags.map((flag) => (
+            <li key={flag}>{flag}</li>
+          ))}
+        </ul>
       )}
       {sign.comments && <p>{sign.comments}</p>}
 

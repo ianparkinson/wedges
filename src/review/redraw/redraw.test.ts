@@ -35,6 +35,8 @@ describe("redraw", () => {
       missed: 0,
       outside: 0,
       shapesOutside: [0, 0],
+      unclaimed: [],
+      partsOverlap: [],
     })
   })
 
@@ -69,5 +71,33 @@ describe("redraw", () => {
     const [further = 0] = score(thin, ["w 10 12 0 20 1"]).shapesOutside
     expect(off).toBe(0)
     expect(further).toBeGreaterThan(0.5)
+  })
+
+  it("finds the ink a missing stroke leaves unclaimed", () => {
+    const { unclaimed } = score(CROSS, [CROSS[0]!])
+    expect(unclaimed).toHaveLength(2)
+    for (const { box } of unclaimed) {
+      expect(box.left).toBeGreaterThan(40)
+      expect(box.right).toBeLessThan(65)
+    }
+  })
+
+  it("finds no unclaimed ink beside a stroke drawn a little narrower", () => {
+    const narrow = ["w 13 33 0 78 13", "w 52 72 270 78 13"]
+    expect(score(CROSS, narrow).unclaimed).toEqual([])
+  })
+
+  it("scores each part within its own box", () => {
+    const glyph = glyphOf([...CROSS, "w 70 10 0 20 10"])
+    const right = [...CROSS, "w 70 10 0 20 10"].map(parseShape)
+    const moved = [...CROSS, "w 74 10 0 20 10"].map(parseShape)
+    const [placed = 0] = redraw(glyph, right, 100, style, [[2]]).partsOverlap
+    const [astray = 1, whole = 0] = redraw(glyph, moved, 100, style, [
+      [2],
+      [0, 1, 2],
+    ]).partsOverlap
+    expect(placed).toBe(1)
+    expect(astray).toBeLessThan(0.75)
+    expect(whole).toBeGreaterThan(astray)
   })
 })

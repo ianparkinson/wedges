@@ -8,8 +8,9 @@ import {
 } from "react"
 
 import { parseShape, shapeKeyPoints, type Shape } from "@/core/skeleton"
-import { boundingBox, distance, type Point } from "@/lib/geometry"
+import { boundingBox, distance, type Box, type Point } from "@/lib/geometry"
 import { glyphOutline } from "@/review/glyphOutline"
+import { InkPatches } from "@/review/InkPatches"
 import { impression, type StrokeStyle } from "@/review/redraw/impression"
 import { svgPath } from "@/review/svgPath"
 
@@ -32,6 +33,8 @@ export interface EditablePictureProps {
   style: StrokeStyle
   /** Which shapes to pick out as too far off the ink, by index. */
   astray?: readonly boolean[]
+  /** Boxes around ink that no shape covers, to pick out with the skeleton. */
+  unclaimed?: readonly Box[]
   showGlyph?: boolean
   showSkeleton?: boolean
   tool: EditTool
@@ -91,6 +94,7 @@ export function EditablePicture({
   winkelhakenAngle,
   style,
   astray,
+  unclaimed,
   showGlyph = true,
   showSkeleton = true,
   tool,
@@ -241,6 +245,7 @@ export function EditablePicture({
       onKeyDown={onKeyDown}
     >
       {showGlyph && glyph && <path className={styles.ink} d={glyph.d} />}
+      {showSkeleton && unclaimed && <InkPatches boxes={unclaimed} />}
       {showSkeleton &&
         outlines.map((outline, i) => (
           <path

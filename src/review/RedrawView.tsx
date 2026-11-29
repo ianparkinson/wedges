@@ -12,6 +12,7 @@ import type { StrokeStyle } from "./redraw/impression"
 import type { RedrawLimits } from "./redraw/limits"
 import { redraw } from "./redraw/redraw"
 import styles from "./RedrawView.module.css"
+import type { ReviewPart } from "./reviewSigns"
 import { SkeletonPicture } from "./SkeletonPicture"
 
 /** Props for {@link RedrawView}. */
@@ -22,6 +23,8 @@ export interface RedrawViewProps {
   winkelhakenAngle: number
   style: StrokeStyle
   limits?: RedrawLimits
+  /** The sign's parts, to score each one, while its shapes are as saved. */
+  parts?: readonly ReviewPart[]
   /**
    * Shapes to compare with: any of `shapes` not among them is marked with
    * `unmatched`, such as "new".
@@ -54,6 +57,7 @@ export function RedrawView({
   winkelhakenAngle,
   style,
   limits,
+  parts,
   others,
   unmatched,
   showGlyph,
@@ -66,15 +70,22 @@ export function RedrawView({
   const score = useMemo(
     () =>
       glyph && parsed.length > 0
-        ? redraw(glyph, parsed, winkelhakenAngle, style)
+        ? redraw(
+            glyph,
+            parsed,
+            winkelhakenAngle,
+            style,
+            parts?.map((part) => part.shapes),
+          )
         : undefined,
-    [glyph, parsed, winkelhakenAngle, style],
+    [glyph, parsed, winkelhakenAngle, style, parts],
   )
 
   if (!shapes && !edit) return <p>No skeleton.</p>
   if (!glyph) return <p>The font has no glyph for this sign.</p>
   const astray =
     limits && score?.shapesOutside.map((o) => o > limits.shapeOutside)
+  const unclaimed = score?.unclaimed.map((patch) => patch.box)
 
   return (
     <>
@@ -86,6 +97,7 @@ export function RedrawView({
           winkelhakenAngle={winkelhakenAngle}
           style={style}
           astray={astray}
+          unclaimed={unclaimed}
           showGlyph={showGlyph}
           showSkeleton={showSkeleton}
           className={pictureClassName}
@@ -102,6 +114,7 @@ export function RedrawView({
           winkelhakenAngle={winkelhakenAngle}
           style={style}
           astray={astray}
+          unclaimed={unclaimed}
           showGlyph={showGlyph}
           showSkeleton={showSkeleton}
           numbered
@@ -113,7 +126,19 @@ export function RedrawView({
           <p className={styles.scores}>
             Overlap {score.overlap.toFixed(3)} · missed {percent(score.missed)}{" "}
             · outside {percent(score.outside)}
+            {score.unclaimed.length > 0 &&
+              ` · unclaimed ${Math.round(score.unclaimed.reduce((sum, p) => sum + p.area, 0))} sq units`}
           </p>
+          {parts && (
+            <p className={styles.scores}>
+              {parts
+                .map(
+                  (part, i) =>
+                    `${part.label} ${score.partsOverlap[i]?.toFixed(3) ?? "–"}`,
+                )
+                .join(" · ")}
+            </p>
+          )}
 
           <table className={styles.shapes}>
             <thead>

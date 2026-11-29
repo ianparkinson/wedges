@@ -19,7 +19,14 @@ import {
   type SignGroup,
 } from "./reviewSigns"
 import { SignDetail } from "./SignDetail"
-import { hasStatus, isFailing, SORTS, sortSigns, STATUSES } from "./signFilters"
+import {
+  hasStatus,
+  isFailing,
+  signFlags,
+  SORTS,
+  sortSigns,
+  STATUSES,
+} from "./signFilters"
 import { SignTile } from "./SignTile"
 import { Choice } from "./ui/Choice"
 import { useComparison } from "./useComparison"
@@ -232,6 +239,7 @@ function LoadedReview({
     reviewed: traced.filter((r) => reviewed.isReviewed(r.text, r.shapes!))
       .length,
     failing: signs.filter((r) => isFailing(r, limits)).length,
+    flagged: signs.filter((r) => signFlags(r, limits).length > 0).length,
   }
 
   return (
@@ -266,8 +274,9 @@ function LoadedReview({
         {comparing && <p className={styles.counts}>{comparing}</p>}
         <p className={styles.counts}>
           {counts.glyphs} glyphs, {counts.traced} traced, {counts.reviewed}{" "}
-          reviewed, {counts.failing} failing the data test. Showing{" "}
-          {shown.length}.{pending > 0 && ` Scoring ${pending} more…`}
+          reviewed, {counts.failing} failing the data test, {counts.flagged}{" "}
+          flagged. Showing {shown.length}.
+          {pending > 0 && ` Scoring ${pending} more…`}
         </p>
         <MarkShown signs={shownTraced} onMark={reviewed.setAllReviewed} />
       </div>

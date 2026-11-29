@@ -1,9 +1,15 @@
 import { describe, expect, it } from "vitest"
 
 import type { ReviewSign } from "./reviewSigns"
-import { hasStatus, isFailing, sortSigns, type Status } from "./signFilters"
+import {
+  hasStatus,
+  isFailing,
+  signFlags,
+  sortSigns,
+  type Status,
+} from "./signFilters"
 
-const limits = { overlap: 0.75, shapeOutside: 0.3 }
+const limits = { overlap: 0.75, shapeOutside: 0.3, partOverlap: 0.65 }
 
 function sign(key: string, overlap?: number, shapesOutside = [0]): ReviewSign {
   return {
@@ -15,7 +21,14 @@ function sign(key: string, overlap?: number, shapesOutside = [0]): ReviewSign {
     score:
       overlap === undefined
         ? undefined
-        : { overlap, missed: 0, outside: 0, shapesOutside },
+        : {
+            overlap,
+            missed: 0,
+            outside: 0,
+            shapesOutside,
+            unclaimed: [],
+            partsOverlap: [],
+          },
   }
 }
 
@@ -60,6 +73,63 @@ describe("hasStatus", () => {
     expect(keys("reviewed")).toEqual(["a"])
     expect(keys("unreviewed")).toEqual(["b"])
     expect(keys("failing")).toEqual(["b"])
+    expect(keys("flagged")).toEqual([])
+  })
+})
+
+describe("signFlags", () => {
+  const patch = (area: number) => ({
+    box: { left: 0, top: 0, right: 4, bottom: 4 },
+    area,
+  })
+  const scored = (score: Partial<NonNullable<ReviewSign["score"]>>) => {
+    const base = sign("a", 0.9)
+    return { ...base, score: { ...base.score!, ...score } }
+  }
+
+  it("flags nothing in a sign that fits its glyph", () => {
+    expect(signFlags(sign("a", 0.9), limits)).toEqual([])
+    expect(signFlags(sign("c"), limits)).toEqual([])
+  })
+
+  it("flags ink that no shape covers", () => {
+    expect(signFlags(scored({ unclaimed: [patch(12.3)] }), limits)).toEqual([
+      "A patch of ink, 12 square units, that no shape covers.",
+    ])
+    expect(
+      signFlags(scored({ unclaimed: [patch(30), patch(9)] }), limits),
+    ).toEqual([
+      "2 patches of ink that no shape covers, the largest 30 square units.",
+    ])
+  })
+
+  it("doesn't flag the ink a partial skeleton leaves out", () => {
+    const partial = { ...scored({ unclaimed: [patch(40)] }), partial: true }
+    expect(signFlags(partial, limits)).toEqual([])
+  })
+
+  it("flags a part that overlaps the ink around it poorly", () => {
+    const parted = {
+      ...scored({ partsOverlap: [0.9, 0.5] }),
+      parts: [
+        { label: "template URU frame", shapes: [0] },
+        { label: "from 𒄀 GI", shapes: [1] },
+      ],
+    }
+    expect(signFlags(parted, limits)).toEqual([
+      "Part from 𒄀 GI overlaps the ink around it only 0.50.",
+    ])
+    expect(signFlags(parted, undefined)).toEqual([])
+  })
+
+  it("flags a group with fewer shapes than its source", () => {
+    const parted = {
+      ...scored({ partsOverlap: [0.9] }),
+      parts: [{ label: "from 𒄀 GI", shapes: [0, 1], sourceShapes: 3 }],
+    }
+    expect(signFlags(parted, limits)).toEqual([
+      "Part from 𒄀 GI has 2 of its source's 3 shapes.",
+    ])
   })
 })
 
