@@ -29,7 +29,7 @@ import { fitToInk } from "./fitToInk"
 import { formatShape, moveShape } from "./shapeEdits"
 import { ShapesText } from "./ShapesText"
 import styles from "./SkeletonEditor.module.css"
-import { useShapesDraft } from "./useShapesDraft"
+import { useShapesDraft, type Insertion } from "./useShapesDraft"
 
 /** Props for {@link SkeletonEditor}. */
 export interface SkeletonEditorProps {
@@ -82,6 +82,31 @@ function draftPart({ use, from, shapes }: ReviewPart): DraftPart {
   }
 }
 
+/**
+ * A part of the draft, labelled as the review page labels parts, with the
+ * name of the sign a group was copied from when `sources` has it.
+ */
+function reviewPart(
+  { head, shapes }: DraftPart,
+  i: number,
+  sources: readonly PartSource[],
+): ReviewPart {
+  switch (head.kind) {
+    case "template":
+      return { label: `template ${head.name}`, shapes, use: head.name }
+    case "group": {
+      const { from } = head
+      if (from === undefined) return { label: `group ${i + 1}`, shapes }
+      const source = sources.find(
+        (s) => s.head.kind === "group" && s.head.from === from,
+      )
+      return { label: `from ${source?.label ?? from}`, shapes, from }
+    }
+  }
+}
+
+const NO_SOURCES: readonly PartSource[] = []
+
 /** The drawing tools, with the keys that choose them. */
 const TOOLS: readonly { tool: EditTool; label: string; key: string }[] = [
   { tool: "select", label: "Select (V)", key: "v" },
@@ -103,7 +128,7 @@ export function SkeletonEditor({
   text,
   shapes: initial,
   parts,
-  partSources = [],
+  partSources = NO_SOURCES,
   font,
   winkelhakenAngle,
   style,
@@ -119,6 +144,7 @@ export function SkeletonEditor({
   const draft = useShapesDraft(initial ?? [], (parts ?? []).map(draftPart))
   const [selected, setSelected] = useState<readonly number[]>([])
   const [source, setSource] = useState("")
+  const [editingPart, setEditingPart] = useState<number | "own">()
   const sourceList = useId()
   const glyph = useMemo(() => readGlyph(font, text), [font, text])
   const [tool, setTool] = useState<EditTool>("select")
@@ -174,6 +200,35 @@ export function SkeletonEditor({
   })
 
   const chosen = selected.filter((i) => i < draft.shapes.length)
+  // The part being edited, if it's still there, or "own" for the sign's own
+  // shapes. New shapes join it, after its others, or else are the sign's own.
+  const editing =
+    typeof editingPart === "number" && editingPart >= draft.parts.length
+      ? undefined
+      : editingPart
+  const into: Insertion =
+    typeof editing === "number"
+      ? {
+          at: draft.parts
+            .slice(0, editing + 1)
+            .reduce((n, part) => n + part.shapes.length, 0),
+          part: editing,
+        }
+      : { at: draft.shapes.length }
+  const faded = useMemo(() => {
+    if (editing === undefined) return undefined
+    const inParts = new Set(draft.parts.flatMap((part) => part.shapes))
+    const editable = new Set(
+      editing === "own"
+        ? draft.shapes.flatMap((_, i) => (inParts.has(i) ? [] : [i]))
+        : draft.parts[editing]!.shapes,
+    )
+    return draft.shapes.map((_, i) => !editable.has(i))
+  }, [editing, draft.parts, draft.shapes])
+  const labelledParts = useMemo(
+    () => draft.parts.map((part, i) => reviewPart(part, i, partSources)),
+    [draft.parts, partSources],
+  )
   const toInsert = partSources.find((p) => p.label === source.trim())
 
   const remove = () => {
@@ -182,7 +237,6 @@ export function SkeletonEditor({
     setSelected([])
   }
 
-  // Copies are the sign's own shapes, even of shapes in a part.
   const duplicate = () => {
     if (chosen.length === 0) return
     const copies = chosen.map((i) =>
@@ -194,8 +248,8 @@ export function SkeletonEditor({
         ),
       ),
     )
-    draft.setShapes([...draft.shapes, ...copies])
-    setSelected(copies.map((_, i) => draft.shapes.length + i))
+    draft.setShapes(draft.shapes.toSpliced(into.at, 0, ...copies), false, into)
+    setSelected(copies.map((_, i) => into.at + i))
   }
 
   const selectParts = () => {
@@ -220,6 +274,7 @@ export function SkeletonEditor({
   const insert = () => {
     if (!toInsert) return
     setSelected(draft.addPart(toInsert.head, toInsert.shapes))
+    setEditingPart(draft.parts.length)
     setSource("")
   }
 
@@ -277,6 +332,32 @@ export function SkeletonEditor({
           </Button>
         </div>
       )}
+      {canDrag && draft.parts.length > 0 && (
+        <label className={styles.editing}>
+          Editing{" "}
+          <select
+            value={editing ?? ""}
+            onChange={(e) => {
+              const { value } = e.target
+              setEditingPart(
+                value === ""
+                  ? undefined
+                  : value === "own"
+                    ? "own"
+                    : Number(value),
+              )
+            }}
+          >
+            <option value="">Whole sign</option>
+            {labelledParts.map((part, i) => (
+              <option key={i} value={i}>
+                {part.label}
+              </option>
+            ))}
+            <option value="own">Own shapes</option>
+          </select>
+        </label>
+      )}
       {canDrag && partSources.length > 0 && (
         <form
           className={styles.insert}
@@ -313,6 +394,7 @@ export function SkeletonEditor({
         <RedrawView
           text={text}
           shapes={draft.shapes}
+          parts={labelledParts}
           font={font}
           winkelhakenAngle={winkelhakenAngle}
           style={style}
@@ -328,7 +410,10 @@ export function SkeletonEditor({
                   tool,
                   selected,
                   onSelect: setSelected,
-                  onEdit: draft.setShapes,
+                  drawAt: into.at,
+                  faded,
+                  onEdit: (shapes, continuing) =>
+                    draft.setShapes(shapes, continuing, into),
                   onUndo: draft.undo,
                   onRedo: draft.redo,
                   onDrawn: () => setTool("select"),

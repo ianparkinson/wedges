@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useMemo, useState } from "react"
 
 import {
   draftShapes,
@@ -15,11 +15,17 @@ export interface ShapesDraft extends DraftShapes {
   /** Replaces the text, as one step to undo. */
   setText: (text: string) => void
   /**
-   * Replaces the shapes, each staying in its part. Shapes beyond the old ones
-   * are the sign's own. With `continuing`, as part of the step before, such
-   * as each move of a drag after the first.
+   * Replaces the shapes, each staying in its part. With `continuing`, as part
+   * of the step before, such as each move of a drag after the first. Shapes
+   * added, beyond as many as there were, are the sign's own, or, given
+   * `into`, were inserted at `into.at` and join the part numbered
+   * `into.part`, if given.
    */
-  setShapes: (shapes: readonly string[], continuing?: boolean) => void
+  setShapes: (
+    shapes: readonly string[],
+    continuing?: boolean,
+    into?: Insertion,
+  ) => void
   /** Removes the shapes at these indices. */
   remove: (indices: readonly number[]) => void
   /**
@@ -31,6 +37,12 @@ export interface ShapesDraft extends DraftShapes {
   redo: () => void
   readonly canUndo: boolean
   readonly canRedo: boolean
+}
+
+/** Where shapes added to a draft were inserted, and which part they join. */
+export interface Insertion {
+  readonly at: number
+  readonly part?: number
 }
 
 interface History {
@@ -52,7 +64,8 @@ export function useShapesDraft(
     text: formatDraft(initial, parts),
     future: [],
   }))
-  const draft = draftShapes(history.text)
+  // Read once for each text, so the parts stay the same object until it changes.
+  const draft = useMemo(() => draftShapes(history.text), [history.text])
 
   const replace = (text: string, continuing = false) =>
     setHistory((h) =>
@@ -87,9 +100,24 @@ export function useShapesDraft(
     ...draft,
     text: history.text,
     setText: (text) => replace(text),
-    setShapes: (shapes, continuing) =>
+    setShapes: (shapes, continuing, into) =>
       replaceWith(
-        changed(({ parts: now }) => [shapes, now]),
+        changed(({ shapes: before, parts: now }) => {
+          const added = shapes.length - before.length
+          if (!into || added <= 0) return [shapes, now]
+          const shifted = (i: number) => (i >= into.at ? i + added : i)
+          const inserted = Array.from({ length: added }, (_, k) => into.at + k)
+          return [
+            shapes,
+            now.map((part, j) => ({
+              ...part,
+              shapes: [
+                ...part.shapes.map(shifted),
+                ...(j === into.part ? inserted : []),
+              ],
+            })),
+          ]
+        }),
         continuing,
       ),
     remove: (indices) => {

@@ -42,7 +42,15 @@ export interface RedrawViewProps {
 /** How {@link RedrawView} lets its shapes be edited. */
 export type PictureEdit = Pick<
   EditablePictureProps,
-  "tool" | "selected" | "onSelect" | "onEdit" | "onUndo" | "onRedo" | "onDrawn"
+  | "tool"
+  | "selected"
+  | "onSelect"
+  | "drawAt"
+  | "faded"
+  | "onEdit"
+  | "onUndo"
+  | "onRedo"
+  | "onDrawn"
 >
 
 /**
@@ -149,52 +157,83 @@ export function RedrawView({
                 <th scope="col">Outside the ink</th>
               </tr>
             </thead>
-            <tbody>
-              {shapes.map((shape, i) => {
-                const outside = score.shapesOutside[i] ?? 0
-                const isAstray =
-                  limits !== undefined && outside > limits.shapeOutside
-                const isUnmatched =
-                  others !== undefined && !others.includes(shape)
-                return (
-                  <tr
-                    key={i}
-                    className={
-                      edit?.selected.includes(i)
-                        ? styles.selected
-                        : isAstray
-                          ? styles.astray
-                          : undefined
-                    }
-                    onClick={
-                      edit &&
-                      ((event) =>
-                        edit.onSelect(
-                          !(event.shiftKey || event.ctrlKey || event.metaKey)
-                            ? [i]
-                            : edit.selected.includes(i)
-                              ? edit.selected.filter((j) => j !== i)
-                              : [...edit.selected, i],
-                        ))
-                    }
-                  >
-                    <td>{i + 1}</td>
-                    <td>
-                      <code>{shape}</code>
-                      {isUnmatched && (
-                        <span className={styles.unmatched}> {unmatched}</span>
-                      )}
-                    </td>
-                    <td>{percent(outside)}</td>
+            {shapeGroups(shapes.length, parts).map(({ label, indices }, g) => (
+              <tbody key={g}>
+                {label !== undefined && (
+                  <tr>
+                    <th scope="rowgroup" colSpan={3} className={styles.part}>
+                      {label}
+                    </th>
                   </tr>
-                )
-              })}
-            </tbody>
+                )}
+                {indices.map((i) => {
+                  const shape = shapes[i]!
+                  const outside = score.shapesOutside[i] ?? 0
+                  const isAstray =
+                    limits !== undefined && outside > limits.shapeOutside
+                  const isUnmatched =
+                    others !== undefined && !others.includes(shape)
+                  return (
+                    <tr
+                      key={i}
+                      className={
+                        edit?.selected.includes(i)
+                          ? styles.selected
+                          : edit?.faded?.[i]
+                            ? styles.faded
+                            : isAstray
+                              ? styles.astray
+                              : undefined
+                      }
+                      onClick={
+                        edit &&
+                        ((event) =>
+                          edit.onSelect(
+                            !(event.shiftKey || event.ctrlKey || event.metaKey)
+                              ? [i]
+                              : edit.selected.includes(i)
+                                ? edit.selected.filter((j) => j !== i)
+                                : [...edit.selected, i],
+                          ))
+                      }
+                    >
+                      <td>{i + 1}</td>
+                      <td>
+                        <code>{shape}</code>
+                        {isUnmatched && (
+                          <span className={styles.unmatched}> {unmatched}</span>
+                        )}
+                      </td>
+                      <td>{percent(outside)}</td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            ))}
           </table>
         </>
       )}
     </>
   )
+}
+
+/**
+ * The shapes' indices in table order: each part's under its label, then the
+ * rest, under "own" if there are any parts, as the editor's text heads them.
+ */
+function shapeGroups(
+  count: number,
+  parts: readonly ReviewPart[] = [],
+): { label?: string; indices: readonly number[] }[] {
+  const inParts = new Set(parts.flatMap((part) => part.shapes))
+  const own = Array.from({ length: count }, (_, i) => i).filter(
+    (i) => !inParts.has(i),
+  )
+  if (parts.length === 0) return [{ indices: own }]
+  return [
+    ...parts.map((part) => ({ label: part.label, indices: part.shapes })),
+    ...(own.length > 0 ? [{ label: "own", indices: own }] : []),
+  ]
 }
 
 function percent(fraction: number): string {

@@ -28,3 +28,19 @@
 .selected {
   background: var(--review-selected);
 }
+
+/* Part labels name signs by their characters, which the body font lacks. */
+.scores,
+.part {
+  font-family: var(--font-body), var(--font-cuneiform);
+}
+
+.part {
+  padding-top: var(--space-2);
+  font-weight: normal;
+  color: var(--color-text-muted);
+}
+
+.faded {
+  color: var(--color-text-muted);
+}

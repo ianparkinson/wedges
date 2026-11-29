@@ -76,6 +76,78 @@ describe("SkeletonEditor", () => {
     )
   })
 
+  it("duplicates shapes into the part being edited", async () => {
+    const { text } = renderEditor(["k 60 50 0 14", "w 10 50 0 30 12"], {
+      parts: [{ label: "from 𒀀", from: "𒀀", shapes: [0] }],
+    })
+    await userEvent.selectOptions(
+      screen.getByRole("combobox", { name: "Editing" }),
+      "from 𒀀",
+    )
+    await userEvent.click(screen.getByRole("cell", { name: "k 60 50 0 14" }))
+    await userEvent.click(screen.getByRole("button", { name: "Duplicate (D)" }))
+    expect(text()).toBe(
+      [
+        "# from 𒀀",
+        "k 60 50 0 14",
+        "k 64 46 0 14",
+        "# own",
+        "w 10 50 0 30 12",
+      ].join("\n"),
+    )
+    expect(screen.getByRole("row", { name: /k 64 46 0 14/ })).toHaveClass(
+      /selected/,
+    )
+  })
+
+  it("draws into the part being edited, and fades the rest", async () => {
+    const { picture, text } = renderEditor(
+      ["k 60 50 0 14", "w 10 50 0 30 12"],
+      { parts: [{ label: "from 𒀀", from: "𒀀", shapes: [0] }] },
+    )
+    await userEvent.selectOptions(
+      screen.getByRole("combobox", { name: "Editing" }),
+      "from 𒀀",
+    )
+    expect(screen.getByRole("row", { name: /w 10 50 0 30 12/ })).toHaveClass(
+      /faded/,
+    )
+    picture.focus()
+    await userEvent.keyboard("k")
+    fireEvent.pointerDown(picture, { clientX: 30, clientY: -40 })
+    fireEvent.pointerUp(picture)
+    expect(text()).toBe(
+      [
+        "# from 𒀀",
+        "k 60 50 0 14",
+        "k 30 40 0 14",
+        "# own",
+        "w 10 50 0 30 12",
+      ].join("\n"),
+    )
+    expect(screen.getByRole("row", { name: /k 30 40 0 14/ })).toHaveClass(
+      /selected/,
+    )
+  })
+
+  it("selects only the part being edited with Ctrl+A", async () => {
+    renderEditor(["k 60 50 0 14", "w 10 50 0 30 12"], {
+      parts: [{ label: "from 𒀀", from: "𒀀", shapes: [0] }],
+    })
+    await userEvent.selectOptions(
+      screen.getByRole("combobox", { name: "Editing" }),
+      "Own shapes",
+    )
+    screen.getByRole("application", { name: "Skeleton editor" }).focus()
+    await userEvent.keyboard("{Control>}a{/Control}")
+    expect(screen.getByRole("row", { name: /w 10 50 0 30 12/ })).toHaveClass(
+      /selected/,
+    )
+    expect(screen.getByRole("row", { name: /k 60 50 0 14/ })).not.toHaveClass(
+      /selected/,
+    )
+  })
+
   it("selects the whole of a part, and deletes it", async () => {
     const { text } = renderEditor(
       ["k 60 50 0 14", "w 10 70 0 30 12", "w 10 50 0 30 12"],
@@ -107,6 +179,7 @@ describe("SkeletonEditor", () => {
     expect(screen.getByRole("row", { name: /w 0 0 0 50 10/ })).toHaveClass(
       /selected/,
     )
+    expect(screen.getByRole("combobox", { name: "Editing" })).toHaveValue("0")
   })
 
   it("chooses a tool with its key, and draws a sign's first shape", async () => {

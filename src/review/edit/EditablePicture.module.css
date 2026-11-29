@@ -15,6 +15,7 @@
 }
 
 .shape,
+.faded,
 .astray,
 .selected {
   fill: var(--review-shape);
@@ -61,6 +62,7 @@
 }
 
 .drawing .shape,
+.drawing .faded,
 .drawing .astray,
 .drawing .selected {
   cursor: crosshair;
@@ -96,4 +98,13 @@
 .corner[data-corner="1"],
 .corner[data-corner="3"] {
   cursor: nesw-resize;
+}
+
+.faded {
+  opacity: 0.25;
+}
+
+.fadedNumber {
+  composes: number;
+  opacity: 0.25;
 }

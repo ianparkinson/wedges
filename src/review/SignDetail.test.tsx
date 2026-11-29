@@ -59,6 +59,38 @@ describe("SignDetail", () => {
     ])
   })
 
+  it("lists the shapes under their parts, then the sign's own", () => {
+    renderDetail({
+      sign: {
+        ...sign,
+        parts: [{ label: "from 𒀀", from: "𒀀", shapes: [0] }],
+      },
+    })
+    const rows = screen.getAllByRole("row").slice(1)
+    expect(rows.map((r) => r.textContent)).toEqual([
+      "from 𒀀",
+      "1w 22 70 270 70 40%",
+      "own",
+      "2w 60 70 270 30 4100%",
+    ])
+  })
+
+  it("lists the shapes under their parts while editing", async () => {
+    renderDetail({
+      sign: {
+        ...sign,
+        parts: [{ label: "template frame", use: "frame", shapes: [0] }],
+      },
+    })
+    await userEvent.click(
+      screen.getByRole("button", { name: "Edit shapes (E)" }),
+    )
+    expect(
+      screen.getByRole("rowheader", { name: "template frame" }),
+    ).toBeVisible()
+    expect(screen.getByRole("rowheader", { name: "own" })).toBeVisible()
+  })
+
   it("scores the sign against its glyph", () => {
     renderDetail()
     expect(screen.getByText(/^Overlap 0\.\d+ · missed/)).toBeVisible()

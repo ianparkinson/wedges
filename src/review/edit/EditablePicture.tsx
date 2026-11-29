@@ -46,6 +46,13 @@ export interface EditablePictureProps {
   /** The indices of the selected shapes, in any order. */
   selected: readonly number[]
   onSelect: (indices: readonly number[]) => void
+  /** Where a shape drawn goes among the shapes: by default, after them all. */
+  drawAt?: number
+  /**
+   * Which shapes to draw faintly, by index, such as those outside the part
+   * being edited. Dragging a box or Ctrl+A leaves them out.
+   */
+  faded?: readonly boolean[]
   /**
    * Changes the shapes. `continuing` is true for each change of a drag after
    * the first, so the drag can be undone in one step.
@@ -139,6 +146,8 @@ export function EditablePicture({
   tool,
   selected,
   onSelect,
+  drawAt,
+  faded,
   onEdit,
   onUndo,
   onRedo,
@@ -192,7 +201,8 @@ export function EditablePicture({
     isNew = false,
   ) => {
     capture(event)
-    onSelect([index])
+    // A shape being drawn is selected once it's there.
+    if (!isNew) onSelect([index])
     drag.current = {
       kind: "shape",
       role,
@@ -217,7 +227,7 @@ export function EditablePicture({
             head: newHead(parsed),
           }
         : { kind: "winkelhaken", vertex: at, direction: 0, leg: DEFAULT_LEG }
-    startDrag(event, "draw", shapes.length, shape, true)
+    startDrag(event, "draw", drawAt ?? shapes.length, shape, true)
   }
 
   const startGroupDrag = (
@@ -318,7 +328,9 @@ export function EditablePicture({
       const inside = isPress
         ? []
         : parsed.flatMap((shape, i) =>
-            contains(marquee, centre(shape, winkelhakenAngle)) ? [i] : [],
+            !faded?.[i] && contains(marquee, centre(shape, winkelhakenAngle))
+              ? [i]
+              : [],
           )
       onSelect([...new Set([...d.adding, ...inside])])
       return
@@ -331,8 +343,12 @@ export function EditablePicture({
     // A Winkelhaken placed without a drag opens rightwards; a wedge needs a
     // drag to say where its tail goes.
     if (!d.changed && d.shape.kind === "winkelhaken") write(d, d.shape)
-    if (d.changed) onDrawn()
-    else onSelect([])
+    if (d.changed) {
+      onSelect([d.index])
+      onDrawn()
+    } else {
+      onSelect([])
+    }
   }
 
   const onKeyDown = (event: KeyboardEvent) => {
@@ -343,7 +359,7 @@ export function EditablePicture({
     } else if (command && key === "z") {
       onUndo()
     } else if (command && key === "a" && tool === "select") {
-      onSelect(parsed.map((_, i) => i))
+      onSelect(parsed.flatMap((_, i) => (faded?.[i] ? [] : [i])))
     } else if (
       event.key === "Escape" &&
       chosen.length > 0 &&
@@ -398,9 +414,11 @@ export function EditablePicture({
             className={
               chosen.includes(i)
                 ? styles.selected
-                : astray?.[i]
-                  ? styles.astray
-                  : styles.shape
+                : faded?.[i]
+                  ? styles.faded
+                  : astray?.[i]
+                    ? styles.astray
+                    : styles.shape
             }
             d={svgPath([outline])}
             onPointerDown={
@@ -414,7 +432,7 @@ export function EditablePicture({
           return (
             <text
               key={i}
-              className={styles.number}
+              className={faded?.[i] ? styles.fadedNumber : styles.number}
               x={start.x}
               y={start.y}
               fontSize={NUMBER_SIZE}
