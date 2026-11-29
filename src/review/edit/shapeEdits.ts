@@ -146,6 +146,63 @@ export function openWinkelhaken(
   return sameAsFile ? plain : { ...plain, angle }
 }
 
+/**
+ * The shape stretched away from `origin`, by `sx` across and `sy` up, as when
+ * a group of shapes is stretched together: its start, and the end of a
+ * wedge's tail, move with the stretch, and the rest follows. A wedge's head
+ * and a Winkelhaken's legs stretch with the direction across the wedge and
+ * the direction the Winkelhaken opens towards, and a Winkelhaken keeps its
+ * angle. A negative stretch mirrors.
+ */
+export function stretchShape(
+  shape: Shape,
+  origin: Point,
+  sx: number,
+  sy: number,
+): Shape {
+  const stretch = (p: Point): Point => ({
+    x: origin.x + (p.x - origin.x) * sx,
+    y: origin.y + (p.y - origin.y) * sy,
+  })
+  /** How long a unit step in a direction comes out, and which way it points. */
+  const step = (degrees: number) => {
+    const x = Math.cos(degrees / DEGREES) * sx
+    const y = Math.sin(degrees / DEGREES) * sy
+    return { length: Math.hypot(x, y), degrees: Math.atan2(y, x) * DEGREES }
+  }
+  switch (shape.kind) {
+    case "wedge": {
+      const start = stretch(shape.start)
+      const end = stretch(along(shape.start, shape.direction, shape.length))
+      const across = step(shape.direction + 90).length
+      // A headless line starts at its left end, or its top end if upright,
+      // so a mirrored one starts from its other end.
+      const degrees = wholeDegrees(direction(start, end) * DEGREES)
+      const turned = shape.head === 0 && degrees >= 90 && degrees < 270
+      return {
+        ...shape,
+        start: roundedPoint(turned ? end : start),
+        direction: turned ? wholeDegrees(degrees + 180) : degrees,
+        length: Math.max(1, Math.round(distance(start, end))),
+        head: Math.round(shape.head * across),
+      }
+    }
+    case "winkelhaken": {
+      const opening = step(shape.direction)
+      return {
+        ...shape,
+        vertex: roundedPoint(stretch(shape.vertex)),
+        direction: wholeDegrees(opening.degrees),
+        leg: Math.max(1, Math.round(shape.leg * opening.length)),
+      }
+    }
+  }
+}
+
+function roundedPoint({ x, y }: Point): Point {
+  return { x: Math.round(x), y: Math.round(y) }
+}
+
 /** The shape turned anticlockwise by `degrees` about its start. */
 export function turnShape(shape: Shape, degrees: number): Shape {
   return { ...shape, direction: wholeDegrees(shape.direction + degrees) }
