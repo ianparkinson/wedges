@@ -48,7 +48,8 @@ export type PictureEdit = Pick<
 /**
  * A skeleton redrawn over its glyph, with each shape numbered at its start,
  * and the redraw check's scores for it and each of its shapes. Given `edit`,
- * the shapes can be dragged, and selected in the picture or the list.
+ * the shapes can be dragged, and selected in the picture or the list, where
+ * Shift-click or Ctrl-click adds a shape to the selection or takes it out.
  */
 export function RedrawView({
   text,
@@ -159,13 +160,23 @@ export function RedrawView({
                   <tr
                     key={i}
                     className={
-                      i === edit?.selected
+                      edit?.selected.includes(i)
                         ? styles.selected
                         : isAstray
                           ? styles.astray
                           : undefined
                     }
-                    onClick={edit && (() => edit.onSelect(i))}
+                    onClick={
+                      edit &&
+                      ((event) =>
+                        edit.onSelect(
+                          !(event.shiftKey || event.ctrlKey || event.metaKey)
+                            ? [i]
+                            : edit.selected.includes(i)
+                              ? edit.selected.filter((j) => j !== i)
+                              : [...edit.selected, i],
+                        ))
+                    }
                   >
                     <td>{i + 1}</td>
                     <td>

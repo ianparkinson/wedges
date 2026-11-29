@@ -16,7 +16,12 @@ import { svgPath } from "@/review/svgPath"
 
 import styles from "./EditablePicture.module.css"
 import { dragged, keyed, type DragRole } from "./gestures"
-import { formatShape, shapeHandles } from "./shapeEdits"
+import {
+  formatShape,
+  moveShape,
+  shapeHandles,
+  stretchShape,
+} from "./shapeEdits"
 
 /**
  * What pressing on the picture does: select and drag shapes, or draw a new
@@ -38,9 +43,9 @@ export interface EditablePictureProps {
   showGlyph?: boolean
   showSkeleton?: boolean
   tool: EditTool
-  /** The index of the selected shape. */
-  selected?: number
-  onSelect: (index: number | undefined) => void
+  /** The indices of the selected shapes, in any order. */
+  selected: readonly number[]
+  onSelect: (indices: readonly number[]) => void
   /**
    * Changes the shapes. `continuing` is true for each change of a drag after
    * the first, so the drag can be undone in one step.
@@ -63,9 +68,17 @@ const DEFAULT_HEAD = 20
 const DEFAULT_LEG = 14
 /** The shortest drag that draws a shape: a shorter one is taken as a press. */
 const MIN_NEW_SHAPE = 3
+/** The smallest box dragged out to select: a smaller one is taken as a press. */
+const MIN_MARQUEE = 2
+/** The size of the corner handles that stretch a selection. */
+const CORNER_SIZE = 3
 
 /** A drag under way. */
-interface Drag {
+type Drag = ShapeDrag | GroupDrag | MarqueeDrag
+
+/** A drag that changes one shape, or draws one. */
+interface ShapeDrag {
+  readonly kind: "shape"
   readonly role: DragRole
   /** Which shape the drag changes. */
   readonly index: number
@@ -76,6 +89,32 @@ interface Drag {
   /** Whether the drag draws a new shape, at `index`. */
   readonly isNew: boolean
   changed: boolean
+}
+
+/**
+ * A drag that moves the selected shapes together, or stretches them from
+ * the corner of the box around them that's opposite `anchor`.
+ */
+interface GroupDrag {
+  readonly kind: "group"
+  readonly indices: readonly number[]
+  /** The shapes when the drag began. */
+  readonly shapes: readonly string[]
+  readonly parsed: readonly Shape[]
+  readonly from: Point
+  /** For a stretch, the corner that stays put, in the file's frame. */
+  readonly anchor?: Point
+  /** For a move, the shape pressed, to select alone if nothing moves. */
+  readonly pressed?: number
+  changed: boolean
+}
+
+/** A box dragged out over the picture, to select the shapes in it. */
+interface MarqueeDrag {
+  readonly kind: "marquee"
+  readonly from: Point
+  /** The selection to add to, when Shift is held. */
+  readonly adding: readonly number[]
 }
 
 /**
@@ -130,7 +169,20 @@ export function EditablePicture({
       box.bottom - box.top + 2 * MARGIN,
     ].join(" ")
   })
-  const current = selected === undefined ? undefined : parsed[selected]
+  const [marquee, setMarquee] = useState<Box>()
+  const chosen = selected.filter((i) => i < parsed.length)
+  const only = chosen.length === 1 ? chosen[0] : undefined
+  const current = only === undefined ? undefined : parsed[only]
+  // The box around the selection, in the picture's frame, where y is down.
+  const group =
+    chosen.length > 1
+      ? boundingBox(chosen.flatMap((i) => outlines[i] ?? []))
+      : undefined
+
+  const capture = (event: PointerEvent) => {
+    event.stopPropagation()
+    svg.current!.setPointerCapture(event.pointerId)
+  }
 
   const startDrag = (
     event: PointerEvent,
@@ -139,10 +191,10 @@ export function EditablePicture({
     shape: Shape,
     isNew = false,
   ) => {
-    event.stopPropagation()
-    svg.current!.setPointerCapture(event.pointerId)
-    onSelect(index)
+    capture(event)
+    onSelect([index])
     drag.current = {
+      kind: "shape",
       role,
       index,
       shapes,
@@ -168,7 +220,51 @@ export function EditablePicture({
     startDrag(event, "draw", shapes.length, shape, true)
   }
 
-  const write = (d: Drag, shape: Shape) => {
+  const startGroupDrag = (
+    event: PointerEvent,
+    { anchor, pressed }: { anchor?: Point; pressed?: number },
+  ) => {
+    capture(event)
+    drag.current = {
+      kind: "group",
+      indices: chosen,
+      shapes,
+      parsed,
+      from: toSkeleton(svg.current!, event),
+      anchor,
+      pressed,
+      changed: false,
+    }
+  }
+
+  const startMarquee = (event: PointerEvent) => {
+    capture(event)
+    const from = toSkeleton(svg.current!, event)
+    drag.current = {
+      kind: "marquee",
+      from,
+      adding: event.shiftKey ? chosen : [],
+    }
+    setMarquee(boxOf(from, from))
+  }
+
+  /** Selects a shape pressed, or adds or removes it with Shift or Ctrl. */
+  const pressShape = (event: PointerEvent, index: number) => {
+    if (event.shiftKey || event.ctrlKey || event.metaKey) {
+      event.stopPropagation()
+      onSelect(
+        chosen.includes(index)
+          ? chosen.filter((i) => i !== index)
+          : [...chosen, index],
+      )
+    } else if (chosen.length > 1 && chosen.includes(index)) {
+      startGroupDrag(event, { pressed: index })
+    } else {
+      startDrag(event, "move", index, parsed[index]!)
+    }
+  }
+
+  const write = (d: ShapeDrag, shape: Shape) => {
     onEdit(
       d.shapes.toSpliced(d.index, d.isNew ? 0 : 1, formatShape(shape)),
       d.changed,
@@ -180,6 +276,24 @@ export function EditablePicture({
     const d = drag.current
     if (!d) return
     const to = toSkeleton(svg.current!, event)
+    if (d.kind === "marquee") {
+      setMarquee(boxOf(d.from, to))
+      return
+    }
+    if (d.kind === "group") {
+      const changed = d.anchor
+        ? stretched(d.parsed, d.indices, d.anchor, d.from, to, event.shiftKey)
+        : d.indices.map((i) =>
+            moveShape(d.parsed[i]!, to.x - d.from.x, to.y - d.from.y),
+          )
+      let next = d.shapes
+      d.indices.forEach((index, i) => {
+        next = next.with(index, formatShape(changed[i]!))
+      })
+      onEdit(next, d.changed)
+      d.changed = true
+      return
+    }
     const shape = dragged(
       d.role,
       d.shape,
@@ -195,12 +309,30 @@ export function EditablePicture({
   const endDrag = () => {
     const d = drag.current
     drag.current = undefined
-    if (!d?.isNew) return
+    if (d?.kind === "marquee") {
+      setMarquee(undefined)
+      if (!marquee) return
+      const isPress =
+        marquee.right - marquee.left < MIN_MARQUEE &&
+        marquee.bottom - marquee.top < MIN_MARQUEE
+      const inside = isPress
+        ? []
+        : parsed.flatMap((shape, i) =>
+            contains(marquee, centre(shape, winkelhakenAngle)) ? [i] : [],
+          )
+      onSelect([...new Set([...d.adding, ...inside])])
+      return
+    }
+    if (d?.kind === "group") {
+      if (!d.changed && d.pressed !== undefined) onSelect([d.pressed])
+      return
+    }
+    if (d?.kind !== "shape" || !d.isNew) return
     // A Winkelhaken placed without a drag opens rightwards; a wedge needs a
     // drag to say where its tail goes.
     if (!d.changed && d.shape.kind === "winkelhaken") write(d, d.shape)
     if (d.changed) onDrawn()
-    else onSelect(undefined)
+    else onSelect([])
   }
 
   const onKeyDown = (event: KeyboardEvent) => {
@@ -210,12 +342,25 @@ export function EditablePicture({
       onRedo()
     } else if (command && key === "z") {
       onUndo()
-    } else if (event.key === "Escape" && current && tool === "select") {
-      onSelect(undefined)
-    } else if (current && selected !== undefined && !command) {
+    } else if (command && key === "a" && tool === "select") {
+      onSelect(parsed.map((_, i) => i))
+    } else if (
+      event.key === "Escape" &&
+      chosen.length > 0 &&
+      tool === "select"
+    ) {
+      onSelect([])
+    } else if (current && only !== undefined && !command) {
       const shape = keyed(current, event.key, event.shiftKey)
       if (!shape) return
-      onEdit(shapes.with(selected, formatShape(shape)), false)
+      onEdit(shapes.with(only, formatShape(shape)), false)
+    } else if (chosen.length > 1 && !command && event.key.startsWith("Arrow")) {
+      let next = shapes
+      for (const i of chosen) {
+        const shape = keyed(parsed[i]!, event.key, event.shiftKey)
+        if (shape) next = next.with(i, formatShape(shape))
+      }
+      onEdit(next, false)
     } else {
       return
     }
@@ -237,7 +382,7 @@ export function EditablePicture({
       role="application"
       aria-label="Skeleton editor"
       onPointerDown={(e) =>
-        tool === "select" ? onSelect(undefined) : startDrawing(e)
+        tool === "select" ? startMarquee(e) : startDrawing(e)
       }
       onPointerMove={onPointerMove}
       onPointerUp={endDrag}
@@ -251,7 +396,7 @@ export function EditablePicture({
           <path
             key={i}
             className={
-              i === selected
+              chosen.includes(i)
                 ? styles.selected
                 : astray?.[i]
                   ? styles.astray
@@ -259,9 +404,7 @@ export function EditablePicture({
             }
             d={svgPath([outline])}
             onPointerDown={
-              tool === "select"
-                ? (e) => startDrag(e, "move", i, parsed[i]!)
-                : undefined
+              tool === "select" ? (e) => pressShape(e, i) : undefined
             }
           />
         ))}
@@ -282,7 +425,7 @@ export function EditablePicture({
         })}
       {tool === "select" &&
         current &&
-        selected !== undefined &&
+        only !== undefined &&
         shapeHandles(current, winkelhakenAngle).map(({ role, at }) =>
           role === "point" ? (
             <circle
@@ -292,7 +435,7 @@ export function EditablePicture({
               cx={at.x}
               cy={-at.y}
               r={HANDLE_RADIUS}
-              onPointerDown={(e) => startDrag(e, role, selected, current)}
+              onPointerDown={(e) => startDrag(e, role, only, current)}
             />
           ) : (
             // A diamond, for a handle that changes the shape's width or
@@ -306,10 +449,47 @@ export function EditablePicture({
               width={2 * HANDLE_RADIUS}
               height={2 * HANDLE_RADIUS}
               transform={`rotate(45 ${at.x} ${-at.y})`}
-              onPointerDown={(e) => startDrag(e, role, selected, current)}
+              onPointerDown={(e) => startDrag(e, role, only, current)}
             />
           ),
         )}
+      {tool === "select" && group && (
+        <>
+          <rect
+            className={styles.group}
+            x={group.left}
+            y={group.top}
+            width={group.right - group.left}
+            height={group.bottom - group.top}
+          />
+          {corners(group).map(({ at, opposite }, i) => (
+            <rect
+              key={i}
+              className={styles.corner}
+              data-role="stretch"
+              data-corner={i}
+              x={at.x - CORNER_SIZE / 2}
+              y={at.y - CORNER_SIZE / 2}
+              width={CORNER_SIZE}
+              height={CORNER_SIZE}
+              onPointerDown={(e) =>
+                startGroupDrag(e, {
+                  anchor: { x: opposite.x, y: -opposite.y },
+                })
+              }
+            />
+          ))}
+        </>
+      )}
+      {marquee && (
+        <rect
+          className={styles.marquee}
+          x={marquee.left}
+          y={-marquee.bottom}
+          width={marquee.right - marquee.left}
+          height={marquee.bottom - marquee.top}
+        />
+      )}
     </svg>
   )
 }
@@ -323,6 +503,56 @@ function newHead(shapes: readonly Shape[]): number {
     .flatMap((s) => (s.kind === "wedge" ? [s.head] : []))
     .toSorted((a, b) => a - b)
   return heads[Math.floor(heads.length / 2)] ?? DEFAULT_HEAD
+}
+
+/**
+ * The shapes at `indices`, stretched about `anchor` by as much as a drag from
+ * `from` to `to` stretches the box between `anchor` and `from`, keeping their
+ * proportions with `keepAspect`. All in the file's frame.
+ */
+function stretched(
+  shapes: readonly Shape[],
+  indices: readonly number[],
+  anchor: Point,
+  from: Point,
+  to: Point,
+  keepAspect: boolean,
+): Shape[] {
+  const ratio = (a: number, b: number, c: number) =>
+    Math.abs(b - a) < 1 ? 1 : (c - a) / (b - a)
+  let sx = ratio(anchor.x, from.x, to.x)
+  let sy = ratio(anchor.y, from.y, to.y)
+  if (keepAspect) {
+    const s = Math.max(Math.abs(sx), Math.abs(sy))
+    sx = Math.sign(sx || 1) * s
+    sy = Math.sign(sy || 1) * s
+  }
+  return indices.map((i) => stretchShape(shapes[i]!, anchor, sx, sy))
+}
+
+/** A box's corners, each with the corner opposite it, in its own frame. */
+function corners({ left, right, top, bottom }: Box) {
+  return [
+    { at: { x: left, y: top }, opposite: { x: right, y: bottom } },
+    { at: { x: right, y: top }, opposite: { x: left, y: bottom } },
+    { at: { x: right, y: bottom }, opposite: { x: left, y: top } },
+    { at: { x: left, y: bottom }, opposite: { x: right, y: top } },
+  ]
+}
+
+/** The box between two points, in the file's frame, where y is up. */
+function boxOf(a: Point, b: Point): Box {
+  return boundingBox([a, b])
+}
+
+/** The middle of a shape's key points, in the file's frame. */
+function centre(shape: Shape, winkelhakenAngle: number): Point {
+  const box = boundingBox(shapeKeyPoints(shape, winkelhakenAngle))
+  return { x: (box.left + box.right) / 2, y: -(box.top + box.bottom) / 2 }
+}
+
+function contains(box: Box, { x, y }: Point): boolean {
+  return x >= box.left && x <= box.right && y >= box.top && y <= box.bottom
 }
 
 function roundPoint({ x, y }: Point): Point {

@@ -9,6 +9,15 @@ export type PartHead =
   | { readonly kind: "template"; readonly name: string }
   | { readonly kind: "group"; readonly from?: string }
 
+/** Shapes that can be inserted into a sign as a part, such as a template's. */
+export interface PartSource {
+  /** What to choose it by, such as "template URU frame" or "𒄀 GI". */
+  readonly label: string
+  /** The heading the part is inserted under. */
+  readonly head: PartHead
+  readonly shapes: readonly string[]
+}
+
 /** A part of the sign, and which of its shapes are the part's, by index. */
 export interface DraftPart {
   readonly head: PartHead

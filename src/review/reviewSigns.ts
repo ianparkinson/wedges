@@ -12,6 +12,7 @@ import {
 import { entryShapes, isTemplateUse, partShapes } from "@/core/skeletonParts"
 import type { OslData, SkeletonEntry, SkeletonFile } from "@/core/types"
 
+import type { PartSource } from "./edit/draftShapes"
 import { fontCharacters } from "./redraw/glyphs"
 import type { RedrawScore } from "./redraw/redraw"
 
@@ -185,4 +186,35 @@ export function signGroup(name: string | undefined): SignGroup {
 /** The characters the font has a cuneiform glyph for, in code point order. */
 export function cuneiformCharacters(font: Font): string[] {
   return fontCharacters(font).filter(isCuneiform)
+}
+
+/**
+ * What the editor can insert as a part: each of the file's templates, then
+ * each sign with shapes, by its characters and name.
+ */
+export function partSources(
+  file: SkeletonFile,
+  signs: readonly ReviewSign[],
+): PartSource[] {
+  const templates = (file.templates ?? []).map(
+    ({ name, shapes }): PartSource => ({
+      label: `template ${name}`,
+      head: { kind: "template", name },
+      shapes,
+    }),
+  )
+  const seen = new Set<string>()
+  const others = signs.flatMap(({ text, name, shapes }): PartSource[] => {
+    // A second entry for the same characters is left out.
+    if (!shapes?.length || seen.has(text)) return []
+    seen.add(text)
+    return [
+      {
+        label: name ? `${text} ${name}` : text,
+        head: { kind: "group", from: text },
+        shapes,
+      },
+    ]
+  })
+  return [...templates, ...others]
 }

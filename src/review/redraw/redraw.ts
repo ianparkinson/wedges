@@ -142,6 +142,41 @@ export function redraw(
 }
 
 /**
+ * Scores shapes against `glyph` by their overlap alone, as {@link redraw}
+ * does, for shapes drawn within `within`: much quicker than redraw for trying
+ * the same shapes in many places, as the glyph is drawn only once.
+ */
+export function overlapScorer(
+  glyph: Glyph,
+  winkelhakenAngle: number,
+  style: StrokeStyle,
+  within: Box,
+): (shapes: readonly Shape[]) => number {
+  const canvas = new Canvas(
+    padded(
+      boundingBox([
+        { x: glyph.box.left, y: glyph.box.top },
+        { x: glyph.box.right, y: glyph.box.bottom },
+        { x: within.left, y: within.top },
+        { x: within.right, y: within.bottom },
+      ]),
+    ),
+  )
+  const ink = canvas.rasterize((context) => {
+    context.fill(new Path2D(glyph.path.toPathData(6)))
+  })
+  const inkArea = count(ink)
+  return (shapes) => {
+    const impressions = shapes.map((shape) =>
+      impression(shape, winkelhakenAngle, style),
+    )
+    const drawn = canvas.rasterize((context) => fill(context, impressions))
+    const both = count(ink, drawn)
+    return both / Math.max(1, inkArea + count(drawn) - both)
+  }
+}
+
+/**
  * Pixels over a box in skeleton units, `SCALE` to the unit, row by row from
  * the top, as a canvas gives them: four bytes to a pixel, the last of them
  * how much of it is filled.

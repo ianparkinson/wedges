@@ -5,7 +5,7 @@ import { codePoints } from "@/core/cuneiform"
 import { Button } from "@/ui/Button/Button"
 
 import { isChanged } from "./compare"
-import type { SavedShapes } from "./edit/draftShapes"
+import type { PartSource, SavedShapes } from "./edit/draftShapes"
 import { SkeletonEditor } from "./edit/SkeletonEditor"
 import { isPageKey } from "./pageKeys"
 import type { StrokeStyle } from "./redraw/impression"
@@ -19,6 +19,8 @@ import type { ComparedWith } from "./useComparison"
 /** Props for {@link SignDetail}. */
 export interface SignDetailProps {
   sign: ReviewSign
+  /** What the editor can insert as a part. */
+  partSources?: readonly PartSource[]
   font: Font
   winkelhakenAngle: number
   style: StrokeStyle
@@ -54,6 +56,7 @@ export interface SignDetailProps {
  */
 export function SignDetail({
   sign,
+  partSources,
   font,
   winkelhakenAngle,
   style,
@@ -133,6 +136,7 @@ export function SignDetail({
           text={sign.text}
           shapes={sign.shapes}
           parts={sign.parts}
+          partSources={partSources}
           font={font}
           winkelhakenAngle={winkelhakenAngle}
           style={style}

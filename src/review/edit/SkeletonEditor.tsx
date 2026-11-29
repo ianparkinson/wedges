@@ -1,17 +1,31 @@
 import type { Font } from "opentype.js"
-import { useEffect, useRef, useState, type KeyboardEvent } from "react"
+import {
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent,
+} from "react"
 
 import { parseShape } from "@/core/skeleton"
 import { compareShapes } from "@/core/skeletonOrder"
 import { isPageKey } from "@/review/pageKeys"
+import { glyph as readGlyph } from "@/review/redraw/glyphs"
 import type { StrokeStyle } from "@/review/redraw/impression"
 import type { RedrawLimits } from "@/review/redraw/limits"
 import { RedrawView } from "@/review/RedrawView"
 import type { ReviewPart } from "@/review/reviewSigns"
 import { Button } from "@/ui/Button/Button"
 
-import { savedShapes, type DraftPart, type SavedShapes } from "./draftShapes"
+import {
+  savedShapes,
+  type DraftPart,
+  type PartSource,
+  type SavedShapes,
+} from "./draftShapes"
 import type { EditTool } from "./EditablePicture"
+import { fitToInk } from "./fitToInk"
 import { formatShape, moveShape } from "./shapeEdits"
 import { ShapesText } from "./ShapesText"
 import styles from "./SkeletonEditor.module.css"
@@ -24,6 +38,8 @@ export interface SkeletonEditorProps {
   shapes: readonly string[] | undefined
   /** The sign's parts, as numbers into `shapes`. */
   parts?: readonly ReviewPart[]
+  /** Templates and other signs whose shapes can be inserted as a part. */
+  partSources?: readonly PartSource[]
   font: Font
   winkelhakenAngle: number
   style: StrokeStyle
@@ -76,15 +92,18 @@ const TOOLS: readonly { tool: EditTool; label: string; key: string }[] = [
 /**
  * A sign's shapes to edit, both over the glyph, where they can be dragged
  * and new ones drawn, and as text, scored as they change, with undo and
- * redo. The picture takes the focus to start with. With it focused, V, W
- * and K choose a tool, D duplicates the selected shape, and Delete or
- * Backspace deletes it. Ctrl+Enter or Cmd+Enter saves, wherever the focus is,
+ * redo. Another sign's or a template's shapes can be inserted as a part.
+ * The picture takes the focus to start with. With it focused, V, W and K
+ * choose a tool, D duplicates the selected shapes, Delete or Backspace
+ * deletes them, P selects the whole of each part they're in, and I fits
+ * them to the ink. Ctrl+Enter or Cmd+Enter saves, wherever the focus is,
  * and R saves and then marks the shapes reviewed.
  */
 export function SkeletonEditor({
   text,
   shapes: initial,
   parts,
+  partSources = [],
   font,
   winkelhakenAngle,
   style,
@@ -98,7 +117,10 @@ export function SkeletonEditor({
   pictureClassName,
 }: SkeletonEditorProps) {
   const draft = useShapesDraft(initial ?? [], (parts ?? []).map(draftPart))
-  const [selected, setSelected] = useState<number>()
+  const [selected, setSelected] = useState<readonly number[]>([])
+  const [source, setSource] = useState("")
+  const sourceList = useId()
+  const glyph = useMemo(() => readGlyph(font, text), [font, text])
   const [tool, setTool] = useState<EditTool>("select")
   const [saving, setSaving] = useState<{ error?: string; isSaving: boolean }>({
     isSaving: false,
@@ -151,22 +173,54 @@ export function SkeletonEditor({
     return () => window.removeEventListener("keydown", onKey, { capture: true })
   })
 
+  const chosen = selected.filter((i) => i < draft.shapes.length)
+  const toInsert = partSources.find((p) => p.label === source.trim())
+
   const remove = () => {
-    if (selected === undefined) return
-    draft.setShapes(draft.shapes.toSpliced(selected, 1))
-    setSelected(undefined)
+    if (chosen.length === 0) return
+    draft.remove(chosen)
+    setSelected([])
   }
 
+  // Copies are the sign's own shapes, even of shapes in a part.
   const duplicate = () => {
-    const shape = selected === undefined ? undefined : draft.shapes[selected]
-    if (!shape) return
-    const copy = moveShape(
-      parseShape(shape),
-      DUPLICATE_OFFSET,
-      -DUPLICATE_OFFSET,
+    if (chosen.length === 0) return
+    const copies = chosen.map((i) =>
+      formatShape(
+        moveShape(
+          parseShape(draft.shapes[i]!),
+          DUPLICATE_OFFSET,
+          -DUPLICATE_OFFSET,
+        ),
+      ),
     )
-    draft.setShapes([...draft.shapes, formatShape(copy)])
-    setSelected(draft.shapes.length)
+    draft.setShapes([...draft.shapes, ...copies])
+    setSelected(copies.map((_, i) => draft.shapes.length + i))
+  }
+
+  const selectParts = () => {
+    const whole = draft.parts
+      .filter((part) => part.shapes.some((i) => chosen.includes(i)))
+      .flatMap((part) => part.shapes)
+    setSelected([...new Set([...chosen, ...whole])])
+  }
+
+  const fit = () => {
+    if (!glyph || chosen.length === 0) return
+    const fitted = fitToInk(
+      glyph,
+      draft.shapes.map(parseShape),
+      chosen,
+      winkelhakenAngle,
+      style,
+    )
+    draft.setShapes(fitted.map(formatShape))
+  }
+
+  const insert = () => {
+    if (!toInsert) return
+    setSelected(draft.addPart(toInsert.head, toInsert.shapes))
+    setSource("")
   }
 
   // Keys the picture leaves alone, as they bubble up from it.
@@ -178,6 +232,10 @@ export function SkeletonEditor({
       setTool(chosen.tool)
     } else if (key === "d") {
       duplicate()
+    } else if (key === "p") {
+      selectParts()
+    } else if (key === "i") {
+      fit()
     } else if (key === "delete" || key === "backspace") {
       remove()
     } else if (key === "escape" && tool !== "select") {
@@ -198,13 +256,53 @@ export function SkeletonEditor({
               {label}
             </Button>
           ))}
-          <Button onPress={duplicate} isDisabled={selected === undefined}>
+          <Button onPress={duplicate} isDisabled={chosen.length === 0}>
             Duplicate (D)
           </Button>
-          <Button onPress={remove} isDisabled={selected === undefined}>
+          <Button onPress={remove} isDisabled={chosen.length === 0}>
             Delete (Del)
           </Button>
+          <Button
+            onPress={selectParts}
+            isDisabled={
+              !draft.parts.some((part) =>
+                part.shapes.some((i) => chosen.includes(i)),
+              )
+            }
+          >
+            Select part (P)
+          </Button>
+          <Button onPress={fit} isDisabled={!glyph || chosen.length === 0}>
+            Fit to ink (I)
+          </Button>
         </div>
+      )}
+      {canDrag && partSources.length > 0 && (
+        <form
+          className={styles.insert}
+          onSubmit={(event) => {
+            event.preventDefault()
+            insert()
+          }}
+        >
+          <label>
+            Part{" "}
+            <input
+              list={sourceList}
+              value={source}
+              onChange={(e) => setSource(e.target.value)}
+              placeholder="A template or sign"
+            />
+          </label>
+          <datalist id={sourceList}>
+            {partSources.map(({ label }) => (
+              <option key={label} value={label} />
+            ))}
+          </datalist>
+          <Button onPress={insert} isDisabled={!toInsert}>
+            Insert part
+          </Button>
+        </form>
       )}
       {/* The keys come from the picture inside, which is focusable. */}
       <div
@@ -242,7 +340,7 @@ export function SkeletonEditor({
       <p className={styles.hint}>
         {canDrag
           ? tool === "select"
-            ? "Drag a shape or its handles, holding Alt to turn it freely. With a shape selected, the arrow keys move it, [ and ] turn it, and - and = change its length."
+            ? "Drag a shape or its handles, holding Alt to turn it freely, or drag across shapes to select them, holding Shift to add to the selection. Shift-click adds or removes a shape. With a shape selected, the arrow keys move it, [ and ] turn it, and - and = change its length. Several selected move together, or stretch by the corners of the box around them, holding Shift to keep their proportions."
             : tool === "wedge"
               ? "Drag from a wedge's head to the end of its tail. Then the new shape is selected, to adjust."
               : "Drag from a Winkelhaken's vertex along its upper leg, or its lower leg with Shift, or click for a small one opening right. Then the new shape is selected, to adjust."

@@ -3,7 +3,12 @@ import { describe, expect, it } from "vitest"
 import type { OslData, SkeletonFile } from "@/core/types"
 import { testFont } from "@test/testFont"
 
-import { reviewSigns, signGroup, signOccurrence } from "./reviewSigns"
+import {
+  partSources,
+  reviewSigns,
+  signGroup,
+  signOccurrence,
+} from "./reviewSigns"
 
 describe("signGroup", () => {
   it("reads how a sign is made from its OSL name", () => {
@@ -83,5 +88,47 @@ describe("reviewSigns", () => {
       { label: "group 4", shapes: [5] },
     ])
     expect(diš!.shapes!.at(-1)).toBe("k 1 1 0 5")
+  })
+})
+
+describe("partSources", () => {
+  const file: SkeletonFile = {
+    version: 2,
+    font: { family: "Test", version: "1", unitsPerEm: 1000, sha256: "" },
+    wedges: "tapered",
+    headLean: 0,
+    winkelhakenAngle: 100,
+    templates: [{ name: "frame", shapes: ["w 0 0 0 50 10"] }],
+    skeletons: [
+      { text: "𒀀", comments: "Left out." },
+      { text: "𒁹", shapes: ["w 22 70 270 70 4"] },
+      { text: "𒁹", shapes: ["w 22 70 270 60 4"] },
+      { text: "𒂗", parts: [{ use: "frame" }], shapes: ["k 1 1 0 5"] },
+    ],
+  }
+  const osl: OslData = {
+    signs: [{ char: "𒁹", name: "DIŠ", oslId: "1", values: ["diš"] }],
+    sequences: [],
+  }
+
+  it("offers each template, then each sign with shapes once", () => {
+    const sources = partSources(file, reviewSigns(file, testFont(), osl))
+    expect(sources).toEqual([
+      {
+        label: "template frame",
+        head: { kind: "template", name: "frame" },
+        shapes: ["w 0 0 0 50 10"],
+      },
+      {
+        label: "𒁹 DIŠ",
+        head: { kind: "group", from: "𒁹" },
+        shapes: ["w 22 70 270 70 4"],
+      },
+      {
+        label: "𒂗",
+        head: { kind: "group", from: "𒂗" },
+        shapes: ["w 0 0 0 50 10", "k 1 1 0 5"],
+      },
+    ])
   })
 })
