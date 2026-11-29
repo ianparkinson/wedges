@@ -58,13 +58,44 @@
       "exclusiveMinimum": 0,
       "exclusiveMaximum": 180
     },
+    "templates": {
+      "description": "Groups of shapes that several entries use, each drawn in the same place in all of them.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "shapes"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "description": "The name entries use it by, such as \"URU frame\".",
+            "type": "string",
+            "minLength": 1
+          },
+          "shapes": { "$ref": "#/$defs/shapes" },
+          "comments": {
+            "description": "Notes on the template, for people editing the file.",
+            "type": "string"
+          }
+        }
+      }
+    },
     "skeletons": {
       "type": "array",
       "items": {
         "type": "object",
         "required": ["text"],
-        "anyOf": [{ "required": ["shapes"] }, { "required": ["comments"] }],
-        "dependentRequired": { "partial": ["shapes", "comments"] },
+        "anyOf": [
+          { "required": ["shapes"] },
+          { "required": ["parts"] },
+          { "required": ["comments"] }
+        ],
+        "dependentSchemas": {
+          "partial": {
+            "required": ["comments"],
+            "anyOf": [{ "required": ["shapes"] }, { "required": ["parts"] }]
+          }
+        },
         "additionalProperties": false,
         "properties": {
           "text": {
@@ -77,12 +108,44 @@
             "const": true
           },
           "shapes": {
-            "description": "The shapes, one string each, in the order docs/skeleton-format.md defines.",
+            "description": "The entry's shapes that belong to none of its parts.",
+            "$ref": "#/$defs/shapes"
+          },
+          "parts": {
+            "description": "Templates the entry uses, and groups of its own shapes.",
             "type": "array",
             "minItems": 1,
             "items": {
-              "type": "string",
-              "pattern": "^(?:w(?: -?\\d+(?:\\.\\d+)?){5}|k(?: -?\\d+(?:\\.\\d+)?){4,5})$"
+              "oneOf": [
+                {
+                  "description": "A template, drawn as it is.",
+                  "type": "object",
+                  "required": ["use"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "use": {
+                      "description": "The template's name.",
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                {
+                  "description": "A group of the entry's own shapes.",
+                  "type": "object",
+                  "required": ["shapes"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "from": {
+                      "description": "The characters or template the shapes were copied from.",
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "shapes": { "$ref": "#/$defs/shapes" },
+                    "comments": { "type": "string", "minLength": 1 }
+                  }
+                }
+              ]
             }
           },
           "comments": {
@@ -95,5 +158,16 @@
   },
   "if": { "properties": { "wedges": { "const": "headed" } } },
   "then": { "required": ["headAspect"] },
-  "else": { "not": { "required": ["headAspect"] } }
+  "else": { "not": { "required": ["headAspect"] } },
+  "$defs": {
+    "shapes": {
+      "description": "Shapes, one string each, in the order docs/skeleton-format.md defines.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^(?:w(?: -?\\d+(?:\\.\\d+)?){5}|k(?: -?\\d+(?:\\.\\d+)?){4,5})$"
+      }
+    }
+  }
 }

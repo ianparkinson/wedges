@@ -148,12 +148,43 @@ While a font's skeletons are being replaced, the new ones build up in a second f
 | `headAspect`           | A wedge head's depth divided by its size. Required in a headed font, and not allowed in a tapered one.                                                     |
 | `headLean`             | The angle of a wedge head's back edge from square to its tail, in degrees, anticlockwise. Usually 0.                                                       |
 | `winkelhakenAngle`     | The angle between a Winkelhaken's legs, in degrees.                                                                                                        |
+| `templates`            | Optional. Groups of shapes that several entries use. See [Parts and templates](#parts-and-templates).                                                      |
 | `skeletons[].text`     | The characters that the font draws as this glyph. See [Text](#text).                                                                                       |
-| `skeletons[].shapes`   | Optional. The shapes, one string each. Leave it out for a sign that the file deliberately doesn't describe, and say why in `comments`.                     |
-| `skeletons[].comments` | Optional. Notes on this entry. Required when there are no `shapes`.                                                                                        |
-| `skeletons[].partial`  | Optional. `true` when the shapes leave out strokes that the format can't draw, such as a half-oval. Needs `shapes`, and `comments` saying what's left out. |
+| `skeletons[].shapes`   | Optional. The shapes, one string each, that belong to none of the entry's parts.                                                                           |
+| `skeletons[].parts`    | Optional. Templates the entry uses, and groups of its own shapes. See [Parts and templates](#parts-and-templates).                                         |
+| `skeletons[].comments` | Optional. Notes on this entry. Required when there are no `shapes` or `parts`.                                                                             |
+| `skeletons[].partial`  | Optional. `true` when the shapes leave out strokes that the format can't draw, such as a half-oval. Needs `shapes` or `parts`, and `comments` saying what. |
 
 The matcher uses only `winkelhakenAngle` of the per-font values. The others are for drawing skeletons and checking them against the font. The matcher uses `winkelhakenAngle`, and any Winkelhaken's own `angle`, only to place the tips of the legs when it measures a skeleton's size: it doesn't compare the angle between a drawn Winkelhaken's legs with a skeleton's. The file doesn't record stroke thicknesses: a tool that draws skeletons over a font can keep its own.
+
+An entry with neither `shapes` nor `parts` records a sign that the file deliberately doesn't describe, with `comments` saying why.
+
+### Parts and templates
+
+A compound sign's glyph is mostly copies of its parts' glyphs, moved and scaled, and a family of compounds often shares one drawing of the outer part. Parts and templates record that structure, so that tools can select a whole part, and so that a family's shared drawing is described once.
+
+The shapes an entry draws are its own `shapes`, together with the shapes of each of its `parts`. The order doesn't matter. A part is one of the following:
+
+- **A template it uses**, `{ "use": "URU frame" }`, drawn exactly as the template's shapes give it. A template use has nothing else: no placement, and no shapes added, moved, or left out. If an entry needs any of those, it holds its own copy of the shapes in a group instead.
+- **A group of its own shapes**, `{ "from": "𒄀", "shapes": [...] }`. `shapes` is required. `from` optionally gives the characters, or the name of a template, that the shapes were copied from, which tools use to label the group and to compare it with its source. The shapes may since have been moved, scaled, turned, or changed: they're what count. `comments` optionally holds notes on the group, such as how it differs from its source.
+
+A template is in the file's `templates` list:
+
+```json
+{
+  "name": "URU frame",
+  "shapes": ["w 3 46 270 55 12", "w 7 27 0 37 12"],
+  "comments": "URU with its middle strokes left out, around an inner part."
+}
+```
+
+| Field      | Meaning                                                                   |
+| ---------- | ------------------------------------------------------------------------- |
+| `name`     | The name entries use it by. Names are unique within a file.               |
+| `shapes`   | The shapes, in the font's frame, where the entries that use it draw them. |
+| `comments` | Optional. Notes on the template.                                          |
+
+A template is only for shapes that its entries draw in the same place, unchanged, so a change to a template is right for every entry that uses it. Its shapes aren't a sign of their own, and the matcher doesn't use them except through the entries that use the template. Every template in a file must be used by at least one entry.
 
 ### Font
 
@@ -177,10 +208,12 @@ The file doesn't record glyph names. Fonts don't have to include them, and many 
 
 ### Order
 
-The order of entries and shapes doesn't affect matching, but it's fixed, so that a tool rewriting a file changes only what it must:
+The order of templates, entries, parts, and shapes doesn't affect matching, but it's fixed, so that a tool rewriting a file changes only what it must:
 
 - Entries are in order of `text`, compared one code point at a time, so a sign comes before the ligatures that start with it. Entries with the same `text` keep their order in the file. Compare code points, not UTF-16 code units: JavaScript's default string sort puts U+12000 before U+E000.
-- Within an entry, shapes are in order of `x`, then `y`, smallest first, then the rest of the string, one token at a time: the op as text, and the numbers as numbers.
+- Templates are in order of `name`, compared the same way.
+- Within an entry, a group, or a template, shapes are in order of `x`, then `y`, smallest first, then the rest of the string, one token at a time: the op as text, and the numbers as numbers.
+- Within an entry, the templates it uses come first, in order of name, then its groups, in order of their first shape.
 
 In JSON, write `text` as literal characters, except private-use code points: write those as `\u` escapes, as UTF-16 surrogate pairs above U+FFFF, because editors and diff tools show them as blank boxes.
 
@@ -190,7 +223,8 @@ After editing a file by hand, run `npm run sort-skeletons` to put every file in 
 
 The schema is `data/schemas/skeletons.schema.json`. The tests in `test/data/skeletons.test.ts` check each file in `data/skeletons/` against it, and also check the following:
 
-- Entries and shapes are in order.
+- Templates, entries, parts, and shapes are in order.
+- Each template's name is unique, every template is used, and every template use names a template in the file.
 - Every direction is at least 0 and less than 360.
 - Every `length` and `leg` is greater than 0, every `head` is at least 0, and every wedge is at least as long as its head is deep.
 - Every Winkelhaken's own `angle` is greater than 0 and less than 180.

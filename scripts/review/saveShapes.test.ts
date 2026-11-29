@@ -71,6 +71,61 @@ describe("withShapes", () => {
     })
   })
 
+  describe("for an entry with parts", () => {
+    const grouped: SkeletonFile = {
+      ...file,
+      templates: [
+        { name: "frame", shapes: ["w 0 0 0 50 10", "w 50 0 270 50 10"] },
+      ],
+      skeletons: [
+        {
+          text: "𒀀",
+          shapes: ["k 1 1 0 5"],
+          parts: [
+            { use: "frame" },
+            { from: "𒀭", shapes: ["w 20 20 0 9 4", "w 30 20 0 9 4"] },
+          ],
+          comments: "Compound",
+        },
+      ],
+    }
+    const save = (shapes: string[]) =>
+      withShapes(grouped, { ...edit, text: "𒀀", occurrence: 0, shapes })
+        .skeletons[0]
+
+    it("keeps its parts while their shapes are unchanged", () => {
+      const shapes = [
+        "w 0 0 0 50 10",
+        "w 50 0 270 50 10",
+        "w 20 20 0 9 4",
+        "w 30 20 0 9 4",
+        "k 2 2 0 5",
+      ]
+      expect(save(shapes)).toEqual({
+        ...grouped.skeletons[0],
+        shapes: ["k 2 2 0 5"],
+      })
+    })
+
+    it("stops using a template when one of its shapes changes", () => {
+      const shapes = ["w 0 0 0 50 10", "w 51 0 270 50 10", "w 20 20 0 9 4"]
+      expect(save(shapes)).toEqual({
+        text: "𒀀",
+        shapes: ["w 0 0 0 50 10", "w 51 0 270 50 10"],
+        parts: [{ from: "𒀭", shapes: ["w 20 20 0 9 4"] }],
+        comments: "Compound",
+      })
+    })
+
+    it("leaves out its shapes and parts when it has none left", () => {
+      expect(save(["k 9 9 0 5"])).toEqual({
+        text: "𒀀",
+        shapes: ["k 9 9 0 5"],
+        comments: "Compound",
+      })
+    })
+  })
+
   it("refuses an entry more than one past the last for the text", () => {
     expect(() => withShapes(file, { ...edit, occurrence: 3 })).toThrow(
       /No entry 3/,

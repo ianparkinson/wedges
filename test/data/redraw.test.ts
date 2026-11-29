@@ -4,6 +4,7 @@ import { basename } from "node:path"
 import { describe, expect, it } from "vitest"
 
 import { parseShape } from "@/core/skeleton"
+import { entryShapes } from "@/core/skeletonParts"
 import type { SkeletonFile } from "@/core/types"
 import { skeletonFonts } from "@/review/redraw/fonts"
 import { glyph, readFont } from "@/review/redraw/glyphs"
@@ -36,9 +37,13 @@ describe.each(Object.entries(limits))("data/skeletons/%s.json", (id, limit) => {
   const font = readFont(
     bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength),
   )
+  const shapesOf = entryShapes(file)
   const scores = file.skeletons
-    .filter((entry) => entry.shapes)
-    .map(({ text, shapes = [], partial = false }) => {
+    .flatMap((entry) => {
+      const shapes = shapesOf(entry)
+      return shapes ? [{ ...entry, shapes }] : []
+    })
+    .map(({ text, shapes, partial = false }) => {
       const score = redraw(
         glyph(font, text)!,
         shapes.map(parseShape),

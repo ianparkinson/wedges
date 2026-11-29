@@ -26,7 +26,43 @@ export interface SkeletonFile {
   readonly headLean: number
   /** The angle between a Winkelhaken's legs, in degrees. */
   readonly winkelhakenAngle: number
+  /** Groups of shapes that several entries use, such as a compound's outer part. */
+  readonly templates?: readonly SkeletonTemplate[]
   readonly skeletons: readonly SkeletonEntry[]
+}
+
+/**
+ * A group of shapes that several entries draw in exactly the same place,
+ * such as the outer part that a family of compounds shares, named so that
+ * entries can use it.
+ */
+export interface SkeletonTemplate {
+  readonly name: string
+  readonly shapes: readonly string[]
+  readonly comments?: string
+}
+
+/** One of an entry's parts: a template it uses, or a group of its own shapes. */
+export type SkeletonPart = TemplateUse | ShapeGroup
+
+/** A template drawn as it is, with nothing added, moved or left out. */
+export interface TemplateUse {
+  /** The template's name. */
+  readonly use: string
+}
+
+/**
+ * Shapes that belong together, such as one part of a compound, with a note
+ * of where they came from.
+ */
+export interface ShapeGroup {
+  /**
+   * The characters or template the shapes were copied from, though they may
+   * since have been moved, scaled or changed.
+   */
+  readonly from?: string
+  readonly shapes: readonly string[]
+  readonly comments?: string
 }
 
 /**
@@ -36,8 +72,13 @@ export interface SkeletonFile {
  */
 export interface SkeletonEntry {
   readonly text: string
-  /** The shapes, such as "w 21 69 270 77 15". */
+  /**
+   * The shapes, such as "w 21 69 270 77 15", that belong to none of the
+   * entry's parts. The sign is drawn with these and its parts' shapes.
+   */
   readonly shapes?: readonly string[]
+  /** Templates the entry uses, and groups of its own shapes. */
+  readonly parts?: readonly SkeletonPart[]
   readonly comments?: string
   /**
    * Whether the shapes leave out strokes the format can't draw, such as a
