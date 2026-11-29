@@ -154,6 +154,7 @@ function LoadedReview({
   const { signs, pending } = useScores(
     compared,
     font,
+    fontPath,
     file.winkelhakenAngle,
     style,
   )

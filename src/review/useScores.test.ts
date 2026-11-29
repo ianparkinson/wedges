@@ -23,7 +23,9 @@ const signs = [
 
 describe("useScores", () => {
   it("scores each sign with shapes against its glyph, a few at a time", async () => {
-    const { result } = renderHook(() => useScores(signs, font, 100, style))
+    const { result } = renderHook(() =>
+      useScores(signs, font, "test.ttf", 100, style),
+    )
     expect(result.current.pending).toBe(2)
     await waitFor(() => expect(result.current.pending).toBe(0))
 
@@ -35,7 +37,7 @@ describe("useScores", () => {
 
   it("keeps a sign's score, and the same object, while its shapes stay the same", async () => {
     const { result, rerender } = renderHook(
-      ({ signs }) => useScores(signs, font, 100, style),
+      ({ signs }) => useScores(signs, font, "test.ttf", 100, style),
       { initialProps: { signs } },
     )
     await waitFor(() => expect(result.current.pending).toBe(0))
@@ -44,5 +46,16 @@ describe("useScores", () => {
     rerender({ signs: [...signs] })
     expect(result.current.pending).toBe(0)
     expect(result.current.signs[0]).toBe(before[0])
+  })
+
+  it("keeps the scores when the same font is read again", async () => {
+    const { result, rerender } = renderHook(
+      ({ font }) => useScores(signs, font, "test.ttf", 100, style),
+      { initialProps: { font } },
+    )
+    await waitFor(() => expect(result.current.pending).toBe(0))
+
+    rerender({ font: testFont() })
+    expect(result.current.pending).toBe(0)
   })
 })
