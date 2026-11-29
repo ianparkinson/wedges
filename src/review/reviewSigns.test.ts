@@ -72,10 +72,16 @@ describe("reviewSigns", () => {
     const [, diš] = reviewSigns(parted, testFont(), osl)
     expect(diš!.shapes).toHaveLength(7)
     expect(diš!.parts).toEqual([
-      { label: "template frame", shapes: [1, 2] },
-      { label: "from 𒀀", shapes: [3, 4], sourceShapes: 3 },
-      { label: "from template frame", shapes: [5], sourceShapes: 2 },
-      { label: "group 4", shapes: [6] },
+      { label: "template frame", shapes: [0, 1], use: "frame" },
+      { label: "from 𒀀", shapes: [2, 3], from: "𒀀", sourceShapes: 3 },
+      {
+        label: "from template frame",
+        shapes: [4],
+        from: "frame",
+        sourceShapes: 2,
+      },
+      { label: "group 4", shapes: [5] },
     ])
+    expect(diš!.shapes!.at(-1)).toBe("k 1 1 0 5")
   })
 })

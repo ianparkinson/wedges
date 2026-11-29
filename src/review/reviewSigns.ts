@@ -54,6 +54,10 @@ export interface ReviewPart {
   readonly label: string
   /** Which of the sign's shapes are the part's, by index. */
   readonly shapes: readonly number[]
+  /** The template the part uses, if it uses one. */
+  readonly use?: string
+  /** What a group was copied from, if it says. */
+  readonly from?: string
   /**
    * How many shapes the group's source has, when it was copied from a
    * template or a sign in the same file.
@@ -138,17 +142,20 @@ function reviewParts(
 
   return (entry) => {
     if (!entry.parts) return undefined
-    let next = entry.shapes?.length ?? 0
+    let next = 0
     return entry.parts.map((part, i) => {
       const count = shapesOf(part).length
       const shapes = Array.from({ length: count }, (_, j) => next + j)
       next += count
-      if (isTemplateUse(part)) return { label: `template ${part.use}`, shapes }
+      if (isTemplateUse(part)) {
+        return { label: `template ${part.use}`, shapes, use: part.use }
+      }
       if (part.from === undefined) return { label: `group ${i + 1}`, shapes }
       const label = templates.has(part.from)
         ? `from template ${part.from}`
         : ["from", part.from, names.get(part.from)].filter(Boolean).join(" ")
-      return { label, shapes, sourceShapes: sourceShapes(part.from) }
+      const { from } = part
+      return { label, shapes, from, sourceShapes: sourceShapes(from) }
     })
   }
 }

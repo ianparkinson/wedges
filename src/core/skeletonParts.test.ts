@@ -17,7 +17,7 @@ describe("entryShapes", () => {
     ])
   })
 
-  it("adds the shapes of its groups and the templates it uses", () => {
+  it("puts the shapes of its parts before its own", () => {
     expect(
       shapesOf({
         text: "𒀀",
@@ -25,10 +25,10 @@ describe("entryShapes", () => {
         parts: [{ use: "frame" }, { from: "𒀭", shapes: ["w 20 20 0 9 4"] }],
       }),
     ).toEqual([
-      "k 1 2 0 5",
       "w 0 0 0 50 10",
       "w 50 50 270 50 10",
       "w 20 20 0 9 4",
+      "k 1 2 0 5",
     ])
   })
 

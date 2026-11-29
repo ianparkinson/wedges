@@ -243,9 +243,10 @@ describe("ReviewPage", () => {
       screen.getByRole("textbox", { name: "Shapes, one to a line" }),
       "{Control>}{Enter}{/Control}",
     )
-    expect(saveShapes).toHaveBeenCalledWith("noto-next", "𒁹", 0, [
-      "w 22 70 270 70 4",
-    ])
+    expect(saveShapes).toHaveBeenCalledWith("noto-next", "𒁹", 0, {
+      shapes: ["w 22 70 270 70 4"],
+      parts: [],
+    })
   })
   it("saves an edit with R before marking it reviewed and moving on", async () => {
     saveShapes.mockClear()
@@ -253,9 +254,10 @@ describe("ReviewPage", () => {
     await userEvent.click(screen.getByRole("button", { name: /^DIŠ/ }))
     await userEvent.keyboard("e")
     await userEvent.keyboard("r")
-    expect(saveShapes).toHaveBeenCalledWith("noto-next", "𒁹", 0, [
-      "w 22 70 270 70 4",
-    ])
+    expect(saveShapes).toHaveBeenCalledWith("noto-next", "𒁹", 0, {
+      shapes: ["w 22 70 270 70 4"],
+      parts: [],
+    })
     expect(location.search).toBe(`?sign=${encodeURIComponent("A#0")}`)
     expect(
       screen.getByRole("button", { name: /^DIŠ, .*reviewed$/ }),

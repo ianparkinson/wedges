@@ -7,8 +7,10 @@ import { isPageKey } from "@/review/pageKeys"
 import type { StrokeStyle } from "@/review/redraw/impression"
 import type { RedrawLimits } from "@/review/redraw/limits"
 import { RedrawView } from "@/review/RedrawView"
+import type { ReviewPart } from "@/review/reviewSigns"
 import { Button } from "@/ui/Button/Button"
 
+import { savedShapes, type DraftPart, type SavedShapes } from "./draftShapes"
 import type { EditTool } from "./EditablePicture"
 import { formatShape, moveShape } from "./shapeEdits"
 import { ShapesText } from "./ShapesText"
@@ -20,6 +22,8 @@ export interface SkeletonEditorProps {
   text: string
   /** The shapes to start from, or undefined to start from none. */
   shapes: readonly string[] | undefined
+  /** The sign's parts, as numbers into `shapes`. */
+  parts?: readonly ReviewPart[]
   font: Font
   winkelhakenAngle: number
   style: StrokeStyle
@@ -28,8 +32,8 @@ export interface SkeletonEditorProps {
   others?: readonly string[]
   showGlyph: boolean
   showSkeleton: boolean
-  /** Saves the shapes. Rejects, saying why, if it can't. */
-  onSave: (shapes: readonly string[]) => Promise<void>
+  /** Saves the shapes, in their parts. Rejects, saying why, if it can't. */
+  onSave: (saved: SavedShapes) => Promise<void>
   /** Ends the edit, after a save or on cancelling. */
   onDone: () => void
   /** Marks the shapes reviewed, after R has saved them and ended the edit. */
@@ -51,6 +55,17 @@ function asSaved(shapes: readonly string[]): readonly string[] {
     .toSorted(compareShapes)
 }
 
+/** A part as the editor's text heads it. */
+function draftPart({ use, from, shapes }: ReviewPart): DraftPart {
+  return {
+    head:
+      use === undefined
+        ? { kind: "group", from }
+        : { kind: "template", name: use },
+    shapes,
+  }
+}
+
 /** The drawing tools, with the keys that choose them. */
 const TOOLS: readonly { tool: EditTool; label: string; key: string }[] = [
   { tool: "select", label: "Select (V)", key: "v" },
@@ -69,6 +84,7 @@ const TOOLS: readonly { tool: EditTool; label: string; key: string }[] = [
 export function SkeletonEditor({
   text,
   shapes: initial,
+  parts,
   font,
   winkelhakenAngle,
   style,
@@ -81,7 +97,7 @@ export function SkeletonEditor({
   onReviewed,
   pictureClassName,
 }: SkeletonEditorProps) {
-  const draft = useShapesDraft(initial ?? [])
+  const draft = useShapesDraft(initial ?? [], (parts ?? []).map(draftPart))
   const [selected, setSelected] = useState<number>()
   const [tool, setTool] = useState<EditTool>("select")
   const [saving, setSaving] = useState<{ error?: string; isSaving: boolean }>({
@@ -95,7 +111,7 @@ export function SkeletonEditor({
   const save = (then?: (shapes: readonly string[]) => void) => {
     const shapes = draft.shapes
     setSaving({ isSaving: true })
-    onSave(shapes).then(
+    onSave(savedShapes(draft)).then(
       () => {
         onDone()
         then?.(asSaved(shapes))

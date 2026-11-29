@@ -1,6 +1,6 @@
 /**
- * Saves one sign's shapes into a skeleton file, for the review page's
- * editing. The file is read again just before it's written, so any other
+ * Saves one sign's shapes and parts into a skeleton file, for the review
+ * page's editing. The file is read again just before it's written, so any other
  * changes made to it meanwhile, by hand or by another tool, are kept, and
  * checked against its schema, so a bad edit never reaches it.
  */
@@ -11,6 +11,7 @@ import { Ajv2020 } from "ajv/dist/2020.js"
 
 import { isTemplateUse } from "../../src/core/skeletonParts.ts"
 import type {
+  ShapeGroup,
   SkeletonEntry,
   SkeletonFile,
   SkeletonPart,
@@ -27,8 +28,19 @@ export interface ShapesEdit {
    * file has adds an entry.
    */
   readonly occurrence: number
+  /** The entry's own shapes, in none of its parts. */
   readonly shapes: readonly string[]
+  /** The entry's parts, in order. */
+  readonly parts?: readonly EditedPart[]
 }
+
+/**
+ * A part as the editor saves it: a template's shapes, with the template's
+ * name, or a group's shapes, with what they were copied from, if known.
+ */
+export type EditedPart =
+  | { readonly use: string; readonly shapes: readonly string[] }
+  | { readonly from?: string; readonly shapes: readonly string[] }
 
 const FILE_NAME = /^[\w-]+$/
 
@@ -37,7 +49,7 @@ const FILE_NAME = /^[\w-]+$/
  * shapes. Throws, saying what's wrong, if it isn't one.
  */
 export function readEdit(body: unknown): ShapesEdit {
-  const { file, text, occurrence, shapes } = (body ?? {}) as Record<
+  const { file, text, occurrence, shapes, parts } = (body ?? {}) as Record<
     string,
     unknown
   >
@@ -50,11 +62,11 @@ export function readEdit(body: unknown): ShapesEdit {
   if (!Number.isInteger(occurrence) || (occurrence as number) < 0) {
     throw new Error(`Bad entry number ${String(occurrence)}`)
   }
-  if (
-    !Array.isArray(shapes) ||
-    shapes.length === 0 ||
-    !shapes.every((s) => typeof s === "string")
-  ) {
+  if (!isShapeList(shapes) || (parts !== undefined && !Array.isArray(parts))) {
+    throw new Error("No shapes to save")
+  }
+  const edited = ((parts ?? []) as unknown[]).map(readPart)
+  if (shapes.length + edited.reduce((n, p) => n + p.shapes.length, 0) === 0) {
     throw new Error("No shapes to save")
   }
 
@@ -62,21 +74,44 @@ export function readEdit(body: unknown): ShapesEdit {
     file,
     text,
     occurrence: occurrence as number,
-    shapes: shapes.map((s: string) => s.trim().split(/\s+/).join(" ")),
+    shapes: shapes.map(tidy),
+    ...(parts === undefined ? {} : { parts: edited }),
   }
 }
 
+function readPart(part: unknown): EditedPart {
+  const { use, from, shapes } = (part ?? {}) as Record<string, unknown>
+  if (!isShapeList(shapes)) throw new Error("A part with no shapes list")
+  if (typeof use === "string") return { use, shapes: shapes.map(tidy) }
+  if (from !== undefined && typeof from !== "string") {
+    throw new Error(`Bad source ${JSON.stringify(from)}`)
+  }
+  return from === undefined
+    ? { shapes: shapes.map(tidy) }
+    : { from, shapes: shapes.map(tidy) }
+}
+
+function isShapeList(value: unknown): value is string[] {
+  return Array.isArray(value) && value.every((s) => typeof s === "string")
+}
+
+/** A shape with single spaces. */
+function tidy(shape: string): string {
+  return shape.trim().split(/\s+/).join(" ")
+}
+
 /**
- * The skeleton file with the edit's entry given the edit's shapes, or the
- * entry added. The edit's shapes are every shape the sign draws, so the
- * entry keeps a template it uses only while every one of the template's
- * shapes is among them, and each group of its own shapes keeps those of its
- * shapes that are. The other shapes become the entry's own. Throws if the
- * entry is more than one past the file's last entry for that text.
+ * The skeleton file with the edit's entry given the edit's shapes and
+ * parts, or the entry added. A part saved with a template's name uses the
+ * template while its shapes are exactly the template's, and otherwise
+ * becomes a group copied from it. A group keeps the comments of the entry's
+ * group from the same source, if it had one. Throws if the entry is more
+ * than one past the file's last entry for that text, or a part names a
+ * template the file doesn't have.
  */
 export function withShapes(
   file: SkeletonFile,
-  { text, occurrence, shapes }: ShapesEdit,
+  { text, occurrence, shapes, parts = [] }: ShapesEdit,
 ): SkeletonFile {
   const indices = file.skeletons.flatMap((entry, i) =>
     entry.text === text ? [i] : [],
@@ -86,50 +121,58 @@ export function withShapes(
   }
 
   const index = indices[occurrence]
+  const entry = index === undefined ? { text } : file.skeletons[index]!
+  const saved = savedParts(file, entry, parts)
+  const edited: SkeletonEntry = {
+    ...entry,
+    shapes: shapes.length > 0 ? shapes : undefined,
+    parts: saved.length > 0 ? saved : undefined,
+  }
   const skeletons =
     index === undefined
-      ? [...file.skeletons, { text, shapes }]
-      : file.skeletons.with(
-          index,
-          withEntryShapes(file, file.skeletons[index]!, shapes),
-        )
+      ? [...file.skeletons, edited]
+      : file.skeletons.with(index, edited)
   return { ...file, skeletons }
 }
 
-/** `entry` drawing `shapes`, keeping what it can of its parts. */
-function withEntryShapes(
+/** The parts to save for `entry`, from those the editor gives. */
+function savedParts(
   file: SkeletonFile,
   entry: SkeletonEntry,
-  shapes: readonly string[],
-): SkeletonEntry {
-  const left = [...shapes]
-  /** Takes each of `wanted` that's left from `from`, and returns those it took. */
-  const take = (wanted: readonly string[], from = left) =>
-    wanted.filter((shape) => {
-      const i = from.indexOf(shape)
-      if (i >= 0) from.splice(i, 1)
-      return i >= 0
-    })
+  parts: readonly EditedPart[],
+): SkeletonPart[] {
   const templates = new Map(
     (file.templates ?? []).map((t) => [t.name, t.shapes] as const),
   )
-
-  const parts = (entry.parts ?? []).flatMap((part): SkeletonPart[] => {
-    if (isTemplateUse(part)) {
-      const wanted = templates.get(part.use) ?? []
-      if (take(wanted, [...left]).length < wanted.length) return []
-      take(wanted)
-      return [part]
+  const groups = (entry.parts ?? []).filter(
+    (p): p is ShapeGroup => !isTemplateUse(p),
+  )
+  return parts.flatMap((part): SkeletonPart[] => {
+    if (part.shapes.length === 0) return []
+    if ("use" in part) {
+      const template = templates.get(part.use)
+      if (!template) throw new Error(`No template named "${part.use}"`)
+      if (sameShapes(template, part.shapes)) return [{ use: part.use }]
+      return [{ from: part.use, shapes: part.shapes }]
     }
-    const kept = take(part.shapes)
-    return kept.length > 0 ? [{ ...part, shapes: kept }] : []
+    // Takes the first of the entry's groups from the same source, so that
+    // each of its comments goes to one group only.
+    const i = groups.findIndex((g) => g.from === part.from)
+    const comments = i >= 0 ? groups.splice(i, 1)[0]!.comments : undefined
+    return [
+      {
+        ...(part.from === undefined ? {} : { from: part.from }),
+        shapes: part.shapes,
+        ...(comments === undefined ? {} : { comments }),
+      },
+    ]
   })
+}
 
-  return {
-    ...entry,
-    shapes: left.length > 0 ? left : undefined,
-    parts: parts.length > 0 ? parts : undefined,
-  }
+/** Whether two lists hold the same shapes, in any order. */
+function sameShapes(a: readonly string[], b: readonly string[]): boolean {
+  const sorted = (shapes: readonly string[]) => shapes.toSorted().join("|")
+  return a.length === b.length && sorted(a) === sorted(b)
 }
 
 /**

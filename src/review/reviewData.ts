@@ -8,6 +8,7 @@ import type { Font } from "opentype.js"
 import { useEffect, useMemo, useState } from "react"
 
 import type { OslData, SkeletonFile } from "@/core/types"
+import type { SavedShapes } from "@/review/edit/draftShapes"
 
 import { readFont } from "./redraw/glyphs"
 
@@ -72,7 +73,7 @@ function historyUrl(ref: string, path: string): string {
 }
 
 /**
- * Saves a sign's shapes into a skeleton file through the development server,
+ * Saves a sign's shapes and parts into a skeleton file through the development server,
  * which puts the file back in order. `occurrence` is which entry for `text`
  * to change, counting from 0, or one more than the file has to add one. The
  * page updates when the file changes. Throws, saying why, if the server
@@ -83,12 +84,12 @@ export async function saveShapes(
   file: string,
   text: string,
   occurrence: number,
-  shapes: readonly string[],
+  { shapes, parts }: SavedShapes,
 ): Promise<void> {
   const response = await fetch(`${import.meta.env.BASE_URL}@review/save`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ file, text, occurrence, shapes }),
+    body: JSON.stringify({ file, text, occurrence, shapes, parts }),
   })
   if (!response.ok) throw new Error(await response.text())
 }

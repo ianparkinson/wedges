@@ -15,6 +15,12 @@ describe("useReviewed", () => {
     expect(result.current.isReviewed("𒀀", A)).toBe(true)
   })
 
+  it("keeps the mark whatever order the shapes come in", () => {
+    const { result } = renderHook(() => useReviewed("noto-next"))
+    act(() => result.current.setReviewed("𒀀", A, true))
+    expect(result.current.isReviewed("𒀀", A.toReversed())).toBe(true)
+  })
+
   it("clears the mark when a shape changes", () => {
     const { result } = renderHook(() => useReviewed("noto-next"))
     act(() => result.current.setReviewed("𒀀", A, true))

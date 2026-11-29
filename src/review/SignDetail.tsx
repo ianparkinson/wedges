@@ -5,6 +5,7 @@ import { codePoints } from "@/core/cuneiform"
 import { Button } from "@/ui/Button/Button"
 
 import { isChanged } from "./compare"
+import type { SavedShapes } from "./edit/draftShapes"
 import { SkeletonEditor } from "./edit/SkeletonEditor"
 import { isPageKey } from "./pageKeys"
 import type { StrokeStyle } from "./redraw/impression"
@@ -38,7 +39,7 @@ export interface SignDetailProps {
    */
   onReviewedChange: (reviewed: boolean, shapes?: readonly string[]) => void
   /** Saves new shapes for the sign. Rejects, saying why, if it can't. */
-  onSave: (shapes: readonly string[]) => Promise<void>
+  onSave: (saved: SavedShapes) => Promise<void>
   onPrevious: () => void
   onNext: () => void
   onClose: () => void
@@ -131,6 +132,7 @@ export function SignDetail({
         <SkeletonEditor
           text={sign.text}
           shapes={sign.shapes}
+          parts={sign.parts}
           font={font}
           winkelhakenAngle={winkelhakenAngle}
           style={style}

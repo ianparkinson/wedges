@@ -324,12 +324,12 @@ function LoadedReview({
               onReviewedChange={(value, shapes) =>
                 markReviewed(selected, value, shapes)
               }
-              onSave={(shapes) =>
+              onSave={(saved) =>
                 saveShapes(
                   fileId,
                   selected.text,
                   signOccurrence(selected),
-                  shapes,
+                  saved,
                 )
               }
               onPrevious={() => step(-1)}
