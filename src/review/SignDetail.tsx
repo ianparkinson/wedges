@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import { codePoints } from "@/core/cuneiform"
 import { Button } from "@/ui/Button/Button"
 
+import { BatchProgress, type Progress } from "./BatchProgress"
 import { isChanged } from "./compare"
 import type { PartSource, SavedShapes } from "./edit/draftShapes"
 import { SkeletonEditor } from "./edit/SkeletonEditor"
@@ -19,6 +20,8 @@ import type { ComparedWith } from "./useComparison"
 /** Props for {@link SignDetail}. */
 export interface SignDetailProps {
   sign: ReviewSign
+  /** How far through the signs shown the review has got. */
+  progress?: Progress
   /** What the editor can insert as a part. */
   partSources?: readonly PartSource[]
   font: Font
@@ -56,6 +59,7 @@ export interface SignDetailProps {
  */
 export function SignDetail({
   sign,
+  progress,
   partSources,
   font,
   winkelhakenAngle,
@@ -103,6 +107,7 @@ export function SignDetail({
         </h2>
         <p className={styles.codePoints}>{codePoints(sign.text)}</p>
       </header>
+      {progress && <BatchProgress progress={progress} />}
 
       <div className={styles.layers}>
         <label>
@@ -134,6 +139,7 @@ export function SignDetail({
       {isEditing ? (
         <SkeletonEditor
           text={sign.text}
+          name={sign.name}
           shapes={sign.shapes}
           parts={sign.parts}
           partSources={partSources}

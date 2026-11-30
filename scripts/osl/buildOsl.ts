@@ -2,6 +2,7 @@
  * Turns parsed osl.asl entries into the sign data. See docs/sign-data.md.
  */
 // The Vite config loads this file in plain Node, which knows no @/ alias.
+import { splitCompound } from "../../src/core/compoundName.ts"
 import { isCuneiform } from "../../src/core/cuneiform.ts"
 import {
   VARIANT_MODIFIERS,
@@ -10,7 +11,6 @@ import {
   type OslSign,
   type VariantModifier,
 } from "../../src/core/types.ts"
-import { splitCompound } from "./compoundParts.ts"
 import type { AslEntry } from "./parseAsl.ts"
 
 /** The variant modifier letters, as a regex character class: [gtsn]. */

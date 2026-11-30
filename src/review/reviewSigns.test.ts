@@ -121,6 +121,7 @@ describe("partSources", () => {
       },
       {
         label: "𒁹 DIŠ",
+        name: "DIŠ",
         head: { kind: "group", from: "𒁹" },
         shapes: ["w 22 70 270 70 4"],
       },

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { splitCompound } from "./compoundParts"
+import { compoundParts, splitCompound } from "./compoundName"
 
 describe("splitCompound", () => {
   it.each([
@@ -20,4 +20,17 @@ describe("splitCompound", () => {
       expect(splitCompound(name)).toBeNull()
     },
   )
+})
+
+describe("compoundParts", () => {
+  it.each([
+    ["|GA₂×(A.DA.HA)|", ["GA₂", "|A.DA.HA|"]],
+    ["|DAG.KISIM₅×AMAR|", ["DAG", "KISIM₅", "AMAR"]],
+  ])("splits %s", (name, parts) => {
+    expect(compoundParts(name)).toEqual(parts)
+  })
+
+  it.each(["AN", "|(EZEN×BAD)@s|", "|AN×|"])("rejects %s", (name) => {
+    expect(compoundParts(name)).toBeNull()
+  })
 })

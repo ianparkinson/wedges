@@ -121,6 +121,21 @@ describe("ReviewPage", () => {
     expect(screen.getByText(/^2 glyphs, 2 traced, 1 reviewed/)).toBeVisible()
   })
 
+  it("counts progress through the unreviewed signs as they're reviewed", async () => {
+    history.replaceState(null, "", "/review.html?status=unreviewed")
+    render(<ReviewPage />)
+    await userEvent.click(screen.getByRole("button", { name: /^DIŠ/ }))
+    expect(
+      screen.getByText("Sign 1 of 2 shown. 0 of 2 reviewed."),
+    ).toBeVisible()
+
+    await userEvent.keyboard("r")
+    expect(
+      screen.getByText("Sign 1 of 1 shown. 1 of 2 reviewed."),
+    ).toBeVisible()
+    expect(screen.getByRole("progressbar", { name: "Reviewed" })).toHaveValue(1)
+  })
+
   it("marks every sign shown reviewed, once confirmed", async () => {
     render(<ReviewPage />)
     await userEvent.click(

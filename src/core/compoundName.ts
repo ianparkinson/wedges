@@ -1,11 +1,8 @@
 /**
  * Reads the parts of a compound sign from its OSL name, such as |GA₂×AN|.
  */
-// The Vite config loads this file in plain Node, which knows no @/ alias.
-import {
-  COMPOUND_OPERATORS,
-  type CompoundOperator,
-} from "../../src/core/types.ts"
+// The Vite config loads this file in plain Node, through the OSL build.
+import { COMPOUND_OPERATORS, type CompoundOperator } from "./types.ts"
 
 /** A compound sign's name split into its operator and parts. */
 export interface CompoundName {
@@ -30,6 +27,19 @@ export function splitCompound(name: string): CompoundName | null {
   if (operators.size !== 1 || !operator) return null
   const unwrapped = parts.parts.map(unwrap)
   return unwrapped.every(Boolean) ? { operator, parts: unwrapped } : null
+}
+
+/**
+ * Splits a compound name at each operator outside parentheses, whatever the
+ * operators: |DAG.KISIM₅×AMAR| into DAG, KISIM₅ and AMAR, and |AB×(U.U)|
+ * into AB and |U.U|. Returns null for a name that isn't a compound.
+ */
+export function compoundParts(name: string): string[] | null {
+  if (!name.startsWith("|") || !name.endsWith("|")) return null
+  const { parts, operators } = splitTopLevel(name.slice(1, -1))
+  if (operators.length === 0) return null
+  const unwrapped = parts.map(unwrap)
+  return unwrapped.every(Boolean) ? unwrapped : null
 }
 
 /** Splits `body` at each operator outside parentheses. */

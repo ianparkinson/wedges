@@ -13,6 +13,8 @@ export type PartHead =
 export interface PartSource {
   /** What to choose it by, such as "template URU frame" or "𒄀 GI". */
   readonly label: string
+  /** For a sign, its OSL name, such as GA₂. */
+  readonly name?: string
   /** The heading the part is inserted under. */
   readonly head: PartHead
   readonly shapes: readonly string[]

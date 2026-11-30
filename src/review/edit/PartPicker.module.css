@@ -1,0 +1,12 @@
+.picker,
+.other {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Labels name signs by their characters, which the body font lacks. */
+.picker {
+  font-family: var(--font-body), var(--font-cuneiform);
+}

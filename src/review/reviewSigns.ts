@@ -211,6 +211,7 @@ export function partSources(
     return [
       {
         label: name ? `${text} ${name}` : text,
+        name,
         head: { kind: "group", from: text },
         shapes,
       },
