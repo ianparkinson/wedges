@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react"
+import { fireEvent, render, screen, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { beforeEach, describe, expect, it, vi } from "vitest"
 
@@ -180,6 +180,30 @@ describe("SkeletonEditor", () => {
       /selected/,
     )
     expect(screen.getByRole("combobox", { name: "Editing" })).toHaveValue("0")
+  })
+
+  it("offers the parts the sign's name gives, and any other", async () => {
+    const source = (name: string): PartSource => ({
+      label: `x ${name}`,
+      name,
+      head: { kind: "group", from: `x${name}` },
+      shapes: ["w 0 0 0 50 10"],
+    })
+    const { text } = renderEditor(["w 10 50 0 30 12"], {
+      name: "|GA₂×A|",
+      partSources: [source("A"), source("DIŠ"), source("GA₂")],
+    })
+    expect(
+      within(screen.getByRole("group", { name: "Insert part" }))
+        .getAllByRole("button")
+        .map((button) => button.textContent),
+    ).toEqual(["x GA₂", "x A", "Other…"])
+
+    await userEvent.click(screen.getByRole("button", { name: "x A" }))
+    expect(text()).toBe("# from xA\nw 0 0 0 50 10\n# own\nw 10 50 0 30 12")
+
+    await userEvent.click(screen.getByRole("button", { name: "Other…" }))
+    expect(screen.getByRole("combobox", { name: "Part" })).toHaveFocus()
   })
 
   it("chooses a tool with its key, and draws a sign's first shape", async () => {

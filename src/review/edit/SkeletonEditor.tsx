@@ -1,12 +1,5 @@
 import type { Font } from "opentype.js"
-import {
-  useEffect,
-  useId,
-  useMemo,
-  useRef,
-  useState,
-  type KeyboardEvent,
-} from "react"
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react"
 
 import { parseShape } from "@/core/skeleton"
 import { compareShapes } from "@/core/skeletonOrder"
@@ -26,6 +19,7 @@ import {
 } from "./draftShapes"
 import type { EditTool } from "./EditablePicture"
 import { fitToInk } from "./fitToInk"
+import { PartPicker } from "./PartPicker"
 import { formatShape, moveShape } from "./shapeEdits"
 import { ShapesText } from "./ShapesText"
 import styles from "./SkeletonEditor.module.css"
@@ -34,6 +28,8 @@ import { useShapesDraft, type Insertion } from "./useShapesDraft"
 /** Props for {@link SkeletonEditor}. */
 export interface SkeletonEditorProps {
   text: string
+  /** The sign's OSL name, which says what parts to offer first. */
+  name?: string
   /** The shapes to start from, or undefined to start from none. */
   shapes: readonly string[] | undefined
   /** The sign's parts, as numbers into `shapes`. */
@@ -126,6 +122,7 @@ const TOOLS: readonly { tool: EditTool; label: string; key: string }[] = [
  */
 export function SkeletonEditor({
   text,
+  name,
   shapes: initial,
   parts,
   partSources = NO_SOURCES,
@@ -143,9 +140,7 @@ export function SkeletonEditor({
 }: SkeletonEditorProps) {
   const draft = useShapesDraft(initial ?? [], (parts ?? []).map(draftPart))
   const [selected, setSelected] = useState<readonly number[]>([])
-  const [source, setSource] = useState("")
   const [editingPart, setEditingPart] = useState<number | "own">()
-  const sourceList = useId()
   const glyph = useMemo(() => readGlyph(font, text), [font, text])
   const [tool, setTool] = useState<EditTool>("select")
   const [saving, setSaving] = useState<{ error?: string; isSaving: boolean }>({
@@ -229,7 +224,6 @@ export function SkeletonEditor({
     () => draft.parts.map((part, i) => reviewPart(part, i, partSources)),
     [draft.parts, partSources],
   )
-  const toInsert = partSources.find((p) => p.label === source.trim())
 
   const remove = () => {
     if (chosen.length === 0) return
@@ -271,11 +265,9 @@ export function SkeletonEditor({
     draft.setShapes(fitted.map(formatShape))
   }
 
-  const insert = () => {
-    if (!toInsert) return
-    setSelected(draft.addPart(toInsert.head, toInsert.shapes))
+  const insert = ({ head, shapes }: PartSource) => {
+    setSelected(draft.addPart(head, shapes))
     setEditingPart(draft.parts.length)
-    setSource("")
   }
 
   // Keys the picture leaves alone, as they bubble up from it.
@@ -359,31 +351,7 @@ export function SkeletonEditor({
         </label>
       )}
       {canDrag && partSources.length > 0 && (
-        <form
-          className={styles.insert}
-          onSubmit={(event) => {
-            event.preventDefault()
-            insert()
-          }}
-        >
-          <label>
-            Part{" "}
-            <input
-              list={sourceList}
-              value={source}
-              onChange={(e) => setSource(e.target.value)}
-              placeholder="A template or sign"
-            />
-          </label>
-          <datalist id={sourceList}>
-            {partSources.map(({ label }) => (
-              <option key={label} value={label} />
-            ))}
-          </datalist>
-          <Button onPress={insert} isDisabled={!toInsert}>
-            Insert part
-          </Button>
-        </form>
+        <PartPicker name={name} sources={partSources} onInsert={insert} />
       )}
       {/* The keys come from the picture inside, which is focusable. */}
       <div

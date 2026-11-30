@@ -31,6 +31,7 @@ import {
 import { SignTile } from "./SignTile"
 import { Choice } from "./ui/Choice"
 import { useComparison } from "./useComparison"
+import { useProgress } from "./useProgress"
 import { useReviewed } from "./useReviewed"
 import { useScores } from "./useScores"
 
@@ -171,14 +172,13 @@ function LoadedReview({
       ),
     [signs, group, block, status, sort, reviewed, limits],
   )
-  const revealed = useRevealed(
-    shown.length,
-    [group, block, status, sort, compareId, ref].join("|"),
-  )
+  const view = [group, block, status, sort, compareId, ref].join("|")
+  const revealed = useRevealed(shown.length, view)
   const grid = shown.slice(0, revealed)
 
   const selectedIndex = shown.findIndex((sign) => sign.key === selectedKey)
   const selected = shown[selectedIndex]
+  const progress = useProgress(signs, shown, view, selectedIndex, reviewed)
   const step = (by: number) => {
     const next = shown[selectedIndex + by]
     if (next) setSelectedKey(next.key)
@@ -312,6 +312,7 @@ function LoadedReview({
             <SignDetail
               key={selected.key}
               sign={selected}
+              progress={progress}
               partSources={partSources}
               font={font}
               winkelhakenAngle={file.winkelhakenAngle}
