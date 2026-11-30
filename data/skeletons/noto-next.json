@@ -10259,17 +10259,6 @@
       "comments": "GA₂ drawn wide around an inner part, with its right vertical at x 139."
     },
     {
-      "name": "GA₂ frame 4",
-      "shapes": [
-        "w 21 59 270 85 21",
-        "w 24 -4 0 144 18",
-        "w 24 70 0 144 17",
-        "w 51 18 270 37 22",
-        "w 221 80 270 91 21"
-      ],
-      "comments": "GA₂ drawn wide around an inner part, with its right vertical at x 221."
-    },
-    {
       "name": "KA frame",
       "shapes": [
         "w 13 25 333 78 16",
