@@ -1029,6 +1029,63 @@
       ]
     },
     {
+      "text": "𒁊",
+      "parts": [
+        {
+          "use": "BI frame"
+        },
+        {
+          "from": "𒀀",
+          "shapes": [
+            "w 137 47 270 46 11",
+            "w 153 30 270 29 11",
+            "w 153 47 270 30 12"
+          ]
+        }
+      ],
+      "shapes": ["w 106 54 270 59 16", "w 122 43 270 48 17"]
+    },
+    {
+      "text": "𒁋",
+      "parts": [
+        {
+          "use": "BI frame"
+        },
+        {
+          "from": "𒃻",
+          "shapes": [
+            "w 137 70 270 42 9",
+            "w 149 60 270 22 9",
+            "w 161 69 270 24 9",
+            "w 168 57 225 44 14"
+          ],
+          "comments": "Traced: the glyph draws GAR differently from its own skeleton."
+        }
+      ],
+      "shapes": ["w 94 54 270 57 17", "w 110 43 270 58 16"]
+    },
+    {
+      "text": "𒁌",
+      "parts": [
+        {
+          "use": "BI frame"
+        },
+        {
+          "from": "𒅊",
+          "shapes": [
+            "w 120 36 0 28 7",
+            "w 120 43 0 28 7",
+            "w 120 50 0 23 7",
+            "w 120 57 0 25 7",
+            "k 134 47 0 17",
+            "w 147 67 270 48 9",
+            "w 149 46 0 25 10"
+          ]
+        }
+      ],
+      "shapes": ["w 94 54 270 57 17", "w 110 43 270 58 16"]
+    },
+    {
       "text": "𒁍",
       "shapes": [
         "w 17 8 45 81 20",
@@ -1211,6 +1268,24 @@
         "w 53 53 270 60 12",
         "w 123 -7 38 62 14",
         "w 123 71 321 64 15"
+      ]
+    },
+    {
+      "text": "𒁵",
+      "parts": [
+        {
+          "use": "DIM frame"
+        },
+        {
+          "from": "𒊺",
+          "shapes": [
+            "k 110 21 0 17 85",
+            "k 110 41 0 16 86",
+            "w 123 36 315 18 12",
+            "k 139 45 0 15 87"
+          ],
+          "comments": "Traced: the glyph draws ŠE differently from its own skeleton."
+        }
       ]
     },
     {
@@ -1691,6 +1766,95 @@
         "w 70 56 0 17 8",
         "k 88 5 0 21 97",
         "w 90 73 270 74 20"
+      ]
+    },
+    {
+      "text": "𒂘",
+      "parts": [
+        {
+          "from": "𒃷",
+          "shapes": [
+            "w 10 33 0 41 11",
+            "w 19 44 270 22 6",
+            "w 19 52 0 28 11",
+            "w 25 44 270 22 6",
+            "w 32 44 270 22 6",
+            "w 38 44 270 22 6",
+            "w 50 48 270 22 6",
+            "w 50 62 270 40 13"
+          ]
+        },
+        {
+          "from": "𒂗",
+          "shapes": [
+            "w 12 8 0 60 21",
+            "w 31 0 270 17 17",
+            "k 64 5 0 21 95",
+            "w 66 73 270 72 22",
+            "w 71 21 0 17 8",
+            "w 71 33 0 17 8",
+            "w 71 44 0 17 8",
+            "w 71 56 0 17 8",
+            "k 89 5 0 22 97",
+            "w 91 73 270 73 20"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "𒂙",
+      "parts": [
+        {
+          "from": "𒃸",
+          "shapes": [
+            "w 15 55 315 54 14",
+            "w 29 64 315 41 11",
+            "w 30 52 270 24 6",
+            "w 35 47 270 24 6",
+            "w 41 44 270 24 6",
+            "w 46 39 270 20 6",
+            "w 54 60 270 45 19"
+          ]
+        },
+        {
+          "from": "𒂗",
+          "shapes": [
+            "w 19 8 0 60 21",
+            "w 39 0 270 17 17",
+            "k 70 6 0 22 95",
+            "w 73 73 270 73 20",
+            "w 78 33 0 18 8",
+            "w 78 56 0 18 8",
+            "w 79 21 0 18 8",
+            "w 79 44 0 18 8",
+            "k 96 5 0 22 97",
+            "w 98 73 270 74 20"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "𒂚",
+      "parts": [
+        {
+          "from": "𒂗",
+          "shapes": [
+            "w 10 8 0 60 21",
+            "w 30 0 270 17 17",
+            "k 62 6 0 22 95",
+            "w 65 73 270 74 22",
+            "w 70 21 0 17 8",
+            "w 70 33 0 17 8",
+            "w 70 44 0 17 8",
+            "w 70 56 0 17 8",
+            "k 88 5 0 22 97",
+            "w 90 73 270 74 20"
+          ]
+        },
+        {
+          "from": "𒈨",
+          "shapes": ["w 25 61 270 34 12", "w 29 48 0 24 10"]
+        }
       ]
     },
     {
@@ -3755,6 +3919,42 @@
       "shapes": ["w 10 11 0 58 23", "w 10 50 0 59 23", "w 64 73 270 84 20"]
     },
     {
+      "text": "𒄓",
+      "parts": [
+        {
+          "from": "𒄑",
+          "shapes": ["w 11 11 0 61 23", "w 11 50 0 61 23", "w 64 73 270 84 20"]
+        },
+        {
+          "from": "𒁁",
+          "shapes": ["w 12 30 0 44 15", "w 45 25 45 40 9", "w 45 35 315 39 9"],
+          "comments": "Traced: the glyph draws BAD differently from its own skeleton."
+        }
+      ]
+    },
+    {
+      "text": "𒄔",
+      "parts": [
+        {
+          "from": "𒄑",
+          "shapes": ["w 11 11 0 48 23", "w 11 50 0 48 23", "w 64 73 270 84 20"]
+        },
+        {
+          "from": "𒋺",
+          "shapes": [
+            "w 18 19 0 47 8",
+            "w 22 37 270 15 9",
+            "w 22 61 270 42 9",
+            "w 29 61 270 44 7",
+            "w 35 61 270 35 9",
+            "w 42 61 270 35 9",
+            "w 49 36 315 30 10",
+            "w 53 61 270 27 8"
+          ]
+        }
+      ]
+    },
+    {
       "text": "𒄕",
       "shapes": ["w 18 40 315 59 24", "w 46 67 315 59 23", "w 100 46 225 86 20"]
     },
@@ -3782,6 +3982,86 @@
         "w 116 -9 45 60 16",
         "w 116 74 315 60 16",
         "w 119 41 270 54 14"
+      ]
+    },
+    {
+      "text": "𒄙",
+      "parts": [
+        {
+          "use": "GU₂ frame"
+        },
+        {
+          "from": "𒆕",
+          "shapes": [
+            "w 105 16 20 48 9",
+            "w 105 48 341 42 10",
+            "w 109 41 270 22 7",
+            "w 118 14 270 36 15"
+          ],
+          "comments": "Traced: the glyph draws KAK differently from its own skeleton."
+        }
+      ],
+      "shapes": ["w 67 25 270 46 13", "w 84 29 315 61 14", "w 119 74 315 60 16"]
+    },
+    {
+      "text": "𒄛",
+      "parts": [
+        {
+          "use": "GU₂ frame"
+        },
+        {
+          "from": "𒉣",
+          "shapes": [
+            "w 100 31 0 34 8",
+            "w 108 44 270 22 5",
+            "w 114 44 270 22 6",
+            "w 118 14 270 36 15",
+            "w 126 39 163 16 12"
+          ],
+          "comments": "Traced: the glyph draws NUN differently from its own skeleton."
+        }
+      ],
+      "shapes": [
+        "w 67 25 270 46 13",
+        "w 83 30 315 60 15",
+        "w 119 74 315 60 15",
+        "w 138 47 270 46 14"
+      ]
+    },
+    {
+      "text": "𒄜",
+      "parts": [
+        {
+          "from": "𒄘",
+          "shapes": [
+            "w 16 7 0 83 20",
+            "w 16 54 0 77 21",
+            "w 17 42 270 30 15",
+            "w 64 25 270 46 13",
+            "w 80 30 315 58 16",
+            "w 80 35 45 60 15",
+            "w 104 53 270 37 7",
+            "w 115 -10 45 62 16",
+            "w 116 74 315 58 16"
+          ]
+        },
+        {
+          "from": "𒊩",
+          "shapes": ["w 99 59 320 40 8", "w 102 33 0 27 8", "w 104 11 39 33 7"],
+          "comments": "Traced: the glyph draws SAL differently from its own skeleton."
+        },
+        {
+          "from": "𒌆",
+          "shapes": [
+            "w 117 11 270 28 15",
+            "w 125 16 0 24 7",
+            "w 125 49 0 24 7",
+            "w 136 27 0 12 6",
+            "w 136 38 0 12 6",
+            "w 150 56 270 45 11"
+          ],
+          "comments": "Traced: the glyph draws TUG₂ differently from its own skeleton."
+        }
       ]
     },
     {
@@ -5808,6 +6088,47 @@
         "w 60 77 225 60 16",
         "w 68 78 315 60 15",
         "w 113 31 225 73 15"
+      ]
+    },
+    {
+      "text": "𒆡",
+      "parts": [
+        {
+          "use": "KI frame"
+        },
+        {
+          "from": "𒁁",
+          "shapes": ["w 39 30 0 31 14", "w 75 31 315 18 3", "w 76 30 45 11 3"]
+        }
+      ]
+    },
+    {
+      "text": "𒆢",
+      "parts": [
+        {
+          "use": "KI frame"
+        },
+        {
+          "from": "𒌋",
+          "shapes": ["k 36 33 0 26"]
+        }
+      ]
+    },
+    {
+      "text": "𒆣",
+      "parts": [
+        {
+          "use": "KI frame"
+        },
+        {
+          "from": "𒌓",
+          "shapes": [
+            "w 30 29 332 19 7",
+            "w 31 38 28 17 7",
+            "w 44 51 284 18 7",
+            "w 49 31 257 12 10"
+          ]
+        }
       ]
     },
     {
@@ -8002,6 +8323,55 @@
       ]
     },
     {
+      "text": "𒈳",
+      "parts": [
+        {
+          "use": "MUŠ frame"
+        },
+        {
+          "from": "𒀀",
+          "shapes": [
+            "w 154 64 270 40 10",
+            "w 167 49 270 25 10",
+            "w 167 64 270 23 10"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "𒈴",
+      "parts": [
+        {
+          "use": "MUŠ frame"
+        },
+        {
+          "from": "𒆳",
+          "shapes": [
+            "w 151 60 315 16 16",
+            "w 156 42 315 16 16",
+            "w 169 55 315 16 16"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "𒈵",
+      "parts": [
+        {
+          "use": "MUŠ frame"
+        },
+        {
+          "from": "𒍝",
+          "shapes": [
+            "w 154 64 270 22 10",
+            "w 155 49 270 25 9",
+            "w 167 49 270 25 9",
+            "w 167 64 270 22 10"
+          ]
+        }
+      ]
+    },
+    {
       "text": "𒈹",
       "shapes": [
         "w 11 30 0 112 21",
@@ -8009,6 +8379,68 @@
         "w 44 71 287 87 21",
         "w 90 45 249 61 10",
         "w 109 73 270 88 21"
+      ]
+    },
+    {
+      "text": "𒈺",
+      "parts": [
+        {
+          "use": "MUŠ₃ frame"
+        },
+        {
+          "from": "𒀀",
+          "shapes": [
+            "w 85 24 270 39 8",
+            "w 97 24 270 22 10",
+            "w 98 9 270 25 10"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "𒈻",
+      "parts": [
+        {
+          "use": "MUŠ₃ frame"
+        },
+        {
+          "from": "𒀀",
+          "shapes": [
+            "w 71 24 270 42 9",
+            "w 83 23 270 22 10",
+            "w 84 9 270 24 10"
+          ]
+        },
+        {
+          "from": "𒁲",
+          "shapes": [
+            "w 88 8 315 27 7",
+            "w 101 6 0 22 4",
+            "w 101 12 0 20 4",
+            "w 104 25 225 23 6",
+            "w 107 26 315 22 6",
+            "w 122 8 225 26 7"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "𒈼",
+      "parts": [
+        {
+          "use": "MUŠ₃ frame"
+        },
+        {
+          "from": "𒁲",
+          "shapes": [
+            "w 79 8 315 27 8",
+            "w 92 6 0 22 4",
+            "w 92 12 0 18 4",
+            "w 94 25 225 22 6",
+            "w 99 25 315 22 7",
+            "w 114 8 225 25 7"
+          ]
+        }
       ]
     },
     {
@@ -8809,6 +9241,61 @@
         "w 94 81 336 105 14",
         "w 109 54 270 81 12",
         "w 110 13 18 85 17"
+      ]
+    },
+    {
+      "text": "𒊋",
+      "parts": [
+        {
+          "use": "PIRIG frame"
+        },
+        {
+          "from": "𒆗",
+          "shapes": [
+            "w 23 -19 0 49 13",
+            "w 24 3 270 24 7",
+            "w 24 5 0 49 13",
+            "w 47 13 270 36 7",
+            "w 75 15 281 30 6",
+            "w 79 -2 260 26 7"
+          ]
+        }
+      ],
+      "shapes": ["w 53 47 270 31 7"]
+    },
+    {
+      "text": "𒊌",
+      "parts": [
+        {
+          "use": "PIRIG frame"
+        },
+        {
+          "from": "𒌓",
+          "shapes": [
+            "w 40 -10 338 29 10",
+            "w 41 2 22 27 9",
+            "w 66 20 288 24 8",
+            "w 74 -2 253 23 8"
+          ]
+        }
+      ],
+      "shapes": ["w 53 47 270 31 7"]
+    },
+    {
+      "text": "𒊍",
+      "parts": [
+        {
+          "use": "PIRIG frame"
+        },
+        {
+          "from": "𒍝",
+          "shapes": [
+            "w 54 1 270 16 9",
+            "w 54 17 270 19 9",
+            "w 66 1 270 16 9",
+            "w 66 16 270 19 9"
+          ]
+        }
       ]
     },
     {
@@ -10464,6 +10951,83 @@
       ]
     },
     {
+      "text": "𒌕",
+      "parts": [
+        {
+          "from": "𒌓",
+          "shapes": [
+            "w 14 9 337 68 21",
+            "w 14 35 23 63 21",
+            "w 68 70 288 57 21",
+            "w 84 20 253 56 21"
+          ]
+        },
+        {
+          "from": "𒁁",
+          "shapes": [
+            "w 20 22 0 39 10",
+            "w 59 17 333 20 10",
+            "w 59 26 26 20 10"
+          ],
+          "comments": "Traced: the glyph draws BAD differently from its own skeleton."
+        }
+      ]
+    },
+    {
+      "text": "𒌖",
+      "parts": [
+        {
+          "from": "𒌓",
+          "shapes": [
+            "w 14 35 23 64 21",
+            "w 15 8 337 68 21",
+            "w 68 70 288 64 21",
+            "w 84 20 253 56 21"
+          ]
+        },
+        {
+          "from": "𒈪",
+          "shapes": [
+            "k 27 22 0 20",
+            "w 39 11 0 25 7",
+            "w 39 18 0 25 7",
+            "w 39 25 0 25 7",
+            "w 39 33 0 26 7",
+            "w 57 11 0 23 8",
+            "w 57 18 0 23 8",
+            "w 57 25 0 23 8",
+            "w 57 33 0 23 8"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "𒌗",
+      "parts": [
+        {
+          "from": "𒌓",
+          "shapes": [
+            "w 14 6 340 70 21",
+            "w 14 38 20 69 21",
+            "w 69 70 287 60 21",
+            "w 84 20 254 55 22"
+          ]
+        },
+        {
+          "from": "𒌋",
+          "shapes": ["k 30 22 0 21"]
+        },
+        {
+          "from": "𒌋",
+          "shapes": ["k 43 22 0 22"]
+        },
+        {
+          "from": "𒌋",
+          "shapes": ["k 57 22 0 21"]
+        }
+      ]
+    },
+    {
       "text": "𒌘",
       "shapes": [
         "w 10 5 0 49 10",
@@ -11512,6 +12076,78 @@
       ]
     },
     {
+      "text": "𒍒",
+      "parts": [
+        {
+          "use": "UŠ frame"
+        },
+        {
+          "from": "𒀀",
+          "shapes": [
+            "w 73 53 270 45 11",
+            "w 85 41 270 29 11",
+            "w 85 53 270 25 12"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "𒍓",
+      "parts": [
+        {
+          "use": "UŠ frame"
+        },
+        {
+          "from": "𒆪",
+          "shapes": [
+            "w 58 8 0 34 9",
+            "w 65 46 270 25 6",
+            "w 67 50 0 26 9",
+            "w 72 28 0 18 6",
+            "w 93 57 270 46 9"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "𒍔",
+      "parts": [
+        {
+          "use": "UŠ frame"
+        },
+        {
+          "from": "𒆳",
+          "shapes": [
+            "k 81 48 246 13 96",
+            "k 82 30 243 13 86",
+            "k 99 41 246 14 83"
+          ],
+          "comments": "Traced: the glyph draws KUR differently from its own skeleton."
+        }
+      ]
+    },
+    {
+      "text": "𒍕",
+      "parts": [
+        {
+          "use": "UŠ frame"
+        },
+        {
+          "from": "𒋺",
+          "shapes": [
+            "w 61 21 0 38 10",
+            "w 64 54 270 28 8",
+            "w 71 54 270 31 8",
+            "w 79 54 270 32 8",
+            "w 86 54 270 33 8",
+            "w 95 37 296 19 9",
+            "w 96 54 270 17 9"
+          ],
+          "comments": "Traced: the glyph draws TAK₄ differently from its own skeleton."
+        }
+      ]
+    },
+    {
       "text": "𒍖",
       "shapes": [
         "w 11 -3 0 105 18",
@@ -12292,6 +12928,23 @@
             "w 102 55 0 31 7",
             "w 102 64 0 33 7",
             "w 136 72 270 44 12"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "𒎍",
+      "parts": [
+        {
+          "use": "MUŠ₃ frame"
+        },
+        {
+          "from": "𒍝",
+          "shapes": [
+            "w 38 1 270 23 12",
+            "w 38 21 270 20 12",
+            "w 50 1 270 23 12",
+            "w 50 21 270 20 12"
           ]
         }
       ]
@@ -13768,6 +14421,100 @@
       "shapes": ["w 75 32 340 50 16", "w 99 49 248 37 14"]
     },
     {
+      "text": "𒒄",
+      "parts": [
+        {
+          "use": "BAHAR₂ frame"
+        },
+        {
+          "from": "𒀖",
+          "shapes": ["k 178 36 0 23", "w 190 17 23 49 12", "w 192 55 337 48 11"]
+        }
+      ]
+    },
+    {
+      "text": "𒒅",
+      "parts": [
+        {
+          "use": "BAHAR₂ frame"
+        },
+        {
+          "from": "𒉌",
+          "shapes": [
+            "w 237 59 342 42 8",
+            "w 238 32 18 42 7",
+            "w 242 48 270 23 8",
+            "w 251 48 270 23 8"
+          ]
+        }
+      ],
+      "shapes": [
+        "w 189 71 285 86 17",
+        "w 199 56 0 27 8",
+        "w 200 48 0 28 9",
+        "w 202 39 0 27 8",
+        "w 204 30 0 28 9",
+        "w 206 21 0 28 9",
+        "w 208 13 0 31 8",
+        "w 220 75 282 60 20",
+        "w 249 27 315 53 15"
+      ]
+    },
+    {
+      "text": "𒒆",
+      "parts": [
+        {
+          "use": "BAHAR₂ frame"
+        },
+        {
+          "from": "𒍝",
+          "shapes": [
+            "w 199 33 270 31 18",
+            "w 199 53 270 26 13",
+            "w 216 33 270 31 18",
+            "w 216 53 270 26 13"
+          ]
+        }
+      ],
+      "shapes": ["w 196 54 0 26 7", "w 197 56 0 26 7", "w 200 30 0 26 7"]
+    },
+    {
+      "text": "𒒊",
+      "parts": [
+        {
+          "use": "DIM frame"
+        },
+        {
+          "from": "𒅆",
+          "shapes": [
+            "k 110 31 0 22 98",
+            "w 128 55 270 38 12",
+            "w 132 30 0 29 14"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "𒒋",
+      "parts": [
+        {
+          "use": "DIM frame"
+        },
+        {
+          "from": "𒌋",
+          "shapes": ["k 109 31 0 23"]
+        },
+        {
+          "from": "𒌋",
+          "shapes": ["k 119 31 0 22"]
+        },
+        {
+          "from": "𒌋",
+          "shapes": ["k 129 31 0 21"]
+        }
+      ]
+    },
+    {
       "text": "𒒍",
       "parts": [
         {
@@ -14987,6 +15734,46 @@
         "w 121 27 135 42 12",
         "w 126 45 144 43 12"
       ]
+    },
+    {
+      "text": "𒓋",
+      "shapes": [
+        "w 15 56 0 130 24",
+        "w 21 70 270 78 22",
+        "w 27 12 0 150 18",
+        "w 53 18 315 62 16",
+        "w 61 54 315 79 22",
+        "w 62 14 45 96 16",
+        "w 79 88 315 101 19",
+        "w 90 -11 45 96 16",
+        "w 90 91 225 61 17",
+        "w 116 56 315 66 0",
+        "w 126 93 315 59 15",
+        "w 165 19 225 60 14",
+        "w 180 70 270 79 22"
+      ],
+      "comments": "Traced: no skeleton for one of its parts."
+    },
+    {
+      "text": "𒓌",
+      "parts": [
+        {
+          "use": "GU₂ frame"
+        },
+        {
+          "from": "𒅊",
+          "shapes": [
+            "w 100 20 0 22 5",
+            "w 100 28 0 22 5",
+            "w 100 37 0 20 5",
+            "w 100 45 0 20 4",
+            "k 112 32 0 16",
+            "w 125 51 270 36 10",
+            "w 129 32 0 21 10"
+          ]
+        }
+      ],
+      "shapes": ["w 64 25 270 46 13", "w 80 30 315 59 15", "w 116 74 315 60 16"]
     },
     {
       "text": "𒓎",
@@ -17096,6 +17883,55 @@
       "comments": "AL around an inner part, as AL× signs draw it."
     },
     {
+      "name": "BAHAR₂ frame",
+      "shapes": [
+        "w 14 27 0 88 18",
+        "w 14 42 0 88 19",
+        "w 19 49 270 85 17",
+        "w 23 15 0 78 15",
+        "w 23 54 0 81 15",
+        "w 24 -2 0 90 22",
+        "w 24 27 0 78 14",
+        "w 24 73 0 88 22",
+        "w 25 42 0 78 14",
+        "w 98 77 270 92 18",
+        "w 100 85 321 93 20",
+        "w 106 -10 45 96 18",
+        "w 119 50 270 52 17",
+        "w 156 37 310 62 20",
+        "w 157 43 35 62 8",
+        "w 196 -17 35 77 21",
+        "w 200 85 339 112 21",
+        "w 211 84 220 68 20",
+        "w 244 37 309 65 16",
+        "w 305 69 255 85 21"
+      ],
+      "comments": "BAHAR₂ around an inner part, as BAHAR₂× signs draw it. Built from the traced shapes those glyphs share, with the BAHAR₂ skeleton's strokes the tracer missed."
+    },
+    {
+      "name": "BI frame",
+      "shapes": [
+        "w 11 2 0 77 21",
+        "w 11 63 0 77 21",
+        "w 98 -11 29 92 21",
+        "w 99 74 332 86 23"
+      ],
+      "comments": "BI around an inner part, as BI× signs draw it. Built from the traced shapes those glyphs share."
+    },
+    {
+      "name": "DIM frame",
+      "shapes": [
+        "w 11 31 0 36 23",
+        "w 42 65 270 73 13",
+        "w 48 -12 45 112 17",
+        "w 48 74 315 109 16",
+        "w 53 53 270 61 12",
+        "w 122 71 321 64 15",
+        "w 123 -6 38 62 14"
+      ],
+      "comments": "DIM around an inner part, as DIM× signs draw it. Built from the traced shapes those glyphs share."
+    },
+    {
       "name": "DUG frame",
       "shapes": [
         "w 19 60 270 66 19",
@@ -17192,6 +18028,17 @@
       "comments": "GIR₃ around an inner part, as GIR₃× signs draw it."
     },
     {
+      "name": "GU₂ frame",
+      "shapes": [
+        "w 16 7 0 85 20",
+        "w 16 54 0 81 21",
+        "w 17 42 270 27 15",
+        "w 83 35 45 62 14",
+        "w 116 -11 45 63 17"
+      ],
+      "comments": "GU₂ around an inner part, as GU₂× signs draw it. Built from the traced shapes those glyphs share."
+    },
+    {
       "name": "HI frame",
       "shapes": [
         "w 15 31 315 61 16",
@@ -17264,6 +18111,20 @@
         "w 163 73 270 83 20"
       ],
       "comments": "KA frame with a taller mouth, its horizontals at y 8 and 55 and its right vertical at x 163."
+    },
+    {
+      "name": "KI frame",
+      "shapes": [
+        "w 15 31 315 73 16",
+        "w 54 7 0 39 14",
+        "w 54 22 0 56 13",
+        "w 54 37 0 55 14",
+        "w 54 53 0 41 14",
+        "w 60 77 225 60 15",
+        "w 68 78 315 60 16",
+        "w 113 30 225 73 16"
+      ],
+      "comments": "KI around an inner part, as KI× signs draw it. Built from the traced shapes those glyphs share, with the KI skeleton's strokes the tracer missed."
     },
     {
       "name": "LAGAB frame",
@@ -17371,6 +18232,33 @@
       "comments": "LU₂ drawn with its strokes tilted around an inner part. Built from the traced shapes its glyphs share."
     },
     {
+      "name": "MUŠ frame",
+      "shapes": [
+        "w 18 8 45 81 20",
+        "w 18 56 315 71 21",
+        "w 65 4 45 54 26",
+        "w 65 61 315 54 26",
+        "w 94 32 0 84 21",
+        "w 117 52 270 40 9",
+        "w 127 51 270 40 9",
+        "w 137 52 270 40 9",
+        "w 147 52 270 40 9",
+        "k 176 34 0 37 98"
+      ],
+      "comments": "MUŠ around an inner part, as MUŠ× signs draw it."
+    },
+    {
+      "name": "MUŠ₃ frame",
+      "shapes": [
+        "w 11 30 0 112 21",
+        "w 28 72 270 84 21",
+        "w 44 70 287 87 21",
+        "w 90 46 250 58 10",
+        "w 110 72 270 85 21"
+      ],
+      "comments": "MUŠ₃ around an inner part, as MUŠ₃× signs draw it."
+    },
+    {
       "name": "NINDA₂ frame",
       "shapes": [
         "w 10 19 0 42 18",
@@ -17415,6 +18303,32 @@
         "w 50 38 0 48 24"
       ],
       "comments": "PI around an inner part, as PI× signs draw it."
+    },
+    {
+      "name": "PIRIG frame",
+      "shapes": [
+        "w 12 39 345 71 14",
+        "w 12 60 15 91 12",
+        "w 22 54 270 30 7",
+        "w 30 54 270 31 7",
+        "w 38 50 270 31 6",
+        "w 45 50 270 32 7",
+        "w 61 46 270 32 7",
+        "w 68 -21 0 47 13",
+        "w 69 42 270 29 6",
+        "w 82 74 270 92 12",
+        "w 86 -14 0 18 7",
+        "w 86 -1 0 20 6",
+        "w 86 13 0 19 7",
+        "w 86 48 0 20 7",
+        "w 87 34 0 21 6",
+        "w 92 -6 250 15 12",
+        "w 92 18 110 14 13",
+        "w 94 81 336 105 14",
+        "w 105 12 18 88 17",
+        "w 109 54 270 81 13"
+      ],
+      "comments": "PIRIG around an inner part, as PIRIG× signs draw it. Built from the traced shapes those glyphs share, with the PIRIG skeleton's strokes the tracer missed."
     },
     {
       "name": "SAG frame",
@@ -17488,6 +18402,18 @@
         "w 159 44 270 55 14"
       ],
       "comments": "UR₂ around an inner part, as UR₂× signs draw it. Built from the traced shapes those glyphs share: the UR₂ skeleton doesn't fit this form."
+    },
+    {
+      "name": "UŠ frame",
+      "shapes": [
+        "w 11 -1 0 106 21",
+        "w 11 60 0 117 20",
+        "w 32 26 270 54 19",
+        "w 50 26 270 54 19",
+        "k 91 -1 0 30",
+        "w 120 72 270 84 21"
+      ],
+      "comments": "UŠ around an inner part, as UŠ× signs draw it."
     },
     {
       "name": "ŠA₃ frame",
