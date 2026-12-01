@@ -2875,6 +2875,41 @@
       ]
     },
     {
+      "text": "𒃊",
+      "parts": [
+        {
+          "use": "GA₂ frame"
+        },
+        {
+          "from": "𒃸",
+          "shapes": [
+            "w 81 43 315 34 9",
+            "w 90 42 270 15 4",
+            "w 90 50 315 25 7",
+            "w 94 39 270 15 4",
+            "w 98 36 270 15 4",
+            "w 101 33 270 14 4",
+            "w 106 46 270 28 9"
+          ]
+        },
+        {
+          "from": "𒂗",
+          "shapes": [
+            "w 83 12 0 41 14",
+            "w 96 7 270 12 12",
+            "k 118 11 0 14 95",
+            "w 120 56 270 46 14",
+            "w 123 29 0 12 6",
+            "w 123 45 0 12 6",
+            "w 124 37 0 11 6",
+            "w 125 21 0 12 6",
+            "k 137 10 0 14 97",
+            "w 139 56 270 48 13"
+          ]
+        }
+      ]
+    },
+    {
       "text": "𒃋",
       "parts": [
         {
@@ -4198,6 +4233,31 @@
           "comments": "Traced: the glyph draws KAK differently from its own skeleton."
         }
       ]
+    },
+    {
+      "text": "𒄚",
+      "shapes": [
+        "w 16 7 0 85 21",
+        "w 16 54 0 81 21",
+        "w 17 42 270 27 15",
+        "w 67 25 270 46 13",
+        "w 83 35 45 62 14",
+        "w 84 29 315 61 14",
+        "w 104 15 21 48 9",
+        "w 106 48 340 42 10",
+        "w 109 41 270 24 7",
+        "w 112 26 0 7 3",
+        "w 112 30 0 7 3",
+        "w 112 33 0 7 3",
+        "w 112 38 0 7 3",
+        "k 118 31 0 4",
+        "w 119 -9 45 60 15",
+        "w 119 74 315 60 16",
+        "w 122 39 270 14 5",
+        "w 125 32 0 7 6",
+        "w 131 14 270 36 17"
+      ],
+      "comments": "Traced: its parts' skeletons don't fit the glyph."
     },
     {
       "text": "𒄛",
@@ -16427,6 +16487,157 @@
       ]
     },
     {
+      "text": "𒒭",
+      "parts": [
+        {
+          "use": "EZEN@s frame"
+        },
+        {
+          "from": "𒀸",
+          "shapes": ["w 77 28 0 65 17"],
+          "comments": "Traced: the glyph draws AŠ differently from its own skeleton."
+        }
+      ]
+    },
+    {
+      "text": "𒒮",
+      "parts": [
+        {
+          "use": "EZEN@s frame"
+        },
+        {
+          "from": "𒄭",
+          "shapes": [
+            "w 93 27 315 35 8",
+            "w 93 30 45 35 7",
+            "w 113 3 45 35 8",
+            "w 114 52 315 34 7"
+          ],
+          "comments": "Traced: the glyph draws HI differently from its own skeleton."
+        }
+      ]
+    },
+    {
+      "text": "𒒯",
+      "parts": [
+        {
+          "use": "EZEN@s frame"
+        },
+        {
+          "from": "𒅊",
+          "shapes": [
+            "w 78 12 0 29 6",
+            "w 78 22 0 31 6",
+            "w 78 32 0 34 6",
+            "w 78 42 0 33 6",
+            "k 96 26 0 20",
+            "w 114 50 270 47 13",
+            "w 119 26 0 33 12"
+          ],
+          "comments": "Traced: the glyph draws IGI@g differently from its own skeleton."
+        }
+      ]
+    },
+    {
+      "text": "𒒰",
+      "parts": [
+        {
+          "use": "EZEN@s frame"
+        },
+        {
+          "from": "𒆷",
+          "shapes": [
+            "w 77 28 0 31 9",
+            "w 88 47 0 52 11",
+            "w 89 41 270 23 6",
+            "w 95 41 270 23 5",
+            "w 102 41 270 23 6",
+            "w 105 8 0 35 12",
+            "w 110 33 270 21 8",
+            "w 116 17 0 19 7",
+            "w 116 25 0 20 7",
+            "w 116 32 0 21 7",
+            "w 116 39 0 22 7",
+            "w 135 51 270 44 11"
+          ],
+          "comments": "Traced: the glyph draws LA differently from its own skeleton."
+        }
+      ]
+    },
+    {
+      "text": "𒒱",
+      "parts": [
+        {
+          "use": "EZEN@s frame"
+        },
+        {
+          "from": "𒇲",
+          "shapes": ["w 94 44 270 44 15", "w 100 45 0 37 12"]
+        }
+      ]
+    },
+    {
+      "text": "𒒲",
+      "parts": [
+        {
+          "use": "EZEN@s frame"
+        },
+        {
+          "from": "𒈨",
+          "shapes": ["w 98 50 270 45 14", "w 103 31 0 33 13"],
+          "comments": "Traced: the glyph draws ME differently from its own skeleton."
+        }
+      ]
+    },
+    {
+      "text": "𒒳",
+      "parts": [
+        {
+          "use": "EZEN@s frame"
+        },
+        {
+          "from": "𒈩",
+          "shapes": [
+            "w 80 36 270 28 5",
+            "w 82 21 0 22 11",
+            "w 82 35 0 24 11",
+            "w 104 47 0 33 11",
+            "w 105 10 0 36 13",
+            "w 105 40 270 30 5",
+            "w 111 42 270 30 5",
+            "w 117 42 270 30 5",
+            "w 123 42 270 30 5",
+            "w 128 42 270 30 5",
+            "w 134 42 270 31 4",
+            "w 141 47 270 38 10"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "𒒴",
+      "parts": [
+        {
+          "use": "EZEN@s frame"
+        },
+        {
+          "from": "𒋢",
+          "shapes": [
+            "w 81 13 352 59 12",
+            "w 81 41 8 55 13",
+            "w 88 21 0 56 8",
+            "w 88 32 0 56 8",
+            "w 100 41 270 26 8",
+            "w 110 41 270 26 8",
+            "w 120 41 270 27 8",
+            "w 130 41 270 26 8",
+            "w 140 55 270 56 13"
+          ],
+          "comments": "Traced: the glyph draws SU differently from its own skeleton."
+        }
+      ]
+    },
+    {
       "text": "𒒵",
       "parts": [
         {
@@ -18391,6 +18602,34 @@
       ]
     },
     {
+      "text": "𒔐",
+      "parts": [
+        {
+          "from": "𒅆",
+          "shapes": [
+            "w 11 14 0 59 17",
+            "w 11 42 0 56 17",
+            "w 11 70 0 52 17",
+            "w 72 73 270 87 20",
+            "w 83 70 0 84 17",
+            "k 95 29 0 28 98"
+          ],
+          "comments": "Traced: the glyph draws IGI differently from its own skeleton."
+        },
+        {
+          "from": "𒍇",
+          "shapes": [
+            "w 40 32 270 56 20",
+            "w 68 -13 0 103 14",
+            "w 117 58 270 61 14",
+            "w 122 28 0 35 17",
+            "w 173 73 270 87 20"
+          ],
+          "comments": "Traced: the glyph draws |URU×MIN| differently from its own skeleton."
+        }
+      ]
+    },
+    {
       "text": "𒔑",
       "parts": [
         {
@@ -18568,6 +18807,34 @@
         "w 242 42 0 28 0",
         "w 256 77 270 83 22",
         "w 274 48 270 33 11"
+      ]
+    },
+    {
+      "text": "𒔙",
+      "parts": [
+        {
+          "from": "𒇽",
+          "shapes": [
+            "w 20 -4 0 220 19",
+            "w 20 10 56 53 22",
+            "w 47 34 304 51 23",
+            "w 58 67 295 84 21",
+            "w 74 58 19 59 20",
+            "w 101 10 270 31 16",
+            "w 118 9 270 30 15",
+            "w 127 79 325 144 21",
+            "w 134 10 270 31 15",
+            "w 151 9 270 30 15",
+            "w 167 10 270 31 16",
+            "w 184 9 270 30 15"
+          ],
+          "comments": "Traced: LU₂@g has no glyph of its own, so this is traced from the glyph, starting from LU₂."
+        },
+        {
+          "from": "𒀸",
+          "shapes": ["w 104 27 0 89 16"],
+          "comments": "Traced: the glyph draws AŠ differently from its own skeleton."
+        }
       ]
     },
     {
@@ -19471,6 +19738,26 @@
         "w 141 63 270 67 21"
       ],
       "comments": "EZEN around an inner part, as EZEN× signs draw it: a slanting wedge at the top left where the EZEN skeleton has a horizontal. Built from the traced shapes those glyphs share."
+    },
+    {
+      "name": "EZEN@s frame",
+      "shapes": [
+        "w 16 16 0 54 15",
+        "w 16 49 0 57 15",
+        "w 18 41 270 20 14",
+        "w 61 -13 0 100 15",
+        "w 67 73 270 82 20",
+        "w 76 70 0 85 15",
+        "w 102 -2 315 27 16",
+        "w 102 60 45 27 16",
+        "w 123 -2 315 27 16",
+        "w 123 60 45 27 16",
+        "w 156 73 270 87 20",
+        "w 163 16 0 47 15",
+        "w 163 49 0 47 15",
+        "w 208 60 270 61 20"
+      ],
+      "comments": "EZEN@s around an inner part, as EZEN@s× signs draw it. Built from the traced shapes those glyphs share (EZEN@s has no glyph of its own)."
     },
     {
       "name": "E₂ frame",
