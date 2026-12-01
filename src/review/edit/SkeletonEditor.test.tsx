@@ -76,6 +76,40 @@ describe("SkeletonEditor", () => {
     )
   })
 
+  it("duplicates shapes and turns the copies about their middle", async () => {
+    // An L with its corner at the top left. The copies' key points run from
+    // (14, 6) to (54, 46), so they turn about (34, 26).
+    const { picture, text } = renderEditor([
+      "w 10 50 0 40 8",
+      "w 10 50 270 40 8",
+    ])
+    picture.focus()
+    await userEvent.keyboard("{Control>}a{/Control}d")
+    await userEvent.click(screen.getByRole("button", { name: "Turn left 90°" }))
+    expect(text()).toBe(
+      [
+        "w 10 50 0 40 8",
+        "w 10 50 270 40 8",
+        "w 14 6 90 40 8",
+        "w 14 6 0 40 8",
+      ].join("\n"),
+    )
+  })
+
+  it("turns several shapes by 45° with [ and ], or 90° with Shift", async () => {
+    const shapes = ["w 10 50 0 40 8", "w 10 50 270 40 8"]
+    const { picture, text } = renderEditor(shapes)
+    picture.focus()
+    await userEvent.keyboard("{Control>}a{/Control}")
+
+    fireEvent.keyDown(picture, { key: "[" })
+    expect(text()).toBe(["w 2 30 45 40 8", "w 2 30 315 40 8"].join("\n"))
+
+    await userEvent.keyboard("{Control>}z{/Control}")
+    fireEvent.keyDown(picture, { key: "}", shiftKey: true })
+    expect(text()).toBe(["w 50 50 270 40 8", "w 50 50 180 40 8"].join("\n"))
+  })
+
   it("duplicates shapes into the part being edited", async () => {
     const { text } = renderEditor(["k 60 50 0 14", "w 10 50 0 30 12"], {
       parts: [{ label: "from 𒀀", from: "𒀀", shapes: [0] }],
