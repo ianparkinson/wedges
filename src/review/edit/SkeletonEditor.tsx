@@ -23,6 +23,7 @@ import { PartPicker } from "./PartPicker"
 import { formatShape, moveShape } from "./shapeEdits"
 import { ShapesText } from "./ShapesText"
 import styles from "./SkeletonEditor.module.css"
+import { turnTogether } from "./turnTogether"
 import { useShapesDraft, type Insertion } from "./useShapesDraft"
 
 /** Props for {@link SkeletonEditor}. */
@@ -56,6 +57,10 @@ export interface SkeletonEditorProps {
 
 /** How far a duplicate lies from the shape it copies, right and down. */
 const DUPLICATE_OFFSET = 4
+
+/** How far [ and ] turn several shapes together, in degrees, and with Shift. */
+const GROUP_TURN = 45
+const BIG_GROUP_TURN = 90
 
 /**
  * Shapes as a save writes them into the file, so that a reviewed mark made
@@ -117,7 +122,8 @@ const TOOLS: readonly { tool: EditTool; label: string; key: string }[] = [
  * The picture takes the focus to start with. With it focused, V, W and K
  * choose a tool, D duplicates the selected shapes, Delete or Backspace
  * deletes them, P selects the whole of each part they're in, and I fits
- * them to the ink. Ctrl+Enter or Cmd+Enter saves, wherever the focus is,
+ * them to the ink. With several selected, [ and ] turn them together about
+ * their middle, by 45°, or 90° with Shift. Ctrl+Enter or Cmd+Enter saves, wherever the focus is,
  * and R saves and then marks the shapes reviewed.
  */
 export function SkeletonEditor({
@@ -265,6 +271,18 @@ export function SkeletonEditor({
     draft.setShapes(fitted.map(formatShape))
   }
 
+  /** Turns the selected shapes together, anticlockwise by `degrees`. */
+  const turn = (degrees: number) => {
+    if (chosen.length === 0) return
+    const turned = turnTogether(
+      draft.shapes.map(parseShape),
+      chosen,
+      degrees,
+      winkelhakenAngle,
+    )
+    draft.setShapes(turned.map(formatShape))
+  }
+
   const insert = ({ head, shapes }: PartSource) => {
     setSelected(draft.addPart(head, shapes))
     setEditingPart(draft.parts.length)
@@ -274,15 +292,19 @@ export function SkeletonEditor({
   const onKeyDown = (event: KeyboardEvent) => {
     if (event.ctrlKey || event.metaKey || event.altKey) return
     const key = event.key.toLowerCase()
-    const chosen = TOOLS.find((t) => t.key === key)
-    if (chosen) {
-      setTool(chosen.tool)
+    const picked = TOOLS.find((t) => t.key === key)
+    if (picked) {
+      setTool(picked.tool)
     } else if (key === "d") {
       duplicate()
     } else if (key === "p") {
       selectParts()
     } else if (key === "i") {
       fit()
+    } else if (chosen.length > 1 && ["[", "{", "]", "}"].includes(key)) {
+      // A single shape turns about its start, in the picture.
+      const by = event.shiftKey ? BIG_GROUP_TURN : GROUP_TURN
+      turn(key === "[" || key === "{" ? by : -by)
     } else if (key === "delete" || key === "backspace") {
       remove()
     } else if (key === "escape" && tool !== "select") {
@@ -321,6 +343,18 @@ export function SkeletonEditor({
           </Button>
           <Button onPress={fit} isDisabled={!glyph || chosen.length === 0}>
             Fit to ink (I)
+          </Button>
+          <Button
+            onPress={() => turn(BIG_GROUP_TURN)}
+            isDisabled={chosen.length === 0}
+          >
+            Turn left 90°
+          </Button>
+          <Button
+            onPress={() => turn(-BIG_GROUP_TURN)}
+            isDisabled={chosen.length === 0}
+          >
+            Turn right 90°
           </Button>
         </div>
       )}

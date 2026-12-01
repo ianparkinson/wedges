@@ -173,19 +173,9 @@ export function stretchShape(
   switch (shape.kind) {
     case "wedge": {
       const start = stretch(shape.start)
-      const end = stretch(along(shape.start, shape.direction, shape.length))
+      const end = stretch(tailEnd(shape))
       const across = step(shape.direction + 90).length
-      // A headless line starts at its left end, or its top end if upright,
-      // so a mirrored one starts from its other end.
-      const degrees = wholeDegrees(direction(start, end) * DEGREES)
-      const turned = shape.head === 0 && degrees >= 90 && degrees < 270
-      return {
-        ...shape,
-        start: roundedPoint(turned ? end : start),
-        direction: turned ? wholeDegrees(degrees + 180) : degrees,
-        length: Math.max(1, Math.round(distance(start, end))),
-        head: Math.round(shape.head * across),
-      }
+      return wedgeBetween(shape, start, end, Math.round(shape.head * across))
     }
     case "winkelhaken": {
       const opening = step(shape.direction)
@@ -199,7 +189,35 @@ export function stretchShape(
   }
 }
 
-function roundedPoint({ x, y }: Point): Point {
+/**
+ * The wedge reaching from `start` to `end`, with a head `head` wide. A
+ * headless line starts at its left end, or its top end if upright, so one
+ * that would point left or down starts from `end` instead.
+ */
+export function wedgeBetween(
+  shape: WedgeShape,
+  start: Point,
+  end: Point,
+  head: number,
+): WedgeShape {
+  const degrees = wholeDegrees(direction(start, end) * DEGREES)
+  const turned = head === 0 && degrees >= 90 && degrees < 270
+  return {
+    ...shape,
+    start: roundedPoint(turned ? end : start),
+    direction: turned ? wholeDegrees(degrees + 180) : degrees,
+    length: Math.max(1, Math.round(distance(start, end))),
+    head,
+  }
+}
+
+/** The end of a wedge's tail. */
+export function tailEnd(shape: WedgeShape): Point {
+  return along(shape.start, shape.direction, shape.length)
+}
+
+/** A point rounded to whole units, as skeleton files keep them. */
+export function roundedPoint({ x, y }: Point): Point {
   return { x: Math.round(x), y: Math.round(y) }
 }
 
@@ -227,7 +245,7 @@ export function snapDirection(degrees: number): number {
 }
 
 /** A direction in whole degrees from 0 to 359. */
-function wholeDegrees(degrees: number): number {
+export function wholeDegrees(degrees: number): number {
   return ((Math.round(degrees) % 360) + 360) % 360
 }
 
@@ -261,7 +279,7 @@ export function shapeHandles(shape: Shape, winkelhakenAngle: number): Handle[] {
       return [
         {
           role: "point",
-          at: along(shape.start, shape.direction, shape.length),
+          at: tailEnd(shape),
         },
         {
           role: "head",
