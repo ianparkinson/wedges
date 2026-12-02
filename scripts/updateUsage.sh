@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Downloads every public Oracc project's JSON, rebuilds data/usage/ from the
-# glossaries in it, and writes a pull request description for the change:
+# glossaries in it, and writes a pull request description for the change,
+# with a report of what changed:
 #
 #   scripts/updateUsage.sh body.md
 #
@@ -45,6 +46,7 @@ for project in $(oracc "https://$host/projects.json" | jq -r '.public[]'); do
   fi
 done
 
+cp -r data/usage "$work/before"
 npm run --silent build-usage -- "$work"/zips/*.zip > "$work/summary.md"
 npx prettier --log-level warn --write data/usage
 
@@ -55,6 +57,8 @@ title="Update sign usage from Oracc's glossaries"
   cat "$work/summary.md"
   echo
   echo "Public projects with no JSON to download: ${missing[*]:-none}."
+  echo
+  npm run --silent usage-report -- "$work/before"
 } > "$body"
 
 echo "title=$title"
