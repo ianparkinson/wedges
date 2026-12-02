@@ -1,17 +1,34 @@
 /**
  * Ranks signs against a drawing. See docs/matching.md#5-ranking.
  */
+import { cuneiformBlock } from "@/core/cuneiform"
 import { minOf } from "@/lib/numbers"
 
 import { match, type Match, type PreparedSample } from "./match"
 import { defaultWeights, type MatchWeights } from "./pairCost"
 
+/** How many candidates the app shows for a drawing. */
+const CANDIDATE_COUNT = 3
+
+/**
+ * How much worse a sign outside the main Cuneiform block, such as a number
+ * or an Early Dynastic sign, must score to lose to a main-block sign. Small,
+ * so that it only settles near ties, as between 7(DIŠ) and IMIN. See
+ * docs/matching.md#preferring-the-main-cuneiform-block.
+ */
+export const OTHER_BLOCK_OFFSET = 0.03
+
 /** Anything with samples to match against, usually a sign. */
 export interface Rankable {
   readonly samples: readonly PreparedSample[]
+  /** The sign's character, if any, whose block sets its default offset. */
+  readonly char?: string
 }
 
-/** One result of {@link rank}: a sign, how well it matched, and the sample that matched. */
+/**
+ * One result of {@link rank}: a sign, how well it matched, and the sample
+ * that matched. The score includes the sign's offset, if any.
+ */
 export interface Ranked<S extends Rankable> extends Match {
   readonly sign: S
   /** The sample that matched best. */
@@ -20,10 +37,19 @@ export interface Ranked<S extends Rankable> extends Match {
 
 /** Options for {@link rank}. */
 export interface RankOptions<S extends Rankable> {
-  /** How many results to return. Fewer means more signs can be skipped. */
+  /**
+   * How many results to return: by default, as many as the app shows. Fewer
+   * means more signs can be skipped.
+   */
   readonly limit?: number
   /** Only signs for which this returns true are ranked. */
   readonly filter?: (sign: S) => boolean
+  /**
+   * An amount added to a sign's score, so that it loses a near tie with
+   * signs that have none. By default, signs outside the main Cuneiform block
+   * have an offset; see {@link OTHER_BLOCK_OFFSET}.
+   */
+  readonly offset?: (sign: S) => number
   readonly weights?: MatchWeights
 }
 
@@ -31,12 +57,18 @@ export interface RankOptions<S extends Rankable> {
  * The best `limit` signs for a drawing, prepared by
  * `prepareDrawing()`, best first, each scored by its best
  * sample. Signs whose score can't reach the top `limit` are skipped without
- * being matched. Ties keep the order of `signs`.
+ * being matched. Ties keep the order of `signs`. Each sign's score includes
+ * its `offset`.
  */
 export function rank<S extends Rankable>(
   drawing: PreparedSample,
   signs: readonly S[],
-  { limit = Infinity, filter, weights = defaultWeights }: RankOptions<S> = {},
+  {
+    limit = CANDIDATE_COUNT,
+    filter,
+    offset = blockOffset,
+    weights = defaultWeights,
+  }: RankOptions<S> = {},
 ): Ranked<S>[] {
   if (drawing.features.length === 0) return []
   const queue = signs
@@ -46,19 +78,24 @@ export function rank<S extends Rankable>(
         sample,
         bound: scoreLowerBound(drawing, sample, weights),
       }))
-      return { sign, samples, bound: minOf(samples.map((s) => s.bound)) }
+      return {
+        sign,
+        samples,
+        offset: offset(sign),
+        bound: minOf(samples.map((s) => s.bound)),
+      }
     })
-    .sort((a, b) => a.bound - b.bound)
+    .sort((a, b) => a.bound + a.offset - (b.bound + b.offset))
 
   const results: Ranked<S>[] = []
   const topScores: number[] = []
   let cutoff = Infinity
 
-  for (const { sign, samples, bound } of queue) {
+  for (const { sign, samples, offset, bound } of queue) {
     // The queue is in order of bound, so no later sign can make the top
     // `limit` either.
-    if (bound > cutoff) break
-    const best = bestMatch(drawing, sign, samples, weights, cutoff)
+    if (bound + offset > cutoff) break
+    const best = bestMatch(drawing, sign, samples, offset, weights, cutoff)
     if (best) {
       results.push(best)
 
@@ -72,6 +109,18 @@ export function rank<S extends Rankable>(
   return results.sort((a, b) => a.score - b.score).slice(0, limit)
 }
 
+/**
+ * The default offset for a sign: {@link OTHER_BLOCK_OFFSET} for a character in
+ * the Cuneiform Numbers and Punctuation or Early Dynastic blocks, otherwise
+ * none.
+ */
+function blockOffset(sign: Rankable): number {
+  const block = sign.char === undefined ? undefined : cuneiformBlock(sign.char)
+  return block === "numbers" || block === "earlyDynastic"
+    ? OTHER_BLOCK_OFFSET
+    : 0
+}
+
 /** A sample, with the lowest score it could get against the drawing. */
 interface BoundedSample {
   readonly sample: PreparedSample
@@ -79,22 +128,25 @@ interface BoundedSample {
 }
 
 /**
- * The best match among the sign's samples, or undefined if none scores
- * within `cutoff`.
+ * The best match among the sign's samples, with the sign's offset added to
+ * its score, or undefined if none scores within `cutoff`.
  */
 function bestMatch<S extends Rankable>(
   drawn: PreparedSample,
   sign: S,
   samples: readonly BoundedSample[],
+  offset: number,
   weights: MatchWeights,
   cutoff: number,
 ): Ranked<S> | undefined {
   let best: Ranked<S> | undefined
   for (const { sample, bound } of samples) {
     const result =
-      bound <= cutoff ? match(drawn, sample, weights, cutoff) : null
-    if (result && (!best || result.score < best.score)) {
-      best = { ...result, sign, sample }
+      bound + offset <= cutoff
+        ? match(drawn, sample, weights, cutoff - offset)
+        : null
+    if (result && (!best || result.score + offset < best.score)) {
+      best = { ...result, score: result.score + offset, sign, sample }
     }
   }
   return best

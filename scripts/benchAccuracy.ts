@@ -1,8 +1,8 @@
 /**
  * The accuracy benchmark: for each skeleton file in data/skeletons, draws
  * every skeleton many times with noise and shuffled stroke order, ranks each
- * drawing against that file's skeletons, and reports how often the right sign
- * comes first and in the top three. Matching only ever uses one file, so the
+ * drawing against that file's skeletons as the app does, and reports how
+ * often the right sign comes first and in the top three. Matching only ever uses one file, so the
  * files are never ranked against each other. Run by hand before merging a
  * change to matching or skeletons:
  *
@@ -26,7 +26,6 @@ import { loadOsl } from "./osl/loadOsl"
 const SKELETONS = "data/skeletons"
 const TOP1_FLOOR = 0.95
 const TOP3_FLOOR = 0.98
-const CANDIDATES = 3
 const SEED = 1
 const SHOWN_CONFUSIONS = 15
 
@@ -73,9 +72,7 @@ function benchmark(id: string, file: SkeletonFile, osl: OslData): boolean {
   for (const { sign, strokes } of skeletons) {
     for (let trial = 0; trial < trials; trial++) {
       const drawing = synthesizeDrawing(strokes, noise, random)
-      const results = rank(prepareDrawing(drawing), db.drawable, {
-        limit: CANDIDATES,
-      })
+      const results = rank(prepareDrawing(drawing), db.drawable)
       const position = results.findIndex((r) => r.sign === sign)
 
       total++

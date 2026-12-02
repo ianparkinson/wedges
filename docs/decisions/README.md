@@ -22,3 +22,4 @@ One short file per decision that someone might later want to revisit: what was d
 | [0016](0016-skeleton-format-v2.md)     | Skeletons describe glyphs in the font's frame          | accepted |
 | [0017](0017-review-tooling.md)         | Review skeletons by drawing them back over their fonts | accepted |
 | [0018](0018-skeleton-parts.md)         | Compound skeletons record their parts                  | accepted |
+| [0019](0019-prefer-main-block.md)      | Prefer main-block signs over filtering groups          | accepted |

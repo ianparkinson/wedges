@@ -111,7 +111,22 @@ A sign can have several samples. Its score is the best score over all of them, s
 1. **From stroke counts,** before any costs are worked out (`scoreLowerBound()`). At least |n − m| strokes must go unpaired. And after pairing wedges with wedges and Winkelhaken with Winkelhaken, any strokes left over of one kind must be paired with the other kind, or left unpaired: each such pair costs at least min(`kindMismatch`, 2 × `unmatched`). Signs are visited in order of this bound, so once it exceeds the cutoff, the search stops.
 2. **From the cost matrix,** before solving it (in `match()`). Every stroke on the smaller side pays at least its cheapest pair, plus `unmatched` for each stroke left over; every stroke on the larger side pays at least its cheapest pair or `unmatched`, whichever is less. The larger of the two sums is a lower bound on the total. If it is above the cutoff, the solver doesn't run.
 
-Neither bound changes the results: the top `limit` are exactly those of a full ranking, as a unit test checks. The candidate list uses `limit = 3`.
+Neither bound changes the results: the top `limit` are exactly those of a full ranking, as a unit test checks. By default, `limit` is 3, as many candidates as the app shows.
+
+### Preferring the main cuneiform block
+
+`rank()` adds an `offset` to each sign's score. By default, every sign outside the main Cuneiform block, that is numbers, punctuation and Early Dynastic signs, has an offset of 0.03, and other signs have none. A main-block sign is far more likely to be the one meant, so it wins a near tie with a sign from another block, such as IMIN with 7(DIŠ), MAŠ with 1(BAN₂), or GAM with the punctuation mark P₃. A few signs from other blocks have exactly the same skeleton as a main-block sign: 1(GEŠ₂) and P₁ are drawn like DIŠ, and U+1243A is the same sign as |AŠ&AŠ&AŠ| (U+1203C).
+
+The offset is small, so a sign from another block still comes first when it matches clearly better. With the accuracy benchmark's drawings of the current Noto skeletons (20 per sign, December 2026), the offset moved top-1 accuracy as follows. Top-3 accuracy, which is what decides whether the sign can be picked, didn't change by more than 0.1 points in any group.
+
+| Offset | Main block | Numbers and punctuation | Early Dynastic |
+| ------ | ---------- | ----------------------- | -------------- |
+| 0      | 96.4%      | 93.4%                   | 95.2%          |
+| 0.03   | 96.6%      | 90.2%                   | 94.7%          |
+| 0.06   | 96.7%      | 88.2%                   | 93.8%          |
+| 0.1    | 96.7%      | 86.3%                   | 91.4%          |
+
+With a larger offset, the main block gains almost nothing more, while the other blocks keep losing.
 
 ## Performance
 

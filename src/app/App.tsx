@@ -21,9 +21,6 @@ import { IconButton } from "@/ui/IconButton/IconButton"
 import styles from "./App.module.css"
 import { useSignDatabase } from "./useSignDatabase"
 
-/** How many candidates the app shows for a drawing. */
-const CANDIDATE_COUNT = 3
-
 /**
  * The sign or sequence shown in a sheet over the app, and the candidate its
  * Append picks, when it was opened from a candidate.
@@ -49,9 +46,9 @@ export function App() {
   const candidates = useMemo(
     () =>
       database
-        ? rank(prepareDrawing(strokes), database.drawable, {
-            limit: CANDIDATE_COUNT,
-          }).map((ranked) => ranked.sign)
+        ? rank(prepareDrawing(strokes), database.drawable).map(
+            (ranked) => ranked.sign,
+          )
         : [],
     [database, strokes],
   )
