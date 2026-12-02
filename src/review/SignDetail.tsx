@@ -14,7 +14,7 @@ import type { RedrawLimits } from "./redraw/limits"
 import { RedrawView } from "./RedrawView"
 import type { ReviewSign } from "./reviewSigns"
 import styles from "./SignDetail.module.css"
-import { signFlags } from "./signFilters"
+import { signFailures, signFlags } from "./signFilters"
 import type { ComparedWith } from "./useComparison"
 
 /** Props for {@link SignDetail}. */
@@ -82,6 +82,7 @@ export function SignDetail({
   const before = comparedWith && isChanged(sign) ? sign.before : undefined
   const [isEditing, setEditing] = useState(false)
   const pictureClassName = isExpanded ? styles.mainPicture : undefined
+  const failures = isEditing ? [] : signFailures(sign, limits)
   const flags = isEditing ? [] : signFlags(sign, limits)
 
   useEffect(() => {
@@ -185,6 +186,13 @@ export function SignDetail({
             </Button>
           </div>
         </>
+      )}
+      {failures.length > 0 && (
+        <ul className={styles.flags} aria-label="Fails the data test">
+          {failures.map((failure) => (
+            <li key={failure}>{failure}</li>
+          ))}
+        </ul>
       )}
       {flags.length > 0 && (
         <ul className={styles.flags} aria-label="Flags">

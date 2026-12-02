@@ -4,6 +4,7 @@ import type { ReviewSign } from "./reviewSigns"
 import {
   hasStatus,
   isFailing,
+  signFailures,
   signFlags,
   sortSigns,
   type Status,
@@ -57,6 +58,28 @@ describe("isFailing", () => {
   it("fails nothing in a file with no limits, or with no score", () => {
     expect(isFailing(sign("a", 0.1), undefined)).toBe(false)
     expect(isFailing(sign("a"), limits)).toBe(false)
+  })
+})
+
+describe("signFailures", () => {
+  it("says nothing of a sign that passes", () => {
+    expect(signFailures(sign("a", 0.9), limits)).toEqual([])
+    expect(signFailures(sign("a", 0.1), undefined)).toEqual([])
+  })
+
+  it("explains a low overlap by what lies outside the ink and what it misses", () => {
+    const low = sign("a", 0.69)
+    const score = { ...low.score!, outside: 0.231, missed: 0.13 }
+    expect(signFailures({ ...low, score }, limits)).toEqual([
+      "Overlap 0.69 is under the limit of 0.75: 23% of the skeleton lies outside the ink, and it misses 13% of the ink.",
+    ])
+  })
+
+  it("names each shape too far off the ink, even in a partial skeleton", () => {
+    const partial = { ...sign("a", 0.4, [0.1, 0.42]), partial: true }
+    expect(signFailures(partial, limits)).toEqual([
+      "Shape 2 lies 42% outside the ink, over the limit of 30%.",
+    ])
   })
 })
 
