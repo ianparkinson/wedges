@@ -38,7 +38,8 @@ async function loadSignDatabase(): Promise<SignDatabase> {
 
 /**
  * The skeletons to match against: noto.json or, in development, the file
- * the URL names, as in `?skeletons=noto-next`, to try out new skeletons.
+ * the URL names, as in `?skeletons=noto-next` for noto-next.json, to try
+ * out new skeletons.
  */
 async function loadSkeletons(): Promise<SkeletonFile> {
   const id = new URLSearchParams(location.search).get("skeletons")

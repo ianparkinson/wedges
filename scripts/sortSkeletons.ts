@@ -4,7 +4,7 @@
  * files given, it sorts every file in data/skeletons:
  *
  *   npm run sort-skeletons
- *   npm run sort-skeletons -- data/skeletons/noto-next.json
+ *   npm run sort-skeletons -- data/skeletons/noto.json
  *
  * See the order in docs/skeleton-format.md.
  */

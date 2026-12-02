@@ -4,7 +4,7 @@ import { isAllowed } from "./gitShow.ts"
 
 describe("isAllowed", () => {
   it("allows skeleton files and fonts at ordinary refs", () => {
-    expect(isAllowed("main", "data/skeletons/noto-next.json")).toBe(true)
+    expect(isAllowed("main", "data/skeletons/noto.json")).toBe(true)
     expect(isAllowed("HEAD~2", "data/skeletons/noto.json")).toBe(true)
     expect(
       isAllowed("a4ef0a7", "data/fonts/noto/NotoSansCuneiform-Regular.ttf"),

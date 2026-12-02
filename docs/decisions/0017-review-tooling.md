@@ -17,6 +17,8 @@ Every glyph in Noto Sans Cuneiform is getting a new skeleton, traced by a script
 
 ## Consequences
 
+The new Noto skeletons replaced `noto.json` in December 2026, once every glyph had one.
+
 The data test reads the font and checks every sign on every run of `npm run check`, which adds about three seconds for each thousand signs.
 
 ## Revisit when

@@ -1,7 +1,9 @@
 import type { Locator, Page } from "@playwright/test"
 
 import noto from "../data/skeletons/noto.json" with { type: "json" }
+import { entryShapes } from "../src/core/skeletonParts"
 import type { Stroke } from "../src/core/strokes"
+import type { SkeletonFile } from "../src/core/types"
 import type { Point } from "../src/lib/geometry"
 import { skeletonStrokes } from "../test/skeletonStrokes"
 
@@ -18,9 +20,11 @@ const STEPS = 12
  * the strokes are drawn with the mouse, which the pad handles in the same way.
  */
 export async function drawSign(page: Page, pad: Locator, char: string) {
-  const skeleton = noto.skeletons.find((s) => s.text === char)
-  if (!skeleton) throw new Error(`No Noto skeleton for ${char}`)
-  const strokes = skeletonStrokes(skeleton.shapes, noto.winkelhakenAngle)
+  const file = noto as SkeletonFile
+  const entry = file.skeletons.find((s) => s.text === char)
+  const shapes = entry && entryShapes(file)(entry)
+  if (!shapes) throw new Error(`No Noto skeleton for ${char}`)
+  const strokes = skeletonStrokes(shapes, file.winkelhakenAngle)
 
   const box = await pad.boundingBox()
   if (!box) throw new Error("The drawing pad isn't visible")

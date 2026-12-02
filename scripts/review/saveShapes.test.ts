@@ -31,7 +31,7 @@ const file: SkeletonFile = {
 }
 
 const edit = {
-  file: "noto-next",
+  file: "noto",
   text: "𒀉",
   occurrence: 1,
   shapes: ["w 11 62 0 93 20"],
@@ -184,7 +184,7 @@ describe("withShapes", () => {
 })
 
 describe("saveShapes", () => {
-  /** A folder like the repo's, holding the schema and `file` as noto-next.json. */
+  /** A folder like the repo's, holding the schema and `file` as noto.json. */
   async function repo() {
     const root = await mkdtemp(join(tmpdir(), "save-shapes-"))
     await mkdir(join(root, "data", "skeletons"), { recursive: true })
@@ -193,7 +193,7 @@ describe("saveShapes", () => {
       "data/schemas/skeletons.schema.json",
       join(root, "data", "schemas", "skeletons.schema.json"),
     )
-    const path = join(root, "data", "skeletons", "noto-next.json")
+    const path = join(root, "data", "skeletons", "noto.json")
     await writeFile(path, JSON.stringify(file))
     return { root, path }
   }
