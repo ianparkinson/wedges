@@ -72,12 +72,41 @@ export function isFailing(
   sign: ReviewSign,
   limits: RedrawLimits | undefined,
 ): boolean {
+  return signFailures(sign, limits).length > 0
+}
+
+/**
+ * Why a sign fails the data test, as sentences: an overlap under the file's
+ * limit, with how much of the skeleton lies outside the ink and how much ink
+ * it misses, and each shape too far off the ink. A partial skeleton is held
+ * only to the shape limit.
+ */
+export function signFailures(
+  sign: ReviewSign,
+  limits: RedrawLimits | undefined,
+): string[] {
   const score = sign.score
-  if (!limits || !score) return false
-  return (
-    (!sign.partial && score.overlap < limits.overlap) ||
-    score.shapesOutside.some((outside) => outside > limits.shapeOutside)
-  )
+  if (!limits || !score) return []
+  const failures: string[] = []
+  if (!sign.partial && score.overlap < limits.overlap) {
+    failures.push(
+      `Overlap ${score.overlap.toFixed(2)} is under the limit of ${limits.overlap}: ` +
+        `${percent(score.outside)} of the skeleton lies outside the ink, ` +
+        `and it misses ${percent(score.missed)} of the ink.`,
+    )
+  }
+  for (const [i, outside] of score.shapesOutside.entries()) {
+    if (outside > limits.shapeOutside) {
+      failures.push(
+        `Shape ${i + 1} lies ${percent(outside)} outside the ink, over the limit of ${percent(limits.shapeOutside)}.`,
+      )
+    }
+  }
+  return failures
+}
+
+function percent(fraction: number): string {
+  return `${Math.round(fraction * 100)}%`
 }
 
 /**
