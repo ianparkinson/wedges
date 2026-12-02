@@ -104,6 +104,7 @@ const GROUPS = [
   "simple",
   "modified",
   "compound",
+  "deprecated",
   "unlisted",
 ] as const satisfies readonly ("all" | SignGroup)[]
 const BLOCKS = [

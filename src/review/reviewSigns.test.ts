@@ -12,12 +12,16 @@ import {
 
 describe("signGroup", () => {
   it("reads how a sign is made from its OSL name", () => {
-    expect(signGroup("KA")).toBe("simple")
-    expect(signGroup("AB@g")).toBe("modified")
-    expect(signGroup("ASAL₂~a")).toBe("modified")
-    expect(signGroup("|A×HA|")).toBe("compound")
-    expect(signGroup("|AB@g.AN|")).toBe("compound")
+    expect(signGroup({ name: "KA" })).toBe("simple")
+    expect(signGroup({ name: "AB@g" })).toBe("modified")
+    expect(signGroup({ name: "ASAL₂~a" })).toBe("modified")
+    expect(signGroup({ name: "|A×HA|" })).toBe("compound")
+    expect(signGroup({ name: "|AB@g.AN|" })).toBe("compound")
     expect(signGroup(undefined)).toBe("unlisted")
+  })
+
+  it("puts signs OSL deprecates in a group of their own", () => {
+    expect(signGroup({ name: "|DUB×ŠE|", deprecated: true })).toBe("deprecated")
   })
 })
 
@@ -41,6 +45,27 @@ describe("reviewSigns", () => {
       ["𒀀#0", undefined, undefined],
       ["𒁹#0", "DIŠ", undefined],
     ])
+  })
+
+  it("takes the Unicode name and group from OSL", () => {
+    const deprecated: OslData = {
+      signs: [
+        {
+          char: "𒀀",
+          name: "A",
+          unicodeName: "CUNEIFORM SIGN A",
+          oslId: "2",
+          values: [],
+          deprecated: true,
+        },
+      ],
+      sequences: [],
+    }
+    const [a] = reviewSigns(file, testFont(), deprecated)
+    expect(a).toMatchObject({
+      unicodeName: "CUNEIFORM SIGN A",
+      group: "deprecated",
+    })
   })
 
   it("numbers the entries for the same characters", () => {
