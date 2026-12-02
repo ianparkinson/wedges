@@ -14,8 +14,6 @@ import { synthesizeDrawing } from "./synthetic/drawings"
 import { Random } from "./synthetic/random"
 
 const SEED = 832
-/** As many as the candidate list shows. */
-const CANDIDATES = 3
 
 describe("rank on clean drawings of every skeleton", () => {
   const db = signDatabase(osl)
@@ -26,9 +24,7 @@ describe("rank on clean drawings of every skeleton", () => {
   }))
 
   it.each(cases)("shows $char among the candidates", ({ char, drawing }) => {
-    const results = rank(prepareDrawing(drawing), db.drawable, {
-      limit: CANDIDATES,
-    })
+    const results = rank(prepareDrawing(drawing), db.drawable)
     expect(results.map((r) => r.sign.char)).toContain(char)
   })
 })

@@ -13,7 +13,6 @@ import { Random } from "../synthetic/random"
 
 const NOISE = 0.06
 const DRAWINGS = 10
-const CANDIDATES = 3
 
 /** Median milliseconds per ranking, by number of strokes drawn. */
 export function timeRanking(strokeCounts: number[]): Record<number, number> {
@@ -30,7 +29,7 @@ export function timeRanking(strokeCounts: number[]): Record<number, number> {
       const drawing = synthesizeDrawing(strokes, NOISE, random).slice(0, count)
 
       const start = performance.now()
-      rank(prepareDrawing(drawing), db.drawable, { limit: CANDIDATES })
+      rank(prepareDrawing(drawing), db.drawable)
       times.push(performance.now() - start)
     }
 
