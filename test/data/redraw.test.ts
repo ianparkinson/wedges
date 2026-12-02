@@ -23,9 +23,8 @@ const skeletonIds = readdirSync("data/skeletons").map((name) =>
   basename(name, ".json"),
 )
 
-it("leaves out only noto.json, which the next file replaces", () => {
-  // noto.json is placeholder data, traced roughly by hand.
-  expect(skeletonIds.filter((id) => !(id in limits))).toEqual(["noto"])
+it("has limits for every skeleton file", () => {
+  expect(skeletonIds.filter((id) => !(id in limits))).toEqual([])
 })
 
 describe.each(Object.entries(limits))("data/skeletons/%s.json", (id, limit) => {

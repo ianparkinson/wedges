@@ -109,7 +109,7 @@ IGI: a Winkelhaken opening to the right, then a vertical wedge, and a short hori
 
 There's one file for each font, named after it, such as `data/skeletons/noto.json`. The file name is the font's id in the app. Each file is formatted by Prettier, like the rest of the repo.
 
-While a font's skeletons are being replaced, the new ones build up in a second file, such as `data/skeletons/noto-next.json`, which the app doesn't load. See [Review tooling](review-tooling.md).
+To replace a font's skeletons a batch at a time, build the new ones up in a second file, such as `data/skeletons/noto-next.json`, which the app doesn't load, and then replace the font's file with it. See [Review tooling](review-tooling.md).
 
 ```json
 {

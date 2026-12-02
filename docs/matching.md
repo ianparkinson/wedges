@@ -138,7 +138,7 @@ The budget is 50 ms, so ranking runs on the main thread after each stroke, with 
 
 | Skeletons | Right sign first | In top 3 |
 | --------- | ---------------- | -------- |
-| 832       | 96.2%            | 98.9%    |
+| 1,233     | 96.0%            | 99.0%    |
 
 The commonest confusions are signs that look identical: DIŠ, ONE GEŠ₂ and OLD ASSYRIAN WORD DIVIDER are all a single vertical wedge, and numerals such as SIX DIŠ and SIX GEŠ₂ share a shape across counting systems. No drawing can separate those; the candidate list shows them side by side. Apart from those, most are within the DAG KISIM₅× family: 25 signs with the same large outer frame, differing only in the small sign written inside. That inner sign is a few strokes out of 20–30, all close together, so a wrong inner sign costs little against the whole. These can be built from their parts instead of drawn whole, by combining signs.
 

@@ -37,10 +37,10 @@ vi.mock("./reviewData", async () => {
   const { testFont } = await import("@test/testFont")
   const font = testFont()
   return {
-    skeletonFiles: { "noto-next": file },
+    skeletonFiles: { noto: file },
     useFont: (path: string) => (path ? font : undefined),
     useSkeletonFile: (id: string, ref: string) =>
-      ref === "main" ? before : id === "noto-next" ? file : null,
+      ref === "main" ? before : id === "noto" ? file : null,
     useOsl: () => osl,
     saveShapes,
   }
@@ -202,7 +202,7 @@ describe("ReviewPage", () => {
     render(<ReviewPage />)
     await userEvent.selectOptions(
       screen.getByRole("combobox", { name: "Compare with" }),
-      "noto-next",
+      "noto",
     )
     await userEvent.type(
       screen.getByRole("textbox", { name: "At ref" }),
@@ -223,7 +223,7 @@ describe("ReviewPage", () => {
     render(<ReviewPage />)
     await userEvent.selectOptions(
       screen.getByRole("combobox", { name: "Compare with" }),
-      "noto-next",
+      "noto",
     )
     await userEvent.selectOptions(
       screen.getByRole("combobox", { name: "Status" }),
@@ -238,7 +238,7 @@ describe("ReviewPage", () => {
     render(<ReviewPage />)
     expect(
       screen.getByRole("link", { name: "Draw with these skeletons" }),
-    ).toHaveAttribute("href", "/?skeletons=noto-next")
+    ).toHaveAttribute("href", "/?skeletons=noto")
   })
 
   it("saves edited shapes into the file's entry for the sign", async () => {
@@ -258,7 +258,7 @@ describe("ReviewPage", () => {
       screen.getByRole("textbox", { name: "Shapes, one to a line" }),
       "{Control>}{Enter}{/Control}",
     )
-    expect(saveShapes).toHaveBeenCalledWith("noto-next", "𒁹", 0, {
+    expect(saveShapes).toHaveBeenCalledWith("noto", "𒁹", 0, {
       shapes: ["w 22 70 270 70 4"],
       parts: [],
     })
@@ -269,7 +269,7 @@ describe("ReviewPage", () => {
     await userEvent.click(screen.getByRole("button", { name: /^DIŠ/ }))
     await userEvent.keyboard("e")
     await userEvent.keyboard("r")
-    expect(saveShapes).toHaveBeenCalledWith("noto-next", "𒁹", 0, {
+    expect(saveShapes).toHaveBeenCalledWith("noto", "𒁹", 0, {
       shapes: ["w 22 70 270 70 4"],
       parts: [],
     })

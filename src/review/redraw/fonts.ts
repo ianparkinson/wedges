@@ -19,5 +19,4 @@ const NOTO: SkeletonFont = {
 /** The font for each skeleton file in `data/skeletons/`, by the file's name. */
 export const skeletonFonts: Readonly<Record<string, SkeletonFont>> = {
   noto: NOTO,
-  "noto-next": NOTO,
 }

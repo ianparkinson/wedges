@@ -22,5 +22,5 @@ export interface RedrawLimits {
  * place.
  */
 export const redrawLimits: Readonly<Record<string, RedrawLimits>> = {
-  "noto-next": { overlap: 0.75, shapeOutside: 0.3, partOverlap: 0.65 },
+  noto: { overlap: 0.75, shapeOutside: 0.3, partOverlap: 0.65 },
 }

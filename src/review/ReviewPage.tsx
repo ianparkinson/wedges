@@ -35,7 +35,7 @@ import { useProgress } from "./useProgress"
 import { useReviewed } from "./useReviewed"
 import { useScores } from "./useScores"
 
-const DEFAULT_FILE = "noto-next"
+const DEFAULT_FILE = "noto"
 
 /**
  * The review page: every glyph in a skeleton file's font with its skeleton

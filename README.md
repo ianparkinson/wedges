@@ -9,8 +9,7 @@ Draw a sign one wedge at a time and pick it from the top three candidates, build
 ## Current limitations
 
 - Signs are drawn and shown in one font, Noto Sans Cuneiform, so a sign is recognised only when it is drawn the way Noto writes it.
-- Not every sign can be drawn yet. Those that can't can still be found with Look up.
-- The skeletons used for recognition were traced by hand and are scruffy, with uneven lengths and angles, so some signs are harder to draw than they should be.
+- Only signs with a Unicode character of their own can be drawn. Others, written in Unicode as a sequence of characters, can still be found with Look up.
 
 ## Development
 
