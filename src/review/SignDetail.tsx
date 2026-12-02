@@ -105,7 +105,15 @@ export function SignDetail({
           <span className={styles.glyph}>{sign.text}</span>{" "}
           {sign.name ?? "Not in OSL"}
         </h2>
-        <p className={styles.codePoints}>{codePoints(sign.text)}</p>
+        <p className={styles.codePoints}>
+          {[codePoints(sign.text), sign.unicodeName].filter(Boolean).join(" ")}
+          {sign.group === "deprecated" && (
+            <>
+              <br />
+              Deprecated in OSL
+            </>
+          )}
+        </p>
       </header>
       {progress && <BatchProgress progress={progress} />}
 

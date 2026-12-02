@@ -10,14 +10,23 @@ import {
   type CuneiformBlock,
 } from "@/core/cuneiform"
 import { entryShapes, isTemplateUse, partShapes } from "@/core/skeletonParts"
-import type { OslData, SkeletonEntry, SkeletonFile } from "@/core/types"
+import type {
+  OslData,
+  OslSign,
+  SkeletonEntry,
+  SkeletonFile,
+} from "@/core/types"
 
 import type { PartSource } from "./edit/draftShapes"
 import { fontCharacters } from "./redraw/glyphs"
 import type { RedrawScore } from "./redraw/redraw"
 
-/** How a sign is made, from its OSL name: see {@link signGroup}. */
-export type SignGroup = "simple" | "modified" | "compound" | "unlisted"
+/** How a sign is made, from its OSL entry: see {@link signGroup}. */
+export type SignGroup =
+  "simple" | "modified" | "compound" | "deprecated" | "unlisted"
+
+/** What OSL says about some characters: a sign's entry, or a sequence's. */
+type OslEntry = Pick<OslSign, "name" | "unicodeName" | "deprecated">
 
 /** One glyph, and its skeleton if the file has one. */
 export interface ReviewSign {
@@ -30,6 +39,8 @@ export interface ReviewSign {
   readonly text: string
   /** The OSL name, if OSL lists the characters. */
   readonly name?: string
+  /** The Unicode name, if OSL gives one for the characters. */
+  readonly unicodeName?: string
   readonly group: SignGroup
   /** The Unicode block, or undefined for characters that aren't cuneiform. */
   readonly block?: CuneiformBlock
@@ -83,17 +94,21 @@ export function reviewSigns(
   font: Font,
   osl: OslData,
 ): ReviewSign[] {
-  const names = new Map<string, string>([
-    ...osl.signs.map((s) => [s.char, s.name] as const),
-    ...osl.sequences.map((s) => [s.chars, s.name] as const),
+  const listed = new Map<string, OslEntry>([
+    ...osl.signs.map((s) => [s.char, s] as const),
+    ...osl.sequences.map((s) => [s.chars, s] as const),
   ])
+  const names = new Map(
+    [...listed].map(([text, { name }]) => [text, name] as const),
+  )
   const sign = (text: string, key: string): ReviewSign => {
-    const name = names.get(text)
+    const entry = listed.get(text)
     return {
       key,
       text,
-      name,
-      group: signGroup(name),
+      name: entry?.name,
+      ...(entry?.unicodeName && { unicodeName: entry.unicodeName }),
+      group: signGroup(entry),
       block: cuneiformBlock(text),
     }
   }
@@ -172,12 +187,16 @@ export function signOccurrence(sign: ReviewSign): number {
 }
 
 /**
- * How a sign is made, judged from its OSL name: a compound's name is between
- * bars, as in |A×HA|, and a modified sign's has a modifier or variant mark,
- * as in AB@g or ASAL₂~a. Characters OSL doesn't list are "unlisted".
+ * How a sign is made, judged from its OSL entry's name: a compound's name is
+ * between bars, as in |A×HA|, and a modified sign's has a modifier or variant
+ * mark, as in AB@g or ASAL₂~a. Signs OSL deprecates, listing them only so
+ * their characters have names, are "deprecated", and characters OSL doesn't
+ * list are "unlisted".
  */
-export function signGroup(name: string | undefined): SignGroup {
-  if (name === undefined) return "unlisted"
+export function signGroup(entry: OslEntry | undefined): SignGroup {
+  if (entry === undefined) return "unlisted"
+  if (entry.deprecated) return "deprecated"
+  const { name } = entry
   if (name.includes("|")) return "compound"
   if (/[@~]/.test(name)) return "modified"
   return "simple"

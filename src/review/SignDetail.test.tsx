@@ -50,6 +50,20 @@ function renderDetail(props: Partial<Parameters<typeof SignDetail>[0]> = {}) {
 }
 
 describe("SignDetail", () => {
+  it("names the sign, with its code points and Unicode name", () => {
+    renderDetail({
+      sign: { ...sign, unicodeName: "CUNEIFORM SIGN DISH" },
+    })
+    expect(screen.getByRole("heading")).toHaveTextContent("𒁹 DIŠ")
+    expect(screen.getByText("U+12079 CUNEIFORM SIGN DISH")).toBeVisible()
+    expect(screen.queryByText(/Deprecated in OSL/)).toBeNull()
+  })
+
+  it("says when OSL deprecates the sign", () => {
+    renderDetail({ sign: { ...sign, group: "deprecated" } })
+    expect(screen.getByText(/Deprecated in OSL/)).toBeVisible()
+  })
+
   it("lists each shape with how much of it lies outside the ink", () => {
     renderDetail()
     const rows = screen.getAllByRole("row").slice(1)
