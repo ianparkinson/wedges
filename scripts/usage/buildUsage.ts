@@ -5,8 +5,8 @@
  *   npm run build-usage -- epsd2.zip akklove.zip …
  *
  * Prints a summary in Markdown for the update's pull request. Glossaries that
- * Oracc has cut short are skipped and listed in the summary. scripts/updateUsage.sh downloads the zips and runs
- * this. See docs/usage-data.md.
+ * Oracc has cut short are skipped, named on stderr and counted in the summary.
+ * scripts/updateUsage.sh downloads the zips and runs this. See docs/usage-data.md.
  */
 import { spawnSync } from "node:child_process"
 import { mkdirSync, writeFileSync } from "node:fs"
@@ -83,8 +83,10 @@ for (const language of LANGUAGES) {
   console.log(`| ${row.join(" | ")} |`)
 }
 if (skipped.length > 0) {
-  console.log("\nSkipped, because Oracc's file is cut short:\n")
-  for (const name of skipped) console.log(`- \`${name}\``)
+  const files = skipped.length === 1 ? "file" : "files"
+  console.log(
+    `\nSkipped ${skipped.length} glossary ${files} that Oracc has cut short; the run's log names them.`,
+  )
 }
 
 function glossariesIn(zip: string): Glossary[] {

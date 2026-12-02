@@ -31,7 +31,7 @@ The projects overlap heavily, since umbrella projects repeat their subprojects' 
 2. **Count each value** once for each occurrence of the spelling.
 3. **Attach the word when the value writes it,** rather than only spelling a sound or an affix. In Sumerian, that's when the value alone, perhaps repeated, makes up one of the word's stems: du₃ writes du "build" in `mu-un-du₃`, but un doesn't. In Akkadian, it's when the value is written as a logogram: `DU₃` writes epēšu "do". Each value lists every word it writes, most common first; the app chooses how many to show.
 
-Some of Oracc's glossary files are cut short. The script checks that each file ends where its JSON does, and skips and names in the update's pull request any that don't, rather than count part of one. A glossary that still fails to parse stops the run.
+Some of Oracc's glossary files are cut short. The script checks that each file ends where its JSON does, and skips any that don't, naming them in the run's log and counting them in the update's pull request, rather than count part of one. A glossary that still fails to parse stops the run.
 
 ## How the app uses it
 
@@ -42,5 +42,16 @@ The sign info panel shows each sign's common values in Sumerian and in Akkadian,
 ## Keeping it up to date
 
 `.github/workflows/update-usage.yml` runs [`scripts/updateUsage.sh`](../scripts/updateUsage.sh) monthly, and by hand from the Actions tab, and opens a pull request when the counts change ([0015](decisions/0015-usage-data.md)). The script downloads every public project's zip (about 2 GB) and runs `npm run build-usage` on them, which takes about a quarter of an hour. It can be run by hand too.
+
+The pull request's description also reports what changed, from [`scripts/usage/usageReport.ts`](../scripts/usage/usageReport.ts), so a reviewer doesn't have to read the diff of the counts. It lists:
+
+- the change in each language's total uses, and the projects added or removed;
+- values that now cross, or no longer cross, the threshold for the sign info panel, and words that start or stop showing there;
+- signs whose most used value, which their suggestion chip lists first, changed;
+- values whose use at least doubled or halved, among those used at least 50 times;
+- values counted for the first time, or no longer counted;
+- words that a value writes at least 10 times and didn't before, or no longer writes.
+
+Each table lists at most 30 rows. `npm run usage-report -- <folder>` prints the same report for `data/usage/` against the files in another folder.
 
 Oracc's server doesn't send the intermediate certificate that signed its own, so curl can't verify it. The script downloads that intermediate from the address in the server's certificate, as browsers do, and checks it against the system's trusted roots before using it.
