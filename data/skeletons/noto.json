@@ -44,8 +44,7 @@
         "k 69 30 0 21",
         "w 90 38 270 49 21",
         "w 90 73 270 45 21"
-      ],
-      "comments": "Traced: its parts' skeletons don't fit the glyph."
+      ]
     },
     {
       "text": "𒀃",
@@ -68,8 +67,7 @@
             "w 69 31 270 25 10",
             "w 77 23 270 24 10",
             "w 86 53 270 54 16"
-          ],
-          "comments": "Traced: the glyph draws GAN₂@t differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -82,8 +80,7 @@
             "w 21 73 270 84 20",
             "w 112 38 270 49 21",
             "w 112 73 270 45 21"
-          ],
-          "comments": "Traced: the glyph draws A differently from its own skeleton."
+          ]
         },
         {
           "from": "𒄩",
@@ -94,8 +91,7 @@
             "w 77 30 270 36 20",
             "w 77 57 270 31 20",
             "k 90 31 0 22 93"
-          ],
-          "comments": "Traced: the glyph draws HA differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -130,8 +126,7 @@
         "w 98 63 270 63 18",
         "w 118 38 270 49 21",
         "w 118 73 270 45 21"
-      ],
-      "comments": "Traced: its parts' skeletons don't fit the glyph."
+      ]
     },
     {
       "text": "𒀇",
@@ -149,8 +144,7 @@
         "w 127 29 180 48 20",
         "w 141 38 270 49 21",
         "w 141 73 270 45 21"
-      ],
-      "comments": "Traced: its parts' skeletons don't fit the glyph."
+      ]
     },
     {
       "text": "𒀈",
@@ -173,8 +167,7 @@
             "w 65 17 0 43 16",
             "w 65 44 0 44 16",
             "w 106 65 270 67 18"
-          ],
-          "comments": "Traced: the glyph draws SAG differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -223,8 +216,7 @@
             "w 86 28 0 38 11",
             "w 86 39 0 38 11",
             "w 105 54 270 47 16"
-          ],
-          "comments": "Traced: the glyph draws AŠ₂ differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -344,8 +336,7 @@
         "w 102 48 270 11 9",
         "w 114 37 270 12 10",
         "w 114 48 270 11 10"
-      ],
-      "comments": "Traced: no skeleton for one of its parts."
+      ]
     },
     {
       "text": "𒀒",
@@ -380,8 +371,7 @@
             "w 92 46 307 22 11",
             "k 109 16 0 15 99",
             "k 109 40 0 15 99"
-          ],
-          "comments": "Traced: the glyph draws ŠEŠ differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -449,8 +439,7 @@
             "w 161 37 0 25 9",
             "w 172 64 299 39 15",
             "w 188 32 242 39 15"
-          ],
-          "comments": "Traced: the glyph draws BALAG differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -516,8 +505,7 @@
             "w 126 66 315 40 16",
             "w 134 40 225 33 9",
             "w 158 36 225 53 15"
-          ],
-          "comments": "Traced: the glyph draws ŠA₃ differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -584,8 +572,7 @@
             "w 55 70 0 73 20",
             "w 120 73 270 76 20",
             "w 125 37 0 50 29"
-          ],
-          "comments": "Traced: the glyph draws AK differently from its own skeleton."
+          ]
         },
         {
           "from": "𒂟",
@@ -612,8 +599,7 @@
             "w 86 39 0 38 10",
             "w 120 73 270 74 20",
             "w 125 37 0 50 29"
-          ],
-          "comments": "Traced: the glyph draws AK differently from its own skeleton."
+          ]
         },
         {
           "from": "𒋖",
@@ -622,13 +608,11 @@
             "w 57 47 339 29 11",
             "w 61 42 270 12 6",
             "w 81 60 270 51 16"
-          ],
-          "comments": "Traced: the glyph draws ŠITA differently from its own skeleton."
+          ]
         },
         {
           "from": "𒄑",
-          "shapes": ["w 111 56 270 47 15"],
-          "comments": "Traced: the glyph draws GIŠ differently from its own skeleton."
+          "shapes": ["w 111 56 270 47 15"]
         }
       ]
     },
@@ -662,8 +646,7 @@
             "w 93 56 270 25 9",
             "w 104 56 270 37 11",
             "w 125 56 270 37 11"
-          ],
-          "comments": "Traced: the glyph draws AL differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -695,12 +678,7 @@
         },
         {
           "from": "𒄑",
-          "shapes": [
-            "w 82 25 0 29 10",
-            "w 82 39 0 28 10",
-            "w 107 55 270 46 11"
-          ],
-          "comments": "Traced: the glyph draws GIŠ differently from its own skeleton."
+          "shapes": ["w 82 25 0 29 10", "w 82 39 0 28 10", "w 107 55 270 46 11"]
         }
       ]
     },
@@ -740,8 +718,7 @@
             "w 113 54 270 43 10",
             "k 121 14 0 16",
             "w 125 54 270 40 11"
-          ],
-          "comments": "Traced: the glyph draws KAD₃ differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -779,8 +756,7 @@
             "k 103 44 0 14",
             "k 111 18 0 14",
             "k 111 44 0 14"
-          ],
-          "comments": "Traced: the glyph draws ŠE differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -908,8 +884,7 @@
             "w 18 53 45 60 15",
             "w 18 94 315 60 16",
             "w 40 102 270 60 12"
-          ],
-          "comments": "Traced: the glyph draws AN differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -923,8 +898,7 @@
             "w 18 37 315 60 15",
             "w 19 -3 45 60 15",
             "w 39 46 270 60 15"
-          ],
-          "comments": "Traced: the glyph draws AN differently from its own skeleton."
+          ]
         },
         {
           "from": "𒀭",
@@ -933,8 +907,7 @@
             "w 18 94 315 60 15",
             "w 19 54 45 60 15",
             "w 40 103 270 54 15"
-          ],
-          "comments": "Traced: the glyph draws AN differently from its own skeleton."
+          ]
         },
         {
           "from": "𒀭",
@@ -996,8 +969,7 @@
             "w 346 24 135 62 15",
             "w 347 66 225 62 16",
             "w 354 46 180 60 15"
-          ],
-          "comments": "Traced: the glyph draws NAGA differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -1241,8 +1213,7 @@
       "parts": [
         {
           "from": "𒀸",
-          "shapes": ["w 11 13 0 59 21"],
-          "comments": "Traced: the glyph draws AŠ differently from its own skeleton."
+          "shapes": ["w 11 13 0 59 21"]
         },
         {
           "from": "𒀸",
@@ -1303,8 +1274,7 @@
       "parts": [
         {
           "from": "𒀸",
-          "shapes": ["w 11 5 0 81 20"],
-          "comments": "Traced: the copy of AŠ doesn't fit the glyph."
+          "shapes": ["w 11 5 0 81 20"]
         },
         {
           "from": "𒀸",
@@ -1337,13 +1307,11 @@
         },
         {
           "from": "𒀸",
-          "shapes": ["w 47 -17 45 95 21"],
-          "comments": "Traced: the copy of AŠ doesn't fit the glyph."
+          "shapes": ["w 47 -17 45 95 21"]
         },
         {
           "from": "𒀸",
-          "shapes": ["w 48 78 315 94 22"],
-          "comments": "Traced: the glyph draws AŠ differently from its own skeleton."
+          "shapes": ["w 48 78 315 94 22"]
         }
       ]
     },
@@ -1452,8 +1420,7 @@
             "w 92 26 270 67 13",
             "k 115 3 0 18 87",
             "k 117 -22 0 19"
-          ],
-          "comments": "Traced: the glyph draws BAL differently from its own skeleton."
+          ]
         },
         {
           "from": "𒁄",
@@ -1465,8 +1432,7 @@
             "w 96 52 0 30 10",
             "k 115 65 0 19 87",
             "k 116 40 0 19 96"
-          ],
-          "comments": "Traced: the glyph draws BAL differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -1566,8 +1532,7 @@
             "w 149 60 270 22 9",
             "w 161 69 270 24 9",
             "w 168 57 225 44 14"
-          ],
-          "comments": "Traced: the glyph draws GAR differently from its own skeleton."
+          ]
         }
       ],
       "shapes": ["w 94 54 270 57 17", "w 110 43 270 58 16"]
@@ -1679,8 +1644,7 @@
             "w 276 57 270 60 13",
             "w 292 71 283 51 12",
             "w 302 34 256 48 13"
-          ],
-          "comments": "Traced: the glyph draws KALAM@g differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -1706,8 +1670,7 @@
             "w 64 38 315 71 17",
             "w 67 73 270 51 17",
             "w 113 73 270 85 20"
-          ],
-          "comments": "Traced: the glyph draws BU differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -2022,8 +1985,7 @@
             "w 178 12 38 28 10",
             "w 178 40 270 22 7",
             "w 178 50 322 31 9"
-          ],
-          "comments": "Traced: the glyph draws GIR₂ differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -2079,8 +2041,7 @@
             "w 169 33 270 29 11",
             "w 180 33 270 32 10",
             "w 191 33 270 32 10"
-          ],
-          "comments": "Traced: the glyph draws IR differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -2098,8 +2059,7 @@
             "w 137 33 270 32 11",
             "w 148 33 270 30 10",
             "w 159 33 270 30 10"
-          ],
-          "comments": "Traced: the glyph draws IR differently from its own skeleton."
+          ]
         },
         {
           "from": "𒇻",
@@ -2247,8 +2207,7 @@
             "w 167 23 0 21 10",
             "w 167 40 0 22 10",
             "w 188 54 270 48 11"
-          ],
-          "comments": "Traced: the glyph draws NE differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -2302,8 +2261,7 @@
             "w 169 51 270 37 10",
             "w 182 28 301 18 11",
             "w 182 51 270 21 11"
-          ],
-          "comments": "Leaves out 1 shape of TAK₄, which the glyph doesn't draw."
+          ]
         }
       ]
     },
@@ -2322,8 +2280,7 @@
             "w 136 55 270 47 6",
             "w 143 55 270 47 6",
             "w 151 55 270 47 6"
-          ],
-          "comments": "Traced: the glyph draws U₂ differently from its own skeleton."
+          ]
         },
         {
           "from": "𒄈",
@@ -2475,8 +2432,7 @@
             "k 110 41 0 16 86",
             "k 125 34 0 17 85",
             "k 139 45 0 15 87"
-          ],
-          "comments": "Traced: the glyph draws ŠE differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -2530,13 +2486,11 @@
             "w 160 40 0 39 15",
             "w 160 57 0 49 15",
             "k 188 31 0 51"
-          ],
-          "comments": "Traced: the glyph draws U@g differently from its own skeleton."
+          ]
         },
         {
           "from": "𒁹",
-          "shapes": ["w 232 83 270 96 21"],
-          "comments": "Traced: the glyph draws DIŠ differently from its own skeleton."
+          "shapes": ["w 232 83 270 96 21"]
         }
       ]
     },
@@ -2575,8 +2529,7 @@
             "w 60 50 0 60 21",
             "k 90 85 0 23",
             "w 121 112 270 75 21"
-          ],
-          "comments": "Traced: the glyph draws DU differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -3252,8 +3205,7 @@
             "w 91 33 315 14 6",
             "w 102 44 220 63 18",
             "w 114 29 220 57 19"
-          ],
-          "comments": "Traced: the glyph draws EN differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -3308,8 +3260,7 @@
             "w 53 72 0 12 5",
             "k 65 38 0 15 97",
             "w 66 84 270 50 15"
-          ],
-          "comments": "Traced: the copy of EN doesn't fit the glyph."
+          ]
         },
         {
           "from": "𒂗",
@@ -3324,8 +3275,7 @@
             "k 122 6 90 16 95",
             "k 123 24 90 15 97",
             "w 126 -16 0 12 12"
-          ],
-          "comments": "Traced: the copy of EN doesn't fit the glyph."
+          ]
         },
         {
           "from": "𒂗",
@@ -3446,13 +3396,11 @@
             "w 66 45 270 38 8",
             "w 76 32 270 25 10",
             "w 76 45 270 20 10"
-          ],
-          "comments": "Traced: the glyph draws A differently from its own skeleton."
+          ]
         },
         {
           "from": "𒇲",
-          "shapes": ["w 85 45 270 39 11", "w 90 46 0 36 11"],
-          "comments": "Traced: the glyph draws LAL differently from its own skeleton."
+          "shapes": ["w 85 45 270 39 11", "w 90 46 0 36 11"]
         }
       ]
     },
@@ -3477,8 +3425,7 @@
             "w 90 46 0 39 11",
             "w 95 37 270 33 12",
             "w 107 38 0 26 12"
-          ],
-          "comments": "Traced: the glyph draws LAL₂ differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -3554,8 +3501,7 @@
             "w 94 45 270 21 7",
             "w 110 45 270 19 6",
             "w 121 45 270 23 9"
-          ],
-          "comments": "Traced: the glyph draws DUN₃@g@g differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -3740,8 +3686,7 @@
             "w 84 18 225 13 4",
             "w 87 15 225 13 4",
             "w 97 16 225 25 6"
-          ],
-          "comments": "Traced: the glyph draws KU₃ differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -4015,8 +3960,7 @@
         "w 58 53 297 46 8",
         "w 74 33 0 47 12",
         "w 74 49 0 48 12"
-      ],
-      "comments": "Traced: no skeleton for one of its parts."
+      ]
     },
     {
       "text": "𒂼",
@@ -4084,12 +4028,7 @@
         },
         {
           "from": "𒁁",
-          "shapes": [
-            "w 53 33 0 43 12",
-            "w 93 28 333 26 13",
-            "w 93 37 27 26 13"
-          ],
-          "comments": "Traced: the glyph draws BAD differently from its own skeleton."
+          "shapes": ["w 53 33 0 43 12", "w 93 28 333 26 13", "w 93 37 27 26 13"]
         }
       ]
     },
@@ -4158,8 +4097,7 @@
             "w 43 54 270 36 10",
             "w 46 53 323 25 7",
             "w 66 36 217 27 7"
-          ],
-          "comments": "Leaves out one shape of BUR, which the glyph doesn't draw."
+          ]
         },
         {
           "from": "𒊏",
@@ -4173,8 +4111,7 @@
             "w 85 22 0 30 10",
             "w 96 43 270 22 7",
             "w 115 56 270 41 10"
-          ],
-          "comments": "Traced: the glyph draws RA differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -4236,8 +4173,7 @@
             "w 66 45 270 23 5",
             "w 98 22 33 28 6",
             "w 98 52 326 28 6"
-          ],
-          "comments": "Traced: the glyph draws DIM differently from its own skeleton."
+          ]
         }
       ],
       "shapes": [
@@ -4446,8 +4382,7 @@
             "w 86 46 315 26 12",
             "w 96 3 45 35 13",
             "w 97 51 315 34 13"
-          ],
-          "comments": "Traced: the glyph draws GI differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -4728,8 +4663,7 @@
         "k 82 24 0 13 82",
         "w 97 54 270 29 11",
         "w 101 40 0 38 11"
-      ],
-      "comments": "Traced: its parts' skeletons don't fit the glyph."
+      ]
     },
     {
       "text": "𒃘",
@@ -4760,8 +4694,7 @@
             "w 74 41 315 55 14",
             "w 85 7 45 57 15",
             "w 85 51 315 59 15"
-          ],
-          "comments": "Traced: the glyph draws KASKAL differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -4811,8 +4744,7 @@
         },
         {
           "from": "𒇲",
-          "shapes": ["w 84 54 270 34 10", "w 90 52 0 27 9"],
-          "comments": "Traced: the glyph draws LAL differently from its own skeleton."
+          "shapes": ["w 84 54 270 34 10", "w 90 52 0 27 9"]
         }
       ]
     },
@@ -4838,8 +4770,7 @@
             "w 79 27 225 13 4",
             "w 82 24 225 13 4",
             "w 92 24 225 24 7"
-          ],
-          "comments": "Traced: the glyph draws KU₃ differently from its own skeleton."
+          ]
         },
         {
           "from": "𒀭",
@@ -4900,8 +4831,7 @@
             "w 95 47 0 13 5",
             "k 109 16 0 12",
             "w 111 62 270 45 16"
-          ],
-          "comments": "Traced: the glyph draws EN differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -5001,8 +4931,7 @@
             "w 81 50 270 42 12",
             "w 82 4 40 36 8",
             "w 83 54 315 38 6"
-          ],
-          "comments": "Traced: the glyph draws SAL differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -5028,8 +4957,7 @@
             "w 70 47 270 21 8",
             "w 71 52 0 41 8",
             "w 116 57 270 39 8"
-          ],
-          "comments": "Leaves out one shape of SAR, which the glyph doesn't draw."
+          ]
         }
       ]
     },
@@ -5266,8 +5194,7 @@
             "k 96 39 45 28",
             "k 104 47 45 28 93",
             "k 114 57 45 29 97"
-          ],
-          "comments": "Traced: the copy of GABA doesn't fit the glyph."
+          ]
         },
         {
           "from": "𒃮",
@@ -5280,8 +5207,7 @@
             "k 96 22 315 28",
             "k 104 14 315 28 93",
             "k 113 4 315 29 94"
-          ],
-          "comments": "Traced: the glyph draws GABA differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -5350,8 +5276,7 @@
             "w 11 40 0 61 21",
             "w 11 64 0 61 21",
             "w 74 77 270 104 21"
-          ],
-          "comments": "Traced: the glyph draws GAL differently from its own skeleton."
+          ]
         },
         {
           "from": "𒃰",
@@ -5493,8 +5418,7 @@
             "w 77 57 225 53 11",
             "w 85 49 225 53 12",
             "w 176 21 225 85 18"
-          ],
-          "comments": "Traced: the copy of GAN₂ doesn't fit the glyph."
+          ]
         },
         {
           "from": "𒃷",
@@ -5507,8 +5431,7 @@
             "w 74 -5 315 53 11",
             "w 82 2 315 54 12",
             "w 93 90 315 102 18"
-          ],
-          "comments": "Traced: the glyph draws GAN₂ differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -5572,8 +5495,7 @@
         "k 122 29 247 11 84",
         "k 122 45 246 11 83",
         "k 138 38 246 11 83"
-      ],
-      "comments": "Traced: its parts' skeletons don't fit the glyph."
+      ]
     },
     {
       "text": "𒄀",
@@ -5658,8 +5580,7 @@
             "w 88 93 342 41 9",
             "w 116 36 104 31 21",
             "w 131 51 104 32 21"
-          ],
-          "comments": "Traced: the glyph draws GI differently from its own skeleton."
+          ]
         },
         {
           "from": "𒄀",
@@ -5673,8 +5594,7 @@
             "w 121 25 251 33 9",
             "w 129 23 252 37 9",
             "w 137 20 252 41 9"
-          ],
-          "comments": "Traced: the glyph draws GI differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -5733,8 +5653,7 @@
             "w 124 92 297 36 9",
             "w 132 36 58 33 20",
             "w 132 96 296 41 9"
-          ],
-          "comments": "Traced: the glyph draws GI₄ differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -5757,8 +5676,7 @@
             "w 92 89 341 34 8",
             "w 110 32 90 32 21",
             "w 125 48 90 31 21"
-          ],
-          "comments": "Traced: the glyph draws GI₄ differently from its own skeleton."
+          ]
         },
         {
           "from": "𒄄",
@@ -5776,8 +5694,7 @@
             "w 122 21 252 29 8",
             "w 129 19 252 33 8",
             "w 137 17 252 31 8"
-          ],
-          "comments": "Traced: the glyph draws GI₄ differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -5859,8 +5776,7 @@
         },
         {
           "from": "𒅆",
-          "shapes": ["k 43 -8 0 15 95", "w 57 14 270 29 16", "w 63 -3 0 27 14"],
-          "comments": "Traced: the glyph draws IGI differently from its own skeleton."
+          "shapes": ["k 43 -8 0 15 95", "w 57 14 270 29 16", "w 63 -3 0 27 14"]
         }
       ]
     },
@@ -5973,8 +5889,7 @@
             "w 14 4 29 113 16",
             "w 28 -21 30 114 16",
             "w 98 76 303 66 15"
-          ],
-          "comments": "Traced: the glyph draws GIŠ differently from its own skeleton."
+          ]
         },
         {
           "from": "𒄑",
@@ -5982,8 +5897,7 @@
             "w 14 44 331 114 17",
             "w 28 69 330 112 16",
             "w 127 24 249 65 15"
-          ],
-          "comments": "Traced: the copy of GIŠ doesn't fit the glyph."
+          ]
         }
       ]
     },
@@ -5996,8 +5910,7 @@
         },
         {
           "from": "𒁁",
-          "shapes": ["w 12 30 0 44 15", "w 45 25 45 40 9", "w 45 35 315 39 9"],
-          "comments": "Traced: the glyph draws BAD differently from its own skeleton."
+          "shapes": ["w 12 30 0 44 15", "w 45 25 45 40 9", "w 45 35 315 39 9"]
         }
       ]
     },
@@ -6094,8 +6007,7 @@
             "w 105 16 20 48 9",
             "w 105 48 341 42 10",
             "w 109 41 270 22 7"
-          ],
-          "comments": "Traced: the glyph draws KAK differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -6121,8 +6033,7 @@
         "w 122 39 270 14 5",
         "w 125 32 0 7 6",
         "w 131 14 270 36 17"
-      ],
-      "comments": "Traced: its parts' skeletons don't fit the glyph."
+      ]
     },
     {
       "text": "𒄛",
@@ -6139,8 +6050,7 @@
             "w 120 44 270 22 6",
             "w 124 44 270 22 6",
             "w 137 47 270 45 12"
-          ],
-          "comments": "Traced: the glyph draws NUN differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -6168,8 +6078,7 @@
             "w 104 11 39 33 7",
             "w 104 50 270 32 6",
             "w 104 54 323 30 8"
-          ],
-          "comments": "Traced: the glyph draws SAL differently from its own skeleton."
+          ]
         },
         {
           "from": "𒌆",
@@ -6180,8 +6089,7 @@
             "w 136 27 0 12 6",
             "w 136 38 0 12 6",
             "w 150 56 270 45 11"
-          ],
-          "comments": "Traced: the glyph draws TUG₂ differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -6244,8 +6152,7 @@
             "w 68 -16 29 99 22",
             "w 68 80 331 100 20",
             "w 69 70 270 75 14"
-          ],
-          "comments": "Traced: the glyph draws GUD differently from its own skeleton."
+          ]
         },
         {
           "from": "𒆳",
@@ -6253,8 +6160,7 @@
             "k 94 43 246 11 96",
             "k 95 28 246 11 84",
             "k 110 37 248 11 81"
-          ],
-          "comments": "Traced: the glyph draws KUR differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -6298,8 +6204,7 @@
             "w 240 31 270 23 8",
             "w 248 31 270 23 8",
             "w 257 31 270 23 8"
-          ],
-          "comments": "Traced: the glyph draws LUGAL differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -6539,12 +6444,7 @@
         },
         {
           "from": "𒃰",
-          "shapes": [
-            "w 36 29 337 30 5",
-            "w 36 35 22 23 6",
-            "w 60 51 270 40 12"
-          ],
-          "comments": "Traced: the glyph draws GAD differently from its own skeleton."
+          "shapes": ["w 36 29 337 30 5", "w 36 35 22 23 6", "w 60 51 270 40 12"]
         }
       ]
     },
@@ -6717,8 +6617,7 @@
             "w 71 65 25 28 11",
             "w 93 82 292 35 12",
             "w 103 52 254 22 11"
-          ],
-          "comments": "Traced: the glyph draws UD differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -6802,8 +6701,7 @@
             "w 187 73 270 84 21",
             "w 194 79 323 71 15",
             "w 252 34 216 70 15"
-          ],
-          "comments": "Traced: the copy of IDIM doesn't fit the glyph."
+          ]
         },
         {
           "from": "𒁓",
@@ -6812,8 +6710,7 @@
             "w 131 32 0 59 13",
             "w 132 1 0 57 13",
             "w 132 11 0 58 13"
-          ],
-          "comments": "Traced: the glyph draws BUR differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -6830,23 +6727,19 @@
         },
         {
           "from": "𒅂",
-          "shapes": ["w 78 123 270 49 11", "w 82 59 90 49 11"],
-          "comments": "Traced: the copy of IDIM doesn't fit the glyph."
+          "shapes": ["w 78 123 270 49 11", "w 82 59 90 49 11"]
         },
         {
           "from": "𒅂",
-          "shapes": ["w 83 27 270 49 11", "w 88 -37 90 48 11"],
-          "comments": "Traced: the copy of IDIM doesn't fit the glyph."
+          "shapes": ["w 83 27 270 49 11", "w 88 -37 90 48 11"]
         },
         {
           "from": "𒅂",
-          "shapes": ["w 97 123 270 49 11", "w 101 59 90 49 11"],
-          "comments": "Traced: the copy of IDIM doesn't fit the glyph."
+          "shapes": ["w 97 123 270 49 11", "w 101 59 90 49 11"]
         },
         {
           "from": "𒅂",
-          "shapes": ["w 102 27 270 47 11", "w 107 -37 90 48 11"],
-          "comments": "Traced: the copy of IDIM doesn't fit the glyph."
+          "shapes": ["w 102 27 270 47 11", "w 107 -37 90 48 11"]
         },
         {
           "from": "𒅂",
@@ -6895,8 +6788,7 @@
             "w 112 42 0 42 12",
             "w 130 55 270 44 12",
             "w 165 70 270 74 17"
-          ],
-          "comments": "Traced: the glyph draws DIB differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -6915,8 +6807,7 @@
             "w 147 78 270 84 20",
             "k 178 7 0 32",
             "w 212 73 270 84 20"
-          ],
-          "comments": "Traced: the glyph draws RI differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -6960,8 +6851,7 @@
             "w 180 14 27 39 16",
             "w 208 37 292 47 16",
             "w 221 0 255 32 16"
-          ],
-          "comments": "Traced: the glyph draws UD differently from its own skeleton."
+          ]
         },
         {
           "from": "𒌓",
@@ -6970,8 +6860,7 @@
             "w 180 80 27 39 16",
             "w 208 103 292 48 16",
             "w 221 66 256 28 17"
-          ],
-          "comments": "Traced: the glyph draws UD differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -7098,8 +6987,7 @@
             "w 56 37 270 42 11",
             "w 56 74 315 67 14",
             "w 94 33 0 87 23"
-          ],
-          "comments": "Traced: the glyph draws IM differently from its own skeleton."
+          ]
         },
         {
           "from": "𒋺",
@@ -7135,8 +7023,7 @@
             "w 93 92 315 64 13",
             "w 124 39 225 66 14",
             "w 132 29 225 64 13"
-          ],
-          "comments": "Traced: the glyph draws IM differently from its own skeleton."
+          ]
         },
         {
           "from": "𒅎",
@@ -7147,8 +7034,7 @@
             "w 53 20 315 21 7",
             "w 68 -25 84 30 6",
             "w 73 0 90 40 8"
-          ],
-          "comments": "Traced: the glyph draws IM differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -7168,8 +7054,7 @@
             "w 94 32 0 68 20",
             "w 114 71 270 83 20",
             "w 134 71 270 83 20"
-          ],
-          "comments": "Traced: the glyph draws IM differently from its own skeleton."
+          ]
         },
         {
           "from": "𒅎",
@@ -7184,8 +7069,7 @@
             "w 286 31 225 62 15",
             "w 289 39 90 53 12",
             "w 290 92 219 42 12"
-          ],
-          "comments": "Traced: the glyph draws IM differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -7232,8 +7116,7 @@
         "w 172 34 135 30 6",
         "w 174 37 90 24 4",
         "w 174 63 219 21 5"
-      ],
-      "comments": "Traced: its parts' skeletons don't fit the glyph."
+      ]
     },
     {
       "text": "𒅓",
@@ -7451,8 +7334,7 @@
             "w 138 42 0 12 6",
             "w 148 48 286 18 8",
             "w 152 31 259 13 9"
-          ],
-          "comments": "Leaves out BALAG's four small wedges at the right, which the glyph doesn't draw."
+          ]
         }
       ]
     },
@@ -7588,8 +7470,7 @@
         "w 127 52 270 23 7",
         "w 131 47 270 23 7",
         "w 140 69 270 46 19"
-      ],
-      "comments": "Traced: no skeleton for one of its parts."
+      ]
     },
     {
       "text": "𒅥",
@@ -7663,8 +7544,7 @@
             "w 148 47 299 25 5",
             "w 151 4 47 22 17",
             "w 154 50 296 27 5"
-          ],
-          "comments": "Leaves out one small wedge of GI, which the glyph doesn't draw."
+          ]
         }
       ]
     },
@@ -7740,8 +7620,7 @@
             "w 139 32 249 18 4"
           ]
         }
-      ],
-      "comments": "Traced: no skeleton for one of its parts."
+      ]
     },
     {
       "text": "𒅫",
@@ -7936,8 +7815,7 @@
             "w 145 16 34 33 6",
             "w 145 48 325 30 7",
             "w 171 51 270 39 8"
-          ],
-          "comments": "Leaves out one headless line of LI, which the glyph doesn't draw."
+          ]
         }
       ]
     },
@@ -8583,8 +8461,7 @@
             "k 59 9 45 9 87",
             "k 63 13 45 9 87",
             "w 66 72 315 55 13"
-          ],
-          "comments": "Traced: the glyph draws KA₂ differently from its own skeleton."
+          ]
         },
         {
           "from": "𒆍",
@@ -8602,8 +8479,7 @@
             "k 61 64 315 9 87",
             "k 66 60 315 9 87",
             "w 102 30 225 55 13"
-          ],
-          "comments": "Traced: the glyph draws KA₂ differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -9173,8 +9049,7 @@
             "w 30 5 0 29 10",
             "w 30 14 0 28 10",
             "w 45 21 270 40 7"
-          ],
-          "comments": "Traced: the glyph draws AŠ₂ differently from its own skeleton."
+          ]
         },
         {
           "from": "𒄭",
@@ -9203,8 +9078,7 @@
             "w 98 5 0 29 10",
             "w 98 14 0 29 9",
             "w 113 21 270 40 7"
-          ],
-          "comments": "Traced: the glyph draws AŠ₂ differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -9352,8 +9226,7 @@
             "w 105 47 225 35 32",
             "w 130 21 225 35 31",
             "w 140 56 225 35 31"
-          ],
-          "comments": "Traced: the glyph draws KUR differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -9561,8 +9434,7 @@
           "use": "LAGAB frame"
         }
       ],
-      "shapes": ["w 38 43 315 36 9"],
-      "comments": "Traced: no skeleton for one of its parts."
+      "shapes": ["w 38 43 315 36 9"]
     },
     {
       "text": "𒇀",
@@ -9699,8 +9571,7 @@
             "w 52 41 270 14 5",
             "w 54 16 40 24 7",
             "w 54 45 321 18 8"
-          ],
-          "comments": "Traced: the glyph draws GUD differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -9728,8 +9599,7 @@
             "w 55 10 34 22 4",
             "w 55 35 325 22 5",
             "w 56 31 270 21 5"
-          ],
-          "comments": "Traced: the glyph draws GUD differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -10054,8 +9924,7 @@
         },
         {
           "from": "𒀹",
-          "shapes": ["w 38 49 320 17 10", "w 50 43 270 31 9"],
-          "comments": "Traced: the glyph draws AŠ@t differently from its own skeleton."
+          "shapes": ["w 38 49 320 17 10", "w 50 43 270 31 9"]
         }
       ]
     },
@@ -10100,8 +9969,7 @@
             "w 54 35 270 11 4",
             "w 55 24 315 9 5",
             "w 64 21 233 16 5"
-          ],
-          "comments": "Leaves out one shape of LUL, which the glyph doesn't draw."
+          ]
         }
       ]
     },
@@ -10274,8 +10142,7 @@
         "w 53 21 0 19 10",
         "w 53 39 0 19 10",
         "w 74 48 270 31 7"
-      ],
-      "comments": "Traced: no skeleton for one of its parts."
+      ]
     },
     {
       "text": "𒇟",
@@ -10370,8 +10237,7 @@
             "w 51 45 270 23 8",
             "w 60 29 298 16 8",
             "w 60 45 270 13 8"
-          ],
-          "comments": "Leaves out one shape of TAK₄, which the glyph doesn't draw."
+          ]
         }
       ]
     },
@@ -10499,8 +10365,7 @@
         "w 48 45 270 28 8",
         "w 56 45 270 27 8",
         "w 64 31 0 35 10"
-      ],
-      "comments": "Traced: its parts' skeletons don't fit the glyph."
+      ]
     },
     {
       "text": "𒇩",
@@ -10548,8 +10413,7 @@
             "w 14 43 270 22 6",
             "w 14 48 0 37 11",
             "w 48 54 270 47 11"
-          ],
-          "comments": "Traced: the copy of LAGAB doesn't fit the glyph."
+          ]
         },
         {
           "from": "𒆸",
@@ -10628,8 +10492,7 @@
             "w 14 46 17 91 20",
             "w 40 44 270 63 20",
             "w 89 73 270 84 22"
-          ],
-          "comments": "Traced: the glyph draws LAGAR differently from its own skeleton."
+          ]
         },
         {
           "from": "𒊺",
@@ -10644,8 +10507,7 @@
             "k 70 55 0 11",
             "k 77 35 0 14 96",
             "k 77 55 0 14 96"
-          ],
-          "comments": "Traced: the glyph draws ŠE differently from its own skeleton."
+          ]
         },
         {
           "from": "𒋧",
@@ -10719,8 +10581,7 @@
             "k 108 52 0 17",
             "k 118 53 0 25 96",
             "k 119 18 0 25 96"
-          ],
-          "comments": "Traced: the glyph draws ŠE differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -10771,7 +10632,6 @@
     },
     {
       "text": "𒇵",
-      "comments": "Traced: its parts' skeletons don't fit the glyph.",
       "parts": [
         {
           "from": "𒇴",
@@ -11004,8 +10864,7 @@
         "w 106 34 0 24 6",
         "w 109 28 0 21 7",
         "w 115 69 291 46 9"
-      ],
-      "comments": "Traced: no skeleton for one of its parts."
+      ]
     },
     {
       "text": "𒈂",
@@ -11184,8 +11043,7 @@
         "w 110 55 0 20 6",
         "w 134 69 270 45 9",
         "w 136 48 0 45 9"
-      ],
-      "comments": "Traced: its parts' skeletons don't fit the glyph."
+      ]
     },
     {
       "text": "𒈊",
@@ -11212,8 +11070,7 @@
         },
         {
           "from": "𒈨",
-          "shapes": ["w 72 48 270 28 9", "w 75 33 0 18 9"],
-          "comments": "Traced: the glyph draws ME differently from its own skeleton."
+          "shapes": ["w 72 48 270 28 9", "w 75 33 0 18 9"]
         },
         {
           "from": "𒂗",
@@ -11262,8 +11119,7 @@
         },
         {
           "from": "𒉡",
-          "shapes": ["w 81 57 0 58 12", "w 97 35 45 39 6", "w 99 71 270 35 6"],
-          "comments": "Traced: the glyph draws NU differently from its own skeleton."
+          "shapes": ["w 81 57 0 58 12", "w 97 35 45 39 6", "w 99 71 270 35 6"]
         }
       ]
     },
@@ -11280,8 +11136,7 @@
         "w 104 54 270 28 7",
         "w 134 69 270 46 9",
         "w 136 48 0 44 9"
-      ],
-      "comments": "Traced: its parts' skeletons don't fit the glyph."
+      ]
     },
     {
       "text": "𒈏",
@@ -11362,8 +11217,7 @@
             "w 75 59 315 30 7",
             "w 81 65 315 31 7",
             "w 87 71 315 32 7"
-          ],
-          "comments": "Traced: the glyph draws LU₂ differently from its own skeleton."
+          ]
         },
         {
           "from": "𒇽",
@@ -11376,8 +11230,7 @@
             "w 100 22 225 34 7",
             "w 101 42 295 59 15",
             "w 107 17 225 34 7"
-          ],
-          "comments": "Traced: the glyph draws LU₂ differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -11395,8 +11248,7 @@
             "w 68 28 270 43 10",
             "w 78 28 270 43 9",
             "w 88 28 270 42 9"
-          ],
-          "comments": "Traced: the copy of LU₂ doesn't fit the glyph."
+          ]
         },
         {
           "from": "𒇽",
@@ -11409,8 +11261,7 @@
             "w 233 50 135 40 11",
             "w 238 83 192 135 21",
             "w 239 20 90 53 12"
-          ],
-          "comments": "Traced: the glyph draws LU₂ differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -11563,8 +11414,7 @@
             "w 108 51 270 32 7",
             "w 116 51 270 32 7",
             "w 124 51 270 31 7"
-          ],
-          "comments": "Traced: the glyph draws LUGAL differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -11607,8 +11457,7 @@
             "w 391 48 180 40 13",
             "w 391 65 180 40 13",
             "w 392 31 180 40 13"
-          ],
-          "comments": "Traced: the glyph draws LUGAL differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -11718,8 +11567,7 @@
             "w 111 29 335 54 9",
             "w 111 39 336 52 8",
             "w 111 49 336 51 9"
-          ],
-          "comments": "Traced: the glyph draws LUM differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -11758,8 +11606,7 @@
             "w 111 29 335 54 9",
             "w 111 39 336 52 8",
             "w 111 49 336 51 9"
-          ],
-          "comments": "Traced: the glyph draws LUM differently from its own skeleton."
+          ]
         },
         {
           "from": "𒃻",
@@ -11802,8 +11649,7 @@
             "w 55 73 270 82 21",
             "w 67 35 0 46 21",
             "w 114 73 270 76 21"
-          ],
-          "comments": "Traced: the glyph draws MA@g differently from its own skeleton."
+          ]
         },
         {
           "from": "𒋺",
@@ -12161,12 +12007,7 @@
         },
         {
           "from": "𒀀",
-          "shapes": [
-            "w 67 53 270 36 9",
-            "w 80 38 270 21 8",
-            "w 80 53 270 22 9"
-          ],
-          "comments": "Traced: the glyph draws A differently from its own skeleton."
+          "shapes": ["w 67 53 270 36 9", "w 80 38 270 21 8", "w 80 53 270 22 9"]
         },
         {
           "from": "𒈾",
@@ -12201,8 +12042,7 @@
             "w 86 66 315 30 6",
             "w 91 71 315 30 6",
             "k 113 73 50 26 94"
-          ],
-          "comments": "Traced: the glyph draws MUŠ differently from its own skeleton."
+          ]
         },
         {
           "from": "𒈲",
@@ -12216,8 +12056,7 @@
             "w 106 21 225 30 6",
             "w 111 16 225 30 6",
             "k 114 -7 319 26"
-          ],
-          "comments": "Traced: the glyph draws MUŠ differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -12406,8 +12245,7 @@
         "w 100 44 335 22 6",
         "w 103 52 335 22 6",
         "w 122 59 265 51 12"
-      ],
-      "comments": "Traced: no skeleton for one of its parts."
+      ]
     },
     {
       "text": "𒉃",
@@ -12450,8 +12288,7 @@
             "k 184 52 90 13",
             "k 209 24 180 21 94",
             "k 209 50 180 21 95"
-          ],
-          "comments": "Traced: the copy of NAGA doesn't fit the glyph."
+          ]
         }
       ]
     },
@@ -12915,8 +12752,7 @@
             "w 118 54 270 46 11",
             "w 133 37 270 27 13",
             "w 133 54 270 46 11"
-          ],
-          "comments": "Traced: the glyph draws A differently from its own skeleton."
+          ]
         },
         {
           "from": "𒀭",
@@ -12925,8 +12761,7 @@
             "w 159 61 315 85 23",
             "w 161 5 45 83 21",
             "w 189 73 270 84 20"
-          ],
-          "comments": "Traced: the glyph draws AN differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -12976,8 +12811,7 @@
             "k 84 44 0 12",
             "k 91 20 0 14 83",
             "k 91 44 0 14 83"
-          ],
-          "comments": "Traced: the glyph draws ŠE differently from its own skeleton."
+          ]
         },
         {
           "from": "𒀸",
@@ -13160,8 +12994,7 @@
             "w 91 -13 341 61 16",
             "w 114 5 270 45 15",
             "w 143 31 270 63 15"
-          ],
-          "comments": "Traced: the glyph draws LAGAR differently from its own skeleton."
+          ]
         },
         {
           "from": "𒇬",
@@ -13170,8 +13003,7 @@
             "w 91 46 340 62 15",
             "w 114 63 270 44 14",
             "w 143 90 270 60 16"
-          ],
-          "comments": "Traced: the glyph draws LAGAR differently from its own skeleton."
+          ]
         },
         {
           "from": "𒊩",
@@ -13180,8 +13012,7 @@
             "w 126 66 260 9 6",
             "w 127 40 45 17 7",
             "w 127 71 315 16 7"
-          ],
-          "comments": "Traced: the copy of SAL doesn't fit the glyph."
+          ]
         },
         {
           "from": "𒊩",
@@ -13272,8 +13103,7 @@
             "w 69 67 225 59 10",
             "w 88 69 225 73 13",
             "w 115 34 225 73 18"
-          ],
-          "comments": "Traced: the glyph draws NUN differently from its own skeleton."
+          ]
         },
         {
           "from": "𒉣",
@@ -13284,8 +13114,7 @@
             "w 46 22 315 59 12",
             "w 55 30 315 58 11",
             "w 85 62 315 62 14"
-          ],
-          "comments": "Traced: the glyph draws NUN differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -13307,8 +13136,7 @@
             "w 68 61 243 42 8",
             "w 83 29 270 60 16",
             "w 83 73 270 52 17"
-          ],
-          "comments": "Traced: the copy of NUN doesn't fit the glyph."
+          ]
         },
         {
           "from": "𒇬",
@@ -13358,8 +13186,7 @@
             "w 147 32 270 45 14",
             "w 162 32 270 45 14",
             "w 192 57 270 59 21"
-          ],
-          "comments": "Traced: the glyph draws AŠGAB differently from its own skeleton."
+          ]
         }
       ],
       "shapes": [
@@ -13394,8 +13221,7 @@
             "w 170 3 32 48 11",
             "w 171 52 329 45 12",
             "w 177 34 270 22 8"
-          ],
-          "comments": "Traced: the glyph draws BI differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -13420,8 +13246,7 @@
             "w 167 38 270 21 9",
             "w 177 28 270 8 8",
             "w 177 35 270 8 8"
-          ],
-          "comments": "Traced: the glyph draws DUG differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -13459,8 +13284,7 @@
             "k 120 27 0 22",
             "w 138 61 270 69 14",
             "w 142 28 0 36 13"
-          ],
-          "comments": "Traced: the glyph draws IGI@g differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -13605,8 +13429,7 @@
             "w 139 11 33 31 11",
             "w 139 30 270 14 9",
             "w 139 43 328 28 11"
-          ],
-          "comments": "Traced: the glyph draws BI differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -13648,13 +13471,11 @@
             "w 138 10 33 32 10",
             "w 139 30 270 16 8",
             "w 139 43 330 23 11"
-          ],
-          "comments": "Traced: the glyph draws BI differently from its own skeleton."
+          ]
         },
         {
           "from": "𒌋",
-          "shapes": ["k 212 28 0 56"],
-          "comments": "Traced: the copy of U doesn't fit the glyph."
+          "shapes": ["k 212 28 0 56"]
         }
       ]
     },
@@ -13745,8 +13566,7 @@
             "w 73 6 0 24 12",
             "w 73 21 0 24 13",
             "w 98 34 270 42 11"
-          ],
-          "comments": "Traced: the glyph draws AB differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -13785,8 +13605,7 @@
             "w 76 -7 45 27 12",
             "w 76 27 315 28 12",
             "w 93 10 0 37 13"
-          ],
-          "comments": "Traced: the glyph draws BU differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -14216,8 +14035,7 @@
         },
         {
           "from": "𒆕",
-          "shapes": ["w 88 35 19 36 9", "w 88 66 341 41 9", "w 94 60 270 23 7"],
-          "comments": "Traced: the glyph draws KAK differently from its own skeleton."
+          "shapes": ["w 88 35 19 36 9", "w 88 66 341 41 9", "w 94 60 270 23 7"]
         }
       ]
     },
@@ -14468,8 +14286,7 @@
             "w 52 64 0 42 8",
             "w 52 89 0 42 11",
             "w 96 105 270 56 15"
-          ],
-          "comments": "Traced: the glyph draws SAG differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -14619,8 +14436,7 @@
         },
         {
           "from": "𒁁",
-          "shapes": ["w 46 26 0 33 10", "w 78 23 334 21 7", "w 79 29 27 18 7"],
-          "comments": "Traced: the glyph draws BAD differently from its own skeleton."
+          "shapes": ["w 46 26 0 33 10", "w 78 23 334 21 7", "w 79 29 27 18 7"]
         }
       ]
     },
@@ -14654,8 +14470,7 @@
             "w 76 16 0 15 7",
             "w 76 28 0 15 7",
             "w 92 43 270 30 8"
-          ],
-          "comments": "Traced: the glyph draws NE differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -14801,8 +14616,7 @@
             "w 103 73 270 84 22",
             "k 134 6 0 33",
             "w 167 73 270 84 22"
-          ],
-          "comments": "Traced: the glyph draws HU differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -14822,8 +14636,7 @@
             "k 43 10 0 14",
             "k 52 -18 0 20 96",
             "k 52 10 0 20 94"
-          ],
-          "comments": "Traced: the glyph draws ŠE differently from its own skeleton."
+          ]
         },
         {
           "from": "𒊺",
@@ -14838,8 +14651,7 @@
             "k 43 65 0 14",
             "k 52 37 0 20 97",
             "k 52 65 0 20 94"
-          ],
-          "comments": "Traced: the glyph draws ŠE differently from its own skeleton."
+          ]
         },
         {
           "from": "𒃰",
@@ -14860,8 +14672,7 @@
             "w 130 14 270 30 11",
             "w 144 22 270 8 11",
             "w 149 11 235 51 19"
-          ],
-          "comments": "Traced: the glyph draws GAR differently from its own skeleton."
+          ]
         },
         {
           "from": "𒃻",
@@ -14909,8 +14720,7 @@
         },
         {
           "from": "𒋰",
-          "shapes": ["w 65 -16 0 87 21", "w 65 11 0 87 21"],
-          "comments": "Traced: the copy of TAB doesn't fit the glyph."
+          "shapes": ["w 65 -16 0 87 21", "w 65 11 0 87 21"]
         },
         {
           "from": "𒋰",
@@ -14924,8 +14734,7 @@
             "w 180 14 270 30 11",
             "w 194 22 270 8 8",
             "w 199 11 235 51 19"
-          ],
-          "comments": "Traced: the glyph draws GAR differently from its own skeleton."
+          ]
         },
         {
           "from": "𒃻",
@@ -14935,8 +14744,7 @@
             "w 180 69 270 32 11",
             "w 194 77 270 8 8",
             "w 199 65 235 51 17"
-          ],
-          "comments": "Traced: the glyph draws GAR differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -15161,8 +14969,7 @@
             "w 120 32 270 48 16",
             "k 180 33 0 39",
             "w 210 84 270 100 22"
-          ],
-          "comments": "Traced: the glyph draws ŠIM differently from its own skeleton."
+          ]
         },
         {
           "from": "𒁄",
@@ -15174,8 +14981,7 @@
             "w 172 56 0 20 14",
             "k 197 49 0 8",
             "k 197 64 0 8"
-          ],
-          "comments": "Leaves out 1 shape of BAL, which the glyph doesn't draw."
+          ]
         }
       ]
     },
@@ -15327,8 +15133,7 @@
             "w 158 83 270 45 7",
             "w 161 86 321 35 8",
             "w 166 75 270 21 7"
-          ],
-          "comments": "Traced: the glyph draws MUG differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -15345,8 +15150,7 @@
             "w 158 84 270 44 8",
             "w 161 63 0 18 8",
             "w 161 86 320 37 7"
-          ],
-          "comments": "Traced: the glyph draws SAL differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -15512,8 +15316,7 @@
         "w 47 48 0 33 6",
         "w 56 107 292 53 16",
         "w 57 -8 69 51 14"
-      ],
-      "comments": "Traced: no skeleton for one of its parts."
+      ]
     },
     {
       "text": "𒋙",
@@ -15926,8 +15729,7 @@
         },
         {
           "from": "𒁹",
-          "shapes": ["w 163 40 270 56 22"],
-          "comments": "Traced: the copy of DIŠ doesn't fit the glyph."
+          "shapes": ["w 163 40 270 56 22"]
         },
         {
           "from": "𒁹",
@@ -15946,8 +15748,7 @@
         "w 99 114 270 65 16",
         "w 168 27 180 64 15",
         "w 168 46 180 64 15"
-      ],
-      "comments": "Traced: its parts' skeletons don't fit the glyph."
+      ]
     },
     {
       "text": "𒋳",
@@ -16167,8 +15968,7 @@
             "k 52 52 0 17",
             "k 62 53 0 25 96",
             "k 63 18 0 25 96"
-          ],
-          "comments": "Traced: the glyph draws ŠE differently from its own skeleton."
+          ]
         },
         {
           "from": "𒉣",
@@ -16190,8 +15990,7 @@
             "w 116 73 270 38 10",
             "w 127 73 270 38 10",
             "w 151 79 270 45 21"
-          ],
-          "comments": "Traced: the glyph draws NUN differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -16211,8 +16010,7 @@
             "k 52 52 0 18",
             "k 62 18 0 26 96",
             "k 62 53 0 26 96"
-          ],
-          "comments": "Traced: the glyph draws ŠE differently from its own skeleton."
+          ]
         },
         {
           "from": "𒋺",
@@ -16224,8 +16022,7 @@
             "w 73 46 270 16 4",
             "w 79 38 315 16 8",
             "w 81 46 270 17 4"
-          ],
-          "comments": "Traced: the copy of TAK₄ doesn't fit the glyph."
+          ]
         },
         {
           "from": "𒉣",
@@ -16502,13 +16299,11 @@
         },
         {
           "from": "𒍝",
-          "shapes": ["w 105 -4 270 34 14", "w 105 22 270 27 14"],
-          "comments": "Traced: the glyph draws ZA differently from its own skeleton."
+          "shapes": ["w 105 -4 270 34 14", "w 105 22 270 27 14"]
         },
         {
           "from": "𒍝",
-          "shapes": ["w 105 64 270 41 14", "w 105 90 270 26 14"],
-          "comments": "Traced: the glyph draws ZA differently from its own skeleton."
+          "shapes": ["w 105 64 270 41 14", "w 105 90 270 26 14"]
         }
       ]
     },
@@ -16631,8 +16426,7 @@
         "k 17 58 0 34",
         "k 68 5 180 34",
         "k 68 58 180 34"
-      ],
-      "comments": "Traced: no skeleton for one of its parts."
+      ]
     },
     {
       "text": "𒌑",
@@ -16685,8 +16479,7 @@
             "w 108 21 0 68 20",
             "k 173 22 0 37",
             "w 204 74 270 102 21"
-          ],
-          "comments": "Traced: the glyph draws KUŠU₂ differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -16704,12 +16497,7 @@
         },
         {
           "from": "𒁁",
-          "shapes": [
-            "w 20 22 0 39 10",
-            "w 59 17 333 20 10",
-            "w 59 26 26 20 10"
-          ],
-          "comments": "Traced: the glyph draws BAD differently from its own skeleton."
+          "shapes": ["w 20 22 0 39 10", "w 59 17 333 20 10", "w 59 26 26 20 10"]
         }
       ]
     },
@@ -16823,17 +16611,11 @@
             "k 43 -10 0 18 87",
             "w 68 70 288 58 21",
             "w 84 20 253 55 21"
-          ],
-          "comments": "Traced: the glyph draws UD@s differently from its own skeleton."
+          ]
         },
         {
           "from": "𒁁",
-          "shapes": [
-            "w 19 22 0 38 10",
-            "w 56 17 332 20 10",
-            "w 56 26 27 21 10"
-          ],
-          "comments": "Traced: the glyph draws BAD differently from its own skeleton."
+          "shapes": ["w 19 22 0 38 10", "w 56 17 332 20 10", "w 56 26 27 21 10"]
         }
       ]
     },
@@ -17124,8 +16906,7 @@
             "w 49 -1 45 70 17",
             "w 51 -41 45 99 16",
             "w 77 71 315 60 16"
-          ],
-          "comments": "Traced: the glyph draws UR differently from its own skeleton."
+          ]
         },
         {
           "from": "𒌨",
@@ -17135,8 +16916,7 @@
             "w 80 92 225 61 16",
             "w 98 73 225 26 11",
             "w 141 32 225 61 17"
-          ],
-          "comments": "Traced: the glyph draws UR differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -17180,8 +16960,7 @@
             "w 88 58 270 35 10",
             "w 104 49 270 26 10",
             "w 104 59 270 20 11"
-          ],
-          "comments": "Traced: the glyph draws A differently from its own skeleton."
+          ]
         },
         {
           "from": "𒄩",
@@ -17345,8 +17124,7 @@
             "w 117 25 270 26 5",
             "w 124 25 270 26 5",
             "w 130 25 270 26 5"
-          ],
-          "comments": "Traced: the glyph draws U₂ differently from its own skeleton."
+          ]
         },
         {
           "from": "𒁉",
@@ -17784,8 +17562,7 @@
             "w 87 13 62 16 9",
             "w 101 37 335 30 7",
             "w 101 56 336 20 9"
-          ],
-          "comments": "Traced: the glyph draws SIG₄ differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -17813,8 +17590,7 @@
             "w 79 30 19 30 5",
             "w 79 39 341 35 5",
             "w 115 56 270 44 11"
-          ],
-          "comments": "Traced: the glyph draws TU differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -17967,8 +17743,7 @@
             "k 81 48 246 13 96",
             "k 82 30 243 13 86",
             "k 99 41 246 14 83"
-          ],
-          "comments": "Traced: the glyph draws KUR differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -17989,8 +17764,7 @@
             "w 86 54 270 33 8",
             "w 95 37 296 19 9",
             "w 96 54 270 17 9"
-          ],
-          "comments": "Traced: the glyph draws TAK₄ differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -18091,8 +17865,7 @@
             "w 114 42 315 44 11",
             "w 124 12 45 44 11",
             "w 124 52 315 45 11"
-          ],
-          "comments": "Traced: the glyph draws KASKAL differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -18166,8 +17939,7 @@
         "w 110 39 180 24 12",
         "w 131 21 180 23 12",
         "w 131 39 180 24 12"
-      ],
-      "comments": "Traced: its parts' skeletons don't fit the glyph."
+      ]
     },
     {
       "text": "𒍠",
@@ -18512,8 +18284,7 @@
             "w 94 20 225 11 3",
             "w 97 17 225 11 3",
             "w 105 18 225 20 5"
-          ],
-          "comments": "Traced: the glyph draws KU₃ differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -18536,8 +18307,7 @@
         },
         {
           "from": "𒈦",
-          "shapes": ["w 164 32 0 44 17", "w 176 54 270 53 16"],
-          "comments": "Traced: the glyph draws MAŠ differently from its own skeleton."
+          "shapes": ["w 164 32 0 44 17", "w 176 54 270 53 16"]
         }
       ]
     },
@@ -18638,8 +18408,7 @@
             "w 94 12 38 31 8",
             "w 94 51 320 30 7",
             "w 95 44 270 33 8"
-          ],
-          "comments": "Traced: the glyph draws GUD differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -18781,8 +18550,7 @@
             "w 100 75 340 122 19",
             "w 129 1 22 91 19",
             "w 135 51 270 80 17"
-          ],
-          "comments": "Traced: the glyph draws GIR₃ differently from its own skeleton."
+          ]
         },
         {
           "from": "𒄭",
@@ -18793,8 +18561,7 @@
             "w 99 39 0 36 12",
             "w 152 28 293 38 11",
             "w 164 34 294 39 12"
-          ],
-          "comments": "Traced: the copy of HI doesn't fit the glyph."
+          ]
         }
       ]
     },
@@ -19073,13 +18840,11 @@
             "w 144 -5 330 33 10",
             "w 146 10 45 27 8",
             "w 154 4 330 33 10"
-          ],
-          "comments": "Traced: the glyph draws LU₂@s differently from its own skeleton."
+          ]
         },
         {
           "from": "𒁁",
-          "shapes": ["w 69 22 0 31 9", "w 102 19 315 24 5", "w 102 24 45 17 6"],
-          "comments": "Traced: the glyph draws BAD differently from its own skeleton."
+          "shapes": ["w 69 22 0 31 9", "w 102 19 315 24 5", "w 102 24 45 17 6"]
         }
       ]
     },
@@ -19133,8 +18898,7 @@
       "parts": [
         {
           "from": "𒈨",
-          "shapes": ["w 21 73 270 84 20", "w 27 36 0 50 24"],
-          "comments": "Traced: the glyph draws ME differently from its own skeleton."
+          "shapes": ["w 21 73 270 84 20", "w 27 36 0 50 24"]
         },
         {
           "from": "𒌋",
@@ -19177,8 +18941,7 @@
             "w 14 9 19 81 20",
             "w 30 40 270 49 20",
             "w 51 40 270 49 19"
-          ],
-          "comments": "Traced: the glyph draws NI differently from its own skeleton."
+          ]
         },
         {
           "from": "𒌓",
@@ -19187,8 +18950,7 @@
             "w 93 26 335 44 17",
             "w 133 77 284 43 16",
             "w 145 36 251 46 17"
-          ],
-          "comments": "Traced: the glyph draws UD differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -20113,8 +19875,7 @@
             "w 16 36 45 60 15",
             "w 56 -12 45 66 17",
             "w 56 78 315 66 16"
-          ],
-          "comments": "ŠAR₂ drawn as HI's lozenge (Noto's ŠAR₂ is the archaic circle), traced because it is larger than HI's skeleton."
+          ]
         },
         {
           "from": "𒃲",
@@ -20129,8 +19890,7 @@
         },
         {
           "from": "𒁹",
-          "shapes": ["w 78 48 270 35 9"],
-          "comments": "Traced: the glyph draws DIŠ differently from its own skeleton."
+          "shapes": ["w 78 48 270 35 9"]
         }
       ]
     },
@@ -20144,8 +19904,7 @@
             "w 16 36 45 60 15",
             "w 56 -12 45 66 17",
             "w 56 78 315 66 16"
-          ],
-          "comments": "ŠAR₂ drawn as HI's lozenge (Noto's ŠAR₂ is the archaic circle), traced because it is larger than HI's skeleton."
+          ]
         },
         {
           "from": "𒃲",
@@ -20160,8 +19919,7 @@
         },
         {
           "from": "𒈫",
-          "shapes": ["w 68 48 270 31 10", "w 79 48 270 31 10"],
-          "comments": "Traced: the glyph draws MIN differently from its own skeleton."
+          "shapes": ["w 68 48 270 31 10", "w 79 48 270 31 10"]
         }
       ]
     },
@@ -20806,8 +20564,7 @@
             "w 111 20 15 50 12",
             "w 111 37 347 50 12",
             "w 159 72 270 84 21"
-          ],
-          "comments": "Traced: the glyph draws AD differently from its own skeleton."
+          ]
         },
         {
           "from": "𒂠",
@@ -20832,8 +20589,7 @@
         "w 39 69 297 85 20",
         "w 91 31 315 41 12",
         "w 93 31 45 37 11"
-      ],
-      "comments": "Traced: no skeleton for one of its parts."
+      ]
     },
     {
       "text": "𒒄",
@@ -20920,8 +20676,7 @@
             "w 48 -15 45 39 18",
             "w 48 25 315 41 17",
             "w 65 4 0 116 15"
-          ],
-          "comments": "Traced: the glyph draws BU differently from its own skeleton."
+          ]
         },
         {
           "from": "𒁍",
@@ -20931,8 +20686,7 @@
             "w 48 32 45 41 17",
             "w 48 73 315 39 18",
             "w 65 54 0 116 14"
-          ],
-          "comments": "Traced: the glyph draws BU differently from its own skeleton."
+          ]
         },
         {
           "from": "𒈿",
@@ -20953,8 +20707,7 @@
             "w 189 26 313 9 7",
             "w 189 35 312 9 7",
             "w 189 45 309 9 7"
-          ],
-          "comments": "Traced: the glyph draws NA₂ differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -21139,8 +20892,7 @@
         "w 86 85 333 120 21",
         "w 89 -19 27 115 21",
         "w 132 33 270 66 18"
-      ],
-      "comments": "Traced: no skeleton for one of its parts."
+      ]
     },
     {
       "text": "𒒐",
@@ -21390,8 +21142,7 @@
             "w 94 53 321 50 7",
             "w 95 5 39 50 6",
             "k 127 29 0 15"
-          ],
-          "comments": "Traced: the glyph draws KUŠU₂ differently from its own skeleton."
+          ]
         }
       ],
       "shapes": ["w 96 47 270 37 11", "w 141 52 270 41 9"]
@@ -21410,8 +21161,7 @@
             "w 90 83 339 140 21",
             "w 95 51 270 44 9",
             "w 138 51 270 38 9"
-          ],
-          "comments": "Traced: the glyph draws DUG differently from its own skeleton."
+          ]
         },
         {
           "from": "𒆵",
@@ -21453,8 +21203,7 @@
         "w 144 54 270 45 12",
         "w 170 22 40 27 10",
         "w 171 44 315 30 9"
-      ],
-      "comments": "Traced: no skeleton for one of its parts."
+      ]
     },
     {
       "text": "𒒟",
@@ -21504,14 +21253,12 @@
             "w 146 40 315 11 12",
             "w 150 27 315 11 12",
             "w 159 36 315 11 13"
-          ],
-          "comments": "Traced: the glyph draws KUR differently from its own skeleton."
+          ]
         }
       ]
     },
     {
       "text": "𒒡",
-      "comments": "Traced: its parts' skeletons don't fit the glyph.",
       "parts": [
         {
           "use": "DUG frame"
@@ -21543,8 +21290,7 @@
         },
         {
           "from": "𒈦",
-          "shapes": ["w 92 29 0 53 12", "w 119 57 270 51 13"],
-          "comments": "Traced: the glyph draws MAŠ differently from its own skeleton."
+          "shapes": ["w 92 29 0 53 12", "w 119 57 270 51 13"]
         }
       ]
     },
@@ -21723,8 +21469,7 @@
         "w 101 54 0 21 10",
         "w 119 65 270 74 12",
         "w 126 40 32 59 11"
-      ],
-      "comments": "Traced: no skeleton for one of its parts."
+      ]
     },
     {
       "text": "𒒬",
@@ -21774,8 +21519,7 @@
         },
         {
           "from": "𒀸",
-          "shapes": ["w 77 28 0 65 17"],
-          "comments": "Traced: the glyph draws AŠ differently from its own skeleton."
+          "shapes": ["w 77 28 0 65 17"]
         }
       ]
     },
@@ -21792,8 +21536,7 @@
             "w 93 30 45 35 7",
             "w 113 3 45 35 8",
             "w 114 52 315 34 7"
-          ],
-          "comments": "Traced: the glyph draws HI differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -21813,8 +21556,7 @@
             "k 96 26 0 20",
             "w 114 50 270 47 13",
             "w 119 26 0 33 12"
-          ],
-          "comments": "Traced: the glyph draws IGI@g differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -21839,8 +21581,7 @@
             "w 116 32 0 21 7",
             "w 116 39 0 22 7",
             "w 135 51 270 44 11"
-          ],
-          "comments": "Traced: the glyph draws LA differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -21864,8 +21605,7 @@
         },
         {
           "from": "𒈨",
-          "shapes": ["w 98 50 270 45 14", "w 103 31 0 33 13"],
-          "comments": "Traced: the glyph draws ME differently from its own skeleton."
+          "shapes": ["w 98 50 270 45 14", "w 103 31 0 33 13"]
         }
       ]
     },
@@ -21912,8 +21652,7 @@
             "w 120 41 270 27 8",
             "w 130 41 270 26 8",
             "w 140 55 270 56 13"
-          ],
-          "comments": "Traced: the glyph draws SU differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -21933,8 +21672,7 @@
             "w 163 16 0 47 15",
             "w 163 49 0 47 15",
             "w 208 60 270 61 20"
-          ],
-          "comments": "Traced: the glyph draws EZEN differently from its own skeleton."
+          ]
         },
         {
           "from": "𒋢",
@@ -22022,8 +21760,7 @@
         "w 151 39 270 14 0",
         "w 156 36 270 8 0",
         "w 171 80 270 91 20"
-      ],
-      "comments": "Traced: no skeleton for one of its parts."
+      ]
     },
     {
       "text": "𒒸",
@@ -22040,8 +21777,7 @@
             "w 105 54 270 43 11",
             "w 111 63 332 60 11",
             "w 112 6 28 60 11"
-          ],
-          "comments": "Traced: the glyph draws DUG differently from its own skeleton."
+          ]
         },
         {
           "from": "𒅊",
@@ -22071,8 +21807,7 @@
             "w 71 44 0 34 12",
             "w 105 54 270 43 11",
             "w 112 62 332 59 11"
-          ],
-          "comments": "Traced: the glyph draws DUG differently from its own skeleton."
+          ]
         },
         {
           "from": "𒆜",
@@ -22401,8 +22136,7 @@
             "w 100 42 0 20 9",
             "w 100 57 0 20 9",
             "w 120 66 270 32 8"
-          ],
-          "comments": "Traced: the glyph draws NE differently from its own skeleton."
+          ]
         },
         {
           "from": "𒂍",
@@ -22429,7 +22163,6 @@
         "w 51 18 270 37 22",
         "w 139 80 270 91 20"
       ],
-      "comments": "Traced: its parts' skeletons don't fit the glyph.",
       "parts": [
         {
           "from": "𒉈",
@@ -22557,8 +22290,7 @@
         "w 126 93 315 59 15",
         "w 165 19 225 60 14",
         "w 180 70 270 79 22"
-      ],
-      "comments": "Traced: no skeleton for one of its parts."
+      ]
     },
     {
       "text": "𒓌",
@@ -22609,8 +22341,7 @@
             "w 125 8 0 88 20",
             "w 130 63 0 86 20",
             "w 207 75 270 81 21"
-          ],
-          "comments": "Traced: the glyph draws GIŠ differently from its own skeleton."
+          ]
         },
         {
           "from": "𒋺",
@@ -22623,8 +22354,7 @@
             "w 177 54 270 32 6",
             "w 182 37 315 26 12",
             "w 184 55 270 18 7"
-          ],
-          "comments": "Traced: the copy of TAK₄ doesn't fit the glyph."
+          ]
         }
       ],
       "shapes": ["w 120 75 270 81 21"]
@@ -22983,8 +22713,7 @@
             "w 179 74 0 50 14",
             "w 191 67 270 73 18",
             "w 211 73 270 77 18"
-          ],
-          "comments": "Traced: the glyph draws GAN differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -23018,8 +22747,7 @@
         "w 152 87 270 31 7",
         "w 172 30 270 82 20",
         "w 172 115 270 82 20"
-      ],
-      "comments": "Traced: no skeleton for one of its parts."
+      ]
     },
     {
       "text": "𒓝",
@@ -24074,8 +23802,7 @@
             "w 134 51 323 38 12",
             "w 141 35 270 22 7",
             "w 148 35 270 19 7"
-          ],
-          "comments": "Traced: the glyph draws GA differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -24091,8 +23818,7 @@
             "w 72 73 270 87 20",
             "w 83 70 0 84 17",
             "k 95 29 0 28 98"
-          ],
-          "comments": "Traced: the glyph draws IGI differently from its own skeleton."
+          ]
         },
         {
           "from": "𒍇",
@@ -24102,8 +23828,7 @@
             "w 117 58 270 61 14",
             "w 122 28 0 35 17",
             "w 173 73 270 87 20"
-          ],
-          "comments": "Traced: the glyph draws |URU×MIN| differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -24169,8 +23894,7 @@
         },
         {
           "from": "𒉽",
-          "shapes": ["w 103 61 315 33 8", "w 104 38 45 33 7"],
-          "comments": "Traced: the copy of PAP doesn't fit the glyph."
+          "shapes": ["w 103 61 315 33 8", "w 104 38 45 33 7"]
         },
         {
           "from": "𒉽",
@@ -24204,8 +23928,7 @@
         "w 217 57 315 38 9",
         "w 246 27 225 47 9",
         "w 258 73 270 87 20"
-      ],
-      "comments": "Traced: its parts' skeletons don't fit the glyph."
+      ]
     },
     {
       "text": "𒔕",
@@ -24305,13 +24028,11 @@
             "w 151 9 270 30 15",
             "w 167 10 270 31 16",
             "w 184 9 270 30 15"
-          ],
-          "comments": "Traced: LU₂@g has no glyph of its own, so this is traced from the glyph, starting from LU₂."
+          ]
         },
         {
           "from": "𒀸",
-          "shapes": ["w 104 27 0 89 16"],
-          "comments": "Traced: the glyph draws AŠ differently from its own skeleton."
+          "shapes": ["w 104 27 0 89 16"]
         }
       ]
     },
@@ -24368,7 +24089,6 @@
         "w 131 96 326 178 23",
         "w 142 10 270 31 15"
       ],
-      "comments": "Traced: its parts' skeletons don't fit the glyph.",
       "parts": [
         {
           "from": "𒉽",
@@ -24558,8 +24278,7 @@
         "w 163 42 270 21 0",
         "w 168 39 270 16 0",
         "w 173 37 270 11 0"
-      ],
-      "comments": "Traced: no skeleton for one of its parts."
+      ]
     },
     {
       "text": "𒔣",
@@ -24839,8 +24558,7 @@
         "w 74 14 0 58 13",
         "w 74 50 0 62 14",
         "w 134 73 270 88 21"
-      ],
-      "comments": "Traced: no skeleton for one of its parts."
+      ]
     },
     {
       "text": "𒔰",
@@ -24958,8 +24676,7 @@
             "w 112 58 335 70 14",
             "k 175 30 0 36 92",
             "w 206 73 270 83 20"
-          ],
-          "comments": "Traced: the glyph draws HUB₂ differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -24982,8 +24699,7 @@
         "w 103 23 0 37 15",
         "w 103 40 0 37 15",
         "w 140 73 270 84 20"
-      ],
-      "comments": "Traced: no skeleton for one of its parts."
+      ]
     },
     {
       "text": "𒔵",
@@ -25011,8 +24727,7 @@
         "w 134 52 270 43 10",
         "w 135 62 0 69 22",
         "w 197 73 270 86 21"
-      ],
-      "comments": "Traced: its parts' skeletons don't fit the glyph."
+      ]
     },
     {
       "text": "𒔶",
@@ -25030,8 +24745,7 @@
             "w 122 55 343 70 12",
             "w 123 11 18 72 12",
             "w 129 38 270 38 13"
-          ],
-          "comments": "Traced: the copy of NI doesn't fit the glyph."
+          ]
         },
         {
           "from": "𒂁",
@@ -25040,8 +24754,7 @@
             "w 113 85 333 117 22",
             "w 114 -20 27 117 21",
             "w 144 38 270 36 12"
-          ],
-          "comments": "Traced: the glyph draws DUG differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -25059,8 +24772,7 @@
             "w 40 41 0 64 15",
             "w 49 19 45 62 15",
             "w 49 62 315 63 15"
-          ],
-          "comments": "Traced: the copy of AN doesn't fit the glyph."
+          ]
         },
         {
           "from": "𒂍",
@@ -25088,8 +24800,7 @@
             "w 91 6 0 59 21",
             "w 118 52 270 50 20",
             "w 152 80 270 84 21"
-          ],
-          "comments": "Traced: the glyph draws SI differently from its own skeleton."
+          ]
         },
         {
           "from": "𒋺",
@@ -25124,8 +24835,7 @@
         "w 152 57 0 71 13",
         "w 156 3 0 64 13",
         "w 222 73 270 84 21"
-      ],
-      "comments": "Traced: no skeleton for one of its parts."
+      ]
     },
     {
       "text": "𒔺",
@@ -25145,8 +24855,7 @@
             "w 93 55 0 93 11",
             "w 102 31 339 95 11",
             "w 118 21 26 76 0"
-          ],
-          "comments": "Traced: the glyph draws TUM differently from its own skeleton."
+          ]
         },
         {
           "from": "𒃸",
@@ -25163,8 +24872,7 @@
             "w 140 -3 21 33 12",
             "w 144 -14 21 33 12",
             "w 148 -24 21 33 12"
-          ],
-          "comments": "Traced: the glyph draws GAN₂@t differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -25190,8 +24898,7 @@
         },
         {
           "from": "𒁹",
-          "shapes": ["w 114 73 270 84 20"],
-          "comments": "Traced: the copy of DIŠ doesn't fit the glyph."
+          "shapes": ["w 114 73 270 84 20"]
         },
         {
           "from": "𒁹",
@@ -25257,8 +24964,7 @@
             "w 65 81 270 97 21",
             "w 76 78 0 83 16",
             "w 169 81 270 97 21"
-          ],
-          "comments": "Traced: the glyph draws URU differently from its own skeleton."
+          ]
         },
         {
           "from": "𒁰",
@@ -25308,7 +25014,6 @@
         "w 148 30 270 23 0",
         "w 154 35 270 33 9"
       ],
-      "comments": "Traced: no skeleton for one of its parts.",
       "parts": [
         {
           "from": "𒌷",
@@ -25397,8 +25102,7 @@
             "w 119 53 270 44 10",
             "w 120 62 0 69 22",
             "w 182 72 270 86 21"
-          ],
-          "comments": "Traced: the glyph draws SAR differently from its own skeleton."
+          ]
         }
       ]
     },
@@ -25426,8 +25130,7 @@
         "w 148 59 286 67 21",
         "w 170 59 286 67 21",
         "w 191 59 286 69 20"
-      ],
-      "comments": "Traced: no skeleton for one of its parts."
+      ]
     }
   ],
   "templates": [
