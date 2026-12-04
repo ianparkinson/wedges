@@ -1,6 +1,6 @@
 # Usage data
 
-How often each sign value is used in Sumerian and in Akkadian, and which words it writes, counted from the glossaries of Oracc's lemmatised corpora. Many signs have dozens of values, and OSL lists them alphabetically, so users can't tell which reading is the usual one. These counts order them.
+How often each sign value is used in Sumerian and in Akkadian, and which words it writes, counted from the glossaries of Oracc's lemmatized corpora. Many signs have dozens of values, and OSL lists them alphabetically, so users can't tell which reading is the usual one. These counts order them.
 
 The data is in `data/usage/`, one file per language, named by Oracc's language code: `sux.json` for Sumerian, `akk.json` for Akkadian. Each maps a value to how often it's used and the words it writes, most common first:
 
@@ -11,11 +11,11 @@ The data is in `data/usage/`, one file per language, named by Oracc's language c
 }
 ```
 
-`cf` is the word's citation form, `gw` its English guide word and `pos` Oracc's part-of-speech tag. The files are keyed by value, not by sign, so an OSL update needs no new usage data. `data/schemas/usage.schema.json` describes them, and `test/data/usage.test.ts` checks them against it.
+`cf` is the word's citation form, `gw` its English guide word, and `pos` Oracc's part-of-speech tag. The files are keyed by value, not by sign, so an OSL update needs no new usage data. `data/schemas/usage.schema.json` describes them, and `test/data/usage.test.ts` checks them against it.
 
 ## Where it comes from
 
-Every public Oracc project publishes its data as a JSON zip at `https://oracc.museum.upenn.edu/json/<project>.zip`, released under CC0. A lemmatised project's zip has a glossary per language, such as `gloss-sux.json` and `gloss-akk.json`, and one of names, `gloss-qpn.json`. Each glossary lists its words, every spelling of each word, and every place in a text where each spelling occurs.
+Every public Oracc project publishes its data as a JSON zip at `https://oracc.museum.upenn.edu/json/<project>.zip`, released under CC0. A lemmatized project's zip has a glossary per language, such as `gloss-sux.json` and `gloss-akk.json`, and one of names, `gloss-qpn.json`. Each glossary lists its words, every spelling of each word, and every place in a text where each spelling occurs.
 
 - **Sumerian** comes almost entirely from ePSD2's glossary, which gathers Oracc's Sumerian corpora.
 - **Akkadian** has no combined glossary, so every project's Akkadian glossaries are counted, including the per-dialect ones such as `gloss-akk-x-oldbab.json`.
@@ -41,17 +41,4 @@ The sign info panel shows each sign's common values in Sumerian and in Akkadian,
 
 ## Keeping it up to date
 
-`.github/workflows/update-usage.yml` runs [`scripts/updateUsage.sh`](../scripts/updateUsage.sh) monthly, and by hand from the Actions tab, and opens a pull request when the counts change ([0015](decisions/0015-usage-data.md)). The script downloads every public project's zip (about 2 GB) and runs `npm run build-usage` on them, which takes about a quarter of an hour. It can be run by hand too.
-
-The pull request's description also reports what changed, from [`scripts/usage/usageReport.ts`](../scripts/usage/usageReport.ts), so a reviewer doesn't have to read the diff of the counts. It lists:
-
-- the change in each language's total uses, and the projects added or removed;
-- values that now cross, or no longer cross, the threshold for the sign info panel, and words that start or stop showing there;
-- signs whose most used value, which their suggestion chip lists first, changed;
-- values whose use at least doubled or halved, among those used at least 50 times;
-- values counted for the first time, or no longer counted;
-- words that a value writes at least 10 times and didn't before, or no longer writes.
-
-Each table lists at most 30 rows. `npm run usage-report -- <folder>` prints the same report for `data/usage/` against the files in another folder.
-
-Oracc's server doesn't send the intermediate certificate that signed its own, so curl can't verify it. The script downloads that intermediate from the address in the server's certificate, as browsers do, and checks it against the system's trusted roots before using it.
+A workflow rebuilds the files every month and opens a pull request, with a report of what changed, when the counts change. See [Automated updates](automated-updates.md#value-usage). To rebuild them by hand, run `scripts/updateUsage.sh`, which downloads every public project's zip and runs `npm run build-usage` on them.

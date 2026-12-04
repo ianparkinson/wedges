@@ -6,7 +6,7 @@ import globals from "globals"
 import tseslint from "typescript-eslint"
 
 /**
- * Layer rule (see docs/decisions/0004-layers.md):
+ * Layer rule (see docs/architecture.md):
  *   features -> ui, core, lib;  ui -> lib;  core -> lib;  lib -> nothing of ours.
  *   review, the development-only review page -> anything;  nothing imports it.
  * Only src/ui may import react-aria-components, so swapping the primitive

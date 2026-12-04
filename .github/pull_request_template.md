@@ -9,6 +9,5 @@
 ## Checklist
 
 - [ ] `npm run check` passes locally
-- [ ] Docs updated if behaviour changed (AGENTS.md, docs/, README)
-- [ ] Any intended change in recognition or lookup behaviour described above
-- [ ] A decision record added in `docs/decisions/` if this changes a past decision
+- [ ] Docs updated if behavior changed (README, CONTRIBUTING.md, docs/)
+- [ ] Any intended change in recognition or lookup behavior described above

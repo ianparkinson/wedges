@@ -25,7 +25,7 @@ Names and values are compared after folding both sides to plain lowercase ASCII,
 | accented vowels         | the plain vowel                     |
 | ʾ ' ’ ⁻ \| . and spaces | dropped                             |
 
-So `sza`, `sha` and `ša` all find ŠA, `a2` finds a₂, and `ga2xan` finds |GA₂×AN|. A name or value with ŋ or ĝ is indexed twice, once with g and once with ng, so `digir` and `dingir` both find diŋir. OSL writes ḫ as plain h, so `chi` finds HI. A value spelled with ng still comes first for an ng query, through the exact-spelling tie-break below.
+So `sza`, `sha`, and `ša` all find ŠA, `a2` finds a₂, and `ga2xan` finds |GA₂×AN|. A name or value with ŋ or ĝ is indexed twice, once with g and once with ng, so `digir` and `dingir` both find diŋir. OSL writes ḫ as plain h, so `chi` finds HI. A value spelled with ng still comes first for an ng query, through the exact-spelling tie-break below.
 
 ## Ranking
 
@@ -38,7 +38,7 @@ Each sign or sequence is scored by its best key. Keys are matched in tiers, best
 
 Within a tier, results are ordered by:
 
-1. **Exact spelling:** a key that also matches before folding away š, ṣ, ṭ and ḫ (with sh and sz read as š) comes first, so `sha` finds ŠA before SA, while `sa` finds SA before ŠA.
+1. **Exact spelling:** a key that also matches before folding away š, ṣ, ṭ, and ḫ (with sh and sz read as š) comes first, so `sha` finds ŠA before SA, while `sa` finds SA before ŠA.
 2. Names before values.
 3. More used values, as counted from Oracc's glossaries ([usage-data.md](usage-data.md)): `du` finds KAK, read du₃, before the other signs with a value du with an index.
 4. Signs and sequences before their forms: OSL lists |EZEN×AN| and |EZEN.AN| as forms of |EZEN×BAD|, so `bad3` finds |EZEN×BAD| first.
@@ -48,5 +48,5 @@ Within a tier, results are ordered by:
 
 ## Tests
 
-- `src/core/lookup.test.ts`: folding, each tier and tie-break, code points and pasted characters, on a handful of signs and one sequence.
-- `test/lookup.test.ts`: about 30 queries on the real data, each with the sign or sequence that should come first and why: ASCII stand-ins for š, ṣ, ṭ, ḫ and ŋ, values, modified and compound signs, sequences, code points and pasted characters.
+- `src/core/lookup.test.ts`: folding, each tier and tie-break, and code points and pasted characters, on a handful of signs and one sequence.
+- `test/lookup.test.ts`: about 30 queries on the real data, each with the sign or sequence that should come first and why: ASCII stand-ins for š, ṣ, ṭ, ḫ, and ŋ, values, modified and compound signs, sequences, code points, and pasted characters.

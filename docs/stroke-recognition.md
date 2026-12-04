@@ -7,7 +7,7 @@ How a single touch trace becomes a cuneiform stroke: either a **wedge** or a **W
 The design rests on three conventions about how users draw:
 
 1. **One stroke per finger-down.** A stroke runs from pointer down to pointer up. Signs are built from several strokes, in any order.
-2. **A wedge is drawn from its head.** Where the finger lands is the wide, triangular end of the wedge (the impression of the stylus corner), and the stroke runs towards the tail. Direction therefore matters: a horizontal wedge drawn right-to-left is a different wedge, although matching only penalises reversal (see [matching.md](matching.md)).
+2. **A wedge is drawn from its head.** Where the finger lands is the wide, triangular end of the wedge (the impression of the stylus corner), and the stroke runs toward the tail. Direction therefore matters: a horizontal wedge drawn right-to-left is a different wedge, although matching only penalizes reversal (see [matching.md](matching.md)).
 3. **A Winkelhaken is drawn as an angle without lifting the finger,** like a `<`. The corner of the angle is the Winkelhaken's point. In practice users draw it from the top leg, round the vertex, out along the bottom leg, but recognition accepts either order and any orientation.
 
 These conventions keep each stroke unambiguous on its own, so recognition needs no knowledge of the sign being drawn.
@@ -25,9 +25,9 @@ These conventions keep each stroke unambiguous on its own, so recognition needs 
 
 or `null` for a tap. Points are in the trace's coordinates, usually CSS pixels.
 
-A wedge keeps only its two end points: the head position, the direction and the length are all that matching uses. A Winkelhaken keeps its vertex and two leg ends, from which matching derives its position, its size (mean leg length) and the direction it opens towards (the bisector of the legs).
+A wedge keeps only its two end points: the head position, the direction, and the length are all that matching uses. A Winkelhaken keeps its vertex and two leg ends, from which matching derives its position, its size (mean leg length) and the direction it opens toward (the bisector of the legs).
 
-The drawing pad shows strokes a little tidier than they were drawn (`src/core/tidyStroke.ts`): a Winkelhaken's legs are both drawn at their mean length, and a stroke within 10° of horizontal, vertical or diagonal is turned to lie exactly so. Matching always uses the strokes as recognised.
+The drawing pad shows strokes a little tidier than they were drawn (`src/core/tidyStroke.ts`): a Winkelhaken's legs are both drawn at their mean length, and a stroke within 10° of horizontal, vertical, or diagonal is turned to lie exactly so. Matching always uses the strokes as recognized.
 
 ## Algorithm
 
@@ -80,11 +80,11 @@ Opening direction isn't checked: a `>` is still a Winkelhaken. Matching compares
 
 ## Known limitations and ideas
 
-- **Thresholds are untuned:** they were set by eye. Labelled real drawings could be used to tune them, and the matching weights, systematically.
+- **Thresholds are untuned:** they were set by eye. Labeled real drawings could be used to tune them, and the matching weights, systematically.
 - **Curves can't be drawn:** a few signs contain curved shapes rather than wedges, such as KAM₄ (a semicircle), ŠAR₂ (a circle) and the variant forms of ONE THIRD and TWO THIRDS. They have no stroke type to match them, so they have no skeleton. Supporting them would need a third stroke type (an arc, or a closed loop) in both recognition and matching.
 - **Only one corner:** a stroke with two corners (a Z shape) becomes either a Winkelhaken or a wedge. Cuneiform has no strokes like that, but treating them as errors and asking the user to redraw might be clearer than guessing.
 - **Size and length are ignored:** a deliberately short wedge (in many signs, small wedges differ from long ones) is still just a wedge. Matching compares lengths only relative to the whole sign, and only lightly.
 - **Taps are ignored:** a quick tap could be offered as a shortcut for a small Winkelhaken, a common component.
 - **No speed or pressure:** pressure, or stylus tilt where available, could indicate the head more reliably than stroke direction alone.
-- **One finger at a time:** a second simultaneous touch is ignored. A real input method would also need gestures for space, delete and accept that can't be mistaken for strokes.
+- **One finger at a time:** a second simultaneous touch is ignored.
 - **Portable:** `strokes.ts` has no dependencies and works on plain `{ x, y }` points, so it could be ported to Kotlin or Swift for a native keyboard. The synthetic-trace test could be run against a port to check that it behaves the same.
