@@ -149,15 +149,13 @@ The budget is 50 ms, so ranking runs on the main thread after each stroke, with 
 
 ## Accuracy
 
-`npm run bench:accuracy` benchmarks each skeleton file in `data/skeletons/` on its own, since matching only ever uses one file. It draws every skeleton 40 times with noise: wedge ends and Winkelhaken vertices jittered by 6% of the sign's size (`--noise 0.06`), Winkelhaken tips jittered in proportion to their legs, stroke order shuffled, and flicks on 30% of wedges. For each file, it reports how often the right sign comes first and in the top three, and fails if any file is below 95% or 98%. The Accuracy Benchmark workflow runs it, before and after, on each pull request that touches `src/core`, `src/lib`, `data/` or the benchmark itself, and it takes a few minutes on a desktop.
+The [accuracy benchmark](testing.md#accuracy-benchmark) draws every skeleton 40 times with noise, and ranks each drawing against all the skeletons in its file. With the Noto skeletons, it gives the following results:
 
 | Skeletons | Right sign first | In top 3 |
 | --------- | ---------------- | -------- |
 | 1,233     | 96.0%            | 99.0%    |
 
 The commonest confusions are signs that look identical: DIŠ, ONE GEŠ₂ and OLD ASSYRIAN WORD DIVIDER are all a single vertical wedge, and numerals such as SIX DIŠ and SIX GEŠ₂ share a shape across counting systems. No drawing can separate those; the candidate list shows them side by side. Apart from those, most are within the DAG KISIM₅× family: 25 signs with the same large outer frame, differing only in the small sign written inside. That inner sign is a few strokes out of 20–30, all close together, so a wrong inner sign costs little against the whole. These can be built from their parts instead of drawn whole, by combining signs.
-
-These figures only show that the skeletons are distinct from each other. Real freehand drawings will score worse.
 
 ## Design decisions
 
