@@ -86,9 +86,7 @@ The textbook construction is an (n + m)-wide square matrix, with an `unmatched` 
 
 ### The Hungarian algorithm
 
-Trying every pairing takes N! steps, impractical beyond about 10 strokes. The Hungarian algorithm (Kuhn 1955, Munkres 1957) finds the exact optimum in O(N³). Wedges uses the [munkres](https://github.com/havelessbemore/munkres) package (MIT, no dependencies), which accepts rectangular matrices. `match()` passes it plain arrays: it solves typed-array rows several times slower. It keeps a number for each row and column such that every cost minus its row's and column's numbers is never negative, and grows a matching using only cells where that difference is 0: once every row is matched that way, nothing can be cheaper.
-
-It replaced a hand-written solver in November 2026 with identical rankings. Solving alone, it was about 3 times slower on 3 × 3 matrices and about twice as fast on 30 × 30, which is where ranking is slowest.
+Trying every pairing takes N! steps, impractical beyond about 10 strokes. The Hungarian algorithm (Kuhn 1955, Munkres 1957) finds the exact optimum in O(N³). Wedges uses the [munkres](https://github.com/havelessbemore/munkres) package (MIT, no dependencies), which accepts rectangular matrices. It keeps a number for each row and column such that every cost minus its row's and column's numbers is never negative, and grows a matching using only cells where that difference is 0: once every row is matched that way, nothing can be cheaper.
 
 **Example:** you draw TAB's two horizontals, bottom first. Pairing each drawn wedge with the skeleton wedge at the same height costs about 0; the crossed pairing costs about 2 × the position error. The algorithm picks the first, so the order you drew in makes no difference.
 
@@ -128,11 +126,13 @@ The offset is small, so a sign from another block still comes first when it matc
 
 With a larger offset, the main block gains almost nothing more, while the other blocks keep losing.
 
+A setting that leaves these groups out of matching was considered instead. Ranking each main-block drawing against every skeleton, and then against main-block skeletons only, showed that the other groups pushed the right sign out of the top three in only 5 of 36,840 drawings, though a sign from another group appeared among the candidates in 22% of them. Leaving a group out would barely change whether the right sign can be picked, and it would hide numbers, which people type. A filter could still be added later, if people ask for one.
+
 ## Performance
 
 Cost per comparison is O(min(n, m)² · max(n, m)). A ranking does at most one comparison per sample: linear in database size, cubic in stroke counts.
 
-`npm run bench:performance` times a ranking of the 832 skeletons, with `limit = 3`, in headless Chromium with the CPU throttled 4×, to stand in for a mid-range phone. Median of 10 synthetic drawings each, November 2026:
+The [performance benchmark](testing.md#performance-benchmark) times a ranking with `limit = 3` in headless Chromium, with the CPU throttled four times to stand in for a mid-range phone. These results were measured in November 2026, against 832 skeletons:
 
 | Strokes drawn | Time  |
 | ------------- | ----- |
@@ -142,10 +142,12 @@ Cost per comparison is O(min(n, m)² · max(n, m)). A ranking does at most one c
 | 20            | 37 ms |
 | 30            | 53 ms |
 
-The budget is 50 ms, so ranking runs on the main thread after each stroke, with no Web Worker; see [decision 0006](decisions/0006-ranking-on-main-thread.md). Large signs gain least from skipping, because many skeletons have similar stroke counts.
+Large signs gain least from skipping, because many skeletons have similar stroke counts. Only the largest signs go over the budget of 50 ms, and the pause comes between strokes, when the finger is lifted.
+
+So ranking runs on the main thread when a stroke ends, with no Web Worker. A worker would keep the page responsive during a slow ranking, but would add messaging, a second bundle entry, and asynchronous state to the drawing code. If testing on phones shows a noticeable pause after a stroke, or the number of skeletons grows a lot, `rank()` can move into a worker with no change to `src/core`.
 
 > [!IMPORTANT]
-> **Ranking is a hot path.** Changes to `src/core/matcher` can cost speed, so run `npm run bench:performance` before and after. munkres needs plain arrays: it is several times slower on typed-array rows.
+> **Ranking is a hot path.** Changes to `src/core/matcher` can cost speed, so run `npm run bench:performance` before and after. Pass munkres plain arrays: it's several times slower on typed-array rows.
 
 ## Accuracy
 
@@ -174,7 +176,7 @@ The commonest confusions are signs that look identical: DIŠ, ONE GEŠ₂ and OL
 - **Script styles:** the skeletons follow the Noto font's older style. Signs that a user learned in another style (for example Neo-Assyrian) need extra samples in that style. No weight change will fix that.
 - **Close neighbours:** signs that differ by one wedge or a small shift can only be separated by careful drawing. Showing three candidates is the main defence.
 - **Normalisation:** a bounding box is sensitive to outlying strokes. A centroid with spread-based scaling, or a search over small scale and offset adjustments, would be more robust.
-- **Frequency weighting:** using how common each sign is (from Oracc or CDLI counts) to break near-ties would help common-sign lookup. We decided against it for now; see [prior-art.md](prior-art.md) for data sources.
+- **Frequency weighting:** how often each sign is used could break near ties between candidates. [Usage data](usage-data.md) counts how often each value is used, from which a count for each sign could be derived.
 - **Wedge-type counts:** counting strokes by type, in the spirit of Gottstein's codes (H horizontal, V vertical, D diagonal, W Winkelhaken; AN is H1 V1 D2), could serve as a cheap pre-filter or a check on new skeletons.
 - **Feedback during drawing:** ranking runs after every stroke. The app might also accept automatically when one candidate is far ahead.
 

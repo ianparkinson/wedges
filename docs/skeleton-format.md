@@ -24,6 +24,14 @@ Fonts often draw a sign with different strokes, so each font needs its own skele
 
 The format doesn't cover curved strokes, which a few signs have.
 
+These assumptions come from measuring the glyphs of fonts that Wedges might use: Noto Sans Cuneiform; the Oracc fonts CuneiformOB, CuneiformComposite, and CuneiformNA; Sinacherib; and Sylvie Vanséveren's Assurbanipal, Esagil, Santakku, SantakkuM, and UllikummiA. A script fitted wedges and Winkelhaken to each font's rendered glyphs, and found the following:
+
+- A wedge head's aspect is about 0.84 in CuneiformNA, 0.80 in Sinacherib, 0.86 in CuneiformOB, and 0.6–0.7 in the Vanséveren fonts. Noto's wedges taper over their whole length.
+- In the Vanséveren fonts, a head's back edge leans by about −3° to −8°. Elsewhere, it's square.
+- Tails are straight, and often exactly horizontal or vertical.
+- Winkelhaken have legs of equal length when measured along their center lines, even in the Vanséveren fonts, whose Winkelhaken look lopsided from the outside. The angle between the legs is from about 70° to 105°, depending on the font.
+- In fonts built from separate wedges, a head's point is about 60–65°, unlike a Winkelhaken. In the Vanséveren fonts, the two look very alike.
+
 ## Coordinate frame
 
 Coordinates are in the font's own frame, scaled so that 1 em is 100 units:
@@ -34,7 +42,7 @@ Coordinates are in the font's own frame, scaled so that 1 em is 100 units:
 - Angles are in degrees, at least 0 and less than 360, measured anticlockwise from the positive x axis: 0 points right, and 90 points up. They're normally whole numbers, but can have decimals where necessary.
 - A skeleton isn't limited to a box: it can extend outside 0–100 in either direction.
 
-Because skeletons are in the font's frame, a glyph rendered at a font size of 1 em lines up with its skeleton drawn at 100 units to the em.
+Because skeletons are in the font's frame, a glyph rendered at a font size of 1 em lines up with its skeleton drawn at 100 units to the em, with no measuring. The frame is based on the em because cuneiform fonts rarely give a usable cap height: the Oracc fonts and Sinacherib report −1 or 0.
 
 ## Shape strings
 
@@ -163,10 +171,17 @@ An entry with neither `shapes` nor `parts` records a sign that the file delibera
 
 A compound sign's glyph is mostly copies of its parts' glyphs, moved and scaled, and a family of compounds often shares one drawing of the outer part. Parts and templates record that structure, so that tools can select a whole part, and so that a family's shared drawing is described once.
 
+Entries don't refer to other signs' skeletons, only to templates, so that a change to one sign never changes another sign without review. Measuring Noto's compounds against their parts' glyphs showed why:
+
+- Of 1,602 uses of a part in a compound, 42% are exact copies of the part's glyph, moved and scaled. 19% have some strokes moved or left out, and 39% are redrawn, usually smaller with heavier strokes.
+- 494 of the 589 × compounds share one of 50 outer drawings, such as URU with its middle strokes left out, each drawn identically in every sign of its family. Inner parts, once redrawn, are rarely drawn the same way twice.
+
+So a reference to another sign's skeleton would be right for under half of part uses, but a family's shared outer drawing is identical wherever it appears.
+
 The shapes an entry draws are its own `shapes`, together with the shapes of each of its `parts`. The order doesn't matter. A part is one of the following:
 
 - **A template it uses**, `{ "use": "URU frame" }`, drawn exactly as the template's shapes give it. A template use has nothing else: no placement, and no shapes added, moved, or left out. If an entry needs any of those, it holds its own copy of the shapes in a group instead.
-- **A group of its own shapes**, `{ "from": "𒄀", "shapes": [...] }`. `shapes` is required. `from` optionally gives the characters, or the name of a template, that the shapes were copied from, which tools use to label the group and to compare it with its source. The shapes may since have been moved, scaled, turned, or changed: they're what count. `comments` optionally holds notes on the group, such as how it differs from its source.
+- **A group of its own shapes**, `{ "from": "𒄀", "shapes": [...] }`. `shapes` is required. `from` optionally gives the characters, or the name of a template, that the shapes were copied from, which tools use to label the group and to compare it with its source. The shapes may since have been moved, scaled, turned, or changed: they're what count. `comments` optionally holds notes on the group, such as how it differs from its source. A group doesn't record how its shapes were moved or scaled, which would fall out of step as soon as they were edited. A tool that needs that can fit the group's shapes to its source's.
 
 A template is in the file's `templates` list:
 
@@ -184,13 +199,13 @@ A template is in the file's `templates` list:
 | `shapes`   | The shapes, in the font's frame, where the entries that use it draw them. |
 | `comments` | Optional. Notes on the template.                                          |
 
-A template is only for shapes that its entries draw in the same place, unchanged, so a change to a template is right for every entry that uses it. Its shapes aren't a sign of their own, and the matcher doesn't use them except through the entries that use the template. Every template in a file must be used by at least one entry.
+A template is only for shapes that its entries draw in the same place, unchanged, so a change to a template is right for every entry that uses it. If many template uses come to need a small change, such as one stroke moved, placement or overrides for templates could be added. Its shapes aren't a sign of their own, and the matcher doesn't use them except through the entries that use the template. Every template in a file must be used by at least one entry.
 
 ### Font
 
-The `font` block identifies the font file that the skeletons describe. The font itself is in `data/fonts/`, unmodified, with its licence. The skeleton file doesn't name it: `src/review/redraw/fonts.ts` lists which font file each skeleton file describes. Several skeleton files can describe the same font.
+The `font` block identifies the font file that the skeletons describe. The font itself is in `data/fonts/`, unmodified, with its license. Before you use a font as a tracing reference, check that its license allows it; see [Prior art](prior-art.md#data-sources). The skeleton file doesn't name it: `src/review/redraw/fonts.ts` lists which font file each skeleton file describes. Several skeleton files can describe the same font.
 
-A font update can move glyphs, so `sha256`, the file's SHA-256 hash in lowercase hex, pins the skeletons to one copy of the font. A data test checks that the font file has this hash. When the font changes, the test fails until you check the skeletons against the new font and update `sha256` and `version`.
+A font update can move glyphs, so `sha256`, the file's SHA-256 hash in lowercase hex, pins the skeletons to one copy of the font. A data test checks that the font file has this hash. When the font changes, the test fails until you check the skeletons against the new font and update `sha256` and `version`. A weekly workflow opens an issue when a font changes upstream; see [Automated updates](automated-updates.md#fonts).
 
 `version` is the font's version as its name table gives it, such as `2.001`, for people to read. Tests don't check it.
 

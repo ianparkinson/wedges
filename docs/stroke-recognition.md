@@ -86,5 +86,5 @@ Opening direction isn't checked: a `>` is still a Winkelhaken. Matching compares
 - **Size and length are ignored:** a deliberately short wedge (in many signs, small wedges differ from long ones) is still just a wedge. Matching compares lengths only relative to the whole sign, and only lightly.
 - **Taps are ignored:** a quick tap could be offered as a shortcut for a small Winkelhaken, a common component.
 - **No speed or pressure:** pressure, or stylus tilt where available, could indicate the head more reliably than stroke direction alone.
-- **One finger at a time:** a second simultaneous touch is ignored. A real input method would also need gestures for space, delete and accept that can't be mistaken for strokes.
+- **One finger at a time:** a second simultaneous touch is ignored.
 - **Portable:** `strokes.ts` has no dependencies and works on plain `{ x, y }` points, so it could be ported to Kotlin or Swift for a native keyboard. The synthetic-trace test could be run against a port to check that it behaves the same.

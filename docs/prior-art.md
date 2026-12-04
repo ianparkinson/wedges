@@ -59,31 +59,24 @@ A mature research area, but a different problem: finding and identifying signs i
 ## Data sources
 
 - **Oracc Sign List (OSL)**: [oracc.museum.upenn.edu/osl](https://oracc.museum.upenn.edu/osl/), with the source at [github.com/oracc/osl](https://github.com/oracc/osl) (`00lib/osl.asl`). It's public domain (CC0) and covers 1,225 of the 1,234 Unicode cuneiform characters. Each sign has a name, values (readings), Unicode mapping, numbers in other sign lists (MZL, ABZL, HZL…), and links to eBL and Wikidata. Wedges uses it for sign names, values and links.
-- **ORACC and CDLI corpora**: transliterated texts, the obvious source for sign frequency counts if ranking ever weights candidates by how common they are. Neither gives counts per Unicode character directly; you'd map readings to signs through OSL. Frequencies also vary a lot by period, language and genre.
+- **CDLI corpora**: transliterated texts, another possible source of frequency counts. They give no counts per Unicode character directly; you'd map readings to signs through OSL. Frequencies also vary a lot by period, language, and genre.
 - **Oracc glossaries**: each lemmatised Oracc project's JSON download (CC0) has glossaries that count every spelling of every word. Wedges counts how often each value is used in Sumerian and Akkadian from them ([usage-data.md](usage-data.md)).
-- **Fonts**: Noto Sans Cuneiform (SIL Open Font License) was used as the tracing reference for the sign skeletons. Its signs are drawn as single merged outlines, not separate wedges, so skeletons can't be pulled out of it automatically. Fonts in other styles, such as the Neo-Assyrian Assurbanipal font, could serve as references for variant skeletons.
+- **Fonts**: Noto Sans Cuneiform (SIL Open Font License) was used as the tracing reference for the sign skeletons. Its signs are drawn as single merged outlines, not separate wedges, so skeletons can't be pulled out of it automatically. Fonts in other styles, such as the Neo-Assyrian Assurbanipal font, could serve as references for variant skeletons. Check each font's license before you trace over it: some ask for credit, allow only noncommercial use, or forbid distributing modified copies.
 
-## How this project relates to it
+## How Wedges relates to it
 
-- **No code or data reused from other projects.** CuneiPainter's source was read only to describe it here, after the matcher had been written. Nothing from CuneiPainter or PaleoCodage is used, so their GPL licences don't apply.
-- **Data the project is built on:**
-  - the skeletons were traced over Noto Sans Cuneiform glyphs (SIL Open Font License)
-  - sign names and values come from the Oracc Sign List (CC0)
-  - value usage is counted from Oracc's glossaries (CC0)
-  - character names come from the Unicode Character Database
-- **Ideas with precedents, credited in the README:**
-  - CuneiPainter: drawing wedges on a phone to identify a sign
-  - the Gottstein system: the wedge-type classification
-  - Bogacz et al. (2015): matching wedges by solving a pairing problem
-  - Kuhn and Munkres: the assignment algorithm itself
-- **What's new is the combination,** applied to typing Unicode:
-  - the drawing conventions (wedges from the head, a Winkelhaken as a single angle)
-  - a stroke classifier that tolerates flicks
-  - pairing that also allows extra and missing strokes and reversed wedges
-  - skeletons traced over a reference font, covering all of Unicode
+Wedges reuses no code or data from these projects. CuneiPainter's source was read only to describe it here, after the matcher had been written. CuneiPainter and PaleoCodage are GPL-3.0, so reusing their data or code would commit Wedges to the GPL.
 
-## What this means for a production version
+Several of Wedges' ideas have precedents:
 
-- **The gap is real:** existing systems either count wedge types (CuneiPainter, Gottstein), need a written description (QbX), or work on photos. Matching drawn wedge geometry is what sets this project apart.
-- **Licensing:** OSL is CC0 and safe to bundle. CuneiPainter and PaleoCodage are GPL-3.0, so reusing their data or code commits the project to the GPL.
-- **Script styles:** reference fonts and sign lists follow particular periods. Users trained in Neo-Assyrian will draw some signs quite differently from the Noto glyphs. A production database needs several samples for those signs, which the skeleton format allows.
+- CuneiPainter: drawing wedges on a phone to identify a sign.
+- The Gottstein system: classifying wedges by type.
+- Bogacz et al. (2015): matching wedges by solving a pairing problem.
+- Kuhn and Munkres: the assignment algorithm itself.
+
+What's new is the combination, applied to typing Unicode:
+
+- Drawing conventions: wedges drawn from the head, and a Winkelhaken drawn as a single angle.
+- A stroke classifier that tolerates flicks.
+- Pairing that also allows extra and missing strokes, and reversed wedges.
+- Skeletons traced over a reference font, covering all of Unicode.
