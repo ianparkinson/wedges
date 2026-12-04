@@ -1,6 +1,6 @@
 # Usage data
 
-How often each sign value is used in Sumerian and in Akkadian, and which words it writes, counted from the glossaries of Oracc's lemmatised corpora. Many signs have dozens of values, and OSL lists them alphabetically, so users can't tell which reading is the usual one. These counts order them.
+How often each sign value is used in Sumerian and in Akkadian, and which words it writes, counted from the glossaries of Oracc's lemmatized corpora. Many signs have dozens of values, and OSL lists them alphabetically, so users can't tell which reading is the usual one. These counts order them.
 
 The data is in `data/usage/`, one file per language, named by Oracc's language code: `sux.json` for Sumerian, `akk.json` for Akkadian. Each maps a value to how often it's used and the words it writes, most common first:
 
@@ -11,11 +11,11 @@ The data is in `data/usage/`, one file per language, named by Oracc's language c
 }
 ```
 
-`cf` is the word's citation form, `gw` its English guide word and `pos` Oracc's part-of-speech tag. The files are keyed by value, not by sign, so an OSL update needs no new usage data. `data/schemas/usage.schema.json` describes them, and `test/data/usage.test.ts` checks them against it.
+`cf` is the word's citation form, `gw` its English guide word, and `pos` Oracc's part-of-speech tag. The files are keyed by value, not by sign, so an OSL update needs no new usage data. `data/schemas/usage.schema.json` describes them, and `test/data/usage.test.ts` checks them against it.
 
 ## Where it comes from
 
-Every public Oracc project publishes its data as a JSON zip at `https://oracc.museum.upenn.edu/json/<project>.zip`, released under CC0. A lemmatised project's zip has a glossary per language, such as `gloss-sux.json` and `gloss-akk.json`, and one of names, `gloss-qpn.json`. Each glossary lists its words, every spelling of each word, and every place in a text where each spelling occurs.
+Every public Oracc project publishes its data as a JSON zip at `https://oracc.museum.upenn.edu/json/<project>.zip`, released under CC0. A lemmatized project's zip has a glossary per language, such as `gloss-sux.json` and `gloss-akk.json`, and one of names, `gloss-qpn.json`. Each glossary lists its words, every spelling of each word, and every place in a text where each spelling occurs.
 
 - **Sumerian** comes almost entirely from ePSD2's glossary, which gathers Oracc's Sumerian corpora.
 - **Akkadian** has no combined glossary, so every project's Akkadian glossaries are counted, including the per-dialect ones such as `gloss-akk-x-oldbab.json`.

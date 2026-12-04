@@ -39,7 +39,7 @@ Coordinates are in the font's own frame, scaled so that 1 em is 100 units:
 - The origin (0, 0) is on the baseline, at the glyph's origin: the left of its advance, as the font defines it.
 - The x axis points right, and the y axis points up. Parts of a glyph below the baseline have negative y.
 - Positions and lengths are normally whole numbers, a step of 1% of the em. Use decimals only where whole numbers aren't precise enough.
-- Angles are in degrees, at least 0 and less than 360, measured anticlockwise from the positive x axis: 0 points right, and 90 points up. They're normally whole numbers, but can have decimals where necessary.
+- Angles are in degrees, at least 0 and less than 360, measured counterclockwise from the positive x axis: 0 points right, and 90 points up. They're normally whole numbers, but can have decimals where necessary.
 - A skeleton isn't limited to a box: it can extend outside 0–100 in either direction.
 
 Because skeletons are in the font's frame, a glyph rendered at a font size of 1 em lines up with its skeleton drawn at 100 units to the em, with no measuring. The frame is based on the em because cuneiform fonts rarely give a usable cap height: the Oracc fonts and Sinacherib report −1 or 0.
@@ -57,7 +57,7 @@ w x y dir length head
 | Value    | Meaning                                                                                         |
 | -------- | ----------------------------------------------------------------------------------------------- |
 | `x y`    | The start: the midpoint of the head's back edge, the edge furthest from the tail.               |
-| `dir`    | The direction from the start towards the end of the tail.                                       |
+| `dir`    | The direction from the start toward the end of the tail.                                        |
 | `length` | The distance from the start to the end of the tail, including the head.                         |
 | `head`   | The head size: the width of its back edge. Leave out any flare at the extreme tips of the edge. |
 
@@ -86,22 +86,22 @@ Either end could be the start, so the format fixes which one to use, following t
 k x y dir leg [angle]
 ```
 
-| Value   | Meaning                                                                                                   |
-| ------- | --------------------------------------------------------------------------------------------------------- |
-| `x y`   | The vertex: where the centre lines of the two legs meet, inside the elbow.                                |
-| `dir`   | The opening direction, from the vertex towards the open side, halfway between the legs. A `<` opens at 0. |
-| `leg`   | The length of each leg, along its centre line from the vertex to its tip.                                 |
-| `angle` | Optional. The angle between the legs, for a Winkelhaken that differs from the file's `winkelhakenAngle`.  |
+| Value   | Meaning                                                                                                  |
+| ------- | -------------------------------------------------------------------------------------------------------- |
+| `x y`   | The vertex: where the center lines of the two legs meet, inside the elbow.                               |
+| `dir`   | The opening direction, from the vertex toward the open side, halfway between the legs. A `<` opens at 0. |
+| `leg`   | The length of each leg, along its center line from the vertex to its tip.                                |
+| `angle` | Optional. The angle between the legs, for a Winkelhaken that differs from the file's `winkelhakenAngle`. |
 
 The legs' tips are at `dir ± angle / 2`. Without `angle`, they're at `dir ± winkelhakenAngle / 2`, where `winkelhakenAngle` is the file's per-font value.
 
-Measuring a Winkelhaken along its centre lines, rather than from its outer point, means that equal legs fit even where a font's Winkelhaken look lopsided from the outside.
+Measuring a Winkelhaken along its center lines, rather than from its outer point, means that equal legs fit even where a font's Winkelhaken look lopsided from the outside.
 
 Give `angle` rarely: only where a glyph's Winkelhaken opens noticeably wider or narrower than the font's usual angle, by more than about 8°. Small differences are within the variation between one Winkelhaken and the next, and recording them makes the file harder to review.
 
 ### Examples
 
-AN: a horizontal wedge, two diagonal wedges, and a vertical wedge, all the same length and crossing at the centre:
+AN: a horizontal wedge, two diagonal wedges, and a vertical wedge, all the same length and crossing at the center:
 
 ```json
 ["w 13 33 0 78 15", "w 24 5 45 78 15", "w 24 61 315 78 15", "w 52 72 270 78 15"]
@@ -150,11 +150,11 @@ To replace a font's skeletons a batch at a time, build the new ones up in a seco
 | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `version`              | Always 2.                                                                                                                                                  |
 | `font`                 | The font the skeletons were traced over: its family name, version, units per em, and the font file's SHA-256 hash. See [Font](#font).                      |
-| `credit`               | Optional. The attribution that the app must show when it uses this file, if the font's licence asks for one.                                               |
+| `credit`               | Optional. The attribution that the app must show when it uses this file, if the font's license asks for one.                                               |
 | `comments`             | Optional. Notes on the file, such as who or what made it, and when.                                                                                        |
 | `wedges`               | `"headed"` or `"tapered"`.                                                                                                                                 |
 | `headAspect`           | A wedge head's depth divided by its size. Required in a headed font, and not allowed in a tapered one.                                                     |
-| `headLean`             | The angle of a wedge head's back edge from square to its tail, in degrees, anticlockwise. Usually 0.                                                       |
+| `headLean`             | The angle of a wedge head's back edge from square to its tail, in degrees, counterclockwise. Usually 0.                                                    |
 | `winkelhakenAngle`     | The angle between a Winkelhaken's legs, in degrees.                                                                                                        |
 | `templates`            | Optional. Groups of shapes that several entries use. See [Parts and templates](#parts-and-templates).                                                      |
 | `skeletons[].text`     | The characters that the font draws as this glyph. See [Text](#text).                                                                                       |

@@ -14,20 +14,20 @@ How a set of drawn strokes is compared with sign skeletons to produce a ranked l
 
 - **Stroke order must not matter.** People draw the wedges of a sign in different orders, and the order says nothing about which sign it is.
 - **Extra and missing strokes cost something but don't rule a sign out.** Users skip wedges, add stray ones, or merge two into one.
-- **Position, direction and size all count,** so that signs with the same wedge counts but different layouts can be told apart. Counting wedge types alone, as CuneiPainter does (see [prior-art.md](prior-art.md)), produces too many ties.
+- **Position, direction, and size all count,** so that signs with the same wedge counts but different layouts can be told apart. Counting wedge types alone, as CuneiPainter does (see [prior-art.md](prior-art.md)), produces too many ties.
 - **Fast enough to rank about 1,200 signs after every stroke on a phone.**
 
 ## Pipeline
 
-1. Normalise the drawing and each skeleton into the same frame.
+1. Normalize the drawing and each skeleton into the same frame.
 2. Describe each stroke by a few features.
 3. For each skeleton, find the cheapest one-to-one pairing between drawn and skeleton strokes, where unpaired strokes pay a fixed penalty.
 4. Score = total cost ÷ the larger stroke count. Lower is better.
 5. Rank signs by their best score over all their samples, skipping signs that can't make the top results.
 
-## 1. Normalisation
+## 1. Normalization
 
-Collect the key points of every stroke: both ends of each wedge; the vertex and both leg ends of each Winkelhaken. Take their bounding box, move its centre to the origin, and divide by the longer side. A sign then fits in a box whose longer side is 1, keeping its proportions.
+Collect the key points of every stroke: both ends of each wedge; the vertex and both leg ends of each Winkelhaken. Take their bounding box, move its center to the origin, and divide by the longer side. A sign then fits in a box whose longer side is 1, keeping its proportions.
 
 This removes position and scale on the canvas, so a sign can be drawn anywhere and at any size. It keeps the aspect ratio, so a tall sign stays tall. The drawing and the skeletons go through the same function, `normalize()`, so they're directly comparable.
 
@@ -52,7 +52,7 @@ Lengths are kept as logarithms because they are only ever compared as ratios.
 | -------------------- | ------- | ------------------------------------------------------------------------------------------ |
 | `angle`              | 1.0     | per 45° of direction error                                                                 |
 | `reversed`           | 0.8     | added when a wedge seems to be drawn tail-first                                            |
-| `position`           | 2.0     | per unit of distance between positions, in the normalised frame where the sign is 1 across |
+| `position`           | 2.0     | per unit of distance between positions, in the normalized frame where the sign is 1 across |
 | `length`             | 0.4     | per unit of \|ln(length ratio)\|                                                           |
 | `winkelhakenSize`    | 0.3     | per unit of \|ln(size ratio)\|                                                             |
 | `winkelhakenOpening` | 0.4     | per 90° of opening-direction error                                                         |
@@ -71,7 +71,7 @@ The `min(…)` in the wedge term makes a wedge drawn from the wrong end cheaper 
 
 ## 4. Pairing strokes: the assignment problem
 
-Given n drawn strokes and m skeleton strokes, we want the one-to-one pairing with the lowest total cost. This is the classic assignment problem.
+Given n drawn strokes and m skeleton strokes, the matcher needs the one-to-one pairing with the lowest total cost. This is the classic assignment problem.
 
 ### Allowing unpaired strokes
 
@@ -113,7 +113,7 @@ Neither bound changes the results: the top `limit` are exactly those of a full r
 
 ### Preferring the main cuneiform block
 
-`rank()` adds an `offset` to each sign's score. By default, every sign outside the main Cuneiform block, that is numbers, punctuation and Early Dynastic signs, has an offset of 0.03, and other signs have none. A main-block sign is far more likely to be the one meant, so it wins a near tie with a sign from another block, such as IMIN with 7(DIŠ), MAŠ with 1(BAN₂), or GAM with the punctuation mark P₃. A few signs from other blocks have exactly the same skeleton as a main-block sign: 1(GEŠ₂) and P₁ are drawn like DIŠ, and U+1243A is the same sign as |AŠ&AŠ&AŠ| (U+1203C).
+`rank()` adds an `offset` to each sign's score. By default, every sign outside the main Cuneiform block, that is numbers, punctuation, and Early Dynastic signs, has an offset of 0.03, and other signs have none. A main-block sign is far more likely to be the one meant, so it wins a near tie with a sign from another block, such as IMIN with 7(DIŠ), MAŠ with 1(BAN₂), or GAM with the punctuation mark P₃. A few signs from other blocks have exactly the same skeleton as a main-block sign: 1(GEŠ₂) and P₁ are drawn like DIŠ, and U+1243A is the same sign as |AŠ&AŠ&AŠ| (U+1203C).
 
 The offset is small, so a sign from another block still comes first when it matches clearly better. With the accuracy benchmark's drawings of the current Noto skeletons (20 per sign, December 2026), the offset moved top-1 accuracy as follows. Top-3 accuracy, which is what decides whether the sign can be picked, didn't change by more than 0.1 points in any group.
 
@@ -157,25 +157,25 @@ The [accuracy benchmark](testing.md#accuracy-benchmark) draws every skeleton 40 
 | --------- | ---------------- | -------- |
 | 1,233     | 96.0%            | 99.0%    |
 
-The commonest confusions are signs that look identical: DIŠ, ONE GEŠ₂ and OLD ASSYRIAN WORD DIVIDER are all a single vertical wedge, and numerals such as SIX DIŠ and SIX GEŠ₂ share a shape across counting systems. No drawing can separate those; the candidate list shows them side by side. Apart from those, most are within the DAG KISIM₅× family: 25 signs with the same large outer frame, differing only in the small sign written inside. That inner sign is a few strokes out of 20–30, all close together, so a wrong inner sign costs little against the whole. These can be built from their parts instead of drawn whole, by combining signs.
+The commonest confusions are signs that look identical: DIŠ, ONE GEŠ₂, and OLD ASSYRIAN WORD DIVIDER are all a single vertical wedge, and numerals such as SIX DIŠ and SIX GEŠ₂ share a shape across counting systems. No drawing can separate those; the candidate list shows them side by side. Apart from those, most are within the DAG KISIM₅× family: 25 signs with the same large outer frame, differing only in the small sign written inside. That inner sign is a few strokes out of 20–30, all close together, so a wrong inner sign costs little against the whole. These can be built from their parts instead of drawn whole, by combining signs.
 
 ## Design decisions
 
 - **The approach has precedents.** Optimal pairing of parts is a standard way to compare shapes; Belongie et al. (2002), for example, match sample points on handwritten digits this way. For cuneiform, Bogacz et al. (2015) match characters taken from tablet scans by pairing their wedges. The matcher here was developed independently, but follows the same idea, applied to drawn strokes.
 - **Optimal pairing rather than a sequence method.** Methods that compare strokes in order (dynamic time warping, edit distance) need a consistent stroke order. Cuneiform has no standard drawing order for a touchscreen, so the assignment model is the right one.
 - **Nearest sample rather than learned classes.** Each sign is matched against its stored samples directly. Adding a sample needs no retraining. A learned model might do better with enough data, but would hide why a sign matched.
-- **Hand-set weights.** The defaults were chosen by eye and checked with the synthetic benchmark. Labelled real drawings would be needed to fit them properly.
+- **Hand-set weights.** The defaults were chosen by eye and checked with the synthetic benchmark. Labeled real drawings would be needed to fit them properly.
 
 ## Tests
 
-- Unit tests beside each file: pair costs, normalisation, hand-written pairings in `match()` (stroke order, reversed wedges, extra and missing strokes, a wedge against a Winkelhaken, the cutoff), and ranking with and without a limit.
+- Unit tests beside each file: pair costs, normalization, hand-written pairings in `match()` (stroke order, reversed wedges, extra and missing strokes, a wedge against a Winkelhaken, the cutoff), and ranking with and without a limit.
 - `test/ranking.test.ts`: every skeleton, drawn cleanly in a random stroke order, must be among the three candidates shown. A failure names the sign.
 
 ## Known weaknesses and ideas
 
 - **Script styles:** the skeletons follow the Noto font's older style. Signs that a user learned in another style (for example Neo-Assyrian) need extra samples in that style. No weight change will fix that.
-- **Close neighbours:** signs that differ by one wedge or a small shift can only be separated by careful drawing. Showing three candidates is the main defence.
-- **Normalisation:** a bounding box is sensitive to outlying strokes. A centroid with spread-based scaling, or a search over small scale and offset adjustments, would be more robust.
+- **Close neighbors:** signs that differ by one wedge or a small shift can only be separated by careful drawing. Showing three candidates is the main defence.
+- **Normalization:** a bounding box is sensitive to outlying strokes. A centroid with spread-based scaling, or a search over small scale and offset adjustments, would be more robust.
 - **Frequency weighting:** how often each sign is used could break near ties between candidates. [Usage data](usage-data.md) counts how often each value is used, from which a count for each sign could be derived.
 - **Wedge-type counts:** counting strokes by type, in the spirit of Gottstein's codes (H horizontal, V vertical, D diagonal, W Winkelhaken; AN is H1 V1 D2), could serve as a cheap pre-filter or a check on new skeletons.
 - **Feedback during drawing:** ranking runs after every stroke. The app might also accept automatically when one candidate is far ahead.

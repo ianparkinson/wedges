@@ -40,7 +40,7 @@ Before you change the code, read [Architecture](docs/architecture.md) and [Code 
 
 The following workflows run on every pull request:
 
-- **CI** (`.github/workflows/ci.yml`) runs `npm run check`, then the e2e and accessibility tests. It also runs on every push to `main`.
+- **CI** (`.github/workflows/ci.yml`) runs `npm run check`, then the end-to-end and accessibility tests. It also runs on every push to `main`.
 - **Accuracy Benchmark** (`.github/workflows/accuracy-benchmark.yml`) runs when a pull request could change recognition. See [Testing](docs/testing.md#accuracy-benchmark).
 
 When CI passes on `main`, `.github/workflows/deploy.yml` deploys the app to GitHub Pages at https://ianparkinson.github.io/wedges/.
