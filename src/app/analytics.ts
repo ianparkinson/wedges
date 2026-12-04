@@ -1,6 +1,6 @@
 /**
  * Counts visits to the deployed site with GoatCounter, which sets no cookies
- * and keeps no personal data. See docs/decisions/0013-goatcounter-analytics.md.
+ * and keeps no personal data. See docs/architecture.md.
  */
 
 /** The GoatCounter site that receives the counts, and shows them. */
