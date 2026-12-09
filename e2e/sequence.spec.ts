@@ -16,7 +16,7 @@ async function openApp(page: Page) {
     await drawSign(page, pad, char)
     await page.getByRole("button", { name: "Accept" }).click()
   }
-  return { text, signs: text.getByRole("option"), write }
+  return { text, signs: text.locator("[data-sign]"), write }
 }
 
 /**
@@ -31,10 +31,10 @@ async function tapBefore(page: Page, sign: Locator) {
   await page.mouse.click(box.x + 2, box.y + box.height / 2)
 }
 
-/** The accessible names of the signs in the text, in order. */
-function names(signs: Locator): Promise<(string | null)[]> {
+/** The characters of the signs in the text, in order. */
+function chars(signs: Locator): Promise<(string | null)[]> {
   return signs.evaluateAll((elements) =>
-    elements.map((element) => element.getAttribute("aria-label")),
+    elements.map((element) => element.textContent),
   )
 }
 
@@ -44,7 +44,7 @@ test("a sign is written where the text was tapped", async ({ page }) => {
 
   await tapBefore(page, signs.first())
   await write(A)
-  await expect.poll(() => names(signs)).toEqual(["A", "AN"])
+  await expect.poll(() => chars(signs)).toEqual([A, AN])
 })
 
 test("Backspace deletes the sign before the cursor", async ({ page }) => {
@@ -54,7 +54,7 @@ test("Backspace deletes the sign before the cursor", async ({ page }) => {
 
   await tapBefore(page, signs.last())
   await text.getByRole("button", { name: "Backspace" }).click()
-  await expect.poll(() => names(signs)).toEqual(["A"])
+  await expect.poll(() => chars(signs)).toEqual([A])
 })
 
 test("the text survives a reload", async ({ page }) => {
@@ -62,7 +62,7 @@ test("the text survives a reload", async ({ page }) => {
   await write(AN)
 
   await page.reload()
-  await expect.poll(() => names(signs)).toEqual(["AN"])
+  await expect.poll(() => chars(signs)).toEqual([AN])
 })
 
 /**
@@ -96,7 +96,9 @@ test("a two-sign text is copied to the clipboard", async ({
 
   await text.getByRole("button", { name: "Copy" }).click()
 
-  await expect(text.getByRole("status")).toHaveText("Copied")
+  await expect(
+    text.getByRole("status").filter({ hasText: "Copied" }),
+  ).toBeAttached()
   expect(await pasteClipboard(page)).toBe(AN + A)
 })
 
@@ -104,7 +106,7 @@ test("the text keeps its height when the first sign is written", async ({
   page,
 }) => {
   const { text, write } = await openApp(page)
-  const signs = text.getByRole("listbox")
+  const signs = text.getByRole("textbox", { name: "Signs" })
   const empty = await signs.boundingBox()
 
   await write(AN)

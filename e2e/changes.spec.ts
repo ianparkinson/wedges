@@ -24,19 +24,19 @@ for (const order of [
   test(`combines ${order.join(" ")} into |GA₂×AN|`, async ({ page }) => {
     await write(page, ...order)
     await page.getByRole("button", { name: "Combine into |GA₂×AN|" }).click()
-    const signs = page.getByRole("region", { name: "Text" }).getByRole("option")
-    await expect(signs).toHaveCount(1)
-    await expect(signs).toHaveAccessibleName("|GA₂×AN|")
+    const text = page.getByRole("textbox", { name: "Signs" })
+    await expect(text.locator("[data-sign]")).toHaveCount(1)
+    await expect(text.getByText("|GA₂×AN|", { exact: true })).toBeAttached()
   })
 }
 
 test("swaps LAGAR for LAGAR@g, and back", async ({ page }) => {
   await write(page, LAGAR)
-  const signs = page.getByRole("region", { name: "Text" }).getByRole("option")
+  const text = page.getByRole("textbox", { name: "Signs" })
 
   await page.getByRole("button", { name: "Swap for LAGAR@g" }).click()
-  await expect(signs).toHaveAccessibleName("LAGAR@g")
+  await expect(text.getByText("LAGAR@g", { exact: true })).toBeAttached()
 
   await page.getByRole("button", { name: "Swap for LAGAR" }).click()
-  await expect(signs).toHaveAccessibleName("LAGAR")
+  await expect(text.getByText("LAGAR", { exact: true })).toBeAttached()
 })

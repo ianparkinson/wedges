@@ -33,3 +33,29 @@ function nearestRow(boxes: readonly Box[], y: number): number[] | undefined {
 
   return boxes.flatMap((box, i) => (box.top === nearest.top ? [i] : []))
 }
+
+/**
+ * The boundary on the row above or below the one at `boundary`, nearest to it
+ * across, as when moving a text cursor up or down a line. A boundary is drawn
+ * after the box before it, so one at the end of a row belongs to that row,
+ * not the next. Above the first row is the start, and below the last is the
+ * end.
+ */
+export function boundaryOnNextRow(
+  boxes: readonly Box[],
+  boundary: number,
+  direction: "up" | "down",
+): number {
+  const before = boxes[boundary - 1]
+  const at = before ?? boxes[0]
+  if (!at) return 0
+
+  // Each row's top, from the top down.
+  const rows = [...new Set(boxes.map((box) => box.top))].sort((a, b) => a - b)
+  const top = rows[rows.indexOf(at.top) + (direction === "up" ? -1 : 1)]
+  const target = boxes.find((box) => box.top === top)
+  if (!target) return direction === "up" ? 0 : boxes.length
+
+  const x = before ? before.right : at.left
+  return nearestBoundary(boxes, { x, y: (target.top + target.bottom) / 2 })
+}

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react"
+import { fireEvent, render, screen, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { describe, expect, it, vi } from "vitest"
 
@@ -32,11 +32,13 @@ function renderPanel(sequence: SequenceState) {
 }
 
 describe("SequencePanel", () => {
-  it("lists each sign by name", () => {
+  it("is a text field that reads out each sign by name", () => {
     renderPanel({ items: [AN, KA, AN], cursor: 3, cursorPlaced: false })
-    expect(
-      screen.getAllByRole("option").map((option) => option.ariaLabel),
-    ).toEqual(["AN", "KA", "AN"])
+    const text = screen.getByRole("textbox", { name: "Signs" })
+    expect(text).toHaveAccessibleDescription(
+      "Draw or look up signs to add them",
+    )
+    expect(within(text).getByText("AN KA AN")).toBeInTheDocument()
   })
 
   it("names a sign by its character until the sign data has loaded", () => {
@@ -47,15 +49,10 @@ describe("SequencePanel", () => {
         signDatabase={undefined}
       />,
     )
-    expect(screen.getByRole("option", { name: AN })).toBeVisible()
-  })
-
-  it("selects the sign before the cursor", () => {
-    renderPanel({ items: [AN, KA], cursor: 1, cursorPlaced: false })
-    expect(screen.getByRole("option", { name: "AN" })).toHaveAttribute(
-      "aria-selected",
-      "true",
-    )
+    const text = screen.getByRole("textbox", { name: "Signs" })
+    expect(
+      within(text).getByText(AN, { selector: "span:not([data-sign])" }),
+    ).toBeInTheDocument()
   })
 
   it("moves the cursor to the gap between signs nearest a tap", () => {
@@ -76,17 +73,70 @@ describe("SequencePanel", () => {
     ])
   })
 
-  it("moves the cursor after the sign chosen with the arrow keys and Enter", async () => {
+  it("moves the cursor one sign with the left and right arrow keys", async () => {
     const onAction = renderPanel({
       items: [AN, KA],
       cursor: 1,
       cursorPlaced: false,
     })
     await userEvent.tab()
+    expect(screen.getByRole("textbox", { name: "Signs" })).toHaveFocus()
+
+    await userEvent.keyboard("{ArrowLeft}")
+    expect(onAction).toHaveBeenLastCalledWith({ kind: "moveCursor", to: 0 })
     await userEvent.keyboard("{ArrowRight}")
-    expect(onAction).not.toHaveBeenCalled()
-    await userEvent.keyboard("{Enter}")
     expect(onAction).toHaveBeenLastCalledWith({ kind: "moveCursor", to: 2 })
+  })
+
+  it("moves the cursor to the start and end with Home and End", async () => {
+    const onAction = renderPanel({
+      items: [AN, KA, AN],
+      cursor: 1,
+      cursorPlaced: false,
+    })
+    await userEvent.tab()
+    await userEvent.keyboard("{Home}{End}")
+    expect(onAction.mock.calls).toEqual([
+      [{ kind: "moveCursor", to: 0 }],
+      [{ kind: "moveCursor", to: 3 }],
+    ])
+  })
+
+  it("moves the cursor to the start and end with the up and down arrow keys on one line", async () => {
+    const onAction = renderPanel({
+      items: [AN, KA, AN],
+      cursor: 1,
+      cursorPlaced: false,
+    })
+    await userEvent.tab()
+    await userEvent.keyboard("{ArrowUp}{ArrowDown}")
+    expect(onAction.mock.calls).toEqual([
+      [{ kind: "moveCursor", to: 0 }],
+      [{ kind: "moveCursor", to: 3 }],
+    ])
+  })
+
+  it("leaves the arrow keys alone when the text doesn't have focus", async () => {
+    const onAction = renderPanel({
+      items: [AN, KA],
+      cursor: 1,
+      cursorPlaced: false,
+    })
+    await userEvent.keyboard("{ArrowLeft}")
+    expect(onAction).not.toHaveBeenCalled()
+  })
+
+  it("leaves arrow keys with a modifier to the browser", async () => {
+    const onAction = renderPanel({
+      items: [AN, KA],
+      cursor: 1,
+      cursorPlaced: false,
+    })
+    await userEvent.tab()
+    await userEvent.keyboard(
+      "{Shift>}{ArrowLeft}{/Shift}{Alt>}{ArrowLeft}{/Alt}",
+    )
+    expect(onAction).not.toHaveBeenCalled()
   })
 
   it("deletes backward and clears", async () => {
@@ -103,17 +153,13 @@ describe("SequencePanel", () => {
     ])
   })
 
-  it("copies selected signs without line breaks between them", () => {
+  it("copies selected signs as one run, without their names", () => {
     renderPanel({ items: [AN, KA], cursor: 2, cursorPlaced: false })
-    const listbox = screen.getByRole("listbox")
-    document.getSelection()!.selectAllChildren(listbox)
-    // jsdom does no layout, so the line breaks a browser would copy are faked.
-    vi.spyOn(document.getSelection()!, "toString").mockReturnValue(
-      `${AN}\n${KA}\n`,
-    )
+    const text = screen.getByRole("textbox", { name: "Signs" })
+    document.getSelection()!.selectAllChildren(text)
     const setData = vi.fn()
 
-    fireEvent.copy(listbox, { clipboardData: { setData } })
+    fireEvent.copy(text, { clipboardData: { setData } })
     expect(setData).toHaveBeenCalledWith("text/plain", AN + KA)
   })
 
@@ -122,7 +168,9 @@ describe("SequencePanel", () => {
     document.getSelection()!.selectAllChildren(document.body)
     const setData = vi.fn()
 
-    fireEvent.copy(screen.getByRole("listbox"), { clipboardData: { setData } })
+    fireEvent.copy(screen.getByRole("textbox", { name: "Signs" }), {
+      clipboardData: { setData },
+    })
     expect(setData).not.toHaveBeenCalled()
   })
 
