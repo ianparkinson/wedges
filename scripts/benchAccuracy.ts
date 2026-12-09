@@ -18,10 +18,10 @@ import { prepareDrawing } from "@/core/matcher/match"
 import { rank } from "@/core/matcher/rank"
 import type { OslData, SkeletonFile } from "@/core/types"
 
+import { loadOsl } from "../build/osl/loadOsl"
 import { signDatabase, skeletonDrawings } from "../test/signDatabase"
 import { synthesizeDrawing } from "../test/synthetic/drawings"
 import { Random } from "../test/synthetic/random"
-import { loadOsl } from "./osl/loadOsl"
 
 const SKELETONS = "data/skeletons"
 const TOP1_FLOOR = 0.95

@@ -16,14 +16,14 @@ import {
   filesInZip,
   glossaryEntries,
   glossaryInstances,
-} from "./readGlossary.ts"
+} from "../build/usage/readGlossary.ts"
 import {
   formsOf,
   LANGUAGES,
   UsageCount,
   type Form,
   type GlossaryKind,
-} from "./usageCount.ts"
+} from "../build/usage/usageCount.ts"
 
 /** A glossary file in a zip. */
 interface Glossary {
@@ -35,7 +35,7 @@ interface Glossary {
 
 const GLOSSARY = /(^|\/)gloss-(sux|akk|qpn)(-[^/]*)?\.json$/
 
-const OUTPUT = new URL("../../data/usage/", import.meta.url)
+const OUTPUT = new URL("../data/usage/", import.meta.url)
 
 const zips = process.argv.slice(2)
 const glossaries = zips.flatMap(glossariesIn)

@@ -1,4 +1,4 @@
-/** The sign data, built from data/osl.asl at build time by scripts/osl/vitePlugin.ts. */
+/** The sign data, built from data/osl.asl at build time by build/osl/vitePlugin.ts. */
 declare module "virtual:osl" {
   import type { OslData } from "@/core/types"
 
@@ -7,7 +7,7 @@ declare module "virtual:osl" {
 
 /**
  * Each cuneiform character's Unicode name, by character, built at build time
- * by scripts/unicode/vitePlugin.ts.
+ * by build/unicode/vitePlugin.ts.
  */
 declare module "virtual:unicode" {
   export const unicodeNames: Readonly<Record<string, string>>
@@ -15,7 +15,7 @@ declare module "virtual:unicode" {
 
 /**
  * What the sign info panel shows about each sign's usage, by its characters,
- * built at build time by scripts/usage/vitePlugin.ts.
+ * built at build time by build/usage/vitePlugin.ts.
  */
 declare module "virtual:usage" {
   import type { SignUsage } from "@/core/types"

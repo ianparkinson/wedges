@@ -44,12 +44,12 @@ while true; do
   latest=$major.$minor.0
 done
 
-npx tsx scripts/unicode/listNames.ts > "$work/before.txt"
+npx tsx scripts/listUnicodeNames.ts > "$work/before.txt"
 npm install --save-dev "@unicode/unicode@npm:@unicode/unicode-$latest@latest" >&2
 if git diff --quiet package.json package-lock.json; then
   exit 0
 fi
-npx tsx scripts/unicode/listNames.ts > "$work/after.txt"
+npx tsx scripts/listUnicodeNames.ts > "$work/after.txt"
 to=$(installed)
 title="Update @unicode/unicode to $to"
 

@@ -25,7 +25,7 @@ The projects overlap heavily, since umbrella projects repeat their subprojects' 
 
 ## How it's counted
 
-[`scripts/usage/`](../scripts/usage/) streams each glossary, since ePSD2's is nearly 2 GB.
+[`build/usage/`](../build/usage/) streams each glossary, since ePSD2's is nearly 2 GB.
 
 1. **Split each spelling into its values.** `{ŋeš}a₂-ni` is `ŋeš`, `a₂`, `ni`. Determinatives count. Numbers, unread signs, compounds written by name (`|A.AN|`) and notes after a `\` are left out. Logograms, written in upper case, are lower-cased, and a qualified value keeps its qualifier, as in `kuₓ(DU)`.
 2. **Count each value** once for each occurrence of the spelling.
@@ -35,9 +35,9 @@ Some of Oracc's glossary files are cut short. The script checks that each file e
 
 ## How the app uses it
 
-When the app is built, [`scripts/usage/orderValues.ts`](../scripts/usage/orderValues.ts) lists each sign's values in order of use too, as `valuesByUse`, so the suggestion chips can show the common readings first. The sign info panel keeps OSL's order. A value's place comes from its share of the sign's uses in Sumerian plus its share in Akkadian, so a reading common in either language comes early; the Sumerian share breaks a tie, and values neither glossary counts follow in OSL's order. The sign data also carries how often each value is used in both languages together, which look-up uses to rank equally good matches ([lookup.md](lookup.md)). Without the files in `data/usage/`, values keep OSL's order.
+When the app is built, [`build/usage/orderValues.ts`](../build/usage/orderValues.ts) lists each sign's values in order of use too, as `valuesByUse`, so the suggestion chips can show the common readings first. The sign info panel keeps OSL's order. A value's place comes from its share of the sign's uses in Sumerian plus its share in Akkadian, so a reading common in either language comes early; the Sumerian share breaks a tie, and values neither glossary counts follow in OSL's order. The sign data also carries how often each value is used in both languages together, which look-up uses to rank equally good matches ([lookup.md](lookup.md)). Without the files in `data/usage/`, values keep OSL's order.
 
-The sign info panel shows each sign's common values in Sumerian and in Akkadian, with the words they write. [`scripts/usage/commonValues.ts`](../scripts/usage/commonValues.ts) picks them when the app is built and serves them as `virtual:usage`, which loads with the rest of the sign data after the first paint. A value is left out when it makes up under 1% of the sign's uses in that language or is used fewer than 10 times. A word is shown when it makes up at least 5% of the value's uses, up to three per value. Parts of speech are spelled out, as in "transitive verb", and a name shows its kind, as in "god", since its guide word is only a number that tells apart names spelled alike.
+The sign info panel shows each sign's common values in Sumerian and in Akkadian, with the words they write. [`build/usage/commonValues.ts`](../build/usage/commonValues.ts) picks them when the app is built and serves them as `virtual:usage`, which loads with the rest of the sign data after the first paint. A value is left out when it makes up under 1% of the sign's uses in that language or is used fewer than 10 times. A word is shown when it makes up at least 5% of the value's uses, up to three per value. Parts of speech are spelled out, as in "transitive verb", and a name shows its kind, as in "god", since its guide word is only a number that tells apart names spelled alike.
 
 ## Keeping it up to date
 

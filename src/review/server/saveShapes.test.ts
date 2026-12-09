@@ -4,7 +4,7 @@ import { join } from "node:path"
 
 import { describe, expect, it } from "vitest"
 
-import type { SkeletonFile } from "../../src/core/types"
+import type { SkeletonFile } from "../../core/types.ts"
 import {
   readEdit,
   saveShapes,

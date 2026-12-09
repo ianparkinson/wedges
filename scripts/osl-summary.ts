@@ -5,7 +5,7 @@
  *
  * After copying in a new osl.asl, compare them with the last run's.
  */
-import { loadOsl } from "./osl/loadOsl"
+import { loadOsl } from "../build/osl/loadOsl"
 
 const { signs, sequences } = loadOsl()
 const count = (test: (s: (typeof signs)[number]) => unknown) =>

@@ -11,7 +11,7 @@ on:
       - "src/lib/**"
       - "data/**"
       - "scripts/benchAccuracy.ts"
-      - "scripts/osl/**"
+      - "build/osl/**"
       - "test/signDatabase.ts"
       - "test/synthetic/**"
       - ".github/workflows/accuracy-benchmark.yml"

@@ -4,7 +4,7 @@ What Wedges knows about each sign, apart from its skeletons: names, values, Orac
 
 ## Where it comes from
 
-`data/osl.asl` is a copy of OSL's source file, [`00lib/osl.asl`](https://github.com/oracc/osl/blob/master/00lib/osl.asl) in github.com/oracc/osl. The sign data is built from it whenever the app is built or tested: [`scripts/osl/vitePlugin.ts`](../scripts/osl/vitePlugin.ts) parses it and serves the result as the module `virtual:osl`, and scripts and test helpers call `loadOsl()` from [`scripts/osl/loadOsl.ts`](../scripts/osl/loadOsl.ts). `test/data/osl.test.ts` checks the result.
+`data/osl.asl` is a copy of OSL's source file, [`00lib/osl.asl`](https://github.com/oracc/osl/blob/master/00lib/osl.asl) in github.com/oracc/osl. The sign data is built from it whenever the app is built or tested: [`build/osl/vitePlugin.ts`](../build/osl/vitePlugin.ts) parses it and serves the result as the module `virtual:osl`, and scripts and test helpers call `loadOsl()` from [`build/osl/loadOsl.ts`](../build/osl/loadOsl.ts). `test/data/osl.test.ts` checks the result.
 
 A workflow copies in the latest `osl.asl` every day and opens a pull request when it has changed. See [Automated updates](automated-updates.md#oracc-sign-list).
 
@@ -82,4 +82,4 @@ Each cuneiform character's Unicode name, such as CUNEIFORM SIGN GA2 TIMES AN, co
 
 Where Unicode has corrected a name, in `NameAliases.txt`, the correction is used: U+12327 is CUNEIFORM SIGN KALAM, not UN GUNU. OSL gives Unicode names too (`@uname`), but some differ from Unicode's, so Wedges doesn't read them.
 
-[`scripts/unicode/vitePlugin.ts`](../scripts/unicode/vitePlugin.ts) serves the names as the module `virtual:unicode`, by character, and the sign database joins them to the signs. A sign with no Unicode name shows its code point alone.
+[`build/unicode/vitePlugin.ts`](../build/unicode/vitePlugin.ts) serves the names as the module `virtual:unicode`, by character, and the sign database joins them to the signs. A sign with no Unicode name shows its code point alone.

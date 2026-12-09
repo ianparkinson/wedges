@@ -9,14 +9,14 @@ import { join } from "node:path"
 
 import { Ajv2020 } from "ajv/dist/2020.js"
 
-import { isTemplateUse } from "../../src/core/skeletonParts.ts"
+import { isTemplateUse } from "../../core/skeletonParts.ts"
 import type {
   ShapeGroup,
   SkeletonEntry,
   SkeletonFile,
   SkeletonPart,
-} from "../../src/core/types"
-import { formatSkeletonFile } from "../skeletons/format.ts"
+} from "../../core/types.ts"
+import { formatSkeletonFile } from "./skeletonFile.ts"
 
 /** New shapes for one entry in a skeleton file. */
 export interface ShapesEdit {

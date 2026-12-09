@@ -85,7 +85,7 @@ export default defineConfig([
             {
               group: ["node:*"],
               message:
-                "src runs in the browser; Node modules belong in scripts or tests.",
+                "src runs in the browser; Node modules belong in build, scripts or tests.",
             },
           ],
         },
@@ -188,6 +188,16 @@ export default defineConfig([
           ],
         },
       ],
+    },
+  },
+  {
+    // The review page's dev server code runs in Node, loaded by
+    // vite.config.ts, which can't resolve @/.
+    files: ["src/review/server/**/*.ts"],
+    languageOptions: { globals: globals.node },
+    rules: {
+      "no-restricted-imports": "off",
+      "@typescript-eslint/no-restricted-imports": "off",
     },
   },
   {

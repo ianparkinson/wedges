@@ -143,7 +143,7 @@ function isShape(text: string): boolean {
 
 /**
  * A sign's shapes as the editor saves them: its own shapes, and each part's,
- * as scripts/review/saveShapes.ts reads them.
+ * as src/review/server/saveShapes.ts reads them.
  */
 export interface SavedShapes {
   readonly shapes: readonly string[]

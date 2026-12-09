@@ -51,7 +51,7 @@ The review page shows every glyph in a skeleton file's font, with its skeleton d
 - **Filters** show one group of signs by OSL entry, one Unicode block, or one status, such as untraced, unreviewed, failing the data test, or flagged. **Sort** orders the tiles by file order, by overlap with the worst first, or by each sign's worst shape.
 - **Detail.** Select a tile to see it larger, with each shape numbered and scored, each part's overlap, why the sign fails the data test if it does, and its flags.
 - **Reviewed marks.** Select **Reviewed** to mark a sign and move on to the next. A mark records the sign's shapes, so editing the skeleton clears it. Marks are kept in your browser's local storage, not in the repository. **Mark shown reviewed** and **Mark shown unreviewed** change every traced sign that the filters show.
-- **Compare.** Choose a skeleton file under **Compare with**, and optionally a git ref, such as `main`, under **At ref**, to see which signs have changed: their shapes differ, or their font draws the glyph differently. Only the development server can read files from git history, through `scripts/review/vitePlugin.ts`.
+- **Compare.** Choose a skeleton file under **Compare with**, and optionally a git ref, such as `main`, under **At ref**, to see which signs have changed: their shapes differ, or their font draws the glyph differently. Only the development server can read files from git history, through `src/review/server/vitePlugin.ts`.
 
 ### Edit
 
