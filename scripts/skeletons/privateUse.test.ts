@@ -4,7 +4,7 @@ import { escapePrivateUse } from "./privateUse"
 
 describe("escapePrivateUse", () => {
   it("escapes a private-use character in the Basic Multilingual Plane", () => {
-    expect(escapePrivateUse(JSON.stringify({ text: "" }))).toBe(
+    expect(escapePrivateUse(JSON.stringify({ text: "\u{E003}" }))).toBe(
       '{"text":"\\uE003"}',
     )
   })

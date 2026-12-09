@@ -1,5 +1,5 @@
 /** The private-use code points: U+E000–U+F8FF, and planes 15 and 16. */
-const PRIVATE_USE = /[-\u{F0000}-\u{10FFFF}]/gu
+const PRIVATE_USE = /[\u{E000}-\u{F8FF}\u{F0000}-\u{10FFFF}]/gu
 
 /**
  * JSON with each private-use character written as `\u` escapes, as UTF-16
