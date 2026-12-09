@@ -3,12 +3,11 @@
  * that should come first.
  */
 import { osl } from "virtual:osl"
+import { unicodeNames } from "virtual:unicode"
 import { describe, expect, it } from "vitest"
 
 import { buildIndex, search } from "@/core/lookup"
-import { charsOf } from "@/core/signs"
-
-import { signDatabase } from "./signDatabase"
+import { charsOf, SignDatabase } from "@/core/signs"
 
 const BEST_MATCHES: [query: string, chars: string, why: string][] = [
   ["a", "𒀀", "A, by its name"],
@@ -48,7 +47,7 @@ const BEST_MATCHES: [query: string, chars: string, why: string][] = [
 ]
 
 describe("lookup on the real data", () => {
-  const index = buildIndex(signDatabase(osl))
+  const index = buildIndex(new SignDatabase([], osl, {}, unicodeNames))
 
   it.each(BEST_MATCHES)('"%s" finds %s first: %s', (query, chars) => {
     const [best] = search(index, query, 1)

@@ -51,9 +51,7 @@ function renderDetail(props: Partial<Parameters<typeof SignDetail>[0]> = {}) {
 
 describe("SignDetail", () => {
   it("names the sign, with its code points and Unicode name", () => {
-    renderDetail({
-      sign: { ...sign, unicodeName: "CUNEIFORM SIGN DISH" },
-    })
+    renderDetail()
     expect(screen.getByRole("heading")).toHaveTextContent("𒁹 DIŠ")
     expect(screen.getByText("U+12079 CUNEIFORM SIGN DISH")).toBeVisible()
     expect(screen.queryByText(/Deprecated in OSL/)).toBeNull()

@@ -6,6 +6,7 @@ import { defineConfig } from "vitest/config"
 import { oslPlugin } from "./scripts/osl/vitePlugin.ts"
 import { reviewPlugin } from "./scripts/review/vitePlugin.ts"
 import { touchIconPlugin } from "./scripts/touchIcon/vitePlugin.ts"
+import { unicodePlugin } from "./scripts/unicode/vitePlugin.ts"
 import { usagePlugin } from "./scripts/usage/vitePlugin.ts"
 
 // GitHub Pages serves the site from https://ianparkinson.github.io/wedges/.
@@ -17,6 +18,7 @@ export default defineConfig({
     react(),
     oslPlugin(),
     usagePlugin(),
+    unicodePlugin(),
     touchIconPlugin(),
     reviewPlugin(),
   ],

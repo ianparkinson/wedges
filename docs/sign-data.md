@@ -1,6 +1,6 @@
 # Sign data
 
-What Wedges knows about each sign, apart from its skeletons: names, values, Oracc ids, how compounds are built, variants, and sequences of signs with their own readings. It all comes from the [Oracc Sign List](https://oracc.museum.upenn.edu/osl/) (OSL), which is released under CC0.
+What Wedges knows about each sign, apart from its skeletons: names, values, Oracc ids, how compounds are built, variants, and sequences of signs with their own readings. It comes from the [Oracc Sign List](https://oracc.museum.upenn.edu/osl/) (OSL), which is released under CC0, apart from the [Unicode names](#unicode-names).
 
 ## Where it comes from
 
@@ -16,7 +16,6 @@ One entry per Unicode cuneiform character (U+12000–U+1254F) that OSL lists, in
 {
   "char": "𒂼",
   "name": "|GA₂×AN|",
-  "unicodeName": "CUNEIFORM SIGN GA2 TIMES AN",
   "oslId": "o0001286",
   "values": ["ama", "…"],
   "compound": { "operator": "×", "parts": ["𒂷", "𒀭"] }
@@ -27,7 +26,6 @@ One entry per Unicode cuneiform character (U+12000–U+1254F) that OSL lists, in
 | ------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | `char`        | the character                                                                                                           |
 | `name`        | the OSL name, such as `AN`, `LAGAR@g` or `\|GA₂×AN\|`                                                                   |
-| `unicodeName` | the character's Unicode name, as OSL gives it                                                                           |
 | `oslId`       | the id of the OSL page, `https://oracc.museum.upenn.edu/osl/<oslId>`                                                    |
 | `values`      | readings, in OSL order, as OSL's pages show them: without a trailing `?` (uncertain) or a language tag (`%akk`)         |
 | `valuesByUse` | the same values, most used first ([usage-data.md](usage-data.md))                                                       |
@@ -36,7 +34,7 @@ One entry per Unicode cuneiform character (U+12000–U+1254F) that OSL lists, in
 | `variant`     | for a variant of an encoded sign: the base sign's character and the modifier (below)                                    |
 | `deprecated`  | OSL deprecates the sign. It is kept only so its character has a name; deprecated values are still left out              |
 
-How a character's entry is chosen: a sign before a form, and a current entry before a deprecated one. Deprecated forms and values (`@form-`, `@v-`) are skipped, and so are entries that exist only as parts of compounds (`@compoundonly`). One sign is encoded twice in Unicode (`@unote double-encoded as x1243A`); both characters get the entry, but only the first gets its Unicode name.
+How a character's entry is chosen: a sign before a form, and a current entry before a deprecated one. Deprecated forms and values (`@form-`, `@v-`) are skipped, and so are entries that exist only as parts of compounds (`@compoundonly`). One sign is encoded twice in Unicode (`@unote double-encoded as x1243A`); both characters get the entry.
 
 ### Compounds
 
@@ -77,3 +75,11 @@ Entries whose characters are two or more signs, with values of their own. These 
 ```
 
 The fields mean the same as for signs. Sequences without values are left out.
+
+## Unicode names
+
+Each cuneiform character's Unicode name, such as CUNEIFORM SIGN GA2 TIMES AN, comes from the Unicode Character Database, by way of an npm package for one version of Unicode, such as [`@unicode/unicode-18.0.0`](https://www.npmjs.com/package/@unicode/unicode-18.0.0). The dependency is named `@unicode/unicode`, an alias of that package, so that moving to a new version of Unicode changes only `package.json`. A workflow does that when a new version is published. See [Automated updates](automated-updates.md#unicode).
+
+Where Unicode has corrected a name, in `NameAliases.txt`, the correction is used: U+12327 is CUNEIFORM SIGN KALAM, not UN GUNU. OSL gives Unicode names too (`@uname`), but some differ from Unicode's, so Wedges doesn't read them.
+
+[`scripts/unicode/vitePlugin.ts`](../scripts/unicode/vitePlugin.ts) serves the names as the module `virtual:unicode`, by character, and the sign database joins them to the signs. A sign with no Unicode name shows its code point alone.

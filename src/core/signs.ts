@@ -22,6 +22,7 @@ import {
 /** A sign, with the samples to match drawings against, if it has any. */
 export interface Sign extends OslSign {
   readonly kind: "sign"
+  readonly unicodeName?: string
   readonly valuesByUse: readonly string[]
   readonly samples: readonly PreparedSample[]
 }
@@ -87,15 +88,17 @@ export class SignDatabase {
   private readonly usageByChars: Readonly<Record<string, SignUsage>>
 
   /**
-   * Joins skeleton files with the Oracc data, and with each sign's and
-   * sequence's common values by language, keyed by characters. Skeletons for
-   * characters the Oracc data doesn't list, and entries with no shapes, are
-   * left out; the data tests check that every skeleton's characters are listed.
+   * Joins skeleton files with the Oracc data, with each sign's and sequence's
+   * common values by language, and with each character's Unicode name, both
+   * keyed by characters. Skeletons for characters the Oracc data doesn't
+   * list, and entries with no shapes, are left out; the data tests check that
+   * every skeleton's characters are listed.
    */
   constructor(
     skeletonFiles: readonly SkeletonFile[],
     osl: OslData,
     usage: Readonly<Record<string, SignUsage>> = {},
+    unicodeNames: Readonly<Record<string, string>> = {},
   ) {
     const samples = new Map<string, PreparedSample[]>()
     for (const file of skeletonFiles) {
@@ -116,6 +119,7 @@ export class SignDatabase {
     this.signs = osl.signs.map((sign) => ({
       ...sign,
       kind: "sign",
+      ...(unicodeNames[sign.char] && { unicodeName: unicodeNames[sign.char] }),
       valuesByUse: sign.valuesByUse ?? sign.values,
       samples: samples.get(sign.char) ?? [],
     }))

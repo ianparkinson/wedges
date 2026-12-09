@@ -1,0 +1,53 @@
+name: Update Unicode
+
+# Moves the @unicode/unicode dependency to the latest version of Unicode and
+# opens a pull request, or updates the open one, when there is a newer one.
+on:
+  schedule:
+    # Monthly, on the 1st at 06:00 UTC.
+    - cron: "0 6 1 * *"
+  workflow_dispatch:
+
+concurrency:
+  group: update-unicode
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    name: Update Unicode data
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/create-github-app-token@v3
+        id: app-token
+        with:
+          client-id: ${{ vars.UPDATES_APP_CLIENT_ID }}
+          private-key: ${{ secrets.UPDATES_APP_PRIVATE_KEY }}
+
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+
+      - name: Move to the latest Unicode
+        id: update
+        run: scripts/updateUnicode.sh "$RUNNER_TEMP/body.md" >> "$GITHUB_OUTPUT"
+
+      - uses: peter-evans/create-pull-request@v8
+        if: steps.update.outputs.title
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          sign-commits: true
+          add-paths: package.json, package-lock.json
+          branch: bots/update-unicode
+          delete-branch: true
+          commit-message: ${{ steps.update.outputs.commit-message }}
+          title: ${{ steps.update.outputs.title }}
+          body-path: ${{ runner.temp }}/body.md
+          assignees: ianparkinson
+          reviewers: ianparkinson

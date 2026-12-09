@@ -26,7 +26,7 @@ export type SignGroup =
   "simple" | "modified" | "compound" | "deprecated" | "unlisted"
 
 /** What OSL says about some characters: a sign's entry, or a sequence's. */
-type OslEntry = Pick<OslSign, "name" | "unicodeName" | "deprecated">
+type OslEntry = Pick<OslSign, "name" | "deprecated">
 
 /** One glyph, and its skeleton if the file has one. */
 export interface ReviewSign {
@@ -39,8 +39,6 @@ export interface ReviewSign {
   readonly text: string
   /** The OSL name, if OSL lists the characters. */
   readonly name?: string
-  /** The Unicode name, if OSL gives one for the characters. */
-  readonly unicodeName?: string
   readonly group: SignGroup
   /** The Unicode block, or undefined for characters that aren't cuneiform. */
   readonly block?: CuneiformBlock
@@ -107,7 +105,6 @@ export function reviewSigns(
       key,
       text,
       name: entry?.name,
-      ...(entry?.unicodeName && { unicodeName: entry.unicodeName }),
       group: signGroup(entry),
       block: cuneiformBlock(text),
     }
