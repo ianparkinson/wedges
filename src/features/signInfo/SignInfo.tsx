@@ -1,5 +1,6 @@
 import { Fragment } from "react"
 
+import { blockNames, cuneiformBlock } from "@/core/cuneiform"
 import {
   charsOf,
   codePoint,
@@ -91,7 +92,8 @@ export function SignInfo({ about, signDatabase, onAppend }: SignInfoProps) {
 
 /**
  * The facts about a sign alone: the parts of a compound, the sign a variant
- * is a variant of, the sign's own variants, and its code point.
+ * is a variant of, the sign's own variants, its code point and Unicode
+ * block.
  */
 function SignFacts({
   sign,
@@ -102,6 +104,7 @@ function SignFacts({
 }) {
   const { compound, variant } = sign
   const variants = signDatabase.variants(sign.char)
+  const block = cuneiformBlock(sign.char)
   const nameOf = (char: string) => (
     <>
       <span className={styles.sign}>{char}</span>{" "}
@@ -148,7 +151,12 @@ function SignFacts({
         </>
       )}
       <dt>Unicode</dt>
-      <dd>{`${codePoint(sign.char)} ${sign.unicodeName ?? ""}`}</dd>
+      <dd>
+        {`${codePoint(sign.char)} ${sign.unicodeName ?? ""}`}
+        {block && (
+          <span className={styles.block}>{`${blockNames[block]} block`}</span>
+        )}
+      </dd>
     </>
   )
 }

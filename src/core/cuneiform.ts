@@ -26,6 +26,13 @@ export function cuneiformBlock(text: string): CuneiformBlock | undefined {
   return "main"
 }
 
+/** Each cuneiform block's name in the Unicode Standard. */
+export const blockNames: Readonly<Record<CuneiformBlock, string>> = {
+  main: "Cuneiform",
+  numbers: "Cuneiform Numbers and Punctuation",
+  earlyDynastic: "Early Dynastic Cuneiform",
+}
+
 /** Whether a character is in the cuneiform blocks. */
 export function isCuneiform(char: string): boolean {
   return cuneiformBlock(char) !== undefined

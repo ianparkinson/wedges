@@ -44,6 +44,11 @@
   color: var(--color-text-muted);
 }
 
+.block {
+  display: block;
+  color: var(--color-text-muted);
+}
+
 .sign {
   font-family: var(--font-cuneiform);
 }
