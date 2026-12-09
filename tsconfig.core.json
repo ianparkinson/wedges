@@ -1,17 +1,14 @@
 {
-  // src/core and src/lib are plain TypeScript: no React, no DOM. Leaving
-  // "DOM" out of lib makes any use of window, document or canvas a type error
-  // here.
-  "extends": "./tsconfig.base.json",
+  // Runs a more restrictive type check on src/core and src/lib, which are
+  // meant to be plain TypeScript usable in Node. Overrides the base
+  // configuration to leave out the DOM libraries.
+  "extends": "./tsconfig.json",
   "compilerOptions": {
-    "composite": true,
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.core.tsbuildinfo",
     "lib": ["ES2023"],
-    "types": [],
-    "paths": {
-      "@/*": ["./src/*"],
-      "@test/*": ["./test/*"]
-    }
+    "types": []
   },
-  "include": ["src/core", "src/lib"]
+  "include": ["src/core", "src/lib"],
+  // Tests run in Vitest under Node, so they may use Node and the DOM.
+  "exclude": ["src/**/*.test.ts"]
 }

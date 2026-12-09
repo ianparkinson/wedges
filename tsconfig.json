@@ -1,8 +1,40 @@
 {
+  // tsc --build checks the two projects in "references" below. Both extend
+  // this file for the compiler options here, and tsx reads the path aliases
+  // from here. "extends" doesn't carry "references" over, so there's no loop.
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "moduleDetection": "force",
+    "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
+    "isolatedModules": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "composite": true,
+
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "types": ["node", "vite/client", "@testing-library/jest-dom/vitest"],
+    "paths": {
+      "@/*": ["./src/*"],
+      "@test/*": ["./test/*"]
+    },
+
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true
+  },
   "files": [],
   "references": [
+    // A strict check of src/core and src/lib, without the DOM.
     { "path": "./tsconfig.core.json" },
-    { "path": "./tsconfig.app.json" },
-    { "path": "./tsconfig.node.json" }
+    // The whole repo, checked as normal.
+    { "path": "./tsconfig.all.json" }
   ]
 }
