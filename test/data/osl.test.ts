@@ -17,7 +17,6 @@ describe("the sign data built from data/osl.asl", () => {
     const an = osl.signs.find((s) => s.char === "𒀭")
     expect(an).toMatchObject({
       name: "AN",
-      unicodeName: "CUNEIFORM SIGN AN",
       oslId: "o0000099",
     })
     expect(an?.values).toEqual(expect.arrayContaining(["an", "dingir", "il₃"]))

@@ -6,20 +6,8 @@ import type { OslData, SkeletonFile } from "./types"
 const osl: OslData = {
   signs: [
     { char: "𒀀", name: "A", oslId: "o0000087", values: ["a"] },
-    {
-      char: "𒀭",
-      name: "AN",
-      unicodeName: "CUNEIFORM SIGN AN",
-      oslId: "o0000099",
-      values: ["an"],
-    },
-    {
-      char: "𒁹",
-      name: "DIŠ",
-      unicodeName: "CUNEIFORM SIGN DISH",
-      oslId: "o0000150",
-      values: ["diš"],
-    },
+    { char: "𒀭", name: "AN", oslId: "o0000099", values: ["an"] },
+    { char: "𒁹", name: "DIŠ", oslId: "o0000150", values: ["diš"] },
     { char: "𒁺", name: "DU", oslId: "o0000149", values: ["du"] },
     {
       char: "𒁼",
@@ -90,6 +78,12 @@ describe("SignDatabase", () => {
     const withEmpty = new SignDatabase([file, skeletons("𒁹")], osl)
     expect(withEmpty.drawable.map((s) => s.name)).toEqual(["DIŠ"])
     expect(withEmpty.sign("𒀀")?.samples).toEqual([])
+  })
+
+  it("gives signs their Unicode names", () => {
+    const named = new SignDatabase([], osl, {}, { "𒀭": "CUNEIFORM SIGN AN" })
+    expect(named.sign("𒀭")?.unicodeName).toBe("CUNEIFORM SIGN AN")
+    expect(named.sign("𒀀")).not.toHaveProperty("unicodeName")
   })
 
   it("tells signs and sequences apart by kind", () => {

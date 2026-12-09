@@ -131,8 +131,6 @@ export interface OslSign {
   readonly char: string
   /** The OSL name, such as AN, LAGAR@g or |GA₂×AN|. */
   readonly name: string
-  /** The Unicode character name, such as CUNEIFORM SIGN AN. */
-  readonly unicodeName?: string
   /** The id of the sign's OSL page. */
   readonly oslId: string
   /** In OSL order. */

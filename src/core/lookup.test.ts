@@ -4,38 +4,38 @@ import { buildIndex, fold, search, shortUnicodeName, Tier } from "./lookup"
 import { charsOf, SignDatabase } from "./signs"
 import type { OslSign } from "./types"
 
-function sign(
-  char: string,
-  name: string,
-  values: string[],
-  unicodeName?: string,
-): OslSign {
-  return { char, name, oslId: "", values, ...(unicodeName && { unicodeName }) }
+function sign(char: string, name: string, values: string[]): OslSign {
+  return { char, name, oslId: "", values }
 }
 
 const index = buildIndex(
-  new SignDatabase([], {
-    signs: [
-      sign("𒊭", "ŠA", ["ša", "ša₂₁"]),
-      sign("𒊓", "SA", ["sa", "ša₂"]),
-      sign("𒀭", "AN", ["an", "diŋir"], "CUNEIFORM SIGN AN"),
-      sign("𒄑", "GIŠ", ["giš", "ĝeš₂"]),
-      sign("𒉺", "PA", ["pa"]),
-      sign("𒋼", "TE", ["te"]),
-      sign("𒋛", "SI", ["si"]),
-      sign("𒂷", "GA₂", ["zaŋa"]),
-      sign("𒋃", "SIG₇", ["zanga"]),
-      sign("𒁻", "|DU&DU|", [], "CUNEIFORM SIGN DU OVER DU"),
-    ],
-    sequences: [
-      {
-        chars: "𒉺𒋼𒋛",
-        name: "|PA.TE.SI|",
-        oslId: "",
-        values: ["ensi₂", "ṣillu"],
-      },
-    ],
-  }),
+  new SignDatabase(
+    [],
+    {
+      signs: [
+        sign("𒊭", "ŠA", ["ša", "ša₂₁"]),
+        sign("𒊓", "SA", ["sa", "ša₂"]),
+        sign("𒀭", "AN", ["an", "diŋir"]),
+        sign("𒄑", "GIŠ", ["giš", "ĝeš₂"]),
+        sign("𒉺", "PA", ["pa"]),
+        sign("𒋼", "TE", ["te"]),
+        sign("𒋛", "SI", ["si"]),
+        sign("𒂷", "GA₂", ["zaŋa"]),
+        sign("𒋃", "SIG₇", ["zanga"]),
+        sign("𒁻", "|DU&DU|", []),
+      ],
+      sequences: [
+        {
+          chars: "𒉺𒋼𒋛",
+          name: "|PA.TE.SI|",
+          oslId: "",
+          values: ["ensi₂", "ṣillu"],
+        },
+      ],
+    },
+    {},
+    { "𒀭": "CUNEIFORM SIGN AN", "𒁻": "CUNEIFORM SIGN DU OVER DU" },
+  ),
 )
 
 /** The characters of what a query finds, best first. */

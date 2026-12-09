@@ -20,5 +20,6 @@ To build Wedges, find out how it works, or contribute a change, see [CONTRIBUTIN
 Wedges is released under the [MIT License](LICENSE), code and skeletons alike.
 
 - Sign names, values, and IDs come from the [Oracc Sign List](https://oracc.museum.upenn.edu/osl/), released under CC0.
+- Unicode character names come from the [Unicode Character Database](https://www.unicode.org/ucd/), © Unicode, Inc., under the [Unicode License v3](https://www.unicode.org/license.txt).
 - How often each value is used, and the words that it writes, are counted from the glossaries of [Oracc](https://oracc.museum.upenn.edu/)'s public projects, released under CC0.
 - The sign skeletons were traced over [Noto Sans Cuneiform](https://fonts.google.com/noto/specimen/Noto+Sans+Cuneiform), which is licensed under the SIL Open Font License 1.1. The app shows signs in the same font, a copy of the release from [notofonts/cuneiform](https://github.com/notofonts/cuneiform).

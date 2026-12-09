@@ -1,5 +1,6 @@
 import type { Font } from "opentype.js"
 import { useEffect, useState } from "react"
+import { unicodeNames } from "virtual:unicode"
 
 import { codePoints } from "@/core/cuneiform"
 import { Button } from "@/ui/Button/Button"
@@ -107,7 +108,9 @@ export function SignDetail({
           {sign.name ?? "Not in OSL"}
         </h2>
         <p className={styles.codePoints}>
-          {[codePoints(sign.text), sign.unicodeName].filter(Boolean).join(" ")}
+          {[codePoints(sign.text), unicodeNames[sign.text]]
+            .filter(Boolean)
+            .join(" ")}
           {sign.group === "deprecated" && (
             <>
               <br />

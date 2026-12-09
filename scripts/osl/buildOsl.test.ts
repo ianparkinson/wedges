@@ -5,7 +5,6 @@ import { parseAsl } from "./parseAsl"
 
 const SAMPLE = `@sign AN
 @oid\to1
-@uname\tCUNEIFORM SIGN AN
 @ucun\t𒀭
 @v\tan
 @end sign
@@ -87,10 +86,6 @@ describe("buildOsl", () => {
       operator: "&",
       parts: ["𒀸", "𒀸", "𒀸"],
     })
-  })
-
-  it("keeps the Unicode name", () => {
-    expect(byName.get("AN")?.unicodeName).toBe("CUNEIFORM SIGN AN")
   })
 
   it("records a variant and its base sign", () => {

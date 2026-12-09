@@ -11,8 +11,6 @@ export interface AslEntry {
   oslId?: string
   /** The entry's Unicode characters, one or more. */
   chars?: string
-  /** The Unicode character name, such as CUNEIFORM SIGN AN. */
-  unicodeName?: string
   /** Another character Unicode encodes the same sign as, from "@unote double-encoded as x1243A". */
   duplicate?: string
   readonly values: string[]
@@ -37,16 +35,6 @@ function splitTag(line: string): [string, string] {
 export function cleanValue(raw: string): string {
   const value = raw.trim().replace(/^%\S+\s+/, "")
   return value.endsWith("?") ? value.slice(0, -1) : value
-}
-
-/**
- * The full Unicode name, from "CUNEIFORM" on. Two OSL entries have stray
- * words before it: "VARIANT B CUNEIFORM NUMERIC SIGN IMIN VARIANT B" is the
- * character CUNEIFORM NUMERIC SIGN IMIN VARIANT B.
- */
-function unicodeName(text: string): string {
-  const start = text.indexOf("CUNEIFORM")
-  return start > 0 ? text.slice(start) : text
 }
 
 /**
@@ -111,7 +99,6 @@ export function parseAsl(text: string): AslEntry[] {
     if (!current || skipping) continue
     if (tag === "@oid") current.oslId ??= rest
     else if (tag === "@ucun") current.chars ??= rest
-    else if (tag === "@uname") current.unicodeName ??= unicodeName(rest)
     else if (tag === "@v") current.values.push(cleanValue(rest))
     else if (tag === "@unote") {
       const code = DOUBLE_ENCODED.exec(rest)?.[1]

@@ -6,6 +6,14 @@ declare module "virtual:osl" {
 }
 
 /**
+ * Each cuneiform character's Unicode name, by character, built at build time
+ * by scripts/unicode/vitePlugin.ts.
+ */
+declare module "virtual:unicode" {
+  export const unicodeNames: Readonly<Record<string, string>>
+}
+
+/**
  * What the sign info panel shows about each sign's usage, by its characters,
  * built at build time by scripts/usage/vitePlugin.ts.
  */

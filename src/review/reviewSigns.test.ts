@@ -47,13 +47,12 @@ describe("reviewSigns", () => {
     ])
   })
 
-  it("takes the Unicode name and group from OSL", () => {
+  it("takes the group from OSL", () => {
     const deprecated: OslData = {
       signs: [
         {
           char: "𒀀",
           name: "A",
-          unicodeName: "CUNEIFORM SIGN A",
           oslId: "2",
           values: [],
           deprecated: true,
@@ -62,10 +61,7 @@ describe("reviewSigns", () => {
       sequences: [],
     }
     const [a] = reviewSigns(file, testFont(), deprecated)
-    expect(a).toMatchObject({
-      unicodeName: "CUNEIFORM SIGN A",
-      group: "deprecated",
-    })
+    expect(a?.group).toBe("deprecated")
   })
 
   it("numbers the entries for the same characters", () => {

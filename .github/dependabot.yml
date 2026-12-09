@@ -11,6 +11,8 @@ updates:
       # Matches the Node version in .nvmrc; bump both together.
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
+      # An npm alias, which Dependabot mishandles; update-unicode.yml updates it.
+      - dependency-name: "@unicode/unicode"
     groups:
       # These must move together: @axe-core/playwright shares playwright-core.
       playwright:
