@@ -19,12 +19,12 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "e2e": "playwright test",
-    "bench:accuracy": "tsx --tsconfig tsconfig.node.json scripts/benchAccuracy.ts",
-    "bench:performance": "tsx --tsconfig tsconfig.node.json scripts/benchPerformance.ts",
-    "osl-summary": "tsx --tsconfig tsconfig.node.json scripts/osl-summary.ts",
-    "build-usage": "tsx --tsconfig tsconfig.node.json scripts/usage/buildUsage.ts",
-    "usage-report": "tsx --tsconfig tsconfig.node.json scripts/usage/reportUsage.ts",
-    "sort-skeletons": "tsx --tsconfig tsconfig.node.json scripts/sortSkeletons.ts",
+    "bench:accuracy": "tsx scripts/benchAccuracy.ts",
+    "bench:performance": "tsx scripts/benchPerformance.ts",
+    "osl-summary": "tsx scripts/osl-summary.ts",
+    "build-usage": "tsx scripts/usage/buildUsage.ts",
+    "usage-report": "tsx scripts/usage/reportUsage.ts",
+    "sort-skeletons": "tsx scripts/sortSkeletons.ts",
     "check": "npm run typecheck && npm run lint && npm run format:check && npm run test"
   },
   "dependencies": {

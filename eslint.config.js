@@ -71,6 +71,28 @@ export default defineConfig([
     },
   },
   {
+    // Code in src runs in the browser. One tsconfig covers the whole repo and
+    // includes Node's types, so this keeps Node modules out of src. Tests run
+    // in Node, so they may use them. This is typescript-eslint's copy of
+    // no-restricted-imports, so the layer rules below don't replace it.
+    files: ["src/**/*.{ts,tsx}"],
+    ignores: ["src/**/*.test.{ts,tsx}"],
+    rules: {
+      "@typescript-eslint/no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: ["node:*"],
+              message:
+                "src runs in the browser; Node modules belong in scripts or tests.",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     files: ["src/core/**/*.ts"],
     languageOptions: { globals: {} },
     rules: {
