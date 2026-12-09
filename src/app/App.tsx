@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 
 import { prepareDrawing } from "@/core/matcher/match"
 import { rank } from "@/core/matcher/rank"
@@ -42,6 +42,24 @@ export function App() {
   const [isLookupOpen, setLookupOpen] = useState(false)
   const [isAboutOpen, setAboutOpen] = useState(false)
   const [info, setInfo] = useState<ShownSignInfo>()
+  const textRef = useRef<HTMLDivElement>(null)
+  const isSheetOpen = isLookupOpen || isAboutOpen || info !== undefined
+
+  // Adding signs to the text puts focus in it, ready for the arrow keys. A
+  // sheet gives focus back to whatever opened it when it closes, so a sign
+  // added from a sheet waits for the sheet to close.
+  const focusTextAfterSheet = useRef(false)
+  const focusText = () => {
+    if (isSheetOpen) focusTextAfterSheet.current = true
+    else textRef.current?.focus({ preventScroll: true })
+  }
+  useEffect(() => {
+    if (isSheetOpen || !focusTextAfterSheet.current) return
+    focusTextAfterSheet.current = false
+    // The sheet leaves the page, and hands focus back, a moment after it
+    // closes, so the text waits a frame.
+    requestAnimationFrame(() => textRef.current?.focus({ preventScroll: true }))
+  }, [isSheetOpen])
 
   const candidates = useMemo(
     () =>
@@ -64,6 +82,7 @@ export function App() {
   const pick = (sign: Sign) => {
     editSequence({ kind: "insert", chars: sign.char })
     setStrokes([])
+    focusText()
   }
   const appendShown = info?.append
 
@@ -93,6 +112,7 @@ export function App() {
             signDatabase={database}
           />
           <SequencePanel
+            ref={textRef}
             sequence={sequence}
             onAction={editSequence}
             signDatabase={database}
@@ -112,7 +132,10 @@ export function App() {
         signDatabase={database}
         isOpen={isLookupOpen}
         onClose={() => setLookupOpen(false)}
-        onAppend={(chars) => editSequence({ kind: "insert", chars })}
+        onAppend={(chars) => {
+          editSequence({ kind: "insert", chars })
+          focusText()
+        }}
       />
       <AboutSheet isOpen={isAboutOpen} onClose={() => setAboutOpen(false)} />
       {database && (

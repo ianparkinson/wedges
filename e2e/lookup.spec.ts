@@ -24,7 +24,9 @@ test("tapping a sequence adds each of its signs to the text", async ({
     .getByRole("row", { name: "|PA.TE.SI| ensi₂" })
     .click()
 
-  const signs = page.getByRole("region", { name: "Text" }).getByRole("option")
+  const signs = page
+    .getByRole("textbox", { name: "Signs" })
+    .locator("[data-sign]")
   await expect(signs).toHaveText(["𒉺", "𒋼", "𒋛"])
 })
 

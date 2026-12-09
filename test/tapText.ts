@@ -13,7 +13,8 @@ const LINE_HEIGHT = 50
  * signs' boxes are made up.
  */
 export function tapText(x: number) {
-  const signs = screen.getAllByRole("option")
+  const text = screen.getByRole("textbox", { name: "Signs" })
+  const signs = text.querySelectorAll("[data-sign]")
   signs.forEach((sign, i) => {
     vi.spyOn(sign, "getBoundingClientRect").mockReturnValue(
       DOMRect.fromRect({
@@ -24,7 +25,7 @@ export function tapText(x: number) {
       }),
     )
   })
-  fireEvent.click(screen.getByRole("listbox"), {
+  fireEvent.click(text, {
     clientX: x,
     clientY: LINE_HEIGHT / 2,
   })

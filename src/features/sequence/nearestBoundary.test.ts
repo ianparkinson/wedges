@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest"
 
 import type { Box } from "@/lib/geometry"
 
-import { nearestBoundary } from "./nearestBoundary"
+import { boundaryOnNextRow, nearestBoundary } from "./nearestBoundary"
 
 /** A box 40 pixels wide and 50 tall, at column `column` of row `row`. */
 function box(row: number, column: number): Box {
@@ -44,5 +44,36 @@ describe("nearestBoundary", () => {
 
   it("gives the start when there are no boxes", () => {
     expect(nearestBoundary([], { x: 10, y: 10 })).toBe(0)
+  })
+})
+
+describe("boundaryOnNextRow", () => {
+  it("moves down to the nearest boundary on the row below", () => {
+    expect(boundaryOnNextRow(twoRows, 1, "down")).toBe(4)
+  })
+
+  it("moves up to the nearest boundary on the row above", () => {
+    expect(boundaryOnNextRow(twoRows, 4, "up")).toBe(1)
+  })
+
+  it("keeps a boundary at the end of a row on that row", () => {
+    // After the third box, which is also before the fourth, on the row below.
+    expect(boundaryOnNextRow(twoRows, 3, "down")).toBe(5)
+  })
+
+  it("moves down from the start along the left edge", () => {
+    expect(boundaryOnNextRow(twoRows, 0, "down")).toBe(3)
+  })
+
+  it("moves up from the first row to the start", () => {
+    expect(boundaryOnNextRow(twoRows, 2, "up")).toBe(0)
+  })
+
+  it("moves down from the last row to the end", () => {
+    expect(boundaryOnNextRow(twoRows, 4, "down")).toBe(5)
+  })
+
+  it("gives the start when there are no boxes", () => {
+    expect(boundaryOnNextRow([], 0, "down")).toBe(0)
   })
 })

@@ -13,7 +13,13 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   background: var(--color-surface);
+  flex-wrap: wrap;
   cursor: text;
+}
+
+.line:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
 }
 
 .sign {
@@ -58,4 +64,14 @@
 
 .caretEmpty {
   inset: var(--space-2) auto var(--space-2) var(--space-1);
+}
+
+/* Heard by screen readers, but not seen. */
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

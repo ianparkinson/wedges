@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react"
+import { render, screen, waitFor, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { describe, expect, it } from "vitest"
 
@@ -13,6 +13,11 @@ function drawAN(pad: HTMLElement) {
   drag(pad, { x: 0, y: 150 }, { x: 300, y: 150 })
   drag(pad, { x: 42, y: 30 }, { x: 261, y: 240 })
   drag(pad, { x: 42, y: 240 }, { x: 264, y: 30 })
+}
+
+/** The text, which screen readers hear as the names of its signs. */
+function text() {
+  return screen.getByRole("textbox", { name: "Signs" })
 }
 
 describe("App", () => {
@@ -40,8 +45,9 @@ describe("App", () => {
     expect(within(candidates).getAllByRole("row")[0]).toHaveAccessibleName("AN")
 
     await userEvent.click(screen.getByRole("button", { name: "Accept" }))
-    expect(screen.getByRole("option", { name: "AN" })).toBeVisible()
+    expect(within(text()).getByText("AN")).toBeInTheDocument()
     expect(pad).toHaveAccessibleName("Drawing pad, 0 strokes")
+    expect(text()).toHaveFocus()
   })
 
   it("inserts a picked sign at the cursor", async () => {
@@ -57,9 +63,12 @@ describe("App", () => {
 
     drawAN(pad)
     await userEvent.click(accept)
-    const signs = screen.getAllByRole("option")
-    expect(signs).toHaveLength(3)
-    expect(signs[1]).toHaveAttribute("aria-selected", "true")
+    expect(within(text()).getByText("AN AN AN")).toBeInTheDocument()
+    // Every sign is AN, so the cursor shows where the sign went: after it.
+    const saved: unknown = JSON.parse(
+      sessionStorage.getItem("wedges:sequence")!,
+    )
+    expect(saved).toMatchObject({ cursor: 2 })
   })
 
   it("keeps the text when the app is opened again", async () => {
@@ -70,7 +79,7 @@ describe("App", () => {
     unmount()
 
     render(<App />)
-    expect(await screen.findByRole("option", { name: "AN" })).toBeVisible()
+    expect(await within(text()).findByText("AN")).toBeInTheDocument()
   })
 
   it("appends a sign found with Look up to the text", async () => {
@@ -82,7 +91,8 @@ describe("App", () => {
     await userEvent.click(within(results).getByRole("row", { name: "ŠA" }))
 
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
-    expect(screen.getByRole("option", { name: "ŠA" })).toBeVisible()
+    expect(within(text()).getByText("ŠA")).toBeInTheDocument()
+    await waitFor(() => expect(text()).toHaveFocus())
   })
 
   it("shows a candidate's entry from its ⓘ, and appends it from there", async () => {
@@ -96,8 +106,9 @@ describe("App", () => {
     await userEvent.click(screen.getByRole("button", { name: "Append" }))
 
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
-    expect(screen.getByRole("option", { name: "AN" })).toBeVisible()
+    expect(within(text()).getByText("AN")).toBeInTheDocument()
     expect(pad).toHaveAccessibleName("Drawing pad, 0 strokes")
+    await waitFor(() => expect(text()).toHaveFocus())
   })
 
   it("offers the sign before the cursor as a suggestion, opening its entry without Append", async () => {
