@@ -36,10 +36,10 @@ function renderPanel(about: SignListEntry, onAppend?: () => void) {
 }
 
 describe("SignInfo", () => {
-  it("shows a sign's values and code point", () => {
+  it("shows a sign's values, code point, and Unicode block", () => {
     renderPanel(ša)
     expect(screen.getByText("ša, ša₃")).toBeVisible()
-    expect(screen.getByText("U+122AD CUNEIFORM SIGN SHA")).toBeVisible()
+    expect(fact("Unicode")).toBe("U+122AD CUNEIFORM SIGN SHACuneiform block")
   })
 
   it("lists the common values in each language last, Sumerian first, with the words they write", () => {
