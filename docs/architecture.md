@@ -36,7 +36,7 @@ Dependencies point one way only:
 - `review` can use anything, and nothing imports it, so none of it reaches the app.
 - Only `src/ui` imports `react-aria-components`. Everything else imports our wrappers, such as `@/ui/Link/Link`.
 
-Tools enforce these rules, not convention. `no-restricted-imports` rules in `eslint.config.js` check every import between folders and keep Node modules out of `src` outside tests, and `tsconfig.core.json` leaves the DOM out of `lib` and `core`, so `window` or `document` there is a type error.
+Tools enforce these rules, not convention. `no-restricted-imports` rules in `eslint.config.js` check every import between folders and restrict use of Node, and `tsconfig.core.json` restricts use of the DOM.
 
 `lib` holds generic helpers apart from `core`, so that a feature that needs a helper doesn't reach into the recognition code for it, and so that you can find helpers without picking them out from the domain modules. The name follows the usual meaning of `src/lib` in Vite and React projects.
 

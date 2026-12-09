@@ -4,9 +4,9 @@
  */
 import { format, resolveConfig } from "prettier"
 
-import { sortSkeletonFile } from "../../src/core/skeletonOrder.ts"
-import type { SkeletonFile } from "../../src/core/types"
-import { escapePrivateUse } from "./privateUse.ts"
+import { escapePrivateUse } from "../../core/privateUse.ts"
+import { sortSkeletonFile } from "../../core/skeletonOrder.ts"
+import type { SkeletonFile } from "../../core/types.ts"
 
 /**
  * The text of a skeleton file to be saved at `path`: entries and shapes in

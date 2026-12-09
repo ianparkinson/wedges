@@ -55,7 +55,7 @@ To update by hand, run `scripts/updateOsl.sh body.md`, which writes the pull req
 
 On the first of each month, `update-usage.yml` runs `scripts/updateUsage.sh`, which downloads every public project's zip, about 2 GB, and runs `npm run build-usage` on them. That takes about a quarter of an hour, within the job's limit of 60 minutes. If the counts have changed, the workflow opens a pull request from the `bots/update-usage` branch.
 
-The pull request's description reports what changed, from `scripts/usage/usageReport.ts`, so that a reviewer doesn't have to read the diff of the counts.
+The pull request's description reports what changed, from `build/usage/usageReport.ts`, so that a reviewer doesn't have to read the diff of the counts.
 
 `npm run usage-report -- <folder>` prints the same report for `data/usage/` against the files in another folder.
 

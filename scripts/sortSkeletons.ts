@@ -11,7 +11,7 @@
 import { readdirSync, readFileSync, writeFileSync } from "node:fs"
 
 import type { SkeletonFile } from "../src/core/types"
-import { formatSkeletonFile } from "./skeletons/format.ts"
+import { formatSkeletonFile } from "../src/review/server/skeletonFile.ts"
 
 const SKELETONS = "data/skeletons"
 

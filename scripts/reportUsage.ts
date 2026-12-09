@@ -10,11 +10,11 @@
 import { readFileSync } from "node:fs"
 import { pathToFileURL } from "node:url"
 
-import { buildOsl } from "../osl/buildOsl.ts"
-import { OSL_ASL } from "../osl/loadOsl.ts"
-import { parseAsl } from "../osl/parseAsl.ts"
-import { readUsageFiles } from "./loadUsage.ts"
-import { usageReport } from "./usageReport.ts"
+import { buildOsl } from "../build/osl/buildOsl.ts"
+import { OSL_ASL } from "../build/osl/loadOsl.ts"
+import { parseAsl } from "../build/osl/parseAsl.ts"
+import { readUsageFiles } from "../build/usage/loadUsage.ts"
+import { usageReport } from "../build/usage/usageReport.ts"
 
 const [before] = process.argv.slice(2)
 if (!before) throw new Error("Usage: npm run usage-report -- <folder>")

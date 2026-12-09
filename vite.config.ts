@@ -3,11 +3,11 @@ import { fileURLToPath } from "node:url"
 import react from "@vitejs/plugin-react"
 import { defineConfig } from "vitest/config"
 
-import { oslPlugin } from "./scripts/osl/vitePlugin.ts"
-import { reviewPlugin } from "./scripts/review/vitePlugin.ts"
-import { touchIconPlugin } from "./scripts/touchIcon/vitePlugin.ts"
-import { unicodePlugin } from "./scripts/unicode/vitePlugin.ts"
-import { usagePlugin } from "./scripts/usage/vitePlugin.ts"
+import { oslPlugin } from "./build/osl/vitePlugin.ts"
+import { touchIconPlugin } from "./build/touchIcon/vitePlugin.ts"
+import { unicodePlugin } from "./build/unicode/vitePlugin.ts"
+import { usagePlugin } from "./build/usage/vitePlugin.ts"
+import { reviewPlugin } from "./src/review/server/vitePlugin.ts"
 
 // GitHub Pages serves the site from https://ianparkinson.github.io/wedges/.
 const base = "/wedges/"
@@ -43,7 +43,7 @@ export default defineConfig({
     include: [
       "src/**/*.test.{ts,tsx}",
       "test/**/*.test.{ts,tsx}",
-      "scripts/**/*.test.ts",
+      "build/**/*.test.ts",
     ],
     css: { modules: { classNameStrategy: "non-scoped" } },
   },

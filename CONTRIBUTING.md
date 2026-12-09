@@ -55,7 +55,8 @@ All workflows use standard GitHub-hosted runners, such as `ubuntu-latest`, which
 - `data/`: sign skeletons and their JSON Schema, the fonts they were traced over, a copy of the Oracc Sign List, and value usage counted from Oracc's glossaries.
 - `test/`: test setup, shared test helpers, and tests that use the real data or seeded synthetic drawings.
 - `e2e/`: Playwright tests.
-- `scripts/`: Node scripts, run with `tsx`, and the Vite plugins that build data into the app.
+- `build/`: the Vite plugins that build data into the app, and the code they share with the scripts.
+- `scripts/`: Node and shell scripts to run by hand or from workflows.
 - `public/`: files served as they are, such as the favicon.
 - `docs/`: the documentation listed below.
 

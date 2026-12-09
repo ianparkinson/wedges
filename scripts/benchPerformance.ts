@@ -7,7 +7,7 @@ import { parseArgs } from "node:util"
 import { chromium } from "playwright-core"
 import { build } from "vite"
 
-import { oslPlugin } from "./osl/vitePlugin.ts"
+import { oslPlugin } from "../build/osl/vitePlugin.ts"
 
 const STROKE_COUNTS = [1, 5, 10, 20, 30]
 const BUDGET_MS = 50

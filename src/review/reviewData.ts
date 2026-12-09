@@ -65,7 +65,7 @@ export function useSkeletonFile(
 
 /**
  * Where the development server serves a file as it was at a git ref. The
- * path below the site's base is scripts/review/vitePlugin.ts's SHOW_PATH.
+ * path below the site's base is server/vitePlugin.ts's SHOW_PATH.
  */
 function historyUrl(ref: string, path: string): string {
   const query = new URLSearchParams({ ref, path })
@@ -78,7 +78,7 @@ function historyUrl(ref: string, path: string): string {
  * to change, counting from 0, or one more than the file has to add one. The
  * page updates when the file changes. Throws, saying why, if the server
  * refuses the edit. The path below the site's base is
- * scripts/review/vitePlugin.ts's SAVE_PATH.
+ * server/vitePlugin.ts's SAVE_PATH.
  */
 export async function saveShapes(
   file: string,
