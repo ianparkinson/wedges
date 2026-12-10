@@ -31,6 +31,7 @@ export type SequenceAction =
       readonly chars: string
     }
   | { readonly kind: "deleteBackward" }
+  | { readonly kind: "deleteForward" }
   | { readonly kind: "clear" }
   | { readonly kind: "moveCursor"; readonly to: number }
 
@@ -46,7 +47,8 @@ export const EMPTY_SEQUENCE: SequenceState = {
  * puts the characters at the cursor, one item each, and moves the cursor past
  * them. Replacing does the same in place of items before the cursor, as when
  * two signs combine into a compound. Deleting backward removes the item before the cursor, and does nothing
- * at the start. A cursor moved outside the sequence stops at its nearer end.
+ * at the start; deleting forward removes the one after it, and does nothing
+ * at the end. A cursor moved outside the sequence stops at its nearer end.
  */
 export function editSequence(
   sequence: SequenceState,
@@ -66,6 +68,10 @@ export function editSequence(
             cursor: cursor - 1,
             cursorPlaced,
           }
+    case "deleteForward":
+      return cursor === items.length
+        ? sequence
+        : { items: items.toSpliced(cursor, 1), cursor, cursorPlaced }
     case "clear":
       return EMPTY_SEQUENCE
     case "moveCursor":

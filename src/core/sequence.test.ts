@@ -83,6 +83,19 @@ describe("editSequence", () => {
     expect(editSequence(sequence, { kind: "deleteBackward" })).toBe(sequence)
   })
 
+  it("deletes the item after the cursor, and keeps the cursor where it was", () => {
+    expect(editSequence(anKaA(1, true), { kind: "deleteForward" })).toEqual({
+      items: [AN, A],
+      cursor: 1,
+      cursorPlaced: true,
+    })
+  })
+
+  it("deletes nothing forward when the cursor is at the end", () => {
+    const sequence = anKaA(3)
+    expect(editSequence(sequence, { kind: "deleteForward" })).toBe(sequence)
+  })
+
   it("clears everything, wherever the cursor is", () => {
     expect(editSequence(anKaA(1), { kind: "clear" })).toEqual(EMPTY_SEQUENCE)
   })
