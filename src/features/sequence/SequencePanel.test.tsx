@@ -116,6 +116,20 @@ describe("SequencePanel", () => {
     ])
   })
 
+  it("deletes the sign before or after the cursor with Backspace and Delete", async () => {
+    const onAction = renderPanel({
+      items: [AN, KA],
+      cursor: 1,
+      cursorPlaced: false,
+    })
+    await userEvent.tab()
+    await userEvent.keyboard("{Backspace}{Delete}")
+    expect(onAction.mock.calls).toEqual([
+      [{ kind: "deleteBackward" }],
+      [{ kind: "deleteForward" }],
+    ])
+  })
+
   it("leaves the arrow keys alone when the text doesn't have focus", async () => {
     const onAction = renderPanel({
       items: [AN, KA],

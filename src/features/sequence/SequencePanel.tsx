@@ -30,7 +30,7 @@ export interface SequencePanelProps {
  * to delete the sign before the cursor, clear it all, or copy it. The text is
  * one focusable field. Tapping it moves the cursor to the gap between signs
  * nearest the tap, and while it has focus the arrow keys, Home and End move
- * the cursor too. The cursor takes no width, so the signs stay put as it
+ * the cursor too, and Backspace and Delete delete a sign. The cursor takes no width, so the signs stay put as it
  * moves. Copying a selection of signs within the text copies them as one run
  * of text.
  *
@@ -49,16 +49,16 @@ export function SequencePanel({
 
   const nameOf = (item: string) => signDatabase?.sign(item)?.name ?? item
 
-  const moveCursorByKey = (event: KeyboardEvent<HTMLDivElement>) => {
+  const editByKey = (event: KeyboardEvent<HTMLDivElement>) => {
     const hasModifier =
       event.altKey || event.ctrlKey || event.metaKey || event.shiftKey
     if (hasModifier) return
-    const to = cursorTarget(event.key, sequence, () =>
+    const action = keyAction(event.key, sequence, () =>
       signBoxes(event.currentTarget),
     )
-    if (to === undefined) return
+    if (action === undefined) return
     event.preventDefault()
-    onAction({ kind: "moveCursor", to })
+    onAction(action)
   }
 
   return (
@@ -78,7 +78,7 @@ export function SequencePanel({
             to: nearestBoundary(signBoxes(event.currentTarget), point),
           })
         }}
-        onKeyDown={moveCursorByKey}
+        onKeyDown={editByKey}
         onCopy={(event) => {
           // Each sign is laid out as its own box, so a selection would copy
           // with a line break between signs, and with the names read out to
@@ -141,27 +141,34 @@ function signBoxes(text: HTMLElement): Box[] {
 }
 
 /**
- * Where a key moves the cursor, or undefined for a key that doesn't. Up and
- * Down need the signs' boxes, as laid out, to find the line above or below.
+ * What a key does to the text, or undefined for a key that does nothing. The
+ * arrow keys, Home and End move the cursor, and Backspace and Delete delete
+ * the sign before or after it. Up and Down need the signs' boxes, as laid
+ * out, to find the line above or below.
  */
-function cursorTarget(
+function keyAction(
   key: string,
   { items, cursor }: SequenceState,
   signBoxes: () => readonly Box[],
-): number | undefined {
+): SequenceAction | undefined {
+  const moveTo = (to: number): SequenceAction => ({ kind: "moveCursor", to })
   switch (key) {
     case "ArrowLeft":
-      return Math.max(cursor - 1, 0)
+      return moveTo(Math.max(cursor - 1, 0))
     case "ArrowRight":
-      return Math.min(cursor + 1, items.length)
+      return moveTo(Math.min(cursor + 1, items.length))
     case "ArrowUp":
-      return boundaryOnNextRow(signBoxes(), cursor, "up")
+      return moveTo(boundaryOnNextRow(signBoxes(), cursor, "up"))
     case "ArrowDown":
-      return boundaryOnNextRow(signBoxes(), cursor, "down")
+      return moveTo(boundaryOnNextRow(signBoxes(), cursor, "down"))
     case "Home":
-      return 0
+      return moveTo(0)
     case "End":
-      return items.length
+      return moveTo(items.length)
+    case "Backspace":
+      return { kind: "deleteBackward" }
+    case "Delete":
+      return { kind: "deleteForward" }
     default:
       return undefined
   }
