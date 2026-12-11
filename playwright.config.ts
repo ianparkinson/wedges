@@ -31,5 +31,11 @@ export default defineConfig({
     url: `http://localhost:${PORT}/wedges/`,
     reuseExistingServer: !isCI,
     timeout: 120_000,
+    // Stop the server with Ctrl+C's signal, which Vite handles by removing
+    // the lock file it keeps while it runs. Playwright's default, SIGKILL,
+    // leaves the lock. In CI's container nothing reaps the killed server, so
+    // it lingers as a zombie, and the lock stops the next run's server from
+    // starting.
+    gracefulShutdown: { signal: "SIGINT", timeout: 5_000 },
   },
 })

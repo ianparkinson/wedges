@@ -51,10 +51,27 @@ jobs:
 
       - name: E2E tests
         run: npm run e2e
+
+      - name: Screenshot tests
+        id: screenshots
+        run: npm run screenshots
+      - name: Say how to update the screenshots
+        if: failure() && steps.screenshots.outcome == 'failure'
+        run: echo "::error title=Screenshot tests failed::If the screenshots differ because of an intended change, run the Update screenshots workflow on this branch from the Actions tab, then review the new screenshots in the pull request. The screenshots-diff artifact has the actual and diff images."
+
       - name: Upload Playwright report
         if: failure()
         uses: actions/upload-artifact@v7
         with:
           name: playwright-report
           path: playwright-report/
+          retention-days: 7
+      - name: Upload screenshot diffs
+        if: failure() && steps.screenshots.outcome == 'failure'
+        uses: actions/upload-artifact@v7
+        with:
+          name: screenshots-diff
+          path: |
+            .vitest/attachments/
+            test-results/
           retention-days: 7

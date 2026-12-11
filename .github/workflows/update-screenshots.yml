@@ -1,0 +1,75 @@
+name: Update screenshots
+
+# Takes the screenshots afresh on a branch, and commits them to it if they've
+# changed. Run it from the Actions tab, choosing the branch, when the screenshot
+# tests fail because of an intended change, or on a Dependabot pull request that
+# updates Playwright. See docs/testing.md#screenshot-tests.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: update-screenshots-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  # The screenshots are taken in Playwright's image, as in CI. Its tag must
+  # match the installed Playwright.
+  playwright-version:
+    name: Read Playwright version
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.read.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: package-lock.json
+          sparse-checkout-cone-mode: false
+      - id: read
+        run: echo "version=$(jq -r '.packages["node_modules/@playwright/test"].version' package-lock.json)" >> "$GITHUB_OUTPUT"
+
+  update:
+    name: Update screenshots
+    if: github.ref != 'refs/heads/main'
+    needs: playwright-version
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v${{ needs.playwright-version.outputs.version }}
+    timeout-minutes: 20
+    steps:
+      # The commit is pushed with the Wedges updates app's token, not
+      # GITHUB_TOKEN, because pushes made with GITHUB_TOKEN don't start other
+      # workflows, so CI wouldn't run on the new screenshots.
+      - uses: actions/create-github-app-token@v3
+        id: app-token
+        with:
+          client-id: ${{ vars.UPDATES_APP_CLIENT_ID }}
+          private-key: ${{ secrets.UPDATES_APP_PRIVATE_KEY }}
+
+      - uses: actions/checkout@v7
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+
+      - run: npm run screenshots:update
+
+      - name: Commit changed screenshots
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git add --all -- ':(glob)**/__screenshots__/**'
+          if git diff --cached --quiet; then
+            echo "The screenshots haven't changed." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit --message "Update screenshots"
+          git push
+          git show --stat --format="Committed %h, updating:" HEAD >> "$GITHUB_STEP_SUMMARY"
