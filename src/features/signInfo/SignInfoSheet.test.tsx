@@ -31,19 +31,19 @@ describe("SignInfoSheet", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
   })
 
-  it("closes after appending", async () => {
-    const onAppend = vi.fn()
+  it("closes after inserting", async () => {
+    const onInsert = vi.fn()
     const onClose = vi.fn()
     render(
       <SignInfoSheet
         about={ša}
         signDatabase={smallDatabase}
         onClose={onClose}
-        onAppend={onAppend}
+        onInsert={onInsert}
       />,
     )
-    await userEvent.click(screen.getByRole("button", { name: "Append" }))
-    expect(onAppend).toHaveBeenCalledOnce()
+    await userEvent.click(screen.getByRole("button", { name: "Insert" }))
+    expect(onInsert).toHaveBeenCalledOnce()
     expect(onClose).toHaveBeenCalledOnce()
   })
 })

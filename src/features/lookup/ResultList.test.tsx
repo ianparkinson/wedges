@@ -24,34 +24,34 @@ const AN: LookupResult = {
 
 describe("ResultList", () => {
   it("shows each result's name, and the value that matched", () => {
-    render(<ResultList results={[ŠA]} onAppend={() => {}} onInfo={() => {}} />)
+    render(<ResultList results={[ŠA]} onInsert={() => {}} onInfo={() => {}} />)
     expect(screen.getAllByRole("row")[0]).toHaveAccessibleName("ŠA ša")
   })
 
   it("doesn't repeat a name that matched", () => {
-    render(<ResultList results={[AN]} onAppend={() => {}} onInfo={() => {}} />)
+    render(<ResultList results={[AN]} onInsert={() => {}} onInfo={() => {}} />)
     expect(screen.getAllByRole("row")[0]).toHaveAccessibleName("AN")
   })
 
-  it("appends the result tapped", async () => {
-    const onAppend = vi.fn()
+  it("inserts the result tapped", async () => {
+    const onInsert = vi.fn()
     const onInfo = vi.fn()
     render(
-      <ResultList results={[ŠA, AN]} onAppend={onAppend} onInfo={onInfo} />,
+      <ResultList results={[ŠA, AN]} onInsert={onInsert} onInfo={onInfo} />,
     )
     await userEvent.click(screen.getByRole("row", { name: "AN" }))
-    expect(onAppend).toHaveBeenCalledExactlyOnceWith(AN)
+    expect(onInsert).toHaveBeenCalledExactlyOnceWith(AN)
     expect(onInfo).not.toHaveBeenCalled()
   })
 
   it("opens a result's Sign List entry from its ⓘ", async () => {
-    const onAppend = vi.fn()
+    const onInsert = vi.fn()
     const onInfo = vi.fn()
     render(
-      <ResultList results={[ŠA, AN]} onAppend={onAppend} onInfo={onInfo} />,
+      <ResultList results={[ŠA, AN]} onInsert={onInsert} onInfo={onInfo} />,
     )
     await userEvent.click(screen.getByRole("button", { name: "About ŠA" }))
     expect(onInfo).toHaveBeenCalledExactlyOnceWith(ŠA)
-    expect(onAppend).not.toHaveBeenCalled()
+    expect(onInsert).not.toHaveBeenCalled()
   })
 })

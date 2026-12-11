@@ -23,18 +23,18 @@ export interface SignInfoProps {
   about: SignListEntry
   /** Names the signs a sequence is made of. */
   signDatabase: SignDatabase
-  /** Adds the characters to the text; leave it out when they are already there. */
-  onAppend?: () => void
+  /** Inserts the characters at the cursor; leave it out when they are already there. */
+  onInsert?: () => void
 }
 
 /**
  * What the Oracc Sign List says about a sign or a sequence: its characters,
  * values and code points, its common values in Sumerian and Akkadian with
  * the words they write, the parts of a compound, how a sign and its
- * variants are related, and a link to its page there. Append, when
- * offered, adds its characters to the text, a sequence's as one sign each.
+ * variants are related, and a link to its page there. Insert, when
+ * offered, inserts its characters at the cursor, a sequence's as one sign each.
  */
-export function SignInfo({ about, signDatabase, onAppend }: SignInfoProps) {
+export function SignInfo({ about, signDatabase, onInsert }: SignInfoProps) {
   const chars = charsOf(about)
   const usage = signDatabase.usage(chars)
   const { values, formOf } = about
@@ -44,9 +44,9 @@ export function SignInfo({ about, signDatabase, onAppend }: SignInfoProps) {
       <p className={styles.glyphs} aria-hidden="true">
         {chars}
       </p>
-      {onAppend && (
-        <Button onPress={onAppend} isProminent>
-          {about.kind === "sign" ? "Append" : "Append all"}
+      {onInsert && (
+        <Button onPress={onInsert} isProminent>
+          Insert
         </Button>
       )}
       <dl className={styles.facts}>

@@ -16,22 +16,22 @@ export interface LookupSheetProps {
   signDatabase: SignDatabase | undefined
   isOpen: boolean
   onClose: () => void
-  /** Adds characters to the text. The sheet closes after. */
-  onAppend: (chars: string) => void
+  /** Inserts characters at the cursor. The sheet closes after. */
+  onInsert: (chars: string) => void
 }
 
 /**
  * Look up: search signs and sequences by name, value, code point or the
- * characters themselves. Tapping a result appends it, and its ⓘ opens its
- * Sign List entry, which can append it too. The arrow keys move between the
- * search field and the results. Appending clears the query. Closing
- * without appending keeps it, so the sheet opens again on the same results.
+ * characters themselves. Tapping a result inserts it, and its ⓘ opens its
+ * Sign List entry, which can insert it too. The arrow keys move between the
+ * search field and the results. Inserting clears the query. Closing
+ * without inserting keeps it, so the sheet opens again on the same results.
  */
 export function LookupSheet({
   signDatabase,
   isOpen,
   onClose,
-  onAppend,
+  onInsert,
 }: LookupSheetProps) {
   const [query, setQuery] = useState("")
   const [opened, setOpened] = useState<SignListEntry>()
@@ -52,8 +52,8 @@ export function LookupSheet({
     onClose()
   }
 
-  const append = (chars: string) => {
-    onAppend(chars)
+  const insert = (chars: string) => {
+    onInsert(chars)
     setQuery("")
     close()
   }
@@ -70,7 +70,7 @@ export function LookupSheet({
           <SignInfo
             about={opened}
             signDatabase={signDatabase}
-            onAppend={() => append(charsOf(opened))}
+            onInsert={() => insert(charsOf(opened))}
           />
         </div>
       ) : (
@@ -90,7 +90,7 @@ export function LookupSheet({
               ref={resultsRef}
               onArrowUpFromFirst={() => searchRef.current?.focus()}
               results={results}
-              onAppend={({ found }) => append(charsOf(found))}
+              onInsert={({ found }) => insert(charsOf(found))}
               onInfo={({ found }) => setOpened(found)}
             />
           ) : (

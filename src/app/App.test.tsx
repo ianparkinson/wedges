@@ -82,7 +82,7 @@ describe("App", () => {
     expect(await within(text()).findByText("AN")).toBeInTheDocument()
   })
 
-  it("appends a sign found with Look up to the text", async () => {
+  it("inserts a sign found with Look up into the text", async () => {
     render(<App />)
     await screen.findByText(/Draw a sign/)
     await userEvent.click(screen.getByRole("button", { name: "Look up" }))
@@ -95,7 +95,7 @@ describe("App", () => {
     await waitFor(() => expect(text()).toHaveFocus())
   })
 
-  it("shows a candidate's entry from its ⓘ, and appends it from there", async () => {
+  it("shows a candidate's entry from its ⓘ, and inserts it from there", async () => {
     render(<App />)
     await screen.findByText(/Draw a sign/)
     const pad = screen.getByRole("img", { name: /Drawing pad/ })
@@ -103,7 +103,7 @@ describe("App", () => {
 
     await userEvent.click(screen.getByRole("button", { name: "About AN" }))
     expect(screen.getByRole("dialog", { name: "AN" })).toBeVisible()
-    await userEvent.click(screen.getByRole("button", { name: "Append" }))
+    await userEvent.click(screen.getByRole("button", { name: "Insert" }))
 
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
     expect(within(text()).getByText("AN")).toBeInTheDocument()
@@ -111,7 +111,7 @@ describe("App", () => {
     await waitFor(() => expect(text()).toHaveFocus())
   })
 
-  it("offers the sign before the cursor as a suggestion, opening its entry without Append", async () => {
+  it("offers the sign before the cursor as a suggestion, opening its entry without Insert", async () => {
     render(<App />)
     await screen.findByText(/Draw a sign/)
     drawAN(screen.getByRole("img", { name: /Drawing pad/ }))
@@ -123,7 +123,7 @@ describe("App", () => {
     )
     expect(screen.getByRole("dialog", { name: "AN" })).toBeVisible()
     expect(
-      screen.queryByRole("button", { name: "Append" }),
+      screen.queryByRole("button", { name: "Insert" }),
     ).not.toBeInTheDocument()
   })
 

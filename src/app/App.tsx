@@ -23,11 +23,11 @@ import { useSignDatabase } from "./useSignDatabase"
 
 /**
  * The sign or sequence shown in a sheet over the app, and the candidate its
- * Append picks, when it was opened from a candidate.
+ * Insert picks, when it was opened from a candidate.
  */
 interface ShownSignInfo {
   readonly about: SignListEntry
-  readonly append?: Sign
+  readonly insert?: Sign
 }
 
 /**
@@ -84,7 +84,7 @@ export function App() {
     setStrokes([])
     focusText()
   }
-  const appendShown = info?.append
+  const insertShown = info?.insert
 
   return (
     <main className={styles.page}>
@@ -125,14 +125,14 @@ export function App() {
           candidates={candidates}
           isLoading={!database}
           onPick={pick}
-          onInfo={(sign) => setInfo({ about: sign, append: sign })}
+          onInfo={(sign) => setInfo({ about: sign, insert: sign })}
         />
       </div>
       <LookupSheet
         signDatabase={database}
         isOpen={isLookupOpen}
         onClose={() => setLookupOpen(false)}
-        onAppend={(chars) => {
+        onInsert={(chars) => {
           editSequence({ kind: "insert", chars })
           focusText()
         }}
@@ -143,7 +143,7 @@ export function App() {
           about={info?.about}
           signDatabase={database}
           onClose={() => setInfo(undefined)}
-          {...(appendShown && { onAppend: () => pick(appendShown) })}
+          {...(insertShown && { onInsert: () => pick(insertShown) })}
         />
       )}
     </main>
