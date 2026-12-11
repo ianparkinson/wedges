@@ -9,8 +9,8 @@ export interface SignInfoSheetProps {
   about: SignListEntry | undefined
   signDatabase: SignDatabase
   onClose: () => void
-  /** Adds the characters to the text; leave it out when they are already there. The sheet closes after. */
-  onAppend?: () => void
+  /** Inserts the characters at the cursor; leave it out when they are already there. The sheet closes after. */
+  onInsert?: () => void
 }
 
 /** A sign or sequence's {@link SignInfo} in a sheet of its own, headed by its name. */
@@ -18,7 +18,7 @@ export function SignInfoSheet({
   about,
   signDatabase,
   onClose,
-  onAppend,
+  onInsert,
 }: SignInfoSheetProps) {
   return (
     <Sheet
@@ -30,9 +30,9 @@ export function SignInfoSheet({
         <SignInfo
           about={about}
           signDatabase={signDatabase}
-          {...(onAppend && {
-            onAppend: () => {
-              onAppend()
+          {...(onInsert && {
+            onInsert: () => {
+              onInsert()
               onClose()
             },
           })}

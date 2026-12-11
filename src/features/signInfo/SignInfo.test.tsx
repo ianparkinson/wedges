@@ -29,9 +29,9 @@ function fact(term: string): string | null | undefined {
     ?.textContent
 }
 
-function renderPanel(about: SignListEntry, onAppend?: () => void) {
+function renderPanel(about: SignListEntry, onInsert?: () => void) {
   render(
-    <SignInfo about={about} signDatabase={smallDatabase} onAppend={onAppend} />,
+    <SignInfo about={about} signDatabase={smallDatabase} onInsert={onInsert} />,
   )
 }
 
@@ -62,14 +62,14 @@ describe("SignInfo", () => {
     ).toHaveAttribute("href", "https://oracc.museum.upenn.edu/osl/o0002824")
   })
 
-  it("appends a sign with Append", async () => {
-    const onAppend = vi.fn()
-    renderPanel(ša, onAppend)
-    await userEvent.click(screen.getByRole("button", { name: "Append" }))
-    expect(onAppend).toHaveBeenCalledOnce()
+  it("inserts a sign with Insert", async () => {
+    const onInsert = vi.fn()
+    renderPanel(ša, onInsert)
+    await userEvent.click(screen.getByRole("button", { name: "Insert" }))
+    expect(onInsert).toHaveBeenCalledOnce()
   })
 
-  it("offers no Append when there is nothing to append", () => {
+  it("offers no Insert when there is nothing to insert", () => {
     renderPanel(ša)
     expect(screen.queryByRole("button")).not.toBeInTheDocument()
   })
@@ -84,9 +84,9 @@ describe("SignInfo", () => {
     ])
   })
 
-  it("offers Append all for a sequence", () => {
+  it("offers Insert for a sequence, and shows its values", () => {
     renderPanel(ensi, () => {})
-    expect(screen.getByRole("button", { name: "Append all" })).toBeVisible()
+    expect(screen.getByRole("button", { name: "Insert" })).toBeVisible()
     expect(screen.getByText("ensag, ensi₂, ensik")).toBeVisible()
   })
 

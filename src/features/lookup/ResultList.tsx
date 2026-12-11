@@ -9,7 +9,7 @@ import styles from "./ResultList.module.css"
 /** Props for {@link ResultList}. */
 export interface ResultListProps {
   results: readonly LookupResult[]
-  onAppend: (result: LookupResult) => void
+  onInsert: (result: LookupResult) => void
   /** Opens the result's Sign List entry. */
   onInfo: (result: LookupResult) => void
   /** Called when the up arrow key is pressed on the first result. */
@@ -21,12 +21,12 @@ export interface ResultListProps {
 /**
  * Search results, best first, each with its characters and OSL name, and
  * the value or other name that matched when that isn't the OSL name.
- * Tapping a result appends it, and the ⓘ on its right opens its Sign List
+ * Tapping a result inserts it, and the ⓘ on its right opens its Sign List
  * entry instead.
  */
 export function ResultList({
   results,
-  onAppend,
+  onInsert,
   onInfo,
   onArrowUpFromFirst,
   ref,
@@ -64,7 +64,7 @@ export function ResultList({
       label="Results"
       onArrowUpFromFirst={onArrowUpFromFirst}
       items={items}
-      onAction={(id) => onAppend(byId.get(id)!)}
+      onAction={(id) => onInsert(byId.get(id)!)}
       onInfo={(id) => onInfo(byId.get(id)!)}
     />
   )

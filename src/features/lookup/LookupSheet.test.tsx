@@ -6,13 +6,13 @@ import { PA, SI, smallDatabase, TE } from "@test/smallDatabase"
 
 import { LookupSheet } from "./LookupSheet"
 
-function renderSheet(onAppend = () => {}, onClose = () => {}) {
+function renderSheet(onInsert = () => {}, onClose = () => {}) {
   render(
     <LookupSheet
       signDatabase={smallDatabase}
       isOpen
       onClose={onClose}
-      onAppend={onAppend}
+      onInsert={onInsert}
     />,
   )
 }
@@ -42,13 +42,13 @@ describe("LookupSheet", () => {
   })
 
   it("moves from the search field into the results with the down arrow key", async () => {
-    const onAppend = vi.fn()
-    renderSheet(onAppend)
+    const onInsert = vi.fn()
+    renderSheet(onInsert)
     await userEvent.type(screen.getByRole("searchbox"), "ensi2")
     await userEvent.keyboard("{ArrowDown}")
     expect(results()[0]).toHaveFocus()
     await userEvent.keyboard("{Enter}")
-    expect(onAppend).toHaveBeenCalledExactlyOnceWith(PA + TE + SI)
+    expect(onInsert).toHaveBeenCalledExactlyOnceWith(PA + TE + SI)
   })
 
   it("moves back up from the first result to the search field", async () => {
@@ -66,13 +66,13 @@ describe("LookupSheet", () => {
     expect(screen.getByText("Nothing found.")).toBeVisible()
   })
 
-  it("appends a tapped result, clears the search, and closes", async () => {
-    const onAppend = vi.fn()
+  it("inserts a tapped result, clears the search, and closes", async () => {
+    const onInsert = vi.fn()
     const onClose = vi.fn()
-    renderSheet(onAppend, onClose)
+    renderSheet(onInsert, onClose)
     await userEvent.type(screen.getByRole("searchbox"), "ensi2")
     await userEvent.click(results()[0]!)
-    expect(onAppend).toHaveBeenCalledExactlyOnceWith(PA + TE + SI)
+    expect(onInsert).toHaveBeenCalledExactlyOnceWith(PA + TE + SI)
     expect(onClose).toHaveBeenCalledOnce()
     expect(screen.getByRole("searchbox")).toHaveValue("")
   })
@@ -89,16 +89,16 @@ describe("LookupSheet", () => {
     expect(screen.getByRole("searchbox")).toHaveValue("sza")
   })
 
-  it("appends all the signs of a sequence from its entry, clears the search, and closes", async () => {
-    const onAppend = vi.fn()
+  it("inserts all the signs of a sequence from its entry, clears the search, and closes", async () => {
+    const onInsert = vi.fn()
     const onClose = vi.fn()
-    renderSheet(onAppend, onClose)
+    renderSheet(onInsert, onClose)
     await userEvent.type(screen.getByRole("searchbox"), "ensi2")
     await userEvent.click(
       screen.getByRole("button", { name: "About |PA.TE.SI|" }),
     )
-    await userEvent.click(screen.getByRole("button", { name: "Append all" }))
-    expect(onAppend).toHaveBeenCalledExactlyOnceWith(PA + TE + SI)
+    await userEvent.click(screen.getByRole("button", { name: "Insert" }))
+    expect(onInsert).toHaveBeenCalledExactlyOnceWith(PA + TE + SI)
     expect(onClose).toHaveBeenCalledOnce()
     expect(screen.getByRole("searchbox")).toHaveValue("")
   })
