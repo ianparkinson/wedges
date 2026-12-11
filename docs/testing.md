@@ -1,6 +1,6 @@
 # Testing
 
-This page describes how Wedges is tested: the tests that run on every pull request, the checks on the data, and the two benchmarks that measure recognition.
+This page describes how Wedges is tested: the tests that run on every pull request, the screenshot tests, the checks on the data, and the two benchmarks that measure recognition.
 
 | Level                        | Tool                             | When it runs                                          |
 | ---------------------------- | -------------------------------- | ----------------------------------------------------- |
@@ -8,13 +8,14 @@ This page describes how Wedges is tested: the tests that run on every pull reque
 | Component                    | Vitest and React Testing Library | Every pull request, in `npm run check`                |
 | Data                         | Vitest                           | Every pull request, in `npm run check`                |
 | End-to-end and accessibility | Playwright and axe-core          | Every pull request, in CI                             |
+| Screenshot                   | Vitest browser mode, Playwright  | Every pull request, in CI                             |
 | Accuracy benchmark           | `npm run bench:accuracy`         | In CI, on pull requests that could change recognition |
 | Performance benchmark        | `npm run bench:performance`      | By hand                                               |
 
 ## Write tests
 
 - **State what you expect and why.** Write cases by hand, with descriptive names, so that a failure says what broke.
-- **Don't use golden or snapshot files** of generated output. Their diffs can't be reviewed.
+- **Don't use golden or snapshot files** of generated output. Their diffs can't be reviewed. [Screenshots](#screenshot-tests) are the exception, because GitHub shows their diffs as images.
 - **Don't use randomized brute-force tests.** Their failures can't be acted on. Seeded synthetic drawings, which give the same cases on every run, are fine.
 - **Query components the way a user finds them**, by role and accessible name.
 
@@ -43,6 +44,24 @@ The tests in `test/data/` check the data in `data/`:
 The Playwright tests in `e2e/` run against the production build on an emulated Pixel 7, in Chromium, and an emulated iPhone 14, in WebKit. They include accessibility checks with axe-core.
 
 In CI, they run in Playwright's Docker image, `mcr.microsoft.com/playwright`, which has the browsers and their system packages installed. Installing the browsers on each run could take long enough to time the job out. The workflow reads the image's tag from the Playwright version in `package-lock.json`, so a Dependabot update moves both.
+
+## Screenshot tests
+
+The screenshot tests catch changes to how the app looks that no other test would notice, such as a shifted margin or a wrong color. Each one compares a screenshot with a reference image in the repo, and fails if a single pixel differs.
+
+- **Components:** each `*.screenshot.tsx` file renders a component in a few states, in Vitest's browser mode, and screenshots each one in Chromium and WebKit, in light and dark mode. `renderForScreenshot` in `test/screenshot.tsx` renders a component on the page's background, with the app's global styles. The reference images are in a `__screenshots__` folder beside the test file, named after the screenshot, the browser, and the color scheme, such as `default-webkit-dark.png`.
+- **The whole app:** `e2e/screenshots.spec.ts` screenshots a few screens of the production build, on the same emulated Pixel 7 and iPhone 14 as the end-to-end tests, in light and dark mode. Its tests are tagged `@screenshot`, so `npm run e2e` leaves them out. The reference images are in `e2e/__screenshots__/`.
+
+### Run and update them
+
+Browsers draw text and edges slightly differently from one machine to another, so screenshots are only ever taken in Playwright's Docker image, `mcr.microsoft.com/playwright`, at the tag that matches the installed Playwright, as in CI.
+
+- `npm run screenshots` runs the screenshot tests.
+- `npm run screenshots:update` takes all the screenshots afresh, deleting any that no test takes any more. Review the changed images before you commit them.
+
+Outside the image, both commands run themselves inside it with Docker, using the repo's `node_modules`. This needs Docker, and Linux, because `node_modules` holds native packages built for your own system. When a comparison fails, the actual and diff images are in `.vitest/attachments/` for components, and in `test-results/` for the whole app.
+
+Without Docker, run the **Update screenshots** workflow from the Actions tab, choosing your branch. It takes the screenshots in CI, and commits any that have changed to the branch, which starts CI again. Dependabot's pull requests that update Playwright move CI to a new image, which can change the screenshots, so run the workflow on those too. When the screenshots differ, CI fails with a message that says the same, and keeps the actual and diff images in its `screenshots-diff` artifact.
 
 ## Accuracy benchmark
 

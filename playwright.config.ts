@@ -15,6 +15,9 @@ export default defineConfig({
   retries: isCI ? 1 : 0,
   ...(isCI ? { workers: 2 } : {}),
   reporter: isCI ? [["github"], ["html", { open: "never" }]] : "list",
+  // Whole-app screenshots, from e2e/screenshots.spec.ts, named after the
+  // test and the device.
+  snapshotPathTemplate: "{testDir}/__screenshots__/{arg}-{projectName}{ext}",
   use: {
     baseURL: `http://localhost:${PORT}/wedges/`,
     trace: "on-first-retry",

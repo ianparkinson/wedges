@@ -20,7 +20,7 @@ GitHub turns off scheduled workflows in a repository that has had no activity fo
 Dependabot opens weekly pull requests for npm packages and for the actions used in workflows. To keep the number of pull requests down, it groups them:
 
 - Minor and patch updates of npm packages arrive together in one pull request.
-- `@playwright/test` and `playwright-core` move together, because `@axe-core/playwright` shares `playwright-core`. CI reads its Playwright Docker image from the installed version, so the image moves with them.
+- `@playwright/test` and `playwright-core` move together, because `@axe-core/playwright` shares `playwright-core`. CI reads its Playwright Docker image from the installed version, so the image moves with them. A new image can change the screenshots, so run the Update screenshots workflow on the pull request if the screenshot tests fail. See [Testing](testing.md#screenshot-tests).
 
 Dependabot skips major updates of TypeScript, until typescript-eslint supports them, and of `@types/node`, which matches the Node version in `.nvmrc`. Update these by hand. It also skips `@unicode/unicode`, which the [Unicode](#unicode) workflow updates.
 

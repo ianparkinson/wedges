@@ -8,10 +8,10 @@ describe("AboutSheet", () => {
   it("says how to draw a wedge and a Winkelhaken", () => {
     render(<AboutSheet isOpen onClose={() => {}} />)
     expect(screen.getByText("A wedge:").parentElement).toHaveTextContent(
-      /drag towards its tail/,
+      "drag towards its tail",
     )
     expect(screen.getByText("A Winkelhaken:").parentElement).toHaveTextContent(
-      /without lifting your finger/,
+      "without lifting your finger",
     )
   })
 
@@ -45,16 +45,16 @@ describe("AboutSheet", () => {
     )
     expect(
       screen.getByRole("link", { name: "GoatCounter" }).parentElement,
-    ).toHaveTextContent(/sets no cookies/)
+    ).toHaveTextContent("sets no cookies")
   })
 
   it("names the licences of the code, the sign data and the font", () => {
     render(<AboutSheet isOpen onClose={() => {}} />)
     const licences = screen.getByRole("list")
-    expect(licences).toHaveTextContent(/MIT licence/)
-    expect(licences).toHaveTextContent(/Oracc Sign List, released under CC0/)
-    expect(licences).toHaveTextContent(/glossaries of the Oracc projects/)
-    expect(licences).toHaveTextContent(/SIL Open Font License/)
+    expect(licences).toHaveTextContent("MIT licence")
+    expect(licences).toHaveTextContent("Oracc Sign List, released under CC0")
+    expect(licences).toHaveTextContent("glossaries of the Oracc projects")
+    expect(licences).toHaveTextContent("SIL Open Font License")
   })
 
   it("closes with its Close button", async () => {
