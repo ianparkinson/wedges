@@ -19,6 +19,15 @@ describe("SkeletonPicture", () => {
     expect(container.querySelectorAll("path")).toHaveLength(3)
   })
 
+  it("draws each shape as lines through its key points when asked", () => {
+    const { container } = render(<SkeletonPicture {...props} lines />)
+    // The glyph, then a wedge's spine and head, and a Winkelhaken's legs.
+    const paths = [...container.querySelectorAll("path")]
+    expect(paths).toHaveLength(3)
+    expect(paths[1]!.getAttribute("d")).toMatch(/^M[^Z]*M[^Z]*$/)
+    expect(container.querySelectorAll("circle")).toHaveLength(5)
+  })
+
   it("numbers each shape when asked", () => {
     const { container } = render(<SkeletonPicture {...props} numbered />)
     expect(

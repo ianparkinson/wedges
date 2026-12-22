@@ -12,6 +12,7 @@ const shapes = ["w 10 50 0 30 12", "k 60 50 0 14"]
 function renderPicture(
   selected: readonly number[] = [],
   tool: EditTool = "select",
+  props: { lines?: boolean } = {},
 ) {
   const handlers = {
     onSelect: vi.fn(),
@@ -30,6 +31,7 @@ function renderPicture(
       tool={tool}
       selected={selected}
       {...handlers}
+      {...props}
     />,
   )
   const picture = screen.getByRole("application", { name: "Skeleton editor" })
@@ -50,6 +52,27 @@ describe("EditablePicture", () => {
     const { onSelect, container } = renderPicture()
     fireEvent.pointerDown(container.querySelectorAll("path")[2]!)
     expect(onSelect).toHaveBeenCalledWith([1])
+  })
+
+  it("draws each shape as lines, with a dot at each key point", () => {
+    const { container } = renderPicture([], "select", { lines: true })
+    expect(container.querySelectorAll("g")).toHaveLength(2)
+    expect(container.querySelectorAll("circle")).toHaveLength(5)
+  })
+
+  it("selects and moves a shape pressed on its lines", () => {
+    const { onSelect, onEdit, container, picture } = renderPicture(
+      [],
+      "select",
+      { lines: true },
+    )
+    fireEvent.pointerDown(container.querySelectorAll("g")[0]!, {
+      clientX: 20,
+      clientY: -50,
+    })
+    fireEvent.pointerMove(picture, { clientX: 23, clientY: -55 })
+    expect(onSelect).toHaveBeenCalledWith([0])
+    expect(onEdit).toHaveBeenCalledWith(["w 13 55 0 30 12", shapes[1]], false)
   })
 
   it("adds a shape to the selection, or takes it out, with Shift", () => {

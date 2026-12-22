@@ -12,7 +12,8 @@ import { boundingBox, distance, type Box, type Point } from "@/lib/geometry"
 import { glyphOutline } from "@/review/glyphOutline"
 import { InkPatches } from "@/review/InkPatches"
 import { impression, type StrokeStyle } from "@/review/redraw/impression"
-import { svgPath } from "@/review/svgPath"
+import { skeletonLines } from "@/review/skeletonLines"
+import { svgLines, svgPath } from "@/review/svgPath"
 
 import styles from "./EditablePicture.module.css"
 import { dragged, keyed, type DragRole } from "./gestures"
@@ -42,6 +43,11 @@ export interface EditablePictureProps {
   unclaimed?: readonly Box[]
   showGlyph?: boolean
   showSkeleton?: boolean
+  /**
+   * Whether to draw the shapes as lines through their key points, as the
+   * skeleton describes them, rather than as the font draws its strokes.
+   */
+  lines?: boolean
   tool: EditTool
   /** The indices of the selected shapes, in any order. */
   selected: readonly number[]
@@ -69,6 +75,8 @@ export interface EditablePictureProps {
 const MARGIN = 12
 const NUMBER_SIZE = 6
 const HANDLE_RADIUS = 2
+/** The radius of a key point's dot, drawing lines. */
+const POINT_RADIUS = 0.8
 /** A new wedge's head width when the sign has no other wedges. */
 const DEFAULT_HEAD = 20
 /** A new Winkelhaken's leg, when it's placed without dragging. */
@@ -143,6 +151,7 @@ export function EditablePicture({
   unclaimed,
   showGlyph = true,
   showSkeleton = true,
+  lines = false,
   tool,
   selected,
   onSelect,
@@ -159,6 +168,14 @@ export function EditablePicture({
   const glyph = glyphOutline(font, text)
   const parsed = useMemo(() => shapes.map(parseShape), [shapes])
   const outlines = parsed.map((s) => impression(s, winkelhakenAngle, style))
+  const shapeClass = (i: number) =>
+    chosen.includes(i)
+      ? styles.selected
+      : faded?.[i]
+        ? styles.faded
+        : astray?.[i]
+          ? styles.astray
+          : styles.shape
   // Fixed while editing, so the picture doesn't shift under a drag.
   const [viewBox] = useState(() => {
     const box = boundingBox([
@@ -408,24 +425,42 @@ export function EditablePicture({
       {showGlyph && glyph && <path className={styles.ink} d={glyph.d} />}
       {showSkeleton && unclaimed && <InkPatches boxes={unclaimed} />}
       {showSkeleton &&
+        !lines &&
         outlines.map((outline, i) => (
           <path
             key={i}
-            className={
-              chosen.includes(i)
-                ? styles.selected
-                : faded?.[i]
-                  ? styles.faded
-                  : astray?.[i]
-                    ? styles.astray
-                    : styles.shape
-            }
+            className={shapeClass(i)}
             d={svgPath([outline])}
             onPointerDown={
               tool === "select" ? (e) => pressShape(e, i) : undefined
             }
           />
         ))}
+      {showSkeleton &&
+        lines &&
+        parsed.map((shape, i) => {
+          const { lines: shapeLines, points } = skeletonLines(
+            shape,
+            winkelhakenAngle,
+          )
+          const d = svgLines(shapeLines)
+          return (
+            <g
+              key={i}
+              className={[styles.lines, shapeClass(i)].join(" ")}
+              onPointerDown={
+                tool === "select" ? (e) => pressShape(e, i) : undefined
+              }
+            >
+              {/* A wide, unseen stroke, so a thin line is easy to press. */}
+              <path className={styles.hit} d={d} />
+              <path d={d} />
+              {points.map((p, j) => (
+                <circle key={j} cx={p.x} cy={p.y} r={POINT_RADIUS} />
+              ))}
+            </g>
+          )
+        })}
       {showSkeleton &&
         parsed.map((shape, i) => {
           const start = shapeKeyPoints(shape, winkelhakenAngle)[0]!

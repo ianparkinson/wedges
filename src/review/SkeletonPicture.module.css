@@ -21,6 +21,31 @@
   stroke: var(--review-missed);
 }
 
+.lines,
+.astrayLines {
+  fill: var(--review-shape-line);
+  stroke: var(--review-shape-line);
+}
+
+.astrayLines {
+  fill: var(--review-missed);
+  stroke: var(--review-missed);
+}
+
+.lines path,
+.astrayLines path {
+  fill: none;
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.lines circle,
+.astrayLines circle {
+  stroke: none;
+}
+
 .before {
   fill: none;
   stroke: var(--review-before);

@@ -141,6 +141,7 @@ function LoadedReview({
   const [ref, setRef] = useUrlState("ref", "")
   const [showGlyph, setShowGlyph] = useState(true)
   const [showSkeleton, setShowSkeleton] = useState(true)
+  const [lines, setLines] = useState(false)
   const [isExpanded, setExpanded] = useState(false)
 
   const current = useMemo(() => reviewSigns(file, font, osl), [file, font, osl])
@@ -223,6 +224,9 @@ function LoadedReview({
         case "s":
           setShowSkeleton(!showSkeleton)
           break
+        case "l":
+          setLines(!lines)
+          break
         case "f":
           setExpanded(!isExpanded)
           break
@@ -298,6 +302,7 @@ function LoadedReview({
                 style={style}
                 limits={limits}
                 comparedWith={comparedWith}
+                lines={lines}
                 isReviewed={
                   sign.shapes !== undefined &&
                   reviewed.isReviewed(sign.text, sign.shapes)
@@ -326,9 +331,11 @@ function LoadedReview({
               }
               showGlyph={showGlyph}
               showSkeleton={showSkeleton}
+              lines={lines}
               isExpanded={isExpanded}
               onShowGlyphChange={setShowGlyph}
               onShowSkeletonChange={setShowSkeleton}
+              onLinesChange={setLines}
               onExpandedChange={setExpanded}
               onReviewedChange={(value, shapes) =>
                 markReviewed(selected, value, shapes)

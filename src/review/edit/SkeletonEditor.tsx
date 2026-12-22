@@ -45,6 +45,8 @@ export interface SkeletonEditorProps {
   others?: readonly string[]
   showGlyph: boolean
   showSkeleton: boolean
+  /** Whether to draw the shapes as lines through their key points. */
+  lines?: boolean
   /** Saves the shapes, in their parts. Rejects, saying why, if it can't. */
   onSave: (saved: SavedShapes) => Promise<void>
   /** Ends the edit, after a save or on cancelling. */
@@ -139,6 +141,7 @@ export function SkeletonEditor({
   others,
   showGlyph,
   showSkeleton,
+  lines,
   onSave,
   onDone,
   onReviewed,
@@ -405,6 +408,7 @@ export function SkeletonEditor({
           unmatched="new"
           showGlyph={showGlyph}
           showSkeleton={showSkeleton}
+          lines={lines}
           pictureClassName={pictureClassName}
           edit={
             canDrag

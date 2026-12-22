@@ -22,6 +22,7 @@ function renderDetail(props: Partial<Parameters<typeof SignDetail>[0]> = {}) {
   const handlers = {
     onShowGlyphChange: vi.fn(),
     onShowSkeletonChange: vi.fn(),
+    onLinesChange: vi.fn(),
     onExpandedChange: vi.fn(),
     onReviewedChange: vi.fn(),
     onSave: vi.fn<(saved: SavedShapes) => Promise<void>>(() =>
@@ -41,6 +42,7 @@ function renderDetail(props: Partial<Parameters<typeof SignDetail>[0]> = {}) {
       isReviewed={false}
       showGlyph
       showSkeleton
+      lines={false}
       isExpanded={false}
       {...handlers}
       {...props}
@@ -150,6 +152,12 @@ describe("SignDetail", () => {
     )
     expect(onShowGlyphChange).toHaveBeenCalledWith(false)
     expect(onShowSkeletonChange).toHaveBeenCalledWith(false)
+  })
+
+  it("asks to draw the skeleton as lines", async () => {
+    const { onLinesChange } = renderDetail()
+    await userEvent.click(screen.getByRole("checkbox", { name: "Lines (L)" }))
+    expect(onLinesChange).toHaveBeenCalledWith(true)
   })
 
   it("marks the sign reviewed", async () => {

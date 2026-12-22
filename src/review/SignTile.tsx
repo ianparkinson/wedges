@@ -22,6 +22,8 @@ export interface SignTileProps {
   limits?: RedrawLimits
   /** The version compared with, whose glyph and shapes are drawn dashed where they differ. */
   comparedWith?: ComparedWith
+  /** Whether to draw the shapes as lines through their key points. */
+  lines?: boolean
   isReviewed: boolean
   isSelected: boolean
   /** Opens the sign, by its key. */
@@ -40,6 +42,7 @@ export const SignTile = memo(function SignTile({
   style,
   limits,
   comparedWith,
+  lines,
   isReviewed,
   isSelected,
   onSelect,
@@ -101,6 +104,7 @@ export const SignTile = memo(function SignTile({
         astray={astray}
         unclaimed={unclaimed}
         before={before}
+        lines={lines}
       />
       <span className={styles.name}>{name}</span>
       <span className={styles.score}>

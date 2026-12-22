@@ -7,8 +7,9 @@ import { boundingBox, type Box, type Point } from "@/lib/geometry"
 import { glyphOutline } from "./glyphOutline"
 import { InkPatches } from "./InkPatches"
 import { impression, type StrokeStyle } from "./redraw/impression"
+import { skeletonLines } from "./skeletonLines"
 import styles from "./SkeletonPicture.module.css"
-import { svgPath } from "./svgPath"
+import { svgLines, svgPath } from "./svgPath"
 
 /** A version of a sign to draw dashed over it, to show what has changed. */
 export interface PictureBefore {
@@ -33,6 +34,11 @@ export interface SkeletonPictureProps {
   before?: PictureBefore
   showGlyph?: boolean
   showSkeleton?: boolean
+  /**
+   * Whether to draw the shapes as lines through their key points, as the
+   * skeleton describes them, rather than as the font draws its strokes.
+   */
+  lines?: boolean
   /** Whether to number each shape at its start. */
   numbered?: boolean
   className?: string
@@ -44,7 +50,13 @@ const MARGIN = 4
 /** The height of the shape numbers, in skeleton units. */
 const NUMBER_SIZE = 6
 
-/** A glyph with its skeleton drawn over it, in the font's stroke style. */
+/** The radius of a key point's dot, in skeleton units. */
+const POINT_RADIUS = 0.8
+
+/**
+ * A glyph with its skeleton drawn over it, in the font's stroke style or as
+ * lines.
+ */
 export function SkeletonPicture({
   text,
   shapes,
@@ -56,6 +68,7 @@ export function SkeletonPicture({
   before,
   showGlyph = true,
   showSkeleton = true,
+  lines = false,
   numbered = false,
   className,
 }: SkeletonPictureProps) {
@@ -63,10 +76,15 @@ export function SkeletonPicture({
     const glyph = glyphOutline(font, text)
     const parsed = (shapes ?? []).map(parseShape)
     const outlines = parsed.map((s) => impression(s, winkelhakenAngle, style))
+    const shapeLines = parsed.map((s) => skeletonLines(s, winkelhakenAngle))
     const starts = parsed.map((s) => shapeKeyPoints(s, winkelhakenAngle)[0]!)
     const beforeGlyph = before?.font && glyphOutline(before.font, text)
-    const beforeOutlines = (before?.shapes ?? []).map((s) =>
-      impression(parseShape(s), before!.winkelhakenAngle, before!.style),
+    const beforeShapes = (before?.shapes ?? []).map(parseShape)
+    const beforeOutlines = beforeShapes.map((s) =>
+      impression(s, before!.winkelhakenAngle, before!.style),
+    )
+    const beforeLines = beforeShapes.map(
+      (s) => skeletonLines(s, before!.winkelhakenAngle).lines,
     )
     const all = [
       ...boxCorners(glyph?.box),
@@ -83,7 +101,16 @@ export function SkeletonPicture({
           box.bottom - box.top + 2 * MARGIN,
         ].join(" ")
       : "0 -100 100 100"
-    return { glyph, outlines, starts, beforeGlyph, beforeOutlines, viewBox }
+    return {
+      glyph,
+      outlines,
+      shapeLines,
+      starts,
+      beforeGlyph,
+      beforeOutlines,
+      beforeLines,
+      viewBox,
+    }
   }, [font, text, shapes, winkelhakenAngle, style, before])
 
   return (
@@ -96,6 +123,7 @@ export function SkeletonPicture({
         <path className={styles.ink} d={picture.glyph.d} />
       )}
       {showSkeleton &&
+        !lines &&
         picture.outlines.map((outline, i) => (
           <path
             key={i}
@@ -103,13 +131,30 @@ export function SkeletonPicture({
             d={svgPath([outline])}
           />
         ))}
+      {showSkeleton &&
+        lines &&
+        picture.shapeLines.map(({ lines: shapeLines, points }, i) => (
+          <g
+            key={i}
+            className={astray?.[i] ? styles.astrayLines : styles.lines}
+          >
+            <path d={svgLines(shapeLines)} />
+            {points.map((p, j) => (
+              <circle key={j} cx={p.x} cy={p.y} r={POINT_RADIUS} />
+            ))}
+          </g>
+        ))}
       {showSkeleton && unclaimed && <InkPatches boxes={unclaimed} />}
       {picture.beforeGlyph && (
         <path className={styles.before} d={picture.beforeGlyph.d} />
       )}
-      {picture.beforeOutlines.map((outline, i) => (
-        <path key={i} className={styles.before} d={svgPath([outline])} />
-      ))}
+      {lines
+        ? picture.beforeLines.map((beforeLines, i) => (
+            <path key={i} className={styles.before} d={svgLines(beforeLines)} />
+          ))
+        : picture.beforeOutlines.map((outline, i) => (
+            <path key={i} className={styles.before} d={svgPath([outline])} />
+          ))}
       {numbered &&
         showSkeleton &&
         picture.starts.map((start, i) => (

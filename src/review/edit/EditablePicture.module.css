@@ -36,6 +36,47 @@
   stroke-width: 2px;
 }
 
+/* Drawing lines, each shape is a group, coloured like its outline would be. */
+.lines path {
+  fill: none;
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.lines circle {
+  fill: currentcolor;
+  stroke: none;
+}
+
+.lines.shape,
+.lines.faded {
+  color: var(--review-shape-line);
+}
+
+.lines.astray {
+  color: var(--review-missed);
+}
+
+.lines.selected {
+  color: var(--review-before);
+}
+
+.lines path:not(.hit) {
+  stroke: currentcolor;
+}
+
+.lines.selected path:not(.hit) {
+  stroke-width: 3px;
+}
+
+.lines .hit {
+  stroke: transparent;
+  stroke-width: 12px;
+  pointer-events: stroke;
+}
+
 .number {
   fill: var(--color-text);
   font-family: var(--font-body);

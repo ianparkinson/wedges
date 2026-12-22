@@ -49,6 +49,11 @@ describe("SignTile", () => {
     expect(onSelect).toHaveBeenCalledWith("𒁹#0")
   })
 
+  it("draws the skeleton as lines when asked", () => {
+    renderTile({ lines: true })
+    expect(document.querySelectorAll("circle").length).toBeGreaterThan(0)
+  })
+
   it("ticks a reviewed sign", () => {
     renderTile({ isReviewed: true })
     expect(
