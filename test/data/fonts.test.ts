@@ -26,4 +26,12 @@ describe.each(skeletonIds)("data/skeletons/%s.json", (id) => {
     const sha256 = createHash("sha256").update(bytes).digest("hex")
     expect(sha256).toBe(font.sha256)
   })
+
+  it("draws heads as deep as the file says, in an outlined font", () => {
+    const { headAspect } = JSON.parse(
+      readFileSync(path, "utf8"),
+    ) as SkeletonFile
+    const { style } = skeletonFonts[id]!
+    if (style.kind === "outlined") expect(style.headAspect).toBe(headAspect)
+  })
 })

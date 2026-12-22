@@ -185,7 +185,7 @@ export function EditablePicture({
             { x: glyph.box.right, y: glyph.box.bottom },
           ]
         : []),
-      ...outlines.flat(),
+      ...outlines.flat(2),
       { x: 0, y: 0 },
     ])
     return [
@@ -202,7 +202,7 @@ export function EditablePicture({
   // The box around the selection, in the picture's frame, where y is down.
   const group =
     chosen.length > 1
-      ? boundingBox(chosen.flatMap((i) => outlines[i] ?? []))
+      ? boundingBox(chosen.flatMap((i) => outlines[i]?.flat() ?? []))
       : undefined
 
   const capture = (event: PointerEvent) => {
@@ -430,7 +430,7 @@ export function EditablePicture({
           <path
             key={i}
             className={shapeClass(i)}
-            d={svgPath([outline])}
+            d={svgPath(outline)}
             onPointerDown={
               tool === "select" ? (e) => pressShape(e, i) : undefined
             }

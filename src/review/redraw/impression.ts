@@ -6,12 +6,18 @@
 import { shapeKeyPoints, type Shape } from "@/core/skeleton"
 import { distance, type Point, type Polygon } from "@/lib/geometry"
 
+import { outlinedImpression, type OutlinedStyle } from "./outlined"
+
+/** How a font draws its strokes: see {@link TaperedStyle} and {@link OutlinedStyle}. */
+export type StrokeStyle = TaperedStyle | OutlinedStyle
+
 /**
  * How a tapered font draws its strokes, in skeleton units (1 em = 100). A
  * wedge narrows from its head to the flat end of its tail, and each leg of a
  * Winkelhaken narrows from the vertex to its tip.
  */
-export interface StrokeStyle {
+export interface TaperedStyle {
+  readonly kind?: "tapered"
   /** The width of a tail's flat end and a Winkelhaken leg's tip. */
   readonly tailEnd: number
   /**
@@ -33,13 +39,27 @@ export interface StrokeStyle {
 const WEDGE_STEPS = 16
 
 /**
- * The outline of a shape as the font draws it, in the frame strokes are
- * drawn in, where y points down.
+ * A shape as the font draws it, in the frame strokes are drawn in, where y
+ * points down: rings to fill together by the nonzero rule, in which a hole
+ * winds the other way from the ring around it.
  */
+export type Impression = readonly Polygon[]
+
+/** A shape as the font draws it. */
 export function impression(
   shape: Shape,
   winkelhakenAngle: number,
   style: StrokeStyle,
+): Impression {
+  return style.kind === "outlined"
+    ? outlinedImpression(shape, winkelhakenAngle, style)
+    : [taperedImpression(shape, winkelhakenAngle, style)]
+}
+
+function taperedImpression(
+  shape: Shape,
+  winkelhakenAngle: number,
+  style: TaperedStyle,
 ): Polygon {
   const [start, ...ends] = shapeKeyPoints(shape, winkelhakenAngle)
   switch (shape.kind) {
@@ -59,7 +79,7 @@ function wedgeOutline(
   start: Point,
   end: Point,
   head: number,
-  { tailEnd, taper }: StrokeStyle,
+  { tailEnd, taper }: TaperedStyle,
 ): Polygon {
   const length = distance(start, end)
   const along = { x: (end.x - start.x) / length, y: (end.y - start.y) / length }
@@ -91,7 +111,7 @@ function winkelhakenOutline(
   vertex: Point,
   tip: Point,
   otherTip: Point,
-  style: StrokeStyle,
+  style: TaperedStyle,
 ): Polygon {
   const leg = legSides(vertex, tip, otherTip, style)
   const other = legSides(vertex, otherTip, tip, style)
@@ -116,7 +136,7 @@ function legSides(
   vertex: Point,
   tip: Point,
   otherTip: Point,
-  { tailEnd, legWidth }: StrokeStyle,
+  { tailEnd, legWidth }: TaperedStyle,
 ): LegSides {
   const leg = distance(vertex, tip)
   const along = { x: (tip.x - vertex.x) / leg, y: (tip.y - vertex.y) / leg }

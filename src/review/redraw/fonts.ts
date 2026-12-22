@@ -17,14 +17,22 @@ const NOTO: SkeletonFont = {
 }
 
 /**
- * Cuneiform Composite, from Oracc. A stand-in style until the redraw check
- * can draw headed wedges: the font draws a wedge as an outlined head on a
- * thin line, and a Winkelhaken as an outlined triangle, so the tapered style
- * only roughly fits.
+ * CuneiformComposite, from Oracc, which outlines its heads and Winkelhaken.
+ * Fitted to hand-traced skeletons of A, AB₂, ALAN, KUR and MU.
  */
 const CUNEIFORM_COMPOSITE: SkeletonFont = {
   path: "oracc/cuneiformComposite/CuneiformComposite.ttf",
-  style: { tailEnd: 4.2, taper: 6, legWidth: 0.05 },
+  style: {
+    kind: "outlined",
+    lineWidth: 4.7,
+    winkelhakenLineWidth: 3.9,
+    headAspect: 0.7,
+    headBackBow: 0.22,
+    headSideBow: 0.09,
+    winkelhakenPoint: 0.34,
+    winkelhakenBackBow: 0.33,
+    winkelhakenSideBow: 0.14,
+  },
 }
 
 /** The font for each skeleton file in `data/skeletons/`, by the file's name. */

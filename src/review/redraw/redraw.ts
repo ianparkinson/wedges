@@ -90,7 +90,7 @@ export function redraw(
     boundingBox([
       { x: glyph.box.left, y: glyph.box.top },
       { x: glyph.box.right, y: glyph.box.bottom },
-      ...impressions.flat(),
+      ...impressions.flat(2),
     ]),
   )
 
@@ -107,10 +107,10 @@ export function redraw(
     context.lineJoin = "round"
     context.stroke(outline)
   })
-  const drawn = canvas.rasterize((context) => fill(context, impressions))
+  const drawn = canvas.rasterize((context) => fill(context, impressions.flat()))
   // Everything drawn, with a margin all round, for finding ink far from it.
   const nearDrawn = canvas.rasterize((context) => {
-    fill(context, impressions)
+    fill(context, impressions.flat())
     context.lineWidth = 2 * UNCLAIMED_DISTANCE
     context.lineJoin = "round"
     context.stroke()
@@ -123,16 +123,18 @@ export function redraw(
     overlap: both / Math.max(1, inkArea + drawnArea - both),
     missed: 1 - both / Math.max(1, inkArea),
     outside: 1 - both / Math.max(1, drawnArea),
-    shapesOutside: impressions.map((polygon) => {
+    shapesOutside: impressions.map((rings) => {
       const shape = canvas.rasterize(
-        (context) => fill(context, [polygon]),
-        boundingBox(polygon),
+        (context) => fill(context, rings),
+        boundingBox(rings.flat()),
       )
       return 1 - count(shape, nearInk) / Math.max(1, count(shape))
     }),
     unclaimed: patches(trimmed(ink, nearDrawn)),
     partsOverlap: parts.map((indices) => {
-      const within = boundingBox(indices.flatMap((i) => impressions[i] ?? []))
+      const within = boundingBox(
+        indices.flatMap((i) => impressions[i]?.flat() ?? []),
+      )
       const inkThere = count(ink, undefined, within)
       const drawnThere = count(drawn, undefined, within)
       const bothThere = count(ink, drawn, within)
@@ -170,7 +172,9 @@ export function overlapScorer(
     const impressions = shapes.map((shape) =>
       impression(shape, winkelhakenAngle, style),
     )
-    const drawn = canvas.rasterize((context) => fill(context, impressions))
+    const drawn = canvas.rasterize((context) =>
+      fill(context, impressions.flat()),
+    )
     const both = count(ink, drawn)
     return both / Math.max(1, inkArea + count(drawn) - both)
   }

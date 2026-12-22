@@ -89,8 +89,8 @@ export function SkeletonPicture({
     const all = [
       ...boxCorners(glyph?.box),
       ...boxCorners(beforeGlyph?.box),
-      ...outlines.flat(),
-      ...beforeOutlines.flat(),
+      ...outlines.flat(2),
+      ...beforeOutlines.flat(2),
     ]
     const box = all.length > 0 ? boundingBox(all) : undefined
     const viewBox = box
@@ -128,7 +128,7 @@ export function SkeletonPicture({
           <path
             key={i}
             className={astray?.[i] ? styles.astray : styles.shape}
-            d={svgPath([outline])}
+            d={svgPath(outline)}
           />
         ))}
       {showSkeleton &&
@@ -153,7 +153,7 @@ export function SkeletonPicture({
             <path key={i} className={styles.before} d={svgLines(beforeLines)} />
           ))
         : picture.beforeOutlines.map((outline, i) => (
-            <path key={i} className={styles.before} d={svgPath([outline])} />
+            <path key={i} className={styles.before} d={svgPath(outline)} />
           ))}
       {numbered &&
         showSkeleton &&

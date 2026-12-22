@@ -22,7 +22,8 @@ export interface RedrawLimits {
  * place.
  */
 export const redrawLimits: Readonly<Record<string, RedrawLimits>> = {
-  // Loose until the redraw check can draw this font's headed wedges.
-  cuneiformComposite: { overlap: 0.4, shapeOutside: 0.6, partOverlap: 0.3 },
+  // Thin lines lose more overlap to a small misplacement than Noto's
+  // wedges do, so good skeletons score about 0.75–0.85.
+  cuneiformComposite: { overlap: 0.7, shapeOutside: 0.3, partOverlap: 0.6 },
   noto: { overlap: 0.75, shapeOutside: 0.3, partOverlap: 0.65 },
 }

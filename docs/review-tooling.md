@@ -7,12 +7,14 @@ Skeletons are traced over a font's glyphs, so the way to check one is to draw it
 The redraw check draws a skeleton in its font's own style and compares it with the font's glyph, pixel by pixel. The code is in `src/review/redraw/`.
 
 1. Read the glyph's outline from the font file in `data/fonts/`, at 1 em = 100, the skeleton's frame.
-1. Draw each shape as the font draws its strokes. Skeleton files don't record stroke widths, so `src/review/redraw/fonts.ts` gives each font a _stroke style_: in a tapered font such as Noto, a wedge narrows from its head to a flat tail end, and each leg of a Winkelhaken narrows from the vertex to its tip.
+1. Draw each shape as the font draws its strokes. Skeleton files don't record stroke widths, so `src/review/redraw/fonts.ts` gives each font a _stroke style_:
+   - In a tapered font such as Noto, a wedge narrows from its head to a flat tail end, and each leg of a Winkelhaken narrows from the vertex to its tip.
+   - In an outlined font such as CuneiformComposite, a head and a Winkelhaken are each the outline of a triangle with its sides bowed in, and a tail is a plain line.
 1. Draw the glyph and the shapes on a canvas, two pixels to the unit, and count the pixels where they agree. A pixel counts as covered when it's at least half filled.
 
 The check runs in the review page and in a data test, from the same code, so the two always agree. It reads fonts with [opentype.js](https://github.com/opentypejs/opentype.js), which runs in Node and in the browser alike, and draws on an `OffscreenCanvas`. Node has no canvas, so the tests provide one from [@napi-rs/canvas](https://github.com/Brooooooklyn/canvas), which has the same API and draws with Skia, as Chrome does. Scores in the two agree to about 0.01. A rasterizer of our own would give identical scores everywhere, but it would be more code to maintain than a development dependency.
 
-Stroke styles live beside the check, not in the skeleton files, which describe where strokes are, not how thick a font draws them. A font that draws strokes in a way no stroke style can describe, such as with distinct heads, needs a new style. CuneiformComposite is one: it draws a wedge as an outlined head on a thin line, so until it has a style of its own it uses a tapered one that fits only roughly, and loose limits in `src/review/redraw/limits.ts`. Trace it with [Lines](#browse) on.
+Stroke styles live beside the check, not in the skeleton files, which describe where strokes are, not how thick a font draws them. A font that draws strokes in a way no stroke style can describe needs a new style.
 
 The check gives three scores for each sign, and one for each shape, all from 0 to 1:
 
@@ -25,7 +27,7 @@ The check gives three scores for each sign, and one for each shape, all from 0 t
 
 For the score by shape, ink within half a unit of the shape counts as ink. Skeletons round to whole units, and a small stroke in a part of a compound may be only a unit or two wide, so rounding alone could put much of it off the ink.
 
-A good skeleton doesn't reach an overlap of 1, because a font's strokes don't follow the stroke style exactly. A good Noto skeleton scores about 0.85–0.95.
+A good skeleton doesn't reach an overlap of 1, because a font's strokes don't follow the stroke style exactly. For example, a good Noto skeleton scores about 0.85–0.95.
 
 ### Flags
 
