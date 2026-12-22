@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "font": {
+    "family": "CuneiformComposite",
+    "version": "1.001",
+    "unitsPerEm": 2048,
+    "sha256": "73165645732beb72f89d9c6a154124b671752585d29de804ebd8af81a7f9ff4c"
+  },
+  "comments": "Traced over CuneiformComposite 1.001, incomplete",
+  "wedges": "headed",
+  "headAspect": 0.75,
+  "headLean": 0,
+  "winkelhakenAngle": 90,
+  "skeletons": []
+}

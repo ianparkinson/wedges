@@ -12,7 +12,7 @@ The redraw check draws a skeleton in its font's own style and compares it with t
 
 The check runs in the review page and in a data test, from the same code, so the two always agree. It reads fonts with [opentype.js](https://github.com/opentypejs/opentype.js), which runs in Node and in the browser alike, and draws on an `OffscreenCanvas`. Node has no canvas, so the tests provide one from [@napi-rs/canvas](https://github.com/Brooooooklyn/canvas), which has the same API and draws with Skia, as Chrome does. Scores in the two agree to about 0.01. A rasterizer of our own would give identical scores everywhere, but it would be more code to maintain than a development dependency.
 
-Stroke styles live beside the check, not in the skeleton files, which describe where strokes are, not how thick a font draws them. A font that draws strokes in a way no stroke style can describe, such as with distinct heads, needs a new style.
+Stroke styles live beside the check, not in the skeleton files, which describe where strokes are, not how thick a font draws them. A font that draws strokes in a way no stroke style can describe, such as with distinct heads, needs a new style. CuneiformComposite is one: it draws a wedge as an outlined head on a thin line, so until it has a style of its own it uses a tapered one that fits only roughly, and loose limits in `src/review/redraw/limits.ts`.
 
 The check gives three scores for each sign, and one for each shape, all from 0 to 1:
 

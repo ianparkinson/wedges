@@ -22,5 +22,7 @@ export interface RedrawLimits {
  * place.
  */
 export const redrawLimits: Readonly<Record<string, RedrawLimits>> = {
+  // Loose until the redraw check can draw this font's headed wedges.
+  cuneiformComposite: { overlap: 0.4, shapeOutside: 0.6, partOverlap: 0.3 },
   noto: { overlap: 0.75, shapeOutside: 0.3, partOverlap: 0.65 },
 }
