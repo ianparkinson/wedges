@@ -244,8 +244,8 @@ describe("SkeletonEditor", () => {
     const headed = {
       style: {
         kind: "outlined",
-        lineWidth: 4,
-        winkelhakenLineWidth: 4,
+        lineWidth: { base: 4, growth: 0 },
+        winkelhakenLineWidth: { base: 4, growth: 0 },
         headAspect: 0.7,
         headBackBow: 0.2,
         headSideBow: 0.1,

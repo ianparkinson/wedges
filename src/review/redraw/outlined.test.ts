@@ -8,8 +8,8 @@ import { outlinedImpression, type OutlinedStyle } from "./outlined"
 
 const style: OutlinedStyle = {
   kind: "outlined",
-  lineWidth: 4,
-  winkelhakenLineWidth: 4,
+  lineWidth: { base: 4, growth: 0 },
+  winkelhakenLineWidth: { base: 4, growth: 0 },
   headAspect: 0.7,
   headBackBow: 0.2,
   headSideBow: 0.1,
@@ -84,9 +84,34 @@ describe("outlinedImpression", () => {
   })
 
   it("draws a Winkelhaken's outline in its own width", () => {
-    const thin = { ...style, winkelhakenLineWidth: 2 }
+    const thin = { ...style, winkelhakenLineWidth: { base: 2, growth: 0 } }
     const [outside] = outlinedImpression(parseShape("k 0 0 0 20"), 90, thin)
     expect(boundingBox(outside!).left).toBeCloseTo(-6 - 1, 1)
+  })
+
+  it("draws a wedge with a bigger head in wider lines", () => {
+    const growing = { ...style, lineWidth: { base: 2, growth: 0.1 } }
+    // How far the tail's rounded end reaches past the end of the wedge, at
+    // 60: half the line's width.
+    const pastEnd = (shape: string) => {
+      const [outside] = outlinedImpression(parseShape(shape), 90, growing)
+      return boundingBox(outside!).right - 60
+    }
+    expect(pastEnd("w 0 0 0 60 10")).toBeCloseTo(1.5, 1)
+    expect(pastEnd("w 0 0 0 60 40")).toBeCloseTo(3, 1)
+  })
+
+  it("draws a Winkelhaken with longer legs in wider lines", () => {
+    const growing = { ...style, winkelhakenLineWidth: { base: 2, growth: 0.1 } }
+    // How far the outline reaches past the point, 0.3 of the leg behind the
+    // vertex: half the line's width.
+    const pastPoint = (leg: number) => {
+      const shape = parseShape(`k 0 0 0 ${leg}`)
+      const [outside] = outlinedImpression(shape, 90, growing)
+      return -0.3 * leg - boundingBox(outside!).left
+    }
+    expect(pastPoint(10)).toBeCloseTo(1.5, 1)
+    expect(pastPoint(40)).toBeCloseTo(3, 1)
   })
 
   it("outlines a Winkelhaken from a point behind its vertex to its tips", () => {
