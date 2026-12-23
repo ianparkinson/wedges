@@ -213,9 +213,9 @@ describe("SignDetail", () => {
         screen.getByRole("button", { name: "Edit shapes (E)" }),
       )
       await userEvent.type(shapesField(), "\nw 1 2")
-      expect(
-        screen.getByRole("list", { name: "Not shapes" }),
-      ).toHaveTextContent("Line 3: w 1 2")
+      expect(screen.getByRole("list", { name: "Problems" })).toHaveTextContent(
+        "Line 3: w 1 2",
+      )
       expect(
         screen.getByRole("button", { name: "Save (Ctrl+Enter)" }),
       ).toBeDisabled()
