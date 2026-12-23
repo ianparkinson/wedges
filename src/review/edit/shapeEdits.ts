@@ -236,6 +236,17 @@ export function lengthenShape(shape: Shape, by: number): Shape {
   }
 }
 
+/**
+ * The shape with room for its head: a wedge shorter than its head becomes a
+ * bare head, and anything else stays as it is. `headAspect` is the font's
+ * depth of a head divided by its width.
+ */
+export function withRoomForHead(shape: Shape, headAspect: number): Shape {
+  if (shape.kind !== "wedge") return shape
+  const headDepth = Math.ceil(headAspect * shape.head)
+  return shape.length < headDepth ? { ...shape, length: headDepth } : shape
+}
+
 /** A direction in whole degrees from 0 to 359, snapped to a multiple of 45° if it's near one. */
 export function snapDirection(degrees: number): number {
   const nearest = Math.round(degrees / 45) * 45

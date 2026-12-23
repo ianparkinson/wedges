@@ -17,10 +17,10 @@ function renderEditor(
     <SkeletonEditor
       text="𒁹"
       shapes={shapes}
-      {...props}
       font={testFont()}
       winkelhakenAngle={100}
       style={style}
+      {...props}
       showGlyph
       showSkeleton
       onSave={() => Promise.resolve()}
@@ -238,6 +238,59 @@ describe("SkeletonEditor", () => {
 
     await userEvent.click(screen.getByRole("button", { name: "Other…" }))
     expect(screen.getByRole("combobox", { name: "Part" })).toHaveFocus()
+  })
+
+  describe("in a font whose wedges have heads", () => {
+    const headed = {
+      style: {
+        kind: "outlined",
+        lineWidth: 4,
+        winkelhakenLineWidth: 4,
+        headAspect: 0.7,
+        headBackBow: 0.2,
+        headSideBow: 0.1,
+        winkelhakenPoint: 0.3,
+        winkelhakenBackBow: 0.3,
+        winkelhakenSideBow: 0.1,
+      } as const,
+    }
+
+    it("stops shortening a wedge at the length of its head", async () => {
+      const { picture, text } = renderEditor(["w 10 50 0 11 10"], headed)
+      await userEvent.click(
+        screen.getByRole("cell", { name: "w 10 50 0 11 10" }),
+      )
+      fireEvent.keyDown(picture, { key: "_", shiftKey: true })
+      expect(text()).toBe("w 10 50 0 7 10")
+      fireEvent.keyDown(picture, { key: "-" })
+      expect(text()).toBe("w 10 50 0 7 10")
+    })
+
+    it("draws a bare head from a short drag", () => {
+      const { picture, text } = renderEditor(undefined, headed)
+      fireEvent.keyDown(picture, { key: "w" })
+      fireEvent.pointerDown(picture, { clientX: 10, clientY: -50 })
+      fireEvent.pointerMove(picture, { clientX: 14, clientY: -50 })
+      expect(text()).toBe("w 10 50 0 14 20")
+    })
+
+    it("won't save a typed wedge shorter than its head, until it's changed", async () => {
+      const { picture, text } = renderEditor(["w 10 50 0 5 10"], headed)
+      const save = screen.getByRole("button", { name: "Save (Ctrl+Enter)" })
+      expect(
+        within(screen.getByRole("list", { name: "Problems" })).getByText(
+          "Wedge shorter than its head: w 10 50 0 5 10 (try w 10 50 0 7 10)",
+        ),
+      ).toBeInTheDocument()
+      expect(save).toBeDisabled()
+
+      await userEvent.click(
+        screen.getByRole("cell", { name: "w 10 50 0 5 10" }),
+      )
+      fireEvent.keyDown(picture, { key: "ArrowRight" })
+      expect(text()).toBe("w 11 50 0 7 10")
+      expect(save).toBeEnabled()
+    })
   })
 
   it("chooses a tool with its key, and draws a sign's first shape", async () => {
