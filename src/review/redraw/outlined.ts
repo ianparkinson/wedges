@@ -11,15 +11,18 @@ import { distance, type Point, type Polygon } from "@/lib/geometry"
 
 /**
  * How an outlined font draws its strokes, in skeleton units (1 em = 100).
- * Lengths that grow with the shape are fractions of it, as the font scales
- * its heads and Winkelhaken but keeps its line widths.
+ * Lengths in proportion to the shape are fractions of it. Line widths grow
+ * more slowly than that: see {@link LineWidth}.
  */
 export interface OutlinedStyle {
   readonly kind: "outlined"
-  /** The width of a wedge's lines: its tail, and the outline of its head. */
-  readonly lineWidth: number
-  /** The width of a Winkelhaken's outline, which the font draws thinner. */
-  readonly winkelhakenLineWidth: number
+  /**
+   * The width of a wedge's lines, its tail and the outline of its head, by
+   * the width of its head.
+   */
+  readonly lineWidth: LineWidth
+  /** The width of a Winkelhaken's outline, by the length of its leg. */
+  readonly winkelhakenLineWidth: LineWidth
   /**
    * A head's depth, from the middle of its back stroke to its point, over
    * its width: the skeleton file's `headAspect`.
@@ -40,6 +43,12 @@ export interface OutlinedStyle {
   readonly winkelhakenBackBow: number
   /** How far each side of a Winkelhaken, from its point to a tip, bows in. */
   readonly winkelhakenSideBow: number
+}
+
+/** How wide a shape's lines are: `base + growth * size`. */
+export interface LineWidth {
+  readonly base: number
+  readonly growth: number
 }
 
 /** Segments along each bowed side of a triangle. */
@@ -67,7 +76,8 @@ export function outlinedImpression(
         Point,
         Point,
       ]
-      if (shape.head === 0) return widened([start, end], style.lineWidth)
+      const lineWidth = widthAt(shape.head, style.lineWidth)
+      if (shape.head === 0) return widened([start, end], lineWidth)
       const [, ahead] = shapeKeyPoints({ ...shape, length: 1 }, 0) as [
         Point,
         Point,
@@ -76,7 +86,7 @@ export function outlinedImpression(
       const across = { x: -along.y, y: along.x }
       const tip = offset(start, along, style.headAspect * shape.head)
       // `head` is the back edge's width outside its rounded corners.
-      const corner = Math.max((shape.head - style.lineWidth) / 2, 0)
+      const corner = Math.max((shape.head - lineWidth) / 2, 0)
       // The back edge bows in by half as much as its curve's control point
       // does, so setting its corners back by that much puts its middle at
       // the start, in the middle of the back stroke.
@@ -89,8 +99,8 @@ export function outlinedImpression(
       // With a tail, one line runs from the point around the head, back to
       // the point and on to the end, so head and tail make one outline.
       return distance(start, end) > distance(start, tip)
-        ? widened([...head, tip, end], style.lineWidth)
-        : widened(head, style.lineWidth, true)
+        ? widened([...head, tip, end], lineWidth)
+        : widened(head, lineWidth, true)
     }
     case "winkelhaken": {
       const [vertex, tip, otherTip] = shapeKeyPoints(
@@ -99,9 +109,8 @@ export function outlinedImpression(
       ) as [Point, Point, Point]
       const middle = scaled(plus(tip, otherTip), 1 / 2)
       const depth = distance(vertex, middle)
-      if (depth === 0) {
-        return widened([tip, otherTip], style.winkelhakenLineWidth)
-      }
+      const lineWidth = widthAt(shape.leg, style.winkelhakenLineWidth)
+      if (depth === 0) return widened([tip, otherTip], lineWidth)
       const opening = scaled(minus(middle, vertex), 1 / depth)
       const point = offset(vertex, opening, -style.winkelhakenPoint * shape.leg)
       return widened(
@@ -110,11 +119,15 @@ export function outlinedImpression(
           style.winkelhakenSideBow,
           style.winkelhakenBackBow,
         ),
-        style.winkelhakenLineWidth,
+        lineWidth,
         true,
       )
     }
   }
+}
+
+function widthAt(size: number, { base, growth }: LineWidth): number {
+  return base + growth * size
 }
 
 /**

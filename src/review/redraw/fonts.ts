@@ -18,14 +18,15 @@ const NOTO: SkeletonFont = {
 
 /**
  * CuneiformComposite, from Oracc, which outlines its heads and Winkelhaken.
- * Fitted to hand-traced skeletons of A, AB₂, ALAN, KUR and MU.
+ * Its shape is fitted to hand-traced skeletons of A, AB₂, ALAN, KUR and MU,
+ * and its line widths to about 350 traced signs.
  */
 const CUNEIFORM_COMPOSITE: SkeletonFont = {
   path: "oracc/cuneiformComposite/CuneiformComposite.ttf",
   style: {
     kind: "outlined",
-    lineWidth: 4.7,
-    winkelhakenLineWidth: 3.9,
+    lineWidth: { base: 2.7, growth: 0.075 },
+    winkelhakenLineWidth: { base: 2.4, growth: 0.05 },
     headAspect: 0.7,
     headBackBow: 0.22,
     headSideBow: 0.09,

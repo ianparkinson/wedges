@@ -9,7 +9,7 @@ The redraw check draws a skeleton in its font's own style and compares it with t
 1. Read the glyph's outline from the font file in `data/fonts/`, at 1 em = 100, the skeleton's frame.
 1. Draw each shape as the font draws its strokes. Skeleton files don't record stroke widths, so `src/review/redraw/fonts.ts` gives each font a _stroke style_:
    - In a tapered font such as Noto, a wedge narrows from its head to a flat tail end, and each leg of a Winkelhaken narrows from the vertex to its tip.
-   - In an outlined font such as CuneiformComposite, a head and a Winkelhaken are each the outline of a triangle with its sides bowed in, and a tail is a plain line.
+   - In an outlined font such as CuneiformComposite, a head and a Winkelhaken are each the outline of a triangle with its sides bowed in, and a tail is a plain line. Lines are wider on bigger heads and Winkelhaken.
 1. Draw the glyph and the shapes on a canvas, two pixels to the unit, and count the pixels where they agree. A pixel counts as covered when it's at least half filled.
 
 The check runs in the review page and in a data test, from the same code, so the two always agree. It reads fonts with [opentype.js](https://github.com/opentypejs/opentype.js), which runs in Node and in the browser alike, and draws on an `OffscreenCanvas`. Node has no canvas, so the tests provide one from [@napi-rs/canvas](https://github.com/Brooooooklyn/canvas), which has the same API and draws with Skia, as Chrome does. Scores in the two agree to about 0.01. A rasterizer of our own would give identical scores everywhere, but it would be more code to maintain than a development dependency.
