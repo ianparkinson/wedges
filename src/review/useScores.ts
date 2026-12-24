@@ -3,8 +3,8 @@ import { useEffect, useMemo, useState } from "react"
 
 import { parseShape } from "@/core/skeleton"
 
+import { strokeStyle, type SkeletonFont } from "./redraw/fonts"
 import { glyph } from "./redraw/glyphs"
-import type { StrokeStyle } from "./redraw/impression"
 import { redraw, type RedrawScore } from "./redraw/redraw"
 import type { ReviewSign } from "./reviewSigns"
 
@@ -22,31 +22,29 @@ const SLICE = 20
 const SHOW_EVERY = 300
 
 /**
- * `signs` with the redraw check's score on each one with shapes, drawn in
- * `style` over `font`, read from `fontPath`. The scores are worked out a few
- * at a time, between which the page keeps responding, and they're kept for
- * each sign's shapes, so a sign that comes back, such as after an edit to the
- * file, needn't be scored again. They're kept by the font's path rather than
- * the font itself, which is read again whenever the development server
- * reloads the page's modules, as it does when a skeleton file changes.
+ * `signs` with the redraw check's score on each one with shapes, drawn as
+ * `skeletonFont` draws it over `font`, read from its path. The scores are
+ * worked out a few at a time, between which the page keeps responding, and
+ * they're kept for each sign's shapes, so a sign that comes back, such as
+ * after an edit to the file, needn't be scored again. They're kept by
+ * `skeletonFont` rather than by `font`, which is read again whenever the
+ * development server reloads the page's modules, as it does when a skeleton
+ * file changes.
  */
 export function useScores(
   signs: readonly ReviewSign[],
   font: Font,
-  fontPath: string,
+  skeletonFont: SkeletonFont,
   winkelhakenAngle: number,
-  style: StrokeStyle,
 ): Scores {
   const [state, setState] = useState<{
-    fontPath: string
+    skeletonFont: SkeletonFont
     winkelhakenAngle: number
-    style: StrokeStyle
     scores: ReadonlyMap<string, RedrawScore | null>
   }>()
   const scores =
-    state?.fontPath === fontPath &&
-    state.winkelhakenAngle === winkelhakenAngle &&
-    state.style === style
+    state?.skeletonFont === skeletonFont &&
+    state.winkelhakenAngle === winkelhakenAngle
       ? state.scores
       : undefined
 
@@ -72,7 +70,7 @@ export function useScores(
                 g,
                 sign.shapes!.map(parseShape),
                 winkelhakenAngle,
-                style,
+                strokeStyle(skeletonFont, sign.text),
                 sign.parts?.map((part) => part.shapes),
               )
             : null,
@@ -80,13 +78,13 @@ export function useScores(
       }
       if (next === todo.length || performance.now() - shown > SHOW_EVERY) {
         shown = performance.now()
-        setState({ fontPath, winkelhakenAngle, style, scores: new Map(done) })
+        setState({ skeletonFont, winkelhakenAngle, scores: new Map(done) })
       }
       if (next < todo.length) timer = setTimeout(work)
     }
     timer = setTimeout(work)
     return () => clearTimeout(timer)
-  }, [signs, font, fontPath, winkelhakenAngle, style, scores])
+  }, [signs, font, skeletonFont, winkelhakenAngle, scores])
 
   return useMemo(() => {
     let pending = 0
@@ -104,7 +102,7 @@ export function useScores(
 }
 
 /**
- * What a score depends on, besides the font and style: the sign, its shapes
+ * What a score depends on, besides the font: the sign, its shapes
  * and its parts.
  */
 function scoreKey(sign: ReviewSign): string {

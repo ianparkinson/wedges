@@ -4,6 +4,7 @@ import { memo, useMemo } from "react"
 import { codePoints } from "@/core/cuneiform"
 
 import { isChanged } from "./compare"
+import { strokeStyle } from "./redraw/fonts"
 import type { StrokeStyle } from "./redraw/impression"
 import type { RedrawLimits } from "./redraw/limits"
 import type { ReviewSign } from "./reviewSigns"
@@ -54,11 +55,11 @@ export const SignTile = memo(function SignTile({
         ? {
             shapes: sign.before.shapes ?? [],
             winkelhakenAngle: comparedWith.winkelhakenAngle,
-            style: comparedWith.style,
+            style: strokeStyle(comparedWith.skeletonFont, sign.text),
             font: sign.before.glyphChanged ? comparedWith.font : undefined,
           }
         : undefined,
-    [comparedWith, sign.before, changed],
+    [comparedWith, sign.text, sign.before, changed],
   )
   const astray = useMemo(
     () =>

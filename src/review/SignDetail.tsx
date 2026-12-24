@@ -10,6 +10,7 @@ import { isChanged } from "./compare"
 import type { PartSource, SavedShapes } from "./edit/draftShapes"
 import { SkeletonEditor } from "./edit/SkeletonEditor"
 import { isPageKey } from "./pageKeys"
+import { strokeStyle } from "./redraw/fonts"
 import type { StrokeStyle } from "./redraw/impression"
 import type { RedrawLimits } from "./redraw/limits"
 import { RedrawView } from "./RedrawView"
@@ -231,7 +232,7 @@ export function SignDetail({
             shapes={before.shapes}
             font={comparedWith.font}
             winkelhakenAngle={comparedWith.winkelhakenAngle}
-            style={comparedWith.style}
+            style={strokeStyle(comparedWith.skeletonFont, sign.text)}
             others={sign.shapes}
             unmatched="removed"
             showGlyph={showGlyph}

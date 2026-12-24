@@ -31,7 +31,17 @@ describe.each(skeletonIds)("data/skeletons/%s.json", (id) => {
     const { headAspect } = JSON.parse(
       readFileSync(path, "utf8"),
     ) as SkeletonFile
-    const { style } = skeletonFonts[id]!
-    if (style.kind === "outlined") expect(style.headAspect).toBe(headAspect)
+    const { style, signStyles = {} } = skeletonFonts[id]!
+    for (const drawn of [style, ...Object.values(signStyles)]) {
+      if (drawn.kind === "outlined") expect(drawn.headAspect).toBe(headAspect)
+    }
+  })
+
+  it("has every sign that its font draws in another style", () => {
+    const { skeletons } = JSON.parse(readFileSync(path, "utf8")) as SkeletonFile
+    const { signStyles = {} } = skeletonFonts[id]!
+    expect(skeletons.map((s) => s.text)).toEqual(
+      expect.arrayContaining(Object.keys(signStyles)),
+    )
   })
 })
