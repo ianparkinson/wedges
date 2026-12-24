@@ -8,7 +8,7 @@ import { Link } from "@/ui/Link/Link"
 
 import { MarkShown } from "./MarkShown"
 import { isPageKey } from "./pageKeys"
-import { skeletonFonts } from "./redraw/fonts"
+import { skeletonFonts, strokeStyle } from "./redraw/fonts"
 import { redrawLimits } from "./redraw/limits"
 import { saveShapes, skeletonFiles, useFont, useOsl } from "./reviewData"
 import styles from "./ReviewPage.module.css"
@@ -129,7 +129,7 @@ function LoadedReview({
   fontPath,
   osl,
 }: LoadedReviewProps) {
-  const { style } = skeletonFonts[fileId]!
+  const skeletonFont = skeletonFonts[fileId]!
   const limits = redrawLimits[fileId]
   const reviewed = useReviewed(fileId)
   const [group, setGroup] = useUrlState("group", "all", GROUPS)
@@ -157,9 +157,8 @@ function LoadedReview({
   const { signs, pending } = useScores(
     compared,
     font,
-    fontPath,
+    skeletonFont,
     file.winkelhakenAngle,
-    style,
   )
   const shown = useMemo(
     () =>
@@ -299,7 +298,7 @@ function LoadedReview({
                 sign={sign}
                 font={font}
                 winkelhakenAngle={file.winkelhakenAngle}
-                style={style}
+                style={strokeStyle(skeletonFont, sign.text)}
                 limits={limits}
                 comparedWith={comparedWith}
                 lines={lines}
@@ -322,7 +321,7 @@ function LoadedReview({
               partSources={partSources}
               font={font}
               winkelhakenAngle={file.winkelhakenAngle}
-              style={style}
+              style={strokeStyle(skeletonFont, selected.text)}
               limits={limits}
               comparedWith={comparedWith}
               isReviewed={

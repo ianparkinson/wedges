@@ -7,7 +7,10 @@ import type { ReviewSign } from "./reviewSigns"
 import { useScores } from "./useScores"
 
 const font = testFont()
-const style = { tailEnd: 2, taper: 2, legWidth: 0.2 }
+const skeletonFont = {
+  path: "test.ttf",
+  style: { tailEnd: 2, taper: 2, legWidth: 0.2 },
+}
 const sign = (key: string, text: string, shapes?: string[]): ReviewSign => ({
   key,
   text,
@@ -24,7 +27,7 @@ const signs = [
 describe("useScores", () => {
   it("scores each sign with shapes against its glyph, a few at a time", async () => {
     const { result } = renderHook(() =>
-      useScores(signs, font, "test.ttf", 100, style),
+      useScores(signs, font, skeletonFont, 100),
     )
     expect(result.current.pending).toBe(2)
     await waitFor(() => expect(result.current.pending).toBe(0))
@@ -37,7 +40,7 @@ describe("useScores", () => {
 
   it("keeps a sign's score, and the same object, while its shapes stay the same", async () => {
     const { result, rerender } = renderHook(
-      ({ signs }) => useScores(signs, font, "test.ttf", 100, style),
+      ({ signs }) => useScores(signs, font, skeletonFont, 100),
       { initialProps: { signs } },
     )
     await waitFor(() => expect(result.current.pending).toBe(0))
@@ -50,7 +53,7 @@ describe("useScores", () => {
 
   it("keeps the scores when the same font is read again", async () => {
     const { result, rerender } = renderHook(
-      ({ font }) => useScores(signs, font, "test.ttf", 100, style),
+      ({ font }) => useScores(signs, font, skeletonFont, 100),
       { initialProps: { font } },
     )
     await waitFor(() => expect(result.current.pending).toBe(0))
