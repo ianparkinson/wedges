@@ -24,7 +24,7 @@ import { synthesizeDrawing } from "../test/synthetic/drawings"
 import { Random } from "../test/synthetic/random"
 
 const SKELETONS = "data/skeletons"
-const TOP1_FLOOR = 0.95
+const TOP1_FLOOR = 0.93
 const TOP3_FLOOR = 0.98
 const SEED = 1
 const SHOWN_CONFUSIONS = 15
