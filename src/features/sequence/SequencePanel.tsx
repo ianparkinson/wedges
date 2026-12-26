@@ -11,6 +11,7 @@ import type { Box } from "@/lib/geometry"
 import { Button } from "@/ui/Button/Button"
 import { ButtonBar } from "@/ui/ButtonBar/ButtonBar"
 
+import { setClipboardData } from "./clipboard"
 import { CopyButton } from "./CopyButton"
 import { boundaryOnNextRow, nearestBoundary } from "./nearestBoundary"
 import styles from "./SequencePanel.module.css"
@@ -82,14 +83,16 @@ export function SequencePanel({
         onCopy={(event) => {
           // Each sign is laid out as its own box, so a selection would copy
           // with a line break between signs, and with the names read out to
-          // screen readers. A selection that reaches beyond the text is
-          // copied as the browser would.
+          // screen readers. The HTML keeps the font for word processors. A
+          // selection that reaches beyond the text is copied as the browser
+          // would.
           const selection = document.getSelection()
           if (!selection || !isWithin(selection, event.currentTarget)) return
           const signs = signElements(event.currentTarget)
             .filter((sign) => selection.containsNode(sign, true))
             .map((sign) => sign.textContent)
-          event.clipboardData.setData("text/plain", signs.join(""))
+            .join("")
+          setClipboardData(event.clipboardData, signs)
           event.preventDefault()
         }}
       >

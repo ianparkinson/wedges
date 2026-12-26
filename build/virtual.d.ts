@@ -22,3 +22,8 @@ declare module "virtual:usage" {
 
   export const usage: Readonly<Record<string, SignUsage>>
 }
+
+/** Google's WOFF2 compressor, compiled to WebAssembly. It has no types. */
+declare module "wawoff2" {
+  export function compress(ttf: Uint8Array): Promise<Uint8Array>
+}

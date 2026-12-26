@@ -10,11 +10,15 @@ export const GA2 = "𒂷"
 export const GA2_TIMES_AN = "𒂼"
 export const LAGAR = "𒇬"
 export const LAGAR_GUNU = "𒇯"
+export const SAL = "𒊩"
+export const TUG2 = "𒌆"
+export const NIN = "𒎏"
 
 /**
  * A sign database with a few real signs, PA, TE, SI and ŠA, the sequence
- * PA.TE.SI, read ensi₂, the compound |GA₂×AN| with its parts, and LAGAR with
- * its variant LAGAR@g. None has samples. Only ŠA has usage data.
+ * PA.TE.SI, read ensi₂, the compound |GA₂×AN| with its parts, the diri
+ * compound |SAL.TUG₂|, read nin, with its parts, and LAGAR with its variant
+ * LAGAR@g. None has samples. Only ŠA has usage data.
  */
 export const smallDatabase = new SignDatabase(
   [],
@@ -76,6 +80,25 @@ export const smallDatabase = new SignDatabase(
         values: ["du₆", "dul₆"],
         variant: { of: LAGAR, modifier: "g" },
       },
+      {
+        char: SAL,
+        name: "SAL",
+        oslId: "o0000522",
+        values: ["munus", "sal"],
+      },
+      {
+        char: TUG2,
+        name: "TUG₂",
+        oslId: "o0000557",
+        values: ["tug₂", "tuku₂"],
+      },
+      {
+        char: NIN,
+        name: "|SAL.TUG₂|",
+        oslId: "o0002323",
+        values: ["ereš", "nin"],
+        compound: { operator: ".", parts: [SAL, TUG2] },
+      },
     ],
     sequences: [
       {
@@ -105,5 +128,8 @@ export const smallDatabase = new SignDatabase(
     [GA2_TIMES_AN]: "CUNEIFORM SIGN GA2 TIMES AN",
     [LAGAR]: "CUNEIFORM SIGN LAGAR",
     [LAGAR_GUNU]: "CUNEIFORM SIGN LAGAR GUNU",
+    [SAL]: "CUNEIFORM SIGN SAL",
+    [TUG2]: "CUNEIFORM SIGN TUG2",
+    [NIN]: "CUNEIFORM SIGN NIN",
   },
 )

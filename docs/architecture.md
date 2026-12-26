@@ -56,13 +56,12 @@ The app loads the data after the first paint, in `src/app/useSignDatabase.ts`. I
 
 The app shows cuneiform characters in the candidates, the text, and the lookup results. Android ships Noto Sans Cuneiform, but iOS and many desktops have no cuneiform font, so the characters would show as empty boxes there. The skeletons are also traced over Noto, so a candidate looks like what was drawn.
 
-The app serves the unhinted TTF of Noto Sans Cuneiform from `data/fonts/noto/`, unmodified, with its license:
+The app serves Noto Sans Cuneiform as a WOFF2, converted when the app is built from the unhinted TTF in `data/fonts/noto/`, which is kept there unmodified, with its license:
 
+- [`build/woff2/`](../build/woff2/) converts the TTF to WOFF2 when the dev server or a build starts, and writes it to `node_modules/.cache/woff2/`. Only the original TTF is in the repo.
 - The `@font-face` rule in `src/app/fonts.css` uses the font for the cuneiform blocks only, with `unicode-range`.
 - `index.html` preloads the font with the page. Without that, the browser would wait for the first cuneiform character before fetching the font, but the app shows signs as soon as someone draws.
 - Until the font arrives, text is drawn in the system font (`font-display: swap`).
-
-Fonts are served as they are, not converted to WOFF2 or subset, because some fonts' terms forbid distributing modified copies. The same files serve as tracing references for their skeletons. The TTF is about 820 kB, or about 380 kB with gzip, which GitHub Pages applies. Fontsource's WOFF2 is about 470 kB, and can't be compressed further.
 
 A font update can move glyphs, so the skeletons are pinned to the font file they were traced over. See [Skeleton format](skeleton-format.md#font) and [Automated updates](automated-updates.md#fonts).
 
