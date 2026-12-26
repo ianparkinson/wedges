@@ -4,8 +4,10 @@ import { basename } from "node:path"
 
 import { describe, expect, it } from "vitest"
 
+import { typefaces } from "@/app/typefaces"
 import type { SkeletonFile } from "@/core/types"
 import { skeletonFonts } from "@/review/redraw/fonts"
+import { readFont } from "@/review/redraw/glyphs"
 
 const skeletonIds = readdirSync("data/skeletons").map((name) =>
   basename(name, ".json"),
@@ -13,6 +15,20 @@ const skeletonIds = readdirSync("data/skeletons").map((name) =>
 
 it("names a font for each skeleton file, and only for those", () => {
   expect(Object.keys(skeletonFonts).toSorted()).toEqual(skeletonIds.toSorted())
+})
+
+describe.each(typefaces)("the typeface $name", ({ id, name }) => {
+  it("has a skeleton file", () => {
+    expect(skeletonIds).toContain(id)
+  })
+
+  it("is named as its font names itself", () => {
+    const bytes = readFileSync(`data/fonts/${skeletonFonts[id]!.path}`)
+    const font = readFont(
+      bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength),
+    )
+    expect(font.getEnglishName("fontFamily")).toBe(name)
+  })
 })
 
 describe.each(skeletonIds)("data/skeletons/%s.json", (id) => {
