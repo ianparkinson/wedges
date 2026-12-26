@@ -8,7 +8,7 @@ import { createRoot } from "react-dom/client"
 
 import { countVisit } from "@/app/analytics"
 import { App } from "@/app/App"
-import { chosenTypeface, showTypeface } from "@/app/typefaces"
+import { chosenTypeface, showTypeface } from "@/features/typeface/typefaces"
 
 showTypeface(chosenTypeface(), document.documentElement)
 

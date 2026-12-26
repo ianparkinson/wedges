@@ -17,4 +17,16 @@ describe("Link", () => {
       "target",
     )
   })
+
+  it("downloads a file under the name given", () => {
+    render(
+      <Link href="/fonts/Font.ttf" download="Font.ttf">
+        Download
+      </Link>,
+    )
+    expect(screen.getByRole("link", { name: "Download" })).toHaveAttribute(
+      "download",
+      "Font.ttf",
+    )
+  })
 })
