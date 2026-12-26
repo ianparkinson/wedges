@@ -25,6 +25,7 @@
   --space-8: 32px;
 
   --font-body: system-ui, sans-serif;
+  /* main.tsx replaces it with the chosen typeface's stack. */
   --font-cuneiform: "Noto Sans Cuneiform", sans-serif;
   --text-sm: 0.875rem;
   --text-md: 1rem;

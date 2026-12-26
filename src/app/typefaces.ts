@@ -18,7 +18,39 @@ export const typefaces: readonly Typeface[] = [
     loadSkeletons: async () =>
       (await import("../../data/skeletons/noto.json")).default as SkeletonFile,
   },
+  {
+    id: "cuneiformComposite",
+    name: "CuneiformComposite",
+    loadSkeletons: async () =>
+      (await import("../../data/skeletons/cuneiformComposite.json"))
+        .default as SkeletonFile,
+  },
 ]
 
 /** The typeface that the app shows until someone chooses another. */
 export const defaultTypeface: Typeface = typefaces[0]!
+
+/**
+ * The typeface that draws the signs the chosen one lacks. Noto has every sign
+ * the app knows.
+ */
+export const fallbackTypeface: Typeface = typefaces[0]!
+
+/**
+ * The typeface to show signs in: the default or, in development, the one
+ * whose skeletons the URL names, as in `?skeletons=cuneiformComposite`.
+ */
+export function chosenTypeface(): Typeface {
+  const id = new URLSearchParams(location.search).get("skeletons")
+  const named = typefaces.find((typeface) => typeface.id === id)
+  return (import.meta.env.DEV && named) || defaultTypeface
+}
+
+/**
+ * The CSS font stack for a typeface: its font, then the fallback's for the
+ * signs it lacks.
+ */
+export function fontStack(typeface: Typeface): string {
+  const fonts = new Set([typeface.name, fallbackTypeface.name])
+  return [...fonts].map((name) => `"${name}"`).join(", ") + ", sans-serif"
+}

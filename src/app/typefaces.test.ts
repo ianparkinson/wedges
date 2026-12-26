@@ -1,0 +1,52 @@
+import { afterEach, describe, expect, it, vi } from "vitest"
+
+import {
+  chosenTypeface,
+  defaultTypeface,
+  fallbackTypeface,
+  fontStack,
+  typefaces,
+} from "./typefaces"
+
+const composite = typefaces.find(({ id }) => id === "cuneiformComposite")!
+
+afterEach(() => {
+  vi.unstubAllEnvs()
+  history.replaceState(null, "", "/")
+})
+
+describe("chosenTypeface", () => {
+  it("is the default without skeletons in the URL", () => {
+    expect(chosenTypeface()).toBe(defaultTypeface)
+  })
+
+  it("is the one whose skeletons the URL names, in development", () => {
+    history.replaceState(null, "", "/?skeletons=cuneiformComposite")
+    expect(chosenTypeface()).toBe(composite)
+  })
+
+  it("is the default when the URL names skeletons of no typeface, such as a draft file", () => {
+    history.replaceState(null, "", "/?skeletons=noto-next")
+    expect(chosenTypeface()).toBe(defaultTypeface)
+  })
+
+  it("ignores the URL in production", () => {
+    vi.stubEnv("DEV", false)
+    history.replaceState(null, "", "/?skeletons=cuneiformComposite")
+    expect(chosenTypeface()).toBe(defaultTypeface)
+  })
+})
+
+describe("fontStack", () => {
+  it("falls back to the fallback typeface's font", () => {
+    expect(fontStack(composite)).toBe(
+      `"CuneiformComposite", "Noto Sans Cuneiform", sans-serif`,
+    )
+  })
+
+  it("names the fallback's font once", () => {
+    expect(fontStack(fallbackTypeface)).toBe(
+      `"Noto Sans Cuneiform", sans-serif`,
+    )
+  })
+})
