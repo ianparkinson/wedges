@@ -10,7 +10,7 @@ import {
   type SignDatabase,
   type SignListEntry,
 } from "@/core/signs"
-import type { SignUsage, UsageLanguage } from "@/core/types"
+import type { CompoundOperator, SignUsage, UsageLanguage } from "@/core/types"
 import { describeWord } from "@/core/usage"
 import { Button } from "@/ui/Button/Button"
 import { Link } from "@/ui/Link/Link"
@@ -38,6 +38,7 @@ export function SignInfo({ about, signDatabase, onInsert }: SignInfoProps) {
   const chars = charsOf(about)
   const usage = signDatabase.usage(chars)
   const { values, formOf } = about
+  const signs = signsOf(about)
 
   return (
     <div className={styles.panel}>
@@ -62,24 +63,9 @@ export function SignInfo({ about, signDatabase, onInsert }: SignInfoProps) {
             <dd>{formOf}</dd>
           </>
         )}
-        {about.kind === "sign" ? (
+        {signs && <SignList chars={signs} signDatabase={signDatabase} />}
+        {about.kind === "sign" && (
           <SignFacts sign={about} signDatabase={signDatabase} />
-        ) : (
-          <>
-            <dt>Signs</dt>
-            <dd>
-              <ul className={styles.signs}>
-                {[...chars].map((char, i) => (
-                  <li key={i}>
-                    <span className={styles.sign} aria-hidden="true">
-                      {char}
-                    </span>{" "}
-                    {signDatabase.sign(char)?.name} {codePoint(char)}
-                  </li>
-                ))}
-              </ul>
-            </dd>
-          </>
         )}
         {usage && <UsageFacts usage={usage} />}
       </dl>
@@ -91,9 +77,52 @@ export function SignInfo({ about, signDatabase, onInsert }: SignInfoProps) {
 }
 
 /**
- * The facts about a sign alone: the parts of a compound, the sign a variant
- * is a variant of, the sign's own variants, its code point and Unicode
- * block.
+ * The signs that a sign list entry is written with, in a row: a sequence's,
+ * or the parts of a compound written side by side, such as |SAL.TUG₂|. Other
+ * signs have none.
+ */
+function signsOf(about: SignListEntry): readonly string[] | undefined {
+  switch (about.kind) {
+    case "sequence":
+      return [...about.chars]
+    case "sign":
+      return about.compound && isSideBySide(about.compound.operator)
+        ? about.compound.parts
+        : undefined
+  }
+}
+
+/** Signs written in a row, one per line, by name and code point. */
+function SignList({
+  chars,
+  signDatabase,
+}: {
+  chars: readonly string[]
+  signDatabase: SignDatabase
+}) {
+  return (
+    <>
+      <dt>Signs</dt>
+      <dd>
+        <ul className={styles.signs}>
+          {chars.map((char, i) => (
+            <li key={i}>
+              <span className={styles.sign} aria-hidden="true">
+                {char}
+              </span>{" "}
+              {signDatabase.sign(char)?.name} {codePoint(char)}
+            </li>
+          ))}
+        </ul>
+      </dd>
+    </>
+  )
+}
+
+/**
+ * The facts about a sign alone: the parts of a compound whose parts aren't
+ * written side by side, the sign a variant is a variant of, the sign's own
+ * variants, its code point and Unicode block.
  */
 function SignFacts({
   sign,
@@ -114,7 +143,7 @@ function SignFacts({
 
   return (
     <>
-      {compound && (
+      {compound && !isSideBySide(compound.operator) && (
         <>
           <dt>Parts</dt>
           <dd>
@@ -159,6 +188,11 @@ function SignFacts({
       </dd>
     </>
   )
+}
+
+/** Whether a compound's parts are written side by side, as in a diri compound. */
+function isSideBySide(operator: CompoundOperator): boolean {
+  return operator === "." || operator === "+"
 }
 
 /** The languages with usage data, in the order the panel shows them. */

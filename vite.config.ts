@@ -8,6 +8,7 @@ import { oslPlugin } from "./build/osl/vitePlugin.ts"
 import { touchIconPlugin } from "./build/touchIcon/vitePlugin.ts"
 import { unicodePlugin } from "./build/unicode/vitePlugin.ts"
 import { usagePlugin } from "./build/usage/vitePlugin.ts"
+import { woff2Plugin } from "./build/woff2/vitePlugin.ts"
 import { reviewPlugin } from "./src/review/server/vitePlugin.ts"
 
 // GitHub Pages serves the site from https://ianparkinson.github.io/wedges/.
@@ -28,6 +29,7 @@ export default defineConfig({
     usagePlugin(),
     unicodePlugin(),
     touchIconPlugin(),
+    woff2Plugin(),
     reviewPlugin(),
   ],
   build: {
