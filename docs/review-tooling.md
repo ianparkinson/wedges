@@ -95,4 +95,4 @@ The page updates as soon as a skeleton file changes, whether the page saved it o
 
 ## Try skeletons in the app
 
-The accuracy benchmark draws its test signs from the skeletons it tests, so it can't show whether new skeletons match what people draw. To try them by hand, open the app in development with the skeleton file named in the URL, such as http://localhost:5173/wedges/?skeletons=noto-next for `noto-next.json`, or follow **Draw with these skeletons** on the review page. The app then matches against that file instead of `noto.json`. The production build ignores the parameter.
+The accuracy benchmark draws its test signs from the skeletons it tests, so it can't show whether new skeletons match what people draw. To try them by hand, open the app in development with the skeleton file named in the URL, such as http://localhost:5173/wedges/?skeletons=noto-next for `noto-next.json`, or follow **Draw with these skeletons** on the review page. The app then matches against that file instead of the default typeface's, `noto.json`. The production build ignores the parameter.

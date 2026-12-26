@@ -63,6 +63,8 @@ The app serves Noto Sans Cuneiform as a WOFF2, converted when the app is built f
 - `index.html` preloads the font with the page. Without that, the browser would wait for the first cuneiform character before fetching the font, but the app shows signs as soon as someone draws.
 - Until the font arrives, text is drawn in the system font (`font-display: swap`).
 
+The typefaces the app offers are listed in `src/app/typefaces.ts`, each by the name of its skeleton file in `data/skeletons/`. For now Noto is the only one.
+
 A font update can move glyphs, so the skeletons are pinned to the font file they were traced over. See [Skeleton format](skeleton-format.md#font) and [Automated updates](automated-updates.md#fonts).
 
 ## Hosting
