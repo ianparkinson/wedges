@@ -5,6 +5,7 @@ import {
   defaultTypeface,
   fallbackTypeface,
   fontStack,
+  showTypeface,
   typefaces,
 } from "./typefaces"
 
@@ -47,6 +48,22 @@ describe("fontStack", () => {
   it("names the fallback's font once", () => {
     expect(fontStack(fallbackTypeface)).toBe(
       `"Noto Sans Cuneiform", sans-serif`,
+    )
+  })
+})
+
+describe("showTypeface", () => {
+  it("sets the font stack and how far to lift signs, the fallback's too", () => {
+    const root = document.createElement("div")
+    showTypeface(composite, root)
+    expect(root.style.getPropertyValue("--font-cuneiform")).toBe(
+      fontStack(composite),
+    )
+    expect(root.style.getPropertyValue("--sign-lift")).toBe(
+      `${composite.lift}em`,
+    )
+    expect(root.style.getPropertyValue("--fallback-sign-lift")).toBe(
+      `${fallbackTypeface.lift}em`,
     )
   })
 })

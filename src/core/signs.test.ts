@@ -70,6 +70,11 @@ describe("SignDatabase", () => {
     expect(db.sign("𒀀")?.samples).toEqual([])
   })
 
+  it("knows which signs have skeletons", () => {
+    expect(db.hasSkeleton("𒀭")).toBe(true)
+    expect(db.hasSkeleton("𒀀")).toBe(false)
+  })
+
   it("leaves out entries with no shapes", () => {
     const file: SkeletonFile = {
       ...skeletons("𒁹"),
