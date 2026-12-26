@@ -9,11 +9,14 @@ import {
   GA2_TIMES_AN,
   LAGAR,
   LAGAR_GUNU,
+  NIN,
   PA,
   ŠA,
+  SAL,
   SI,
   smallDatabase,
   TE,
+  TUG2,
 } from "@test/smallDatabase"
 
 import { SignInfo } from "./SignInfo"
@@ -93,6 +96,17 @@ describe("SignInfo", () => {
   it("shows a compound's parts, joined as its name joins them", () => {
     renderPanel(sign(GA2_TIMES_AN))
     expect(fact("Parts")).toBe(`${GA2} GA₂ × ${AN} AN`)
+  })
+
+  it("lists the signs a diri compound is written with, as for a sequence", () => {
+    renderPanel(sign(NIN))
+    expect(fact("Signs")).toBe(`${SAL} SAL U+122A9${TUG2} TUG₂ U+12306`)
+    expect(screen.queryByText("Parts")).not.toBeInTheDocument()
+  })
+
+  it("still gives a diri compound's own code point", () => {
+    renderPanel(sign(NIN))
+    expect(fact("Unicode")).toBe("U+1238F CUNEIFORM SIGN NINCuneiform block")
   })
 
   it("lists a sign's variants, with their modifiers", () => {
