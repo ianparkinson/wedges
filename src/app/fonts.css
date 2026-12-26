@@ -5,6 +5,12 @@
  * The app loads each as a WOFF2, which build/woff2/ converts from the TTF
  * vendored unmodified in data/fonts/.
  *
+ * Each covers U+0020 SPACE as well as the cuneiform blocks. A browser takes the
+ * height of a line from the first font in the stack that covers the space,
+ * so without it, lines of signs would take their height from the system's
+ * sans-serif font, which differs from device to device, and the signs
+ * wouldn't sit where typefaces.ts expects.
+ *
  * Noto Sans Cuneiform, the default typeface. index.html preloads it, so it
  * arrives before the first sign is drawn.
  */
@@ -15,7 +21,7 @@
   font-display: swap;
   src: url("/node_modules/.cache/woff2/noto/NotoSansCuneiform-Regular.woff2")
     format("woff2");
-  unicode-range: U+12000-1254F;
+  unicode-range: U+0020, U+12000-1254F;
 }
 
 /*
@@ -29,5 +35,5 @@
   font-display: swap;
   src: url("/node_modules/.cache/woff2/oracc/cuneiformComposite/CuneiformComposite.woff2")
     format("woff2");
-  unicode-range: U+12000-1254F;
+  unicode-range: U+0020, U+12000-1254F;
 }

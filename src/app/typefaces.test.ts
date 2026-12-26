@@ -5,6 +5,7 @@ import {
   defaultTypeface,
   fallbackTypeface,
   fontStack,
+  showTypeface,
   typefaces,
 } from "./typefaces"
 
@@ -48,5 +49,18 @@ describe("fontStack", () => {
     expect(fontStack(fallbackTypeface)).toBe(
       `"Noto Sans Cuneiform", sans-serif`,
     )
+  })
+})
+
+describe("showTypeface", () => {
+  it("sets the font stack and how far to lift signs, the fallback's too", () => {
+    const root = document.createElement("div")
+    showTypeface(composite, root)
+    expect(root.style.getPropertyValue("--font-cuneiform")).toBe(
+      fontStack(composite),
+    )
+    // Composite's signs, and Noto's, lifted to the middle of Composite's line.
+    expect(root.style.getPropertyValue("--sign-lift")).toBe("0.119em")
+    expect(root.style.getPropertyValue("--fallback-sign-lift")).toBe("0.206em")
   })
 })

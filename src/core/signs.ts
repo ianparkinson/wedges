@@ -84,21 +84,24 @@ export class SignDatabase {
   private readonly sequenceByChars: ReadonlyMap<string, Sequence>
   private readonly variantsByBase: ReadonlyMap<string, readonly Sign[]>
   private readonly compoundsByParts: ReadonlyMap<string, readonly Sign[]>
+  private readonly fontChars: ReadonlySet<string>
   private readonly valueUses: Readonly<Record<string, number>>
   private readonly usageByChars: Readonly<Record<string, SignUsage>>
 
   /**
    * Joins skeleton files with the Oracc data, with each sign's and sequence's
    * common values by language, and with each character's Unicode name, both
-   * keyed by characters. Skeletons for characters the Oracc data doesn't
-   * list, and entries with no shapes, are left out; the data tests check that
-   * every skeleton's characters are listed.
+   * keyed by characters, and with the characters that the skeletons' font
+   * draws. Skeletons for characters the Oracc data doesn't list, and entries
+   * with no shapes, are left out; the data tests check that every skeleton's
+   * characters are listed.
    */
   constructor(
     skeletonFiles: readonly SkeletonFile[],
     osl: OslData,
     usage: Readonly<Record<string, SignUsage>> = {},
     unicodeNames: Readonly<Record<string, string>> = {},
+    fontChars: Iterable<string> = "",
   ) {
     const samples = new Map<string, PreparedSample[]>()
     for (const file of skeletonFiles) {
@@ -123,6 +126,7 @@ export class SignDatabase {
       valuesByUse: sign.valuesByUse ?? sign.values,
       samples: samples.get(sign.char) ?? [],
     }))
+    this.fontChars = new Set(fontChars)
     this.byChar = new Map(this.signs.map((s) => [s.char, s]))
     this.drawable = [...samples.keys()]
       .map((char) => this.byChar.get(char))
@@ -184,6 +188,11 @@ export class SignDatabase {
    */
   compounds(parts: string): readonly Sign[] {
     return this.compoundsByParts.get(parts) ?? []
+  }
+
+  /** Whether the font draws this character. */
+  isInFont(char: string): boolean {
+    return this.fontChars.has(char)
   }
 
   /** The sequence with these characters, if the Oracc data lists one. */

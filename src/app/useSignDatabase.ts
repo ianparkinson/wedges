@@ -30,13 +30,16 @@ export function useSignDatabase(): SignDatabase | undefined {
 }
 
 async function loadSignDatabase(): Promise<SignDatabase> {
-  const [{ osl }, { usage }, { unicodeNames }, skeletons] = await Promise.all([
-    import("virtual:osl"),
-    import("virtual:usage"),
-    import("virtual:unicode"),
-    loadSkeletons(),
-  ])
-  return new SignDatabase([skeletons], osl, usage, unicodeNames)
+  const [{ osl }, { usage }, { unicodeNames }, { fontChars }, skeletons] =
+    await Promise.all([
+      import("virtual:osl"),
+      import("virtual:usage"),
+      import("virtual:unicode"),
+      import("virtual:font-chars"),
+      loadSkeletons(),
+    ])
+  const chars = fontChars[chosenTypeface().name]
+  return new SignDatabase([skeletons], osl, usage, unicodeNames, chars)
 }
 
 /**

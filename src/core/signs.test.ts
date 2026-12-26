@@ -70,6 +70,12 @@ describe("SignDatabase", () => {
     expect(db.sign("𒀀")?.samples).toEqual([])
   })
 
+  it("knows which signs the font draws", () => {
+    const inFont = new SignDatabase([], osl, {}, {}, "𒁹𒀭")
+    expect(inFont.isInFont("𒀭")).toBe(true)
+    expect(inFont.isInFont("𒀀")).toBe(false)
+  })
+
   it("leaves out entries with no shapes", () => {
     const file: SkeletonFile = {
       ...skeletons("𒁹"),

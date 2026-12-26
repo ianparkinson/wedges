@@ -3,4 +3,5 @@
   font-size: var(--text-chip-sign);
   line-height: 1;
   white-space: nowrap;
+  translate: 0 calc(-1 * var(--sign-lift));
 }
