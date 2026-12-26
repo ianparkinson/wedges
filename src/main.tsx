@@ -8,6 +8,12 @@ import { createRoot } from "react-dom/client"
 
 import { countVisit } from "@/app/analytics"
 import { App } from "@/app/App"
+import { chosenTypeface, fontStack } from "@/app/typefaces"
+
+document.documentElement.style.setProperty(
+  "--font-cuneiform",
+  fontStack(chosenTypeface()),
+)
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

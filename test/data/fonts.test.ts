@@ -29,6 +29,11 @@ describe.each(typefaces)("the typeface $name", ({ id, name }) => {
     )
     expect(font.getEnglishName("fontFamily")).toBe(name)
   })
+
+  it("has a font in fonts.css", () => {
+    const css = readFileSync("src/app/fonts.css", "utf8")
+    expect(css).toContain(`font-family: "${name}";`)
+  })
 })
 
 describe.each(skeletonIds)("data/skeletons/%s.json", (id) => {

@@ -23,6 +23,7 @@ const WOFF2_FOLDER = fileURLToPath(
  */
 const FONTS = woff2Fonts(TTF_FOLDER, WOFF2_FOLDER, [
   "noto/NotoSansCuneiform-Regular.ttf",
+  "oracc/cuneiformComposite/CuneiformComposite.ttf",
 ])
 
 /**

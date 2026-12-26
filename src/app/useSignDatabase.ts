@@ -3,7 +3,7 @@ import { useEffect, useState } from "react"
 import { SignDatabase } from "@/core/signs"
 import type { SkeletonFile } from "@/core/types"
 
-import { defaultTypeface } from "./typefaces"
+import { chosenTypeface } from "./typefaces"
 
 let loading: Promise<SignDatabase> | undefined
 
@@ -40,7 +40,7 @@ async function loadSignDatabase(): Promise<SignDatabase> {
 }
 
 /**
- * The skeletons to match against: the default typeface's or, in development,
+ * The skeletons to match against: the chosen typeface's or, in development,
  * the file the URL names, as in `?skeletons=noto-next` for noto-next.json, to
  * try out new skeletons.
  */
@@ -55,5 +55,5 @@ async function loadSkeletons(): Promise<SkeletonFile> {
     if (load) return load()
   }
 
-  return defaultTypeface.loadSkeletons()
+  return chosenTypeface().loadSkeletons()
 }
