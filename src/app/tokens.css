@@ -25,8 +25,15 @@
   --space-8: 32px;
 
   --font-body: system-ui, sans-serif;
-  /* main.tsx replaces it with the chosen typeface's stack. */
+  /*
+   * The cuneiform font stack, and how far to lift signs to center them in
+   * the line: in the chosen typeface, and in the fallback typeface for the
+   * signs the chosen one lacks, which are marked data-fallback. main.tsx
+   * replaces these with the chosen typeface's from typefaces.ts.
+   */
   --font-cuneiform: "Noto Sans Cuneiform", sans-serif;
+  --sign-lift: 0.14em;
+  --fallback-sign-lift: 0.14em;
   --text-sm: 0.875rem;
   --text-md: 1rem;
   --text-lg: 1.25rem;

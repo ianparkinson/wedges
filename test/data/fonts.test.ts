@@ -17,7 +17,7 @@ it("names a font for each skeleton file, and only for those", () => {
   expect(Object.keys(skeletonFonts).toSorted()).toEqual(skeletonIds.toSorted())
 })
 
-describe.each(typefaces)("the typeface $name", ({ id, name }) => {
+describe.each(typefaces)("the typeface $name", ({ id, name, lift }) => {
   it("has a skeleton file", () => {
     expect(skeletonIds).toContain(id)
   })
@@ -28,6 +28,27 @@ describe.each(typefaces)("the typeface $name", ({ id, name }) => {
       bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength),
     )
     expect(font.getEnglishName("fontFamily")).toBe(name)
+  })
+
+  it("lifts its signs to the middle of the line", () => {
+    // The middle of the line box, above the baseline, less the middle of a
+    // typical sign's ink, in the main Cuneiform block.
+    const bytes = readFileSync(`data/fonts/${skeletonFonts[id]!.path}`)
+    const font = readFont(
+      bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength),
+    )
+    const { ascender, descender } = font
+    const middles: number[] = []
+    for (let code = 0x12000; code <= 0x123ff; code++) {
+      const glyph = font.charToGlyph(String.fromCodePoint(code))
+      if (glyph.index === 0) continue
+      const { y1, y2 } = glyph.getBoundingBox()
+      middles.push((y1 + y2) / 2)
+    }
+    middles.sort((a, b) => a - b)
+    const ink = middles[Math.floor(middles.length / 2)]!
+    const centering = ((ascender + descender) / 2 - ink) / font.unitsPerEm
+    expect(lift).toBeCloseTo(centering, 2)
   })
 
   it("has a font in fonts.css", () => {

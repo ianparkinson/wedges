@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vitest"
 
 import { type SequenceState } from "@/core/sequence"
 import { SignDatabase } from "@/core/signs"
+import type { SkeletonFile } from "@/core/types"
 import { tapText } from "@test/tapText"
 
 import { SequencePanel } from "./SequencePanel"
@@ -11,7 +12,22 @@ import { SequencePanel } from "./SequencePanel"
 const AN = "𒀭"
 const KA = "𒅗"
 
-const database = new SignDatabase([], {
+/** Skeletons for AN alone, as if its font lacked KA. */
+const skeletons: SkeletonFile = {
+  version: 2,
+  font: {
+    family: "Test Font",
+    version: "1.0",
+    unitsPerEm: 1000,
+    sha256: "0".repeat(64),
+  },
+  wedges: "tapered",
+  headLean: 0,
+  winkelhakenAngle: 90,
+  skeletons: [{ text: AN, shapes: ["w 50 100 270 100 15"] }],
+}
+
+const database = new SignDatabase([skeletons], {
   signs: [
     { char: AN, name: "AN", oslId: "o0000099", values: ["an"] },
     { char: KA, name: "KA", oslId: "o0000342", values: ["ka"] },
@@ -39,6 +55,15 @@ describe("SequencePanel", () => {
       "Draw or look up signs to add them",
     )
     expect(within(text).getByText("AN KA AN")).toBeInTheDocument()
+  })
+
+  it("marks the signs that the font lacks, to be drawn in the fallback's", () => {
+    renderPanel({ items: [AN, KA], cursor: 2, cursorPlaced: false })
+    const text = screen.getByRole("textbox", { name: "Signs" })
+    const marked = [...text.querySelectorAll("[data-sign]")].map((sign) =>
+      sign.hasAttribute("data-fallback"),
+    )
+    expect(marked).toEqual([false, true])
   })
 
   it("names a sign by its character until the sign data has loaded", () => {

@@ -186,6 +186,14 @@ export class SignDatabase {
     return this.compoundsByParts.get(parts) ?? []
   }
 
+  /**
+   * Whether the skeletons have a sign with this character, so that the font
+   * they were traced over draws it.
+   */
+  hasSkeleton(char: string): boolean {
+    return (this.byChar.get(char)?.samples.length ?? 0) > 0
+  }
+
   /** The sequence with these characters, if the Oracc data lists one. */
   sequence(chars: string): Sequence | undefined {
     return this.sequenceByChars.get(chars)

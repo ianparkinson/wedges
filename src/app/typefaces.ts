@@ -6,6 +6,12 @@ export interface Typeface {
   readonly id: string
   /** The font's family name, as the app shows it and fonts.css names it. */
   readonly name: string
+  /**
+   * How far to lift the font's signs, in em, to center them in the line. The
+   * font's line box is centered on the middle of its ascent and descent, but
+   * most signs sit lower than that.
+   */
+  readonly lift: number
   /** Loads the skeletons traced over the font, in a chunk of their own. */
   readonly loadSkeletons: () => Promise<SkeletonFile>
 }
@@ -15,12 +21,14 @@ export const typefaces: readonly Typeface[] = [
   {
     id: "noto",
     name: "Noto Sans Cuneiform",
+    lift: 0.14,
     loadSkeletons: async () =>
       (await import("../../data/skeletons/noto.json")).default as SkeletonFile,
   },
   {
     id: "cuneiformComposite",
     name: "CuneiformComposite",
+    lift: 0.12,
     loadSkeletons: async () =>
       (await import("../../data/skeletons/cuneiformComposite.json"))
         .default as SkeletonFile,
@@ -53,4 +61,15 @@ export function chosenTypeface(): Typeface {
 export function fontStack(typeface: Typeface): string {
   const fonts = new Set([typeface.name, fallbackTypeface.name])
   return [...fonts].map((name) => `"${name}"`).join(", ") + ", sans-serif"
+}
+
+/**
+ * Shows signs in a typeface: sets the font stack, and how far to lift the
+ * typeface's signs and the fallback's, as custom properties on the page. See
+ * tokens.css.
+ */
+export function showTypeface(typeface: Typeface, root: HTMLElement) {
+  root.style.setProperty("--font-cuneiform", fontStack(typeface))
+  root.style.setProperty("--sign-lift", `${typeface.lift}em`)
+  root.style.setProperty("--fallback-sign-lift", `${fallbackTypeface.lift}em`)
 }

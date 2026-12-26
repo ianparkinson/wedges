@@ -101,7 +101,13 @@ export function SequencePanel({
         )}
         {items.map((item, i) => (
           <span key={i} className={styles.item} aria-hidden="true">
-            <span className={styles.sign} data-sign>
+            <span
+              className={styles.sign}
+              data-sign
+              data-fallback={
+                signDatabase && !signDatabase.hasSkeleton(item) ? "" : undefined
+              }
+            >
               {item}
             </span>
             {caretAt === 0 && i === 0 && (

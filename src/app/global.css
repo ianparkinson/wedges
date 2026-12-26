@@ -9,3 +9,8 @@ body {
   font-size: var(--text-md);
   line-height: 1.5;
 }
+
+/* A sign that the chosen typeface lacks, drawn in the fallback's font. */
+[data-fallback] {
+  --sign-lift: var(--fallback-sign-lift);
+}
