@@ -2,8 +2,7 @@ import { useEffect, useState } from "react"
 
 import { SignDatabase } from "@/core/signs"
 import type { SkeletonFile } from "@/core/types"
-
-import { chosenTypeface } from "./typefaces"
+import { chosenTypeface } from "@/features/typeface/typefaces"
 
 let loading: Promise<SignDatabase> | undefined
 

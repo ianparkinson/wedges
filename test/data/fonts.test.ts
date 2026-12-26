@@ -4,8 +4,8 @@ import { basename } from "node:path"
 
 import { describe, expect, it } from "vitest"
 
-import { typefaces } from "@/app/typefaces"
 import type { SkeletonFile } from "@/core/types"
+import { typefaces } from "@/features/typeface/typefaces"
 import { skeletonFonts } from "@/review/redraw/fonts"
 import { readFont } from "@/review/redraw/glyphs"
 

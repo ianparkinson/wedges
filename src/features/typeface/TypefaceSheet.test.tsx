@@ -1,0 +1,67 @@
+import { render, screen } from "@testing-library/react"
+import userEvent from "@testing-library/user-event"
+import { describe, expect, it, vi } from "vitest"
+
+import { defaultTypeface, typefaces } from "./typefaces"
+import { TypefaceSheet } from "./TypefaceSheet"
+
+const composite = typefaces.find(({ id }) => id === "cuneiformComposite")!
+
+describe("TypefaceSheet", () => {
+  it("offers each typeface by name, with the chosen one checked", () => {
+    render(
+      <TypefaceSheet
+        isOpen
+        onClose={() => {}}
+        chosen={composite}
+        onChoose={() => {}}
+      />,
+    )
+    const radios = screen.getAllByRole("radio")
+    expect(radios.map((radio) => radio.closest("label")?.textContent)).toEqual(
+      typefaces.map(({ name }) => expect.stringContaining(name) as string),
+    )
+    expect(
+      screen.getByRole("radio", { name: "CuneiformComposite" }),
+    ).toBeChecked()
+    expect(screen.getByRole("radiogroup")).toHaveAccessibleDescription(
+      "Your choice is saved in this browser.",
+    )
+  })
+
+  it("shows sample signs in each typeface's font", () => {
+    render(
+      <TypefaceSheet
+        isOpen
+        onClose={() => {}}
+        chosen={defaultTypeface}
+        onChoose={() => {}}
+      />,
+    )
+    const samples = screen.getAllByText("𒀀").map((sign) => sign.parentElement!)
+    expect(
+      samples.map((sample) =>
+        sample.style.getPropertyValue("--font-cuneiform"),
+      ),
+    ).toEqual([
+      `"Noto Sans Cuneiform", sans-serif`,
+      `"CuneiformComposite", "Noto Sans Cuneiform", sans-serif`,
+    ])
+  })
+
+  it("reports the typeface someone picks", async () => {
+    const onChoose = vi.fn()
+    render(
+      <TypefaceSheet
+        isOpen
+        onClose={() => {}}
+        chosen={defaultTypeface}
+        onChoose={onChoose}
+      />,
+    )
+    await userEvent.click(
+      screen.getByRole("radio", { name: "CuneiformComposite" }),
+    )
+    expect(onChoose).toHaveBeenCalledWith(composite)
+  })
+})

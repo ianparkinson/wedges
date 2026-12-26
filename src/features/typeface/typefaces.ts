@@ -23,14 +23,15 @@ export const typefaces: readonly Typeface[] = [
     name: "Noto Sans Cuneiform",
     lift: 0.14,
     loadSkeletons: async () =>
-      (await import("../../data/skeletons/noto.json")).default as SkeletonFile,
+      (await import("../../../data/skeletons/noto.json"))
+        .default as SkeletonFile,
   },
   {
     id: "cuneiformComposite",
     name: "CuneiformComposite",
     lift: 0.12,
     loadSkeletons: async () =>
-      (await import("../../data/skeletons/cuneiformComposite.json"))
+      (await import("../../../data/skeletons/cuneiformComposite.json"))
         .default as SkeletonFile,
   },
 ]
@@ -44,14 +45,28 @@ export const defaultTypeface: Typeface = typefaces[0]!
  */
 export const fallbackTypeface: Typeface = typefaces[0]!
 
+const STORAGE_KEY = "wedges:typeface"
+
+const byId = (id: string | null) =>
+  typefaces.find((typeface) => typeface.id === id)
+
 /**
- * The typeface to show signs in: the default or, in development, the one
- * whose skeletons the URL names, as in `?skeletons=cuneiformComposite`.
+ * The typeface to show signs in: the one saved in this browser, or the
+ * default. In development, the URL can name another by its skeletons, as in
+ * `?skeletons=cuneiformComposite`.
  */
 export function chosenTypeface(): Typeface {
-  const id = new URLSearchParams(location.search).get("skeletons")
-  const named = typefaces.find((typeface) => typeface.id === id)
-  return (import.meta.env.DEV && named) || defaultTypeface
+  const named = byId(new URLSearchParams(location.search).get("skeletons"))
+  return (
+    (import.meta.env.DEV && named) ||
+    byId(localStorage.getItem(STORAGE_KEY)) ||
+    defaultTypeface
+  )
+}
+
+/** Saves the typeface someone chose, in this browser. */
+export function saveTypeface(typeface: Typeface) {
+  localStorage.setItem(STORAGE_KEY, typeface.id)
 }
 
 /**
@@ -64,12 +79,20 @@ export function fontStack(typeface: Typeface): string {
 }
 
 /**
- * Shows signs in a typeface: sets the font stack, and how far to lift the
- * typeface's signs and the fallback's, as custom properties on the page. See
- * tokens.css.
+ * The custom properties that show signs in a typeface: its font stack, and
+ * how far to lift its signs and the fallback's. See tokens.css.
  */
+export function typefaceProperties(typeface: Typeface): Record<string, string> {
+  return {
+    "--font-cuneiform": fontStack(typeface),
+    "--sign-lift": `${typeface.lift}em`,
+    "--fallback-sign-lift": `${fallbackTypeface.lift}em`,
+  }
+}
+
+/** Shows signs inside `root` in a typeface, by setting its custom properties. */
 export function showTypeface(typeface: Typeface, root: HTMLElement) {
-  root.style.setProperty("--font-cuneiform", fontStack(typeface))
-  root.style.setProperty("--sign-lift", `${typeface.lift}em`)
-  root.style.setProperty("--fallback-sign-lift", `${fallbackTypeface.lift}em`)
+  for (const [name, value] of Object.entries(typefaceProperties(typeface))) {
+    root.style.setProperty(name, value)
+  }
 }
