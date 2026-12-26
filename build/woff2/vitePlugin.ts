@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url"
 
 import type { Plugin } from "vite"
 
+import { APP_FONTS } from "../fonts.ts"
 import { woff2Fonts, writeWoff2Fonts } from "./woff2Fonts.ts"
 
 const TTF_FOLDER = fileURLToPath(new URL("../../data/fonts/", import.meta.url))
@@ -17,14 +18,10 @@ const WOFF2_FOLDER = fileURLToPath(
 )
 
 /**
- * The fonts to convert, by path in data/fonts/. Each one's license allows a
- * WOFF2 copy: the Open Font License does, under the font's own name, since the
- * font data is unchanged.
+ * The fonts to convert. Each one's license allows a WOFF2 copy: the Open Font
+ * License does, under the font's own name, since the font data is unchanged.
  */
-const FONTS = woff2Fonts(TTF_FOLDER, WOFF2_FOLDER, [
-  "noto/NotoSansCuneiform-Regular.ttf",
-  "oracc/cuneiformComposite/CuneiformComposite.ttf",
-])
+const FONTS = woff2Fonts(TTF_FOLDER, WOFF2_FOLDER, APP_FONTS)
 
 /**
  * The Vite plugin that writes the WOFF2 fonts before the dev server or a

@@ -30,5 +30,15 @@ export function renderForScreenshot(
  * them, for passing to a component that takes any content.
  */
 export function Signs({ children }: { children: string }) {
-  return <span style={{ fontFamily: "var(--font-cuneiform)" }}>{children}</span>
+  return (
+    <span
+      style={{
+        fontFamily: "var(--font-cuneiform)",
+        lineHeight: 1,
+        translate: "0 calc(-1 * var(--sign-lift))",
+      }}
+    >
+      {children}
+    </span>
+  )
 }

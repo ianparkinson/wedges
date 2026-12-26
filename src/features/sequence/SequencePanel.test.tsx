@@ -11,13 +11,20 @@ import { SequencePanel } from "./SequencePanel"
 const AN = "𒀭"
 const KA = "𒅗"
 
-const database = new SignDatabase([], {
-  signs: [
-    { char: AN, name: "AN", oslId: "o0000099", values: ["an"] },
-    { char: KA, name: "KA", oslId: "o0000342", values: ["ka"] },
-  ],
-  sequences: [],
-})
+// As if the font drew AN but lacked KA.
+const database = new SignDatabase(
+  [],
+  {
+    signs: [
+      { char: AN, name: "AN", oslId: "o0000099", values: ["an"] },
+      { char: KA, name: "KA", oslId: "o0000342", values: ["ka"] },
+    ],
+    sequences: [],
+  },
+  {},
+  {},
+  AN,
+)
 
 function renderPanel(sequence: SequenceState) {
   const onAction = vi.fn()
@@ -39,6 +46,15 @@ describe("SequencePanel", () => {
       "Draw or look up signs to add them",
     )
     expect(within(text).getByText("AN KA AN")).toBeInTheDocument()
+  })
+
+  it("marks the signs that the font lacks, to be drawn in the fallback's", () => {
+    renderPanel({ items: [AN, KA], cursor: 2, cursorPlaced: false })
+    const text = screen.getByRole("textbox", { name: "Signs" })
+    const marked = [...text.querySelectorAll("[data-sign]")].map((sign) =>
+      sign.hasAttribute("data-fallback"),
+    )
+    expect(marked).toEqual([false, true])
   })
 
   it("names a sign by its character until the sign data has loaded", () => {
