@@ -7,6 +7,7 @@ import { afterEach } from "vitest"
 afterEach(() => {
   cleanup()
   sessionStorage.clear()
+  localStorage.clear()
 })
 
 // jsdom implements neither canvas drawing, pointer capture, ResizeObserver

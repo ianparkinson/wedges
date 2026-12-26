@@ -5,6 +5,7 @@ import {
   defaultTypeface,
   fallbackTypeface,
   fontStack,
+  saveTypeface,
   showTypeface,
   typefaces,
 } from "./typefaces"
@@ -28,6 +29,22 @@ describe("chosenTypeface", () => {
 
   it("is the default when the URL names skeletons of no typeface, such as a draft file", () => {
     history.replaceState(null, "", "/?skeletons=noto-next")
+    expect(chosenTypeface()).toBe(defaultTypeface)
+  })
+
+  it("is the one saved in this browser", () => {
+    saveTypeface(composite)
+    expect(chosenTypeface()).toBe(composite)
+  })
+
+  it("is the default when the saved one is no longer offered", () => {
+    localStorage.setItem("wedges:typeface", "retired")
+    expect(chosenTypeface()).toBe(defaultTypeface)
+  })
+
+  it("prefers the URL's to the saved one, in development", () => {
+    saveTypeface(composite)
+    history.replaceState(null, "", "/?skeletons=noto")
     expect(chosenTypeface()).toBe(defaultTypeface)
   })
 

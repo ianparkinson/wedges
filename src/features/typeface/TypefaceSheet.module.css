@@ -1,0 +1,16 @@
+.name {
+  font-weight: 600;
+}
+
+.samples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  font-family: var(--font-cuneiform);
+  font-size: var(--text-sign);
+  line-height: 1.2;
+}
+
+.sample {
+  translate: 0 calc(-1 * var(--sign-lift));
+}

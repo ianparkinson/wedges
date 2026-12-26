@@ -99,7 +99,7 @@ export function AboutSheet({ isOpen, onClose }: AboutSheetProps) {
             Wedges counts visits with{" "}
             <Link href={GOATCOUNTER_URL}>GoatCounter</Link>, which sets no
             cookies and keeps no personal data. The text you write stays on your
-            device.
+            device, and the typeface you choose is saved in your browser.
           </p>
         </section>
 
