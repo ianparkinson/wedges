@@ -1,8 +1,10 @@
 import { useState } from "react"
-import { useCopyToClipboard, useTimeout } from "usehooks-ts"
+import { useTimeout } from "usehooks-ts"
 
 import { Button } from "@/ui/Button/Button"
 import { ScreenReaderStatus } from "@/ui/ScreenReaderStatus/ScreenReaderStatus"
+
+import { copySigns } from "./clipboard"
 
 /** How long the button says whether it copied, in milliseconds. */
 const CONFIRMATION_MS = 2000
@@ -15,13 +17,13 @@ export interface CopyButtonProps {
 }
 
 /**
- * Copies the text to the clipboard. For a moment afterwards the button says
+ * Copies the text to the clipboard, in the cuneiform font for pasting into a
+ * word processor. For a moment afterwards the button says
  * whether it worked, and a status says the same to screen readers. Browsers
  * offer the clipboard only to pages served over HTTPS or from localhost, so
  * elsewhere the button is disabled.
  */
 export function CopyButton({ text }: CopyButtonProps) {
-  const [, copy] = useCopyToClipboard()
   const [outcome, setOutcome] = useState<Outcome>("none")
   useTimeout(
     () => setOutcome("none"),
@@ -29,7 +31,8 @@ export function CopyButton({ text }: CopyButtonProps) {
   )
 
   const isSupported = navigator.clipboard !== undefined
-  const press = async () => setOutcome((await copy(text)) ? "copied" : "failed")
+  const press = async () =>
+    setOutcome((await copySigns(text)) ? "copied" : "failed")
 
   return (
     <>
