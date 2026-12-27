@@ -9,6 +9,8 @@ export interface ButtonProps {
   isDisabled?: boolean
   /** Draws the button with the accent colour, for the main choice among several. */
   isProminent?: boolean
+  /** Draws the button as a square the size of a touch target, for an icon. */
+  isSquare?: boolean
   children: ReactNode
 }
 
@@ -17,13 +19,18 @@ export function Button({
   onPress,
   isDisabled = false,
   isProminent = false,
+  isSquare = false,
   children,
 }: ButtonProps) {
   return (
     <AriaButton
-      className={
-        isProminent ? `${styles.button} ${styles.prominent}` : styles.button
-      }
+      className={[
+        styles.button,
+        isProminent && styles.prominent,
+        isSquare && styles.square,
+      ]
+        .filter(Boolean)
+        .join(" ")}
       onPress={onPress}
       isDisabled={isDisabled}
     >

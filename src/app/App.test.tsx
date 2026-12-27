@@ -132,4 +132,21 @@ describe("App", () => {
     await userEvent.click(screen.getByRole("button", { name: "About Wedges" }))
     expect(screen.getByRole("dialog", { name: "About Wedges" })).toBeVisible()
   })
+
+  it("opens the Typeface sheet from the header, and saves the choice", async () => {
+    render(<App />)
+    await userEvent.click(
+      screen.getByRole("button", { name: "Typeface: Noto Sans Cuneiform" }),
+    )
+    expect(screen.getByRole("dialog", { name: "Typeface" })).toBeVisible()
+
+    await userEvent.click(
+      screen.getByRole("radio", { name: "CuneiformComposite" }),
+    )
+    expect(localStorage.getItem("wedges:typeface")).toBe("cuneiformComposite")
+    await userEvent.click(screen.getByRole("button", { name: "Close" }))
+    expect(
+      screen.getByRole("button", { name: "Typeface: CuneiformComposite" }),
+    ).toBeInTheDocument()
+  })
 })

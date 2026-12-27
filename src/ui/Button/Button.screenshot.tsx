@@ -26,3 +26,12 @@ test("disabled", async () => {
   )
   await expect(shot).toMatchScreenshot("disabled")
 })
+
+test("square", async () => {
+  const shot = renderForScreenshot(
+    <Button onPress={() => {}} isSquare>
+      ?
+    </Button>,
+  )
+  await expect(shot).toMatchScreenshot("square")
+})

@@ -14,6 +14,13 @@ import { SequencePanel } from "@/features/sequence/SequencePanel"
 import { useSequence } from "@/features/sequence/useSequence"
 import { SignInfoSheet } from "@/features/signInfo/SignInfoSheet"
 import { SuggestionRow } from "@/features/suggestions/SuggestionRow"
+import { TypefaceButton } from "@/features/typeface/TypefaceButton"
+import {
+  chosenTypeface,
+  saveTypeface,
+  type Typeface,
+} from "@/features/typeface/typefaces"
+import { TypefaceSheet } from "@/features/typeface/TypefaceSheet"
 import { Button } from "@/ui/Button/Button"
 import { HelpIcon } from "@/ui/HelpIcon/HelpIcon"
 import { IconButton } from "@/ui/IconButton/IconButton"
@@ -33,7 +40,8 @@ interface ShownSignInfo {
 /**
  * The app shell: the text written so far, suggestions for the signs before
  * the cursor, the drawing pad, and the candidates for what is drawn on it,
- * with Look up, Sign List entries and About in sheets over them.
+ * with Look up, Sign List entries, the typeface and About in sheets over
+ * them.
  */
 export function App() {
   const database = useSignDatabase()
@@ -41,9 +49,12 @@ export function App() {
   const [sequence, editSequence] = useSequence()
   const [isLookupOpen, setLookupOpen] = useState(false)
   const [isAboutOpen, setAboutOpen] = useState(false)
+  const [isTypefaceOpen, setTypefaceOpen] = useState(false)
+  const [typeface, setTypeface] = useState<Typeface>(chosenTypeface)
   const [info, setInfo] = useState<ShownSignInfo>()
   const textRef = useRef<HTMLDivElement>(null)
-  const isSheetOpen = isLookupOpen || isAboutOpen || info !== undefined
+  const isSheetOpen =
+    isLookupOpen || isAboutOpen || isTypefaceOpen || info !== undefined
 
   // Adding signs to the text puts focus in it, ready for the arrow keys. A
   // sheet gives focus back to whatever opened it when it closes, so a sign
@@ -96,7 +107,13 @@ export function App() {
               <HelpIcon />
             </IconButton>
           </div>
-          <Button onPress={() => setLookupOpen(true)}>Look up</Button>
+          <div className={styles.headerButtons}>
+            <TypefaceButton
+              chosen={typeface}
+              onPress={() => setTypefaceOpen(true)}
+            />
+            <Button onPress={() => setLookupOpen(true)}>Look up</Button>
+          </div>
         </header>
         <div className={styles.text}>
           <SuggestionRow
@@ -138,6 +155,15 @@ export function App() {
         }}
       />
       <AboutSheet isOpen={isAboutOpen} onClose={() => setAboutOpen(false)} />
+      <TypefaceSheet
+        isOpen={isTypefaceOpen}
+        onClose={() => setTypefaceOpen(false)}
+        chosen={typeface}
+        onChoose={(chosen) => {
+          saveTypeface(chosen)
+          setTypeface(chosen)
+        }}
+      />
       {database && (
         <SignInfoSheet
           about={info?.about}
