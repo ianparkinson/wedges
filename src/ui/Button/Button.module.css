@@ -9,6 +9,15 @@
   cursor: pointer;
 }
 
+.square {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-target);
+  padding: 0;
+}
+
 .prominent {
   border-color: var(--color-accent);
   color: var(--color-accent);
