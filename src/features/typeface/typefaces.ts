@@ -76,7 +76,8 @@ export const fallbackTypeface: Typeface = typefaces[0]!
 
 const STORAGE_KEY = "wedges:typeface"
 
-const byId = (id: string | null) =>
+/** The typeface with this id, if the app offers one. */
+export const byId = (id: string | null): Typeface | undefined =>
   typefaces.find((typeface) => typeface.id === id)
 
 /**
@@ -120,6 +121,16 @@ export function typefaceProperties(typeface: Typeface): Record<string, string> {
     "--sign-lift": lift(typeface),
     "--fallback-sign-lift": lift(fallbackTypeface),
   }
+}
+
+/**
+ * Loads a typeface's font, so that signs shown in it next appear at once,
+ * not first in another font.
+ */
+export async function loadFont(typeface: Typeface): Promise<void> {
+  // The text names a sign, so the browser picks the face whose
+  // unicode-range covers signs.
+  await document.fonts.load(`1em "${typeface.name}"`, "\u{12000}")
 }
 
 /** Shows signs inside `root` in a typeface, by setting its custom properties. */

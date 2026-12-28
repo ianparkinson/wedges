@@ -17,7 +17,9 @@ import { SuggestionRow } from "@/features/suggestions/SuggestionRow"
 import { TypefaceButton } from "@/features/typeface/TypefaceButton"
 import {
   chosenTypeface,
+  loadFont,
   saveTypeface,
+  showTypeface,
   type Typeface,
 } from "@/features/typeface/typefaces"
 import { TypefaceSheet } from "@/features/typeface/TypefaceSheet"
@@ -26,7 +28,7 @@ import { HelpIcon } from "@/ui/HelpIcon/HelpIcon"
 import { IconButton } from "@/ui/IconButton/IconButton"
 
 import styles from "./App.module.css"
-import { useSignDatabase } from "./useSignDatabase"
+import { loadSignDatabase, useSignDatabase } from "./useSignDatabase"
 
 /**
  * The sign or sequence shown in a sheet over the app, and the candidate its
@@ -44,13 +46,16 @@ interface ShownSignInfo {
  * them.
  */
 export function App() {
-  const database = useSignDatabase()
+  const [typeface, setTypeface] = useState<Typeface>(chosenTypeface)
+  const database = useSignDatabase(typeface)
   const [strokes, setStrokes] = useState<readonly Stroke[]>([])
   const [sequence, editSequence] = useSequence()
   const [isLookupOpen, setLookupOpen] = useState(false)
   const [isAboutOpen, setAboutOpen] = useState(false)
   const [isTypefaceOpen, setTypefaceOpen] = useState(false)
-  const [typeface, setTypeface] = useState<Typeface>(chosenTypeface)
+  // The typeface someone picked last, which may still be loading.
+  const [picked, setPicked] = useState<Typeface>(typeface)
+  const lastPicked = useRef(picked)
   const [info, setInfo] = useState<ShownSignInfo>()
   const textRef = useRef<HTMLDivElement>(null)
   const isSheetOpen =
@@ -97,6 +102,19 @@ export function App() {
   }
   const insertShown = info?.insert
 
+  // Signs switch to a typeface once its font and skeletons have loaded, so
+  // they never show in a font still on its way, and the pad's drawing is
+  // matched again against the new skeletons.
+  const pickTypeface = async (chosen: Typeface) => {
+    saveTypeface(chosen)
+    setPicked(chosen)
+    lastPicked.current = chosen
+    await Promise.all([loadFont(chosen), loadSignDatabase(chosen)])
+    if (lastPicked.current !== chosen) return
+    showTypeface(chosen, document.documentElement)
+    setTypeface(chosen)
+  }
+
   return (
     <main className={styles.page}>
       <div className={styles.screen}>
@@ -109,7 +127,7 @@ export function App() {
           </div>
           <div className={styles.headerButtons}>
             <TypefaceButton
-              chosen={typeface}
+              chosen={picked}
               onPress={() => setTypefaceOpen(true)}
             />
             <Button onPress={() => setLookupOpen(true)}>Look up</Button>
@@ -133,6 +151,7 @@ export function App() {
             sequence={sequence}
             onAction={editSequence}
             signDatabase={database}
+            typeface={typeface}
           />
         </div>
         <DrawingPanel strokes={strokes} onStrokesChange={setStrokes}>
@@ -158,11 +177,8 @@ export function App() {
       <TypefaceSheet
         isOpen={isTypefaceOpen}
         onClose={() => setTypefaceOpen(false)}
-        chosen={typeface}
-        onChoose={(chosen) => {
-          saveTypeface(chosen)
-          setTypeface(chosen)
-        }}
+        chosen={picked}
+        onChoose={(chosen) => void pickTypeface(chosen)}
       />
       {database && (
         <SignInfoSheet
