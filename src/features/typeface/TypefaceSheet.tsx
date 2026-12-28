@@ -43,7 +43,8 @@ export function TypefaceSheet({
           <Radio
             key={typeface.id}
             value={typeface.id}
-            details={<Details typeface={typeface} />}
+            description={typeface.description}
+            details={<Links typeface={typeface} />}
           >
             <span className={styles.name}>{typeface.name}</span>
             <span
@@ -64,18 +65,15 @@ export function TypefaceSheet({
   )
 }
 
-/** A typeface's description, and links to its source and its TTF. */
-function Details({ typeface }: { typeface: Typeface }) {
-  const { description, source, ttf } = typeface
+/** Links to a typeface's source and its TTF. */
+function Links({ typeface }: { typeface: Typeface }) {
+  const { source, ttf } = typeface
   return (
-    <>
-      <p className={styles.description}>{description}</p>
-      <p className={styles.links}>
-        <Link href={source.url}>Source: {source.name}</Link>
-        <Link href={ttf.url} download={ttf.fileName}>
-          Download TTF
-        </Link>
-      </p>
-    </>
+    <p className={styles.links}>
+      <Link href={source.url}>Source: {source.name}</Link>
+      <Link href={ttf.url} download={ttf.fileName}>
+        Download TTF
+      </Link>
+    </p>
   )
 }

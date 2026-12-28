@@ -13,7 +13,11 @@ function renderGroup(onChange = vi.fn()) {
       onChange={onChange}
     >
       <Radio value="small">Small</Radio>
-      <Radio value="large" details={<a href="#sizes">About sizes</a>}>
+      <Radio
+        value="large"
+        description="Bigger, and heavier."
+        details={<a href="#sizes">About sizes</a>}
+      >
         Large
       </Radio>
     </RadioGroup>,
@@ -39,10 +43,24 @@ describe("RadioGroup", () => {
     expect(screen.getByRole("radiogroup", { name: "Size" })).toBeInTheDocument()
   })
 
-  it("shows an option's details outside its radio", () => {
+  it("describes an option, with its details outside its radio", () => {
     renderGroup()
-    expect(screen.getByRole("radio", { name: "Large" })).toBeInTheDocument()
+    expect(
+      screen.getByRole("radio", { name: "Large" }),
+    ).toHaveAccessibleDescription("Bigger, and heavier. Pick one.")
     expect(screen.getByRole("link", { name: "About sizes" })).toBeVisible()
+  })
+
+  it("picks an option when someone presses its description", async () => {
+    const onChange = renderGroup()
+    await userEvent.click(screen.getByText("Bigger, and heavier."))
+    expect(onChange).toHaveBeenCalledWith("large")
+  })
+
+  it("leaves the choice alone when someone presses an option's details", async () => {
+    const onChange = renderGroup()
+    await userEvent.click(screen.getByRole("link", { name: "About sizes" }))
+    expect(onChange).not.toHaveBeenCalled()
   })
 
   it("reports the option someone picks", async () => {
