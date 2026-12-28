@@ -11,8 +11,7 @@
  * sans-serif font, which differs from device to device, and the signs
  * wouldn't sit where typefaces.ts expects.
  *
- * Noto Sans Cuneiform, the default typeface. index.html preloads it, so it
- * arrives before the first sign is drawn.
+ * Noto Sans Cuneiform, the default typeface.
  */
 @font-face {
   font-family: "Noto Sans Cuneiform";
