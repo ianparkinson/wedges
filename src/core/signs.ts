@@ -126,7 +126,7 @@ export class SignDatabase {
       valuesByUse: sign.valuesByUse ?? sign.values,
       samples: samples.get(sign.char) ?? [],
     }))
-    this.fontChars = fontChars && new Set(fontChars)
+    this.fontChars = fontChars === undefined ? undefined : new Set(fontChars)
     this.byChar = new Map(this.signs.map((s) => [s.char, s]))
     this.drawable = [...samples.keys()]
       .map((char) => this.byChar.get(char))

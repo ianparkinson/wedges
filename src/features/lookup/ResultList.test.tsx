@@ -5,8 +5,11 @@ import { describe, expect, it, vi } from "vitest"
 import { Tier, type LookupResult } from "@/core/lookup"
 import {
   AN as AN_CHAR,
+  PA,
   ŠA as ŠA_CHAR,
+  SI,
   smallDatabase,
+  TE,
 } from "@test/smallDatabase"
 
 import { ResultList } from "./ResultList"
@@ -33,21 +36,26 @@ describe("ResultList", () => {
     expect(screen.getAllByRole("row")[0]).toHaveAccessibleName("AN")
   })
 
-  it("greys a result with a sign the font lacks", () => {
+  it("greys only the signs the font lacks", () => {
+    const ensi: LookupResult = {
+      found: smallDatabase.sequence(PA + TE + SI)!,
+      match: { text: "ensi₂", kind: "value" },
+      tier: Tier.Exact,
+    }
     render(
       <ResultList
-        results={[ŠA, AN]}
-        isInFont={(char) => char !== AN_CHAR}
+        results={[ensi, ŠA]}
+        isInFont={(char) => char !== TE}
         onInsert={() => {}}
         onInfo={() => {}}
       />,
     )
-    const glyphs = (name: string) =>
-      screen
-        .getByRole("row", { name: new RegExp(`^${name}`) })
-        .querySelector("[aria-hidden]")
-    expect(glyphs("AN")).toHaveClass("missing")
-    expect(glyphs("ŠA")).not.toHaveClass("missing")
+    const greyed = (row: number) =>
+      [...screen.getAllByRole("row")[row]!.querySelectorAll(".missing")].map(
+        (sign) => sign.textContent,
+      )
+    expect(greyed(0)).toEqual([TE])
+    expect(greyed(1)).toEqual([])
   })
 
   it("inserts the result tapped", async () => {

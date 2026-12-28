@@ -80,6 +80,10 @@ describe("SignDatabase", () => {
     expect(new SignDatabase([], osl).isInFont("𒀀")).toBe(true)
   })
 
+  it("takes the font to draw no sign when told it draws none", () => {
+    expect(new SignDatabase([], osl, {}, {}, "").isInFont("𒀀")).toBe(false)
+  })
+
   it("leaves out entries with no shapes", () => {
     const file: SkeletonFile = {
       ...skeletons("𒁹"),

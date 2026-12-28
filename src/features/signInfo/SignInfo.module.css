@@ -11,7 +11,18 @@
   line-height: 1.2;
   text-align: center;
   overflow-wrap: anywhere;
+}
+
+/* Each sign is lifted by its own font's amount. */
+.glyph {
+  display: inline-block;
   translate: 0 calc(-1 * var(--sign-lift));
+}
+
+/* Greyed, as a stand-in for a sign the chosen font lacks. */
+.missingGlyph {
+  composes: glyph;
+  color: var(--color-text-muted);
 }
 
 .facts {
@@ -45,13 +56,18 @@
   color: var(--color-text-muted);
 }
 
-.block {
+.note {
   display: block;
   color: var(--color-text-muted);
 }
 
 .sign {
   font-family: var(--font-cuneiform);
+}
+
+.missingSign {
+  composes: sign;
+  color: var(--color-text-muted);
 }
 
 .link {

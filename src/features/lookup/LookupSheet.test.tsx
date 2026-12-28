@@ -2,7 +2,15 @@ import { render, screen, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { describe, expect, it, vi } from "vitest"
 
-import { PA, SI, smallDatabase, TE } from "@test/smallDatabase"
+import { typefaces } from "@/features/typeface/typefaces"
+import {
+  PA,
+  ŠA,
+  SI,
+  smallDatabase,
+  smallDatabaseLacking,
+  TE,
+} from "@test/smallDatabase"
 
 import { LookupSheet } from "./LookupSheet"
 
@@ -87,6 +95,23 @@ describe("LookupSheet", () => {
       screen.getByRole("button", { name: "Back to results" }),
     )
     expect(screen.getByRole("searchbox")).toHaveValue("sza")
+  })
+
+  it("names the typeface in an entry's note that the font lacks the sign", async () => {
+    render(
+      <LookupSheet
+        signDatabase={smallDatabaseLacking(ŠA)}
+        typeface={typefaces[1]}
+        isOpen
+        onClose={() => {}}
+        onInsert={() => {}}
+      />,
+    )
+    await userEvent.type(screen.getByRole("searchbox"), "sza")
+    await userEvent.click(screen.getByRole("button", { name: "About ŠA" }))
+    expect(
+      screen.getByText(/Not available in CuneiformComposite/),
+    ).toBeVisible()
   })
 
   it("inserts all the signs of a sequence from its entry, clears the search, and closes", async () => {

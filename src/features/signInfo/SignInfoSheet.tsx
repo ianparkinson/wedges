@@ -1,4 +1,5 @@
 import type { SignDatabase, SignListEntry } from "@/core/signs"
+import type { Typeface } from "@/features/typeface/typefaces"
 import { Sheet } from "@/ui/Sheet/Sheet"
 
 import { SignInfo } from "./SignInfo"
@@ -8,6 +9,8 @@ export interface SignInfoSheetProps {
   /** The sign or sequence to show, or undefined to show none. */
   about: SignListEntry | undefined
   signDatabase: SignDatabase
+  /** The typeface the signs are shown in. Defaults to the default typeface. */
+  typeface?: Typeface
   onClose: () => void
   /** Inserts the characters at the cursor; leave it out when they are already there. The sheet closes after. */
   onInsert?: () => void
@@ -17,6 +20,7 @@ export interface SignInfoSheetProps {
 export function SignInfoSheet({
   about,
   signDatabase,
+  typeface,
   onClose,
   onInsert,
 }: SignInfoSheetProps) {
@@ -30,6 +34,7 @@ export function SignInfoSheet({
         <SignInfo
           about={about}
           signDatabase={signDatabase}
+          typeface={typeface}
           {...(onInsert && {
             onInsert: () => {
               onInsert()

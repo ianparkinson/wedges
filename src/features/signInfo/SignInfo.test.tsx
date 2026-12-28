@@ -1,8 +1,9 @@
-import { render, screen } from "@testing-library/react"
+import { render, screen, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { describe, expect, it, vi } from "vitest"
 
 import type { SignListEntry } from "@/core/signs"
+import { typefaces } from "@/features/typeface/typefaces"
 import {
   AN,
   GA2,
@@ -15,6 +16,7 @@ import {
   SAL,
   SI,
   smallDatabase,
+  smallDatabaseLacking,
   TE,
   TUG2,
 } from "@test/smallDatabase"
@@ -124,5 +126,45 @@ describe("SignInfo", () => {
     expect(screen.queryByText("Parts")).not.toBeInTheDocument()
     expect(screen.queryByText("Variants")).not.toBeInTheDocument()
     expect(screen.queryByText("Variant of")).not.toBeInTheDocument()
+  })
+
+  it("greys a sign the typeface lacks, and notes it beside its code point", () => {
+    const lacking = smallDatabaseLacking(ŠA)
+    render(
+      <SignInfo
+        about={lacking.sign(ŠA)!}
+        signDatabase={lacking}
+        typeface={typefaces[1]}
+      />,
+    )
+    expect(screen.getByText(ŠA, { selector: "[data-fallback]" })).toBeVisible()
+    expect(fact("Unicode")).toContain("Not available in CuneiformComposite")
+  })
+
+  it("greys only the signs of a sequence the typeface lacks, and notes them in its list of signs", () => {
+    const lacking = smallDatabaseLacking(TE)
+    render(
+      <SignInfo
+        about={lacking.sequence(PA + TE + SI)!}
+        signDatabase={lacking}
+        typeface={typefaces[1]}
+      />,
+    )
+    const greyed = [...document.querySelectorAll("[data-fallback]")]
+    expect(greyed.map((sign) => sign.textContent)).toEqual([TE])
+    const lines = within(
+      screen.getByText("Signs", { selector: "dt" })
+        .nextElementSibling as HTMLElement,
+    ).getAllByRole("listitem")
+    expect(lines.map((line) => line.textContent)).toEqual([
+      `${PA} PA U+1227A`,
+      `${TE} TE U+122FCNot available in CuneiformComposite`,
+      `${SI} SI U+122DB`,
+    ])
+  })
+
+  it("has no note for a sign the typeface draws", () => {
+    renderPanel(ša)
+    expect(screen.queryByText(/Not available/)).not.toBeInTheDocument()
   })
 })
