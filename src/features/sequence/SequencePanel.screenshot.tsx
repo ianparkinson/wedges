@@ -1,5 +1,6 @@
 import { expect, test } from "vitest"
 
+import { SignDatabase } from "@/core/signs"
 import { renderForScreenshot } from "@test/screenshot"
 import { AN, PA, ŠA, smallDatabase } from "@test/smallDatabase"
 
@@ -27,4 +28,24 @@ test("three signs", async () => {
     { fullWidth: true },
   )
   await expect(shot).toMatchScreenshot("signs")
+})
+
+test("a sign the font lacks", async () => {
+  // As if the font drew AN and PA but lacked ŠA.
+  const database = new SignDatabase(
+    [],
+    { signs: [], sequences: [] },
+    {},
+    {},
+    AN + PA,
+  )
+  const shot = renderForScreenshot(
+    <SequencePanel
+      sequence={{ items: [AN, ŠA, PA], cursor: 3, cursorPlaced: false }}
+      onAction={() => {}}
+      signDatabase={database}
+    />,
+    { fullWidth: true },
+  )
+  await expect(shot).toMatchScreenshot("missing")
 })
