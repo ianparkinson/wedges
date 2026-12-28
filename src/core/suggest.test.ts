@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 import type { SequenceState } from "./sequence"
 import { SignDatabase } from "./signs"
 import { suggestionsAt, type Change } from "./suggest"
+import type { OslData } from "./types"
 
 const PA = "𒉺"
 const TE = "𒋼"
@@ -21,7 +22,7 @@ const DU = "𒁺"
 const DU_GUNU = "𒁼"
 const DU_ŠEŠŠIG = "𒁽"
 
-const database = new SignDatabase([], {
+const osl: OslData = {
   signs: [
     { char: AN, name: "AN", oslId: "o0000099", values: ["an"] },
     { char: PA, name: "PA", oslId: "o0000497", values: ["pa"] },
@@ -87,7 +88,9 @@ const database = new SignDatabase([], {
     { chars: PA + TE + SI, name: "|PA.TE.SI|", oslId: "o2", values: ["ensi₂"] },
     { chars: TE + SI, name: "|TE.SI|", oslId: "o3", values: ["x"] },
   ],
-})
+}
+
+const database = new SignDatabase([], osl)
 
 function text(items: string[], cursor = items.length): SequenceState {
   return { items, cursor, cursorPlaced: false }
@@ -176,5 +179,24 @@ describe("suggestionsAt's changes", () => {
       { kind: "combine", replaced: A + LAGAR_GUNU, chars: A_TIMES_LAGAR_GUNU },
       { kind: "swap", replaced: LAGAR_GUNU, chars: LAGAR },
     ])
+  })
+
+  it("leaves out changes that put in signs the font lacks", () => {
+    // As if the font drew neither |GA₂×AN|, DU@s nor LAGAR@g.
+    const inFont = new SignDatabase([], osl, {}, {}, [
+      GA2,
+      AN,
+      DU,
+      DU_GUNU,
+      A,
+      A_TIMES_LAGAR_GUNU,
+    ])
+    const offered = (state: SequenceState) =>
+      suggestionsAt(state, inFont).changes
+    expect(offered(text([GA2, AN]))).toEqual([])
+    expect(offered(text([DU]))).toEqual([
+      { kind: "swap", replaced: DU, chars: DU_GUNU },
+    ])
+    expect(offered(text([A_TIMES_LAGAR_GUNU]))).toEqual([])
   })
 })

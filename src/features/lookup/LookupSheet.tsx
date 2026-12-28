@@ -90,6 +90,7 @@ export function LookupSheet({
               ref={resultsRef}
               onArrowUpFromFirst={() => searchRef.current?.focus()}
               results={results}
+              isInFont={(char) => signDatabase.isInFont(char)}
               onInsert={({ found }) => insert(charsOf(found))}
               onInfo={({ found }) => setOpened(found)}
             />

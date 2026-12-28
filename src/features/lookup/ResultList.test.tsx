@@ -33,6 +33,23 @@ describe("ResultList", () => {
     expect(screen.getAllByRole("row")[0]).toHaveAccessibleName("AN")
   })
 
+  it("greys a result with a sign the font lacks", () => {
+    render(
+      <ResultList
+        results={[ŠA, AN]}
+        isInFont={(char) => char !== AN_CHAR}
+        onInsert={() => {}}
+        onInfo={() => {}}
+      />,
+    )
+    const glyphs = (name: string) =>
+      screen
+        .getByRole("row", { name: new RegExp(`^${name}`) })
+        .querySelector("[aria-hidden]")
+    expect(glyphs("AN")).toHaveClass("missing")
+    expect(glyphs("ŠA")).not.toHaveClass("missing")
+  })
+
   it("inserts the result tapped", async () => {
     const onInsert = vi.fn()
     const onInfo = vi.fn()
