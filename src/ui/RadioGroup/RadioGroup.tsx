@@ -1,4 +1,4 @@
-import type { ReactNode } from "react"
+import { useId, type ReactNode } from "react"
 import {
   Radio as AriaRadio,
   RadioGroup as AriaRadioGroup,
@@ -58,23 +58,41 @@ export interface RadioProps {
   value: string
   /** The option's label. Its text is its accessible name. */
   children: ReactNode
+  /** A line or two about the option, under its label. Pressing it picks the option. */
+  description?: ReactNode
   /**
-   * More about the option, under its label. Picking it isn't part of the
-   * radio, so it can hold links.
+   * More about the option, under its description. Pressing it doesn't pick
+   * the option, so it can hold links.
    */
   details?: ReactNode
 }
 
 /**
  * An option in a {@link RadioGroup}: a round button, filled when chosen,
- * beside its label, with any details under the label.
+ * beside its label and description, with any details under them.
  */
-export function Radio({ value, children, details }: RadioProps) {
+export function Radio({ value, children, description, details }: RadioProps) {
+  const labelId = useId()
+  const descriptionId = useId()
   return (
     <div className={styles.option}>
-      <AriaRadio className={styles.radio} value={value}>
+      <AriaRadio
+        className={styles.radio}
+        value={value}
+        aria-labelledby={labelId}
+        aria-describedby={description ? descriptionId : undefined}
+      >
         <span className={styles.button} aria-hidden="true" />
-        <span className={styles.label}>{children}</span>
+        <span className={styles.text}>
+          <span id={labelId} className={styles.label}>
+            {children}
+          </span>
+          {description && (
+            <span id={descriptionId} className={styles.description}>
+              {description}
+            </span>
+          )}
+        </span>
       </AriaRadio>
       {details && <div className={styles.details}>{details}</div>}
     </div>

@@ -85,4 +85,18 @@ describe("TypefaceSheet", () => {
     )
     expect(onChoose).toHaveBeenCalledWith(composite)
   })
+
+  it("picks a typeface when someone presses its description", async () => {
+    const onChoose = vi.fn()
+    render(
+      <TypefaceSheet
+        isOpen
+        onClose={() => {}}
+        chosen={defaultTypeface}
+        onChoose={onChoose}
+      />,
+    )
+    await userEvent.click(screen.getByText(composite.description))
+    expect(onChoose).toHaveBeenCalledWith(composite)
+  })
 })

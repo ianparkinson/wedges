@@ -13,7 +13,11 @@ test("default", async () => {
       onChange={() => {}}
     >
       <Radio value="small">Small</Radio>
-      <Radio value="large" details="Bigger, and heavier.">
+      <Radio
+        value="large"
+        description="Bigger, and heavier."
+        details="Not for every room."
+      >
         Large
       </Radio>
     </RadioGroup>,
