@@ -10,7 +10,8 @@ import type { Sequence, Sign, SignDatabase } from "./signs"
 /**
  * A change to the signs before the cursor: combining the last few into a
  * compound, swapping the last for a variant or the sign it is a variant of,
- * or splitting a compound back into its parts.
+ * or splitting a compound back into its parts. A change only ever puts in
+ * signs the font draws.
  */
 export interface Change {
   readonly kind: "combine" | "split" | "swap"
@@ -55,7 +56,10 @@ export function suggestionsAt(
   return {
     changes: [
       ...combinations(before, database),
-      ...(sign?.compound ? [split(sign.char, sign.compound.parts)] : []),
+      ...(sign?.compound &&
+      sign.compound.parts.every((part) => database.isInFont(part))
+        ? [split(sign.char, sign.compound.parts)]
+        : []),
       ...(sign ? swaps(sign, database) : []),
     ],
     sign,
@@ -64,7 +68,8 @@ export function suggestionsAt(
 }
 
 /**
- * The compounds the last few signs make, most parts first. Two parts make a
+ * The compounds the last few signs make that the font draws, most parts
+ * first. Two parts make a
  * compound in either order, so GA₂ AN and AN GA₂ both make |GA₂×AN|; when
  * both orders are compounds, as with |A×MUŠ| and |MUŠ×A|, the order typed
  * comes first.
@@ -83,6 +88,7 @@ function combinations(
     if (count === 2 && reversed !== replaced) orders.push(reversed)
     for (const order of orders) {
       for (const compound of database.compounds(order)) {
+        if (!database.isInFont(compound.char)) continue
         changes.push({ kind: "combine", replaced, chars: compound.char })
       }
     }
@@ -91,8 +97,9 @@ function combinations(
 }
 
 /**
- * The signs the sign can be swapped for: its variants, or, for a variant,
- * the sign it is a variant of and that sign's other variants.
+ * The signs the font draws that the sign can be swapped for: its variants,
+ * or, for a variant, the sign it is a variant of and that sign's other
+ * variants.
  */
 function swaps(sign: Sign, database: SignDatabase): Change[] {
   const base = sign.variant?.of
@@ -101,7 +108,7 @@ function swaps(sign: Sign, database: SignDatabase): Change[] {
       ? database.variants(sign.char).map((v) => v.char)
       : [base, ...database.variants(base).map((v) => v.char)]
   return others
-    .filter((char) => char !== sign.char)
+    .filter((char) => char !== sign.char && database.isInFont(char))
     .map((char) => ({ kind: "swap", replaced: sign.char, chars: char }))
 }
 

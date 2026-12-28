@@ -12,6 +12,12 @@ export interface ResultListProps {
   onInsert: (result: LookupResult) => void
   /** Opens the result's Sign List entry. */
   onInfo: (result: LookupResult) => void
+  /**
+   * Whether the chosen font draws a character. A result with a sign it lacks
+   * is greyed, since the fallback font draws that sign. Every sign is drawn,
+   * if this isn't given.
+   */
+  isInFont?: (char: string) => boolean
   /** Called when the up arrow key is pressed on the first result. */
   onArrowUpFromFirst?: () => void
   /** The list's element, for moving focus into it from the search field. */
@@ -22,12 +28,14 @@ export interface ResultListProps {
  * Search results, best first, each with its characters and OSL name, and
  * the value or other name that matched when that isn't the OSL name.
  * Tapping a result inserts it, and the ⓘ on its right opens its Sign List
- * entry instead.
+ * entry instead. A result whose signs the chosen font lacks is greyed, but
+ * can still be inserted.
  */
 export function ResultList({
   results,
   onInsert,
   onInfo,
+  isInFont = () => true,
   onArrowUpFromFirst,
   ref,
 }: ResultListProps) {
@@ -36,14 +44,21 @@ export function ResultList({
     const { found, match } = result
     const { name } = found
     const matched = match && match.text !== name ? match.text : undefined
+    const chars = charsOf(found)
+    const isMissing = [...chars].some((char) => !isInFont(char))
     return {
       id: idOf(result),
       label: matched ? `${name} ${matched}` : name,
       infoLabel: `About ${name}`,
       content: (
         <span className={styles.result}>
-          <span className={styles.glyphs} aria-hidden="true">
-            {charsOf(found)}
+          <span
+            className={
+              isMissing ? `${styles.glyphs} ${styles.missing}` : styles.glyphs
+            }
+            aria-hidden="true"
+          >
+            {chars}
           </span>
           <span className={styles.text}>
             <span className={styles.name}>{name}</span>

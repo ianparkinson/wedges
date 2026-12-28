@@ -33,3 +33,27 @@ test("signs and a sequence", async () => {
   )
   await expect(shot).toMatchScreenshot("default")
 })
+
+test("a sign the font lacks", async () => {
+  const shot = renderForScreenshot(
+    <ResultList
+      results={[
+        {
+          found: smallDatabase.sign(ŠA)!,
+          match: { text: "ša", kind: "value" },
+          tier: Tier.Exact,
+        },
+        {
+          found: smallDatabase.sign(AN)!,
+          match: { text: "AN", kind: "name" },
+          tier: Tier.Exact,
+        },
+      ]}
+      isInFont={(char) => char !== AN}
+      onInsert={() => {}}
+      onInfo={() => {}}
+    />,
+    { fullWidth: true },
+  )
+  await expect(shot).toMatchScreenshot("missing")
+})
