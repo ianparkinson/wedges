@@ -111,6 +111,22 @@ describe("SignInfo", () => {
     expect(fact("Unicode")).toBe("U+1238F CUNEIFORM SIGN NINCuneiform block")
   })
 
+  it("shows a diri compound the typeface lacks with its parts, not greyed", () => {
+    const lacking = smallDatabaseLacking(NIN)
+    const { container } = render(
+      <SignInfo
+        about={lacking.sign(NIN)!}
+        signDatabase={lacking}
+        typeface={typefaces[1]}
+      />,
+    )
+    expect(container.querySelector("p")).toHaveTextContent(SAL + TUG2)
+    expect(container.querySelector("[data-fallback]")).toBeNull()
+    expect(fact("Unicode")).toBe(
+      "U+1238F CUNEIFORM SIGN NINCuneiform blockNot available in CuneiformComposite",
+    )
+  })
+
   it("lists a sign's variants, with their modifiers", () => {
     renderPanel(sign(LAGAR))
     expect(fact("Variants")).toBe(`${LAGAR_GUNU} LAGAR@g, gunû`)

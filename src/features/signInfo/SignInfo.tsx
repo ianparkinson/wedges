@@ -4,13 +4,14 @@ import { blockNames, cuneiformBlock } from "@/core/cuneiform"
 import {
   charsOf,
   codePoint,
+  isSideBySide,
   modifierName,
   oslUrl,
   type Sign,
   type SignDatabase,
   type SignListEntry,
 } from "@/core/signs"
-import type { CompoundOperator, SignUsage, UsageLanguage } from "@/core/types"
+import type { SignUsage, UsageLanguage } from "@/core/types"
 import { describeWord } from "@/core/usage"
 import { defaultTypeface, type Typeface } from "@/features/typeface/typefaces"
 import { Button } from "@/ui/Button/Button"
@@ -36,8 +37,9 @@ export interface SignInfoProps {
  * the words they write, the parts of a compound, how a sign and its
  * variants are related, and a link to its page there. Insert, when
  * offered, inserts its characters at the cursor, a sequence's as one sign each.
- * Signs the typeface lacks are drawn in the fallback font, greyed, and the
- * Unicode fact or the list of signs notes that the typeface lacks them.
+ * A compound written side by side that the typeface lacks shows its parts.
+ * Other signs the typeface lacks are drawn in the fallback font, greyed, and
+ * the Unicode fact or the list of signs notes that the typeface lacks them.
  */
 export function SignInfo({
   about,
@@ -45,8 +47,8 @@ export function SignInfo({
   typeface = defaultTypeface,
   onInsert,
 }: SignInfoProps) {
-  const chars = charsOf(about)
-  const usage = signDatabase.usage(chars)
+  const chars = signDatabase.charsToWrite(about)
+  const usage = signDatabase.usage(charsOf(about))
   const { values, formOf } = about
   const signs = signsOf(about)
 
@@ -250,11 +252,6 @@ function SmallGlyph({
       {char}
     </span>
   )
-}
-
-/** Whether a compound's parts are written side by side, as in a diri compound. */
-function isSideBySide(operator: CompoundOperator): boolean {
-  return operator === "." || operator === "+"
 }
 
 /** The languages with usage data, in the order the panel shows them. */

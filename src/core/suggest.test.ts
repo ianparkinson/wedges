@@ -21,6 +21,9 @@ const A_TIMES_LAGAR_GUNU = "𒀆"
 const DU = "𒁺"
 const DU_GUNU = "𒁼"
 const DU_ŠEŠŠIG = "𒁽"
+const SAL = "𒊩"
+const TUG2 = "𒌆"
+const NIN = "𒎏"
 
 const osl: OslData = {
   signs: [
@@ -37,6 +40,15 @@ const osl: OslData = {
       compound: { operator: "×", parts: [GA2, AN] },
     },
     { char: A, name: "A", oslId: "o0000087", values: ["a"] },
+    { char: SAL, name: "SAL", oslId: "o0000522", values: ["sal"] },
+    { char: TUG2, name: "TUG₂", oslId: "o0000557", values: ["tug₂"] },
+    {
+      char: NIN,
+      name: "|SAL.TUG₂|",
+      oslId: "o0002323",
+      values: ["nin"],
+      compound: { operator: ".", parts: [SAL, TUG2] },
+    },
     { char: MUŠ, name: "MUŠ", oslId: "o0000375", values: ["muš"] },
     {
       char: A_TIMES_MUŠ,
@@ -97,7 +109,7 @@ function text(items: string[], cursor = items.length): SequenceState {
 }
 
 function names(state: SequenceState): string[] {
-  return suggestionsAt(state, database).sequences.map((s) => s.name)
+  return suggestionsAt(state, database).entries.map((s) => s.name)
 }
 
 describe("suggestionsAt", () => {
@@ -109,7 +121,7 @@ describe("suggestionsAt", () => {
     expect(suggestionsAt(text([AN], 0), database)).toEqual({
       changes: [],
       sign: undefined,
-      sequences: [],
+      entries: [],
     })
   })
 
@@ -123,6 +135,18 @@ describe("suggestionsAt", () => {
 
   it("finds no sequence for a single sign, even one that starts a sequence", () => {
     expect(names(text([PA]))).toEqual([])
+  })
+
+  it("gives a compound written side by side that ends at the cursor", () => {
+    expect(names(text([SAL, TUG2]))).toEqual(["|SAL.TUG₂|"])
+  })
+
+  it("gives a compound written side by side only in the order of its name", () => {
+    expect(names(text([TUG2, SAL]))).toEqual([])
+  })
+
+  it("gives no compound whose parts combine other than side by side", () => {
+    expect(names(text([GA2, AN]))).toEqual([])
   })
 })
 
