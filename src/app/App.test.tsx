@@ -149,4 +149,19 @@ describe("App", () => {
       screen.getByRole("button", { name: "Typeface: CuneiformComposite" }),
     ).toBeInTheDocument()
   })
+
+  it("shows signs in a typeface once someone picks it", async () => {
+    render(<App />)
+    await userEvent.click(
+      screen.getByRole("button", { name: "Typeface: Noto Sans Cuneiform" }),
+    )
+    await userEvent.click(
+      screen.getByRole("radio", { name: "CuneiformComposite" }),
+    )
+    await waitFor(() =>
+      expect(
+        document.documentElement.style.getPropertyValue("--font-cuneiform"),
+      ).toBe('"CuneiformComposite", "Noto Sans Cuneiform", sans-serif'),
+    )
+  })
 })

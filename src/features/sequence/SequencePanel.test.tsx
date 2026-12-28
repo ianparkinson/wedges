@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vitest"
 
 import { type SequenceState } from "@/core/sequence"
 import { SignDatabase } from "@/core/signs"
+import { typefaces } from "@/features/typeface/typefaces"
 import { tapText } from "@test/tapText"
 
 import { SequencePanel } from "./SequencePanel"
@@ -191,6 +192,26 @@ describe("SequencePanel", () => {
 
     fireEvent.copy(text, { clipboardData: { setData } })
     expect(setData).toHaveBeenCalledWith("text/plain", AN + KA)
+  })
+
+  it("copies the signs in the typeface's font, then the fallback's", () => {
+    render(
+      <SequencePanel
+        sequence={{ items: [AN, KA], cursor: 2, cursorPlaced: false }}
+        onAction={() => {}}
+        signDatabase={database}
+        typeface={typefaces[1]}
+      />,
+    )
+    const text = screen.getByRole("textbox", { name: "Signs" })
+    document.getSelection()!.selectAllChildren(text)
+    const setData = vi.fn()
+
+    fireEvent.copy(text, { clipboardData: { setData } })
+    expect(setData).toHaveBeenCalledWith(
+      "text/html",
+      `<span style="font-family: 'CuneiformComposite', 'Noto Sans Cuneiform'">${AN}${KA}</span>`,
+    )
   })
 
   it("leaves a selection that reaches beyond the text to the browser", () => {
