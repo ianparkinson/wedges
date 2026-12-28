@@ -2,7 +2,7 @@
  * Converts the app's fonts from TTF to WOFF2, about a third smaller, so the
  * app can load the smaller file. Only the original TTFs are in the repo: the
  * WOFF2 files are written to node_modules/.cache/woff2/, at the same paths as
- * the TTFs in data/fonts/, and fonts.css and index.html name them there. See
+ * the TTFs in data/fonts/, and fonts.css names them there. See
  * docs/architecture.md.
  */
 import { fileURLToPath } from "node:url"
