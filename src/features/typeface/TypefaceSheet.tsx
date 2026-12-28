@@ -23,7 +23,8 @@ export interface TypefaceSheetProps {
 /**
  * The typefaces to show signs in, to choose one from. Each has its name,
  * some signs drawn in it, a description, a link to where the font comes
- * from, and a link to download it.
+ * from, and a link to download it. Pressing one picks it and closes the
+ * sheet, as in a simple dialog; the arrow keys pick one and leave it open.
  */
 export function TypefaceSheet({
   isOpen,
@@ -45,6 +46,10 @@ export function TypefaceSheet({
             value={typeface.id}
             description={typeface.description}
             details={<Links typeface={typeface} />}
+            onPress={() => {
+              onChoose(typeface)
+              onClose()
+            }}
           >
             <span className={styles.name}>{typeface.name}</span>
             <span

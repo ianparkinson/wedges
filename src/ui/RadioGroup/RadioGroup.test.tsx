@@ -57,6 +57,23 @@ describe("RadioGroup", () => {
     expect(onChange).toHaveBeenCalledWith("large")
   })
 
+  it("reports a press on an option, but not a move to it with the arrow keys", async () => {
+    const onPress = vi.fn()
+    render(
+      <RadioGroup label="Size" value="small" onChange={() => {}}>
+        <Radio value="small">Small</Radio>
+        <Radio value="large" onPress={onPress}>
+          Large
+        </Radio>
+      </RadioGroup>,
+    )
+    await userEvent.click(screen.getByRole("radio", { name: "Small" }))
+    await userEvent.keyboard("{ArrowDown}")
+    expect(onPress).not.toHaveBeenCalled()
+    await userEvent.click(screen.getByText("Large"))
+    expect(onPress).toHaveBeenCalledOnce()
+  })
+
   it("leaves the choice alone when someone presses an option's details", async () => {
     const onChange = renderGroup()
     await userEvent.click(screen.getByRole("link", { name: "About sizes" }))
