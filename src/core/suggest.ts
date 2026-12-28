@@ -1,11 +1,16 @@
 /**
  * Suggestions for the text as it stands: changes to the signs before the
  * cursor, such as combining two of them into a compound, then what the sign
- * before the cursor is, and which Oracc Sign List sequences, with readings of
- * their own, end there.
+ * before the cursor is, and which Oracc Sign List sequences and diri
+ * compounds, with readings of their own, end there.
  */
 import type { SequenceState } from "./sequence"
-import type { Sequence, Sign, SignDatabase } from "./signs"
+import {
+  isSideBySide,
+  type Sign,
+  type SignDatabase,
+  type SignListEntry,
+} from "./signs"
 
 /**
  * A change to the signs before the cursor: combining the last few into a
@@ -27,15 +32,19 @@ export interface Suggestions {
   readonly changes: readonly Change[]
   /** The sign before the cursor, if there is one and the database knows it. */
   readonly sign: Sign | undefined
-  /** The sequences the signs before the cursor end with, longest first. */
-  readonly sequences: readonly Sequence[]
+  /**
+   * The sequences, and compounds written side by side, that the signs before
+   * the cursor end with, longest first.
+   */
+  readonly entries: readonly SignListEntry[]
 }
 
 /**
  * Finds the changes that can be made to the signs before the cursor, the
- * sign there, and every sequence that the signs before the cursor end with:
- * after GA₂ AN, the compound |GA₂×AN| and the sign AN; after PA TE SI, the
- * sign SI and the sequence PA.TE.SI, read ensi₂.
+ * sign there, and every sequence or diri compound that the signs before the
+ * cursor end with: after GA₂ AN, the compound |GA₂×AN| and the sign AN;
+ * after PA TE SI, the sign SI and the sequence PA.TE.SI, read ensi₂; after
+ * SAL TUG₂, the sign TUG₂ and the diri compound |SAL.TUG₂|, read nin.
  */
 export function suggestionsAt(
   text: SequenceState,
@@ -46,11 +55,20 @@ export function suggestionsAt(
   const last = before.at(-1)
   const sign = last === undefined ? undefined : database.sign(last)
 
-  const sequences: Sequence[] = []
-  const longest = Math.min(before.length, database.longestSequence)
+  const entries: SignListEntry[] = []
+  const longest = Math.min(
+    before.length,
+    Math.max(database.longestSequence, database.mostCompoundParts),
+  )
   for (let length = longest; length >= 2; length--) {
-    const sequence = database.sequence(before.slice(-length).join(""))
-    if (sequence) sequences.push(sequence)
+    const chars = before.slice(-length).join("")
+    const sequence = database.sequence(chars)
+    if (sequence) entries.push(sequence)
+    entries.push(
+      ...database
+        .compounds(chars)
+        .filter(({ compound }) => compound && isSideBySide(compound.operator)),
+    )
   }
 
   return {
@@ -63,7 +81,7 @@ export function suggestionsAt(
       ...(sign ? swaps(sign, database) : []),
     ],
     sign,
-    sequences,
+    entries,
   }
 }
 

@@ -4,12 +4,15 @@ import { describe, expect, it, vi } from "vitest"
 
 import { typefaces } from "@/features/typeface/typefaces"
 import {
+  NIN,
   PA,
   ŠA,
+  SAL,
   SI,
   smallDatabase,
   smallDatabaseLacking,
   TE,
+  TUG2,
 } from "@test/smallDatabase"
 
 import { LookupSheet } from "./LookupSheet"
@@ -126,5 +129,27 @@ describe("LookupSheet", () => {
     expect(onInsert).toHaveBeenCalledExactlyOnceWith(PA + TE + SI)
     expect(onClose).toHaveBeenCalledOnce()
     expect(screen.getByRole("searchbox")).toHaveValue("")
+  })
+
+  it("inserts the parts of a diri compound the font lacks, from the results and from its entry", async () => {
+    const onInsert = vi.fn()
+    render(
+      <LookupSheet
+        signDatabase={smallDatabaseLacking(NIN)}
+        isOpen
+        onClose={() => {}}
+        onInsert={onInsert}
+      />,
+    )
+    await userEvent.type(screen.getByRole("searchbox"), "nin")
+    await userEvent.click(results()[0]!)
+    expect(onInsert).toHaveBeenLastCalledWith(SAL + TUG2)
+
+    await userEvent.type(screen.getByRole("searchbox"), "nin")
+    await userEvent.click(
+      screen.getByRole("button", { name: "About |SAL.TUG₂|" }),
+    )
+    await userEvent.click(screen.getByRole("button", { name: "Insert" }))
+    expect(onInsert).toHaveBeenLastCalledWith(SAL + TUG2)
   })
 })

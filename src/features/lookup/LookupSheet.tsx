@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from "react"
 
 import { buildIndex, search } from "@/core/lookup"
-import { charsOf, type SignDatabase, type SignListEntry } from "@/core/signs"
+import type { SignDatabase, SignListEntry } from "@/core/signs"
 import { SignInfo } from "@/features/signInfo/SignInfo"
 import type { Typeface } from "@/features/typeface/typefaces"
 import { Button } from "@/ui/Button/Button"
@@ -75,7 +75,7 @@ export function LookupSheet({
             about={opened}
             signDatabase={signDatabase}
             typeface={typeface}
-            onInsert={() => insert(charsOf(opened))}
+            onInsert={() => insert(signDatabase.charsToWrite(opened))}
           />
         </div>
       ) : (
@@ -95,8 +95,8 @@ export function LookupSheet({
               ref={resultsRef}
               onArrowUpFromFirst={() => searchRef.current?.focus()}
               results={results}
-              isInFont={(char) => signDatabase.isInFont(char)}
-              onInsert={({ found }) => insert(charsOf(found))}
+              signDatabase={signDatabase}
+              onInsert={({ found }) => insert(signDatabase.charsToWrite(found))}
               onInfo={({ found }) => setOpened(found)}
             />
           ) : (

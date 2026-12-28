@@ -21,7 +21,8 @@ export interface SuggestionRowProps {
 
 /**
  * A row of chips for the text before the cursor. First come the sign there,
- * and each sequence that ends there, each with its name and readings; then
+ * and each sequence or diri compound that ends there, each with its name and
+ * readings; then
  * the changes that can be made there, each showing the signs it replaces, an
  * arrow, and what it puts in their place. A change's chip makes the change,
  * and the others open their Sign List entries. The row keeps its height when it is
@@ -35,8 +36,8 @@ export function SuggestionRow({
   onChange,
   signDatabase,
 }: SuggestionRowProps) {
-  const { changes, sign, sequences } = suggestions
-  const listed: SignListEntry[] = [...(sign ? [sign] : []), ...sequences]
+  const { changes, sign, entries } = suggestions
+  const listed: SignListEntry[] = [...(sign ? [sign] : []), ...entries]
   const rowRef = useRef<HTMLDivElement>(null)
 
   useLayoutEffect(() => {

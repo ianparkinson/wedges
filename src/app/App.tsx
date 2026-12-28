@@ -91,7 +91,7 @@ export function App() {
     () =>
       database
         ? suggestionsAt(sequence, database)
-        : { changes: [], sign: undefined, sequences: [] },
+        : { changes: [], sign: undefined, entries: [] },
     [database, sequence],
   )
 
