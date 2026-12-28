@@ -99,4 +99,37 @@ describe("TypefaceSheet", () => {
     await userEvent.click(screen.getByText(composite.description))
     expect(onChoose).toHaveBeenCalledWith(composite)
   })
+
+  it("closes once someone presses a typeface", async () => {
+    const onChoose = vi.fn()
+    const onClose = vi.fn()
+    render(
+      <TypefaceSheet
+        isOpen
+        onClose={onClose}
+        chosen={defaultTypeface}
+        onChoose={onChoose}
+      />,
+    )
+    await userEvent.click(screen.getByText(composite.description))
+    expect(onChoose).toHaveBeenCalledWith(composite)
+    expect(onClose).toHaveBeenCalledOnce()
+  })
+
+  it("stays open when someone picks a typeface with the arrow keys", async () => {
+    const onChoose = vi.fn()
+    const onClose = vi.fn()
+    render(
+      <TypefaceSheet
+        isOpen
+        onClose={onClose}
+        chosen={defaultTypeface}
+        onChoose={onChoose}
+      />,
+    )
+    screen.getByRole("radio", { name: defaultTypeface.name }).focus()
+    await userEvent.keyboard("{ArrowDown}")
+    expect(onChoose).toHaveBeenCalledWith(composite)
+    expect(onClose).not.toHaveBeenCalled()
+  })
 })

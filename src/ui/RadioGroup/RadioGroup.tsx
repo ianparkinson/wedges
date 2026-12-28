@@ -65,13 +65,24 @@ export interface RadioProps {
    * the option, so it can hold links.
    */
   details?: ReactNode
+  /**
+   * Called when someone presses the option: a tap or click, or Space. Moving
+   * to it with the arrow keys picks it without pressing it.
+   */
+  onPress?: () => void
 }
 
 /**
  * An option in a {@link RadioGroup}: a round button, filled when chosen,
  * beside its label and description, with any details under them.
  */
-export function Radio({ value, children, description, details }: RadioProps) {
+export function Radio({
+  value,
+  children,
+  description,
+  details,
+  onPress,
+}: RadioProps) {
   const labelId = useId()
   const descriptionId = useId()
   return (
@@ -81,6 +92,7 @@ export function Radio({ value, children, description, details }: RadioProps) {
         value={value}
         aria-labelledby={labelId}
         aria-describedby={description ? descriptionId : undefined}
+        onPress={onPress}
       >
         <span className={styles.button} aria-hidden="true" />
         <span className={styles.text}>
