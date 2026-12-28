@@ -48,13 +48,14 @@ describe("AboutSheet", () => {
     ).toHaveTextContent("sets no cookies")
   })
 
-  it("names the licences of the code, the sign data and the font", () => {
+  it("names the licences of the code, the sign data and the fonts", () => {
     render(<AboutSheet isOpen onClose={() => {}} />)
     const licences = screen.getByRole("list")
     expect(licences).toHaveTextContent("MIT licence")
     expect(licences).toHaveTextContent("Oracc Sign List, released under CC0")
     expect(licences).toHaveTextContent("glossaries of the Oracc projects")
     expect(licences).toHaveTextContent("SIL Open Font License")
+    expect(licences).toHaveTextContent("Steve Tinney and Michael Everson")
   })
 
   it("closes with its Close button", async () => {
