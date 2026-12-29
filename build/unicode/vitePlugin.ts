@@ -4,23 +4,14 @@
  */
 import type { Plugin } from "vite"
 
+import { virtualModule } from "../virtualModule.ts"
 import { cuneiformNames } from "./unicodeNames.ts"
-
-const ID = "virtual:unicode"
-
-// The \0 prefix tells other plugins the module isn't a file.
-const RESOLVED_ID = "\0" + ID
 
 /** The Vite plugin that serves the Unicode names as "virtual:unicode". */
 export function unicodePlugin(): Plugin {
-  return {
+  return virtualModule({
     name: "wedges-unicode",
-    resolveId(id) {
-      return id === ID ? RESOLVED_ID : undefined
-    },
-    load(id) {
-      if (id !== RESOLVED_ID) return undefined
-      return `export const unicodeNames = ${JSON.stringify(cuneiformNames())}`
-    },
-  }
+    id: "virtual:unicode",
+    exports: () => ({ unicodeNames: cuneiformNames() }),
+  })
 }
