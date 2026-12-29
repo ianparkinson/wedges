@@ -6,11 +6,6 @@ Draw a sign one wedge at a time and pick it from the top three candidates, build
 
 **Try it at [ianparkinson.github.io/wedges](https://ianparkinson.github.io/wedges/).**
 
-## Current limitations
-
-- Signs are drawn and shown in one font, Noto Sans Cuneiform, so a sign is recognized only when it is drawn the way Noto writes it.
-- Only signs with a Unicode character of their own can be drawn. Others, written in Unicode as a sequence of characters, can still be found with Look up.
-
 ## Contributing
 
 To build Wedges, find out how it works, or contribute a change, see [CONTRIBUTING.md](CONTRIBUTING.md).
