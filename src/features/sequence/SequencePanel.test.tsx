@@ -90,6 +90,22 @@ describe("SequencePanel", () => {
     ])
   })
 
+  it("puts the cursor either side of a sign the font lacks, though it is lifted by another amount", () => {
+    const onAction = renderPanel({
+      items: [AN, KA, AN],
+      cursor: 3,
+      cursorPlaced: false,
+    })
+
+    // KA, from 40 to 80, is drawn in the fallback font.
+    tapText(45)
+    tapText(75)
+    expect(onAction.mock.calls).toEqual([
+      [{ kind: "moveCursor", to: 1 }],
+      [{ kind: "moveCursor", to: 2 }],
+    ])
+  })
+
   it("moves the cursor one sign with the left and right arrow keys", async () => {
     const onAction = renderPanel({
       items: [AN, KA],
