@@ -41,11 +41,10 @@ export interface LookupResult {
     readonly text: string
     readonly kind: "name" | "value"
   } | null
-  readonly tier: Tier
 }
 
 /** How well a key matches, best first. */
-export const Tier = {
+const Tier = {
   Exact: 0,
   /** The query is the key without its index: "dingir" finds dingir₂. */
   Index: 1,
@@ -54,7 +53,7 @@ export const Tier = {
   Contains: 3,
 } as const
 /** One of the {@link Tier} values. */
-export type Tier = (typeof Tier)[keyof typeof Tier]
+type Tier = (typeof Tier)[keyof typeof Tier]
 
 const MIN_CONTAINS = 3
 const DEFAULT_LIMIT = 40
@@ -249,14 +248,14 @@ export function search(
   if (pasted.length > 0) {
     return pastedSigns(index.database, pasted)
       .slice(0, limit)
-      .map((found) => ({ found, match: null, tier: Tier.Exact }))
+      .map((found) => ({ found, match: null }))
   }
 
   const codePoint = CODE_POINT.exec(raw)?.[1]
   if (codePoint) {
     const char = String.fromCodePoint(parseInt(codePoint, 16))
     const found = index.database.sign(char)
-    if (found) return [{ found, match: null, tier: Tier.Exact }]
+    if (found) return [{ found, match: null }]
   }
 
   const folded = fold(raw)
@@ -288,10 +287,9 @@ export function search(
   return hits
     .sort(compare)
     .slice(0, limit)
-    .map(({ found, key: k, tier }) => ({
+    .map(({ found, key: k }) => ({
       found,
       match: { text: k.text, kind: k.kind },
-      tier,
     }))
 }
 
