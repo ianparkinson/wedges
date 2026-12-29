@@ -15,7 +15,7 @@ export interface SkeletonFile {
     /** The SHA-256 hash of the font file, in lowercase hex. */
     readonly sha256: string
   }
-  /** The attribution the app must show when it uses this file. */
+  /** Where the skeletons come from: the font they were traced over, its makers and its license. */
   readonly credit?: string
   readonly comments?: string
   /** Whether the font's wedges have a head then a tail, or taper to a point. */

@@ -32,7 +32,7 @@
       }
     },
     "credit": {
-      "description": "The attribution the app must show when it uses this file.",
+      "description": "Where the skeletons come from: the font they were traced over, its makers and its license.",
       "type": "string"
     },
     "comments": {

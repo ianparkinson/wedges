@@ -128,7 +128,7 @@ To replace a font's skeletons a batch at a time, build the new ones up in a seco
     "unitsPerEm": 1000,
     "sha256": "4c5e1f0a9b2d3e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f"
   },
-  "credit": "Font by A. N. Author",
+  "credit": "Based on Example Cuneiform by A. N. Author, licensed under the SIL Open Font License 1.1.",
   "comments": "Traced over Example Cuneiform 1.000.",
   "wedges": "headed",
   "headAspect": 0.84,
@@ -146,22 +146,22 @@ To replace a font's skeletons a batch at a time, build the new ones up in a seco
 }
 ```
 
-| Field                  | Meaning                                                                                                                                                    |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `version`              | Always 2.                                                                                                                                                  |
-| `font`                 | The font the skeletons were traced over: its family name, version, units per em, and the font file's SHA-256 hash. See [Font](#font).                      |
-| `credit`               | Optional. The attribution that the app must show when it uses this file, if the font's license asks for one.                                               |
-| `comments`             | Optional. Notes on the file, such as who or what made it, and when.                                                                                        |
-| `wedges`               | `"headed"` or `"tapered"`.                                                                                                                                 |
-| `headAspect`           | A wedge head's depth divided by its size. Required in a headed font, and not allowed in a tapered one.                                                     |
-| `headLean`             | The angle of a wedge head's back edge from square to its tail, in degrees, counterclockwise. Usually 0.                                                    |
-| `winkelhakenAngle`     | The angle between a Winkelhaken's legs, in degrees.                                                                                                        |
-| `templates`            | Optional. Groups of shapes that several entries use. See [Parts and templates](#parts-and-templates).                                                      |
-| `skeletons[].text`     | The characters that the font draws as this glyph. See [Text](#text).                                                                                       |
-| `skeletons[].shapes`   | Optional. The shapes, one string each, that belong to none of the entry's parts.                                                                           |
-| `skeletons[].parts`    | Optional. Templates the entry uses, and groups of its own shapes. See [Parts and templates](#parts-and-templates).                                         |
-| `skeletons[].comments` | Optional. Notes on this entry. Required when there are no `shapes` or `parts`.                                                                             |
-| `skeletons[].partial`  | Optional. `true` when the shapes leave out strokes that the format can't draw, such as a half-oval. Needs `shapes` or `parts`, and `comments` saying what. |
+| Field                  | Meaning                                                                                                                                                        |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `version`              | Always 2.                                                                                                                                                      |
+| `font`                 | The font the skeletons were traced over: its family name, version, units per em, and the font file's SHA-256 hash. See [Font](#font).                          |
+| `credit`               | Optional. Where the skeletons come from: the font they were traced over, its makers and its license, so that the file still says so when it's used on its own. |
+| `comments`             | Optional. Notes on the file, such as who or what made it, and when.                                                                                            |
+| `wedges`               | `"headed"` or `"tapered"`.                                                                                                                                     |
+| `headAspect`           | A wedge head's depth divided by its size. Required in a headed font, and not allowed in a tapered one.                                                         |
+| `headLean`             | The angle of a wedge head's back edge from square to its tail, in degrees, counterclockwise. Usually 0.                                                        |
+| `winkelhakenAngle`     | The angle between a Winkelhaken's legs, in degrees.                                                                                                            |
+| `templates`            | Optional. Groups of shapes that several entries use. See [Parts and templates](#parts-and-templates).                                                          |
+| `skeletons[].text`     | The characters that the font draws as this glyph. See [Text](#text).                                                                                           |
+| `skeletons[].shapes`   | Optional. The shapes, one string each, that belong to none of the entry's parts.                                                                               |
+| `skeletons[].parts`    | Optional. Templates the entry uses, and groups of its own shapes. See [Parts and templates](#parts-and-templates).                                             |
+| `skeletons[].comments` | Optional. Notes on this entry. Required when there are no `shapes` or `parts`.                                                                                 |
+| `skeletons[].partial`  | Optional. `true` when the shapes leave out strokes that the format can't draw, such as a half-oval. Needs `shapes` or `parts`, and `comments` saying what.     |
 
 The matcher uses only `winkelhakenAngle` of the per-font values. The others are for drawing skeletons and checking them against the font. The matcher uses `winkelhakenAngle`, and any Winkelhaken's own `angle`, only to place the tips of the legs when it measures a skeleton's size: it doesn't compare the angle between a drawn Winkelhaken's legs with a skeleton's. The file doesn't record stroke thicknesses: a tool that draws skeletons over a font can keep its own.
 
