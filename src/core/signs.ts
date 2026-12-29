@@ -25,6 +25,11 @@ export interface Sign extends OslSign {
   readonly kind: "sign"
   readonly unicodeName?: string
   readonly valuesByUse: readonly string[]
+  /**
+   * The ways to write it, each one or more characters: its own characters
+   * first, then any {@link OslSign.alternatives}.
+   */
+  readonly encodings: readonly string[]
   readonly sample?: PreparedSample
 }
 
@@ -35,6 +40,11 @@ export type DrawableSign = Sign & { readonly sample: PreparedSample }
 export interface Sequence extends OslSequence {
   readonly kind: "sequence"
   readonly valuesByUse: readonly string[]
+  /**
+   * The ways to write it, each one or more characters: its own characters
+   * first, then any {@link OslSign.alternatives}.
+   */
+  readonly encodings: readonly string[]
 }
 
 /**
@@ -143,6 +153,7 @@ export class SignDatabase {
       kind: "sign",
       ...(unicodeNames[sign.char] && { unicodeName: unicodeNames[sign.char] }),
       valuesByUse: sign.valuesByUse ?? sign.values,
+      encodings: [sign.char, ...(sign.alternatives ?? [])],
       ...(samples.has(sign.char) && { sample: samples.get(sign.char) }),
     }))
     this.fontName = font?.name
@@ -164,6 +175,7 @@ export class SignDatabase {
       ...sequence,
       kind: "sequence",
       valuesByUse: sequence.valuesByUse ?? sequence.values,
+      encodings: [sequence.chars, ...(sequence.alternatives ?? [])],
     }))
     this.sequenceByChars = new Map(this.sequences.map((s) => [s.chars, s]))
     this.valueUses = osl.valueUses ?? {}
@@ -216,22 +228,16 @@ export class SignDatabase {
   }
 
   /**
-   * The characters to write a sign or sequence with: its own, or, for a
-   * compound written side by side that the font lacks but whose parts it
-   * draws, its parts, as for a diri compound with no code point. So NIN,
-   * |SAL.TUG₂|, is written SAL TUG₂ in a font without NIN.
+   * The characters to write a sign or sequence with: its first encoding that
+   * the font draws in full, or its own characters if there is none. So NIN,
+   * |SAL.TUG₂|, is written SAL TUG₂ in a font without NIN, and so is NIN
+   * within a sequence.
    */
   charsToWrite(listed: SignListEntry): string {
-    if (
-      listed.kind === "sign" &&
-      listed.compound &&
-      isSideBySide(listed.compound.operator) &&
-      !this.isInFont(listed.char) &&
-      listed.compound.parts.every((part) => this.isInFont(part))
-    ) {
-      return listed.compound.parts.join("")
-    }
-    return charsOf(listed)
+    const drawn = listed.encodings.find((chars) =>
+      [...chars].every((char) => this.isInFont(char)),
+    )
+    return drawn ?? charsOf(listed)
   }
 
   /** The sequence with these characters, if the Oracc data lists one. */

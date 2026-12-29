@@ -153,6 +153,8 @@ export interface OslSign {
   readonly variant?: { readonly of: string; readonly modifier: VariantModifier }
   /** OSL deprecates the sign; it is listed only so its character has a name. */
   readonly deprecated?: true
+  /** Other characters that write the sign. See {@link OslSequence.alternatives}. */
+  readonly alternatives?: readonly string[]
 }
 
 /** A sequence of signs with readings of its own, such as |PA.TE.SI|, read ensi₂. */
@@ -169,6 +171,13 @@ export interface OslSequence {
    */
   readonly valuesByUse?: readonly string[]
   readonly formOf?: string
+  /**
+   * Other characters that write the sequence, when it holds a compound
+   * written side by side, such as |SAL.TUG₂| (NIN): with the compound's parts
+   * in its place. OSL gives only the compound's own character; its parts come
+   * from its name.
+   */
+  readonly alternatives?: readonly string[]
 }
 
 /** A language the usage data covers, by Oracc's code: Sumerian or Akkadian. */

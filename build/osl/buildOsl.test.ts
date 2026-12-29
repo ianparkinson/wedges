@@ -34,6 +34,24 @@ const SAMPLE = `@sign AN
 @v\tlagar@g
 @@
 @end sign
+@sign SAL
+@oid\to10
+@ucun\t𒊩
+@end sign
+@sign TUG₂
+@oid\to11
+@ucun\t𒌆
+@end sign
+@sign |SAL.TUG₂|
+@oid\to12
+@ucun\t𒎏
+@v\tnin
+@end sign
+@sign |PA.SAL.TUG₂|
+@oid\to13
+@ucun\t𒉺𒎏
+@v\tpanin
+@end sign
 @sign |PA.TE.SI|
 @oid\to5
 @ucun\t𒉺𒋼𒋛
@@ -63,6 +81,9 @@ describe("buildOsl", () => {
       "𒂼",
       "𒇴",
       "𒇵",
+      "𒊩",
+      "𒌆",
+      "𒎏",
     ])
     expect(byName.get("AN")?.values).toEqual(["an"])
   })
@@ -93,8 +114,24 @@ describe("buildOsl", () => {
   })
 
   it("keeps sequences that have values", () => {
-    expect(sequences).toEqual([
-      { chars: "𒉺𒋼𒋛", name: "|PA.TE.SI|", oslId: "o5", values: ["ensi₂"] },
+    expect(sequences.map((s) => s.name)).toEqual([
+      "|PA.SAL.TUG₂|",
+      "|PA.TE.SI|",
     ])
+    expect(sequences[1]).toEqual({
+      chars: "𒉺𒋼𒋛",
+      name: "|PA.TE.SI|",
+      oslId: "o5",
+      values: ["ensi₂"],
+    })
+  })
+
+  it("writes a compound side by side with its parts too", () => {
+    expect(byName.get("|SAL.TUG₂|")?.alternatives).toEqual(["𒊩𒌆"])
+    expect(byName.get("|GA₂×AN|")).not.toHaveProperty("alternatives")
+  })
+
+  it("writes a sequence with the parts of a compound side by side in it too", () => {
+    expect(sequences[0]?.alternatives).toEqual(["𒉺𒊩𒌆"])
   })
 })

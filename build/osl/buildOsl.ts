@@ -38,7 +38,47 @@ export function buildOsl(entries: readonly AslEntry[]): OslData {
   const signs = [...signEntries]
     .sort(([a], [b]) => codePoint(a) - codePoint(b))
     .map(([char, entry]) => toSign(char, entry, charOfName))
-  return { signs, sequences }
+  const partsOf = sideBySideParts(signs)
+  return {
+    signs: signs.map((sign) => withAlternative(sign, sign.char, partsOf)),
+    sequences: sequences.map((sequence) =>
+      withAlternative(sequence, sequence.chars, partsOf),
+    ),
+  }
+}
+
+/**
+ * The parts of each compound written side by side, such as SAL and TUG₂ for
+ * |SAL.TUG₂| (NIN), by the compound's character.
+ */
+function sideBySideParts(
+  signs: readonly OslSign[],
+): ReadonlyMap<string, string> {
+  const parts = new Map<string, string>()
+  for (const { char, compound } of signs) {
+    if (compound?.operator === "." || compound?.operator === "+") {
+      parts.set(char, compound.parts.join(""))
+    }
+  }
+  return parts
+}
+
+/**
+ * An entry with its characters written another way, if there is one: each
+ * compound written side by side among them replaced by its parts, so that
+ * NIN is SAL TUG₂, and |AN.SAL.TUG₂.IB| is AN SAL TUG₂ IB as well as AN NIN
+ * IB.
+ */
+function withAlternative<E extends OslSign | OslSequence>(
+  entry: E,
+  chars: string,
+  partsOf: ReadonlyMap<string, string>,
+): E {
+  // Spreading splits a string into whole characters.
+  const alternative = [...chars].map((c) => partsOf.get(c) ?? c).join("")
+  return alternative === chars
+    ? entry
+    : { ...entry, alternatives: [alternative] }
 }
 
 function charsOf(entry: AslEntry): string[] {
