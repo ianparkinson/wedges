@@ -92,8 +92,11 @@ export interface SkeletonEntry {
  * in order of use too when there is usage data.
  */
 export interface OslData {
+  /**
+   * Every sign: those with a character of their own, in code point order,
+   * then those written with several.
+   */
   readonly signs: readonly OslSign[]
-  readonly sequences: readonly OslSequence[]
   /**
    * How many times each value is used in Sumerian and Akkadian together, for
    * the values Oracc's glossaries count. See docs/usage-data.md.
@@ -126,9 +129,14 @@ export const VARIANT_MODIFIERS = {
 /** One of the {@link VARIANT_MODIFIERS}: g, t, s or n. */
 export type VariantModifier = keyof typeof VARIANT_MODIFIERS
 
-/** A sign in the Oracc Sign List with a Unicode character of its own. */
+/**
+ * A sign in the Oracc Sign List. Unicode gives most signs a character of
+ * their own, such as AN; others, such as |PA.TE.SI|, read ensi₂, are written
+ * with several, and are listed only if they have values.
+ */
 export interface OslSign {
-  readonly char: string
+  /** The sign's own characters, one or more, as OSL gives them. */
+  readonly chars: string
   /** The OSL name, such as AN, LAGAR@g or |GA₂×AN|. */
   readonly name: string
   /** The id of the sign's OSL page. */
@@ -141,38 +149,26 @@ export interface OslSign {
    * OSL order.
    */
   readonly valuesByUse?: readonly string[]
-  /** When OSL lists the character as a form of a sign, that sign's name. */
+  /** When OSL lists the characters as a form of a sign, that sign's name. */
   readonly formOf?: string
-  /** For a compound of encoded signs: how they combine, and their characters. */
+  /**
+   * For a compound of encoded signs, with a character of its own: how they
+   * combine, and their characters.
+   */
   readonly compound?: {
     readonly operator: CompoundOperator
     /** Two or more, in the order the name gives them. */
     readonly parts: readonly string[]
   }
-  /** For a variant of an encoded sign: the base sign's character, and the modifier. */
+  /**
+   * For a variant of an encoded sign, with a character of its own: the base
+   * sign's character, and the modifier.
+   */
   readonly variant?: { readonly of: string; readonly modifier: VariantModifier }
   /** OSL deprecates the sign; it is listed only so its character has a name. */
   readonly deprecated?: true
-  /** Other characters that write the sign. See {@link OslSequence.alternatives}. */
-  readonly alternatives?: readonly string[]
-}
-
-/** A sequence of signs with readings of its own, such as |PA.TE.SI|, read ensi₂. */
-export interface OslSequence {
-  readonly chars: string
-  readonly name: string
-  readonly oslId: string
-  /** In OSL order. */
-  readonly values: readonly string[]
   /**
-   * The same values, most used first. The build always adds it; data made by
-   * hand, as in tests, can leave it out, and the sign database then uses the
-   * OSL order.
-   */
-  readonly valuesByUse?: readonly string[]
-  readonly formOf?: string
-  /**
-   * Other characters that write the sequence, when it holds a compound
+   * Other characters that write the sign, when it is or holds a compound
    * written side by side, such as |SAL.TUG₂| (NIN): with the compound's parts
    * in its place. OSL gives only the compound's own character; its parts come
    * from its name.

@@ -30,11 +30,7 @@ export function commonValues(
   usage: UsageCounts,
 ): Record<string, SignUsage> {
   const result: Record<string, SignUsage> = {}
-  const items = [
-    ...osl.signs.map((s) => ({ chars: s.char, values: s.values })),
-    ...osl.sequences,
-  ]
-  for (const { chars, values } of items) {
+  for (const { chars, values } of osl.signs) {
     const byLanguage = Object.fromEntries(
       LANGUAGES.flatMap((language) => {
         const common = commonIn(values, usage[language] ?? {})

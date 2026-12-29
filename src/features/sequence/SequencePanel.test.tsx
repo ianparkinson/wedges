@@ -16,10 +16,9 @@ const KA = "𒅗"
 const database = new SignDatabase(
   {
     signs: [
-      { char: AN, name: "AN", oslId: "o0000099", values: ["an"] },
-      { char: KA, name: "KA", oslId: "o0000342", values: ["ka"] },
+      { chars: AN, name: "AN", oslId: "o0000099", values: ["an"] },
+      { chars: KA, name: "KA", oslId: "o0000342", values: ["ka"] },
     ],
-    sequences: [],
   },
   { font: { name: "Test Font", chars: AN } },
 )

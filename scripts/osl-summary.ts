@@ -7,7 +7,10 @@
  */
 import { loadOsl } from "../build/osl/loadOsl"
 
-const { signs, sequences } = loadOsl()
+const all = loadOsl().signs
+// Spreading splits a string into whole characters.
+const signs = all.filter((s) => [...s.chars].length === 1)
+const sequences = all.filter((s) => [...s.chars].length > 1)
 const count = (test: (s: (typeof signs)[number]) => unknown) =>
   signs.filter(test).length
 console.log(

@@ -13,7 +13,6 @@ import {
   VARIANT_MODIFIERS,
   type CompoundOperator,
   type OslData,
-  type OslSequence,
   type OslSign,
   type SignUsage,
   type SkeletonFile,
@@ -27,10 +26,7 @@ import {
  * Only a sign with one character of its own can have a Unicode name, a
  * compound, a variant or a sample to match drawings against.
  */
-export interface Sign
-  extends Omit<OslSign, "char">, Omit<OslSequence, "chars"> {
-  /** The sign's own characters, one or more, as OSL gives them. */
-  readonly chars: string
+export interface Sign extends OslSign {
   readonly unicodeName?: string
   readonly valuesByUse: readonly string[]
   /**
@@ -135,20 +131,15 @@ export class SignDatabase {
       }
     }
 
-    const ownChars: readonly Sign[] = osl.signs.map(({ char, ...sign }) => ({
+    this.signs = osl.signs.map((sign) => ({
       ...sign,
-      chars: char,
-      ...(unicodeNames[char] && { unicodeName: unicodeNames[char] }),
+      ...(unicodeNames[sign.chars] && {
+        unicodeName: unicodeNames[sign.chars],
+      }),
       valuesByUse: sign.valuesByUse ?? sign.values,
-      encodings: [char, ...(sign.alternatives ?? [])],
-      ...(samples.has(char) && { sample: samples.get(char) }),
+      encodings: [sign.chars, ...(sign.alternatives ?? [])],
+      ...(samples.has(sign.chars) && { sample: samples.get(sign.chars) }),
     }))
-    const severalChars: readonly Sign[] = osl.sequences.map((sequence) => ({
-      ...sequence,
-      valuesByUse: sequence.valuesByUse ?? sequence.values,
-      encodings: [sequence.chars, ...(sequence.alternatives ?? [])],
-    }))
-    this.signs = [...ownChars, ...severalChars]
     this.fontName = font?.name
     this.fontChars = font && new Set(font.chars)
     this.byChars = new Map(this.signs.map((s) => [s.chars, s]))
@@ -168,7 +159,11 @@ export class SignDatabase {
     this.usageByChars = usage
     // Signs written with several characters first, so that PA TE SI is the
     // sequence before it is anything else.
-    const encodings = [...severalChars, ...ownChars].flatMap((sign) =>
+    const severalFirst = [
+      ...this.signs.filter((sign) => !hasOwnChar(sign)),
+      ...this.signs.filter(hasOwnChar),
+    ]
+    const encodings = severalFirst.flatMap((sign) =>
       sign.encodings.map((chars) => ({ sign, chars })),
     )
     this.byEncoding = new Map(

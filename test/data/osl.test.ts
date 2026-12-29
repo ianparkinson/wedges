@@ -4,17 +4,15 @@ import { describe, expect, it } from "vitest"
 import noto from "../../data/skeletons/noto.json"
 
 describe("the sign data built from data/osl.asl", () => {
-  const chars = new Set(osl.signs.map((s) => s.char))
+  const chars = new Set(osl.signs.map((s) => s.chars))
 
   it("lists each character and each sequence once", () => {
     expect(chars.size).toBe(osl.signs.length)
-    const sequences = new Set(osl.sequences.map((s) => s.chars))
-    expect(sequences.size).toBe(osl.sequences.length)
   })
 
   it("describes AN as OSL does", () => {
     // A sign whose entry is unlikely to change.
-    const an = osl.signs.find((s) => s.char === "𒀭")
+    const an = osl.signs.find((s) => s.chars === "𒀭")
     expect(an).toMatchObject({
       name: "AN",
       oslId: "o0000099",

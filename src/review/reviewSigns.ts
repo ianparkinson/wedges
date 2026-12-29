@@ -92,10 +92,9 @@ export function reviewSigns(
   font: Font,
   osl: OslData,
 ): ReviewSign[] {
-  const listed = new Map<string, OslEntry>([
-    ...osl.signs.map((s) => [s.char, s] as const),
-    ...osl.sequences.map((s) => [s.chars, s] as const),
-  ])
+  const listed = new Map<string, OslEntry>(
+    osl.signs.map((s) => [s.chars, s] as const),
+  )
   const names = new Map(
     [...listed].map(([text, { name }]) => [text, name] as const),
   )

@@ -72,11 +72,7 @@ class Names {
   private readonly byValue = new Map<string, string>()
 
   constructor(osl: OslData) {
-    const items = [
-      ...osl.signs.map((s) => ({ ...s, chars: s.char })),
-      ...osl.sequences,
-    ]
-    for (const item of items) {
+    for (const item of osl.signs) {
       const label = `${item.chars} ${item.name}`
       this.byChars.set(item.chars, label)
 

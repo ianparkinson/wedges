@@ -10,11 +10,11 @@ A workflow copies in the latest `osl.asl` every day and opens a pull request whe
 
 ## Signs
 
-One entry per Unicode cuneiform character (U+12000–U+1254F) that OSL lists, in code point order:
+One list of signs: first one entry per Unicode cuneiform character (U+12000–U+1254F) that OSL lists, in code point order, then the [sequences](#sequences).
 
 ```json
 {
-  "char": "𒂼",
+  "chars": "𒂼",
   "name": "|GA₂×AN|",
   "oslId": "o0001286",
   "values": ["ama", "…"],
@@ -24,7 +24,7 @@ One entry per Unicode cuneiform character (U+12000–U+1254F) that OSL lists, in
 
 | Field          | Meaning                                                                                                                 |
 | -------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `char`         | the character                                                                                                           |
+| `chars`        | the sign's characters: one, or several for a sequence                                                                   |
 | `name`         | the OSL name, such as `AN`, `LAGAR@g` or `\|GA₂×AN\|`                                                                   |
 | `oslId`        | the id of the OSL page, `https://oracc.museum.upenn.edu/osl/<oslId>`                                                    |
 | `values`       | readings, in OSL order, as OSL's pages show them: without a trailing `?` (uncertain) or a language tag (`%akk`)         |
@@ -66,7 +66,7 @@ A modifier at the end of a sign's name makes a variant: `@g` gunû (extra hatchi
 
 ## Sequences
 
-Entries whose characters are two or more signs, with values of their own. These are the readings of sign sequences, such as ensi₂ for PA.TE.SI:
+Signs whose characters are two or more signs, with values of their own. These are the readings of sign sequences, such as ensi₂ for PA.TE.SI:
 
 ```json
 {
@@ -77,7 +77,7 @@ Entries whose characters are two or more signs, with values of their own. These 
 }
 ```
 
-The fields mean the same as for signs. A sequence that holds a compound side by side has `alternatives` with the compound's parts in its place, so `|AN.SAL.TUG₂.IB|` can also be written AN SAL TUG₂ IB. Sequences without values are left out.
+A sequence has no `compound`, `variant` or `deprecated`. A sequence that holds a compound side by side has `alternatives` with the compound's parts in its place, so `|AN.SAL.TUG₂.IB|` can also be written AN SAL TUG₂ IB. Sequences without values are left out.
 
 ## Unicode names
 
