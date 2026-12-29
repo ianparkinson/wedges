@@ -1,14 +1,11 @@
-import type { CSSProperties } from "react"
-
 import { Link } from "@/ui/Link/Link"
 import { Radio, RadioGroup } from "@/ui/RadioGroup/RadioGroup"
 import { Sheet } from "@/ui/Sheet/Sheet"
 
-import { typefaceProperties, typefaces, type Typeface } from "./typefaces"
+import { SAMPLES } from "./samples"
+import { SignSample } from "./SignSample"
+import { typefaces, type Typeface } from "./typefaces"
 import styles from "./TypefaceSheet.module.css"
-
-/** A, KA, LUGAL and ŠE: common signs that show off a typeface's style. */
-const SAMPLES = ["𒀀", "𒅗", "𒈗", "𒊺"]
 
 /** Props for {@link TypefaceSheet}. */
 export interface TypefaceSheetProps {
@@ -23,7 +20,8 @@ export interface TypefaceSheetProps {
 /**
  * The typefaces to show signs in, to choose one from. Each has its name,
  * some signs drawn in it, a description, a link to where the font comes
- * from, and a link to download it. Pressing one picks it and closes the
+ * from, and a link to download it. The signs are pictures, so opening the
+ * sheet loads no fonts. Pressing one picks it and closes the
  * sheet, as in a simple dialog; the arrow keys pick one and leave it open.
  */
 export function TypefaceSheet({
@@ -52,15 +50,9 @@ export function TypefaceSheet({
             }}
           >
             <span className={styles.name}>{typeface.name}</span>
-            <span
-              className={styles.samples}
-              style={typefaceProperties(typeface) as CSSProperties}
-              aria-hidden="true"
-            >
+            <span className={styles.samples}>
               {SAMPLES.map((sign) => (
-                <span key={sign} className={styles.sample}>
-                  {sign}
-                </span>
+                <SignSample key={sign} sign={sign} typeface={typeface} />
               ))}
             </span>
           </Radio>

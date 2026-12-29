@@ -1,11 +1,10 @@
 import { Button } from "@/ui/Button/Button"
 import { ChevronIcon } from "@/ui/ChevronIcon/ChevronIcon"
 
+import { IGI } from "./samples"
+import { SignSample } from "./SignSample"
 import styles from "./TypefaceButton.module.css"
-import { typefaceProperties, type Typeface } from "./typefaces"
-
-/** IGI, "eye" or "face": a common sign with wedges and a Winkelhaken. */
-const IGI = "𒅆"
+import type { Typeface } from "./typefaces"
 
 /** Props for {@link TypefaceButton}. */
 export interface TypefaceButtonProps {
@@ -17,17 +16,14 @@ export interface TypefaceButtonProps {
 /**
  * Opens the Typeface sheet. A square button, it shows IGI in the chosen
  * typeface, so it says both what it changes and what is chosen now, and a
- * small arrow in its corner, since it opens a choice.
+ * small arrow in its corner, since it opens a choice. IGI is a picture, so
+ * it changes as soon as a typeface is picked, before its font has loaded.
  */
 export function TypefaceButton({ chosen, onPress }: TypefaceButtonProps) {
   return (
     <Button onPress={onPress} isSquare>
-      <span
-        className={styles.sign}
-        style={typefaceProperties(chosen)}
-        aria-hidden="true"
-      >
-        {IGI}
+      <span className={styles.sign}>
+        <SignSample sign={IGI} typeface={chosen} />
       </span>
       <span className={styles.arrow}>
         <ChevronIcon />

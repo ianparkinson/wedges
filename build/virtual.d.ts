@@ -35,3 +35,18 @@ declare module "virtual:usage" {
 declare module "wawoff2" {
   export function compress(ttf: Uint8Array): Promise<Uint8Array>
 }
+
+/**
+ * The outlines of the sample signs in src/features/typeface/samples.ts, by
+ * font family and then by sign, built at build time by
+ * build/fontSamples/vitePlugin.ts.
+ */
+declare module "virtual:font-samples" {
+  /** See SignOutline in build/fontSamples/fontSamples.ts. */
+  export const fontSamples: Readonly<
+    Record<
+      string,
+      Readonly<Record<string, { readonly d: string; readonly advance: number }>>
+    >
+  >
+}

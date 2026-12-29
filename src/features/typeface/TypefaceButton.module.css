@@ -1,8 +1,6 @@
 .sign {
-  font-family: var(--font-cuneiform);
+  display: flex;
   font-size: var(--text-lg);
-  line-height: 1;
-  translate: 0 calc(-1 * var(--sign-lift));
 }
 
 .arrow {
