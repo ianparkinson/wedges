@@ -17,7 +17,11 @@ export function loadSignDatabase(typeface: Typeface): Promise<SignDatabase> {
   if (!database) {
     database = load(typeface)
     loading.set(typeface.id, database)
-    void database.then((db) => loaded.set(typeface.id, db))
+    // A load that fails is forgotten, so picking the typeface again retries.
+    database.then(
+      (db) => loaded.set(typeface.id, db),
+      () => loading.delete(typeface.id),
+    )
   }
   return database
 }

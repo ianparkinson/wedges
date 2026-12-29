@@ -15,6 +15,7 @@ import { useSequence } from "@/features/sequence/useSequence"
 import { SignInfoSheet } from "@/features/signInfo/SignInfoSheet"
 import { SuggestionRow } from "@/features/suggestions/SuggestionRow"
 import { TypefaceButton } from "@/features/typeface/TypefaceButton"
+import { TypefaceLoading } from "@/features/typeface/TypefaceLoading"
 import { TypefaceSheet } from "@/features/typeface/TypefaceSheet"
 import { Button } from "@/ui/Button/Button"
 import { HelpIcon } from "@/ui/HelpIcon/HelpIcon"
@@ -37,7 +38,7 @@ interface ShownSignInfo {
  * The app shell: the text written so far, suggestions for the signs before
  * the cursor, the drawing pad, and the candidates for what is drawn on it,
  * with Look up, Sign List entries, the typeface and About in sheets over
- * them.
+ * them. While a picked typeface loads, a pane covers the app.
  */
 export function App() {
   const { shown: typeface, picked, pick: pickTypeface } = useTypeface()
@@ -49,6 +50,7 @@ export function App() {
   const [isTypefaceOpen, setTypefaceOpen] = useState(false)
   const [info, setInfo] = useState<ShownSignInfo>()
   const textRef = useRef<HTMLDivElement>(null)
+  const isTypefaceLoading = picked !== typeface
   const isSheetOpen =
     isLookupOpen || isAboutOpen || isTypefaceOpen || info !== undefined
 
@@ -95,7 +97,7 @@ export function App() {
 
   return (
     <main className={styles.page}>
-      <div className={styles.screen}>
+      <div className={styles.screen} inert={isTypefaceLoading}>
         <header className={styles.header}>
           <div className={styles.titleGroup}>
             <h1 className={styles.title}>Wedges</h1>
@@ -158,6 +160,7 @@ export function App() {
         chosen={picked}
         onChoose={pickTypeface}
       />
+      {isTypefaceLoading && <TypefaceLoading typeface={picked} />}
       {database && (
         <SignInfoSheet
           about={info?.about}
