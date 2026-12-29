@@ -1,6 +1,5 @@
 import { expect, test } from "vitest"
 
-import { Tier } from "@/core/lookup"
 import { renderForScreenshot } from "@test/screenshot"
 import {
   AN,
@@ -22,17 +21,14 @@ test("signs and a sequence", async () => {
         {
           found: smallDatabase.sign(ŠA)!,
           match: { text: "ša", kind: "value" },
-          tier: Tier.Exact,
         },
         {
           found: smallDatabase.sign(AN)!,
           match: { text: "AN", kind: "name" },
-          tier: Tier.Exact,
         },
         {
           found: smallDatabase.sequence(PA + TE + SI)!,
           match: { text: "ensi₂", kind: "value" },
-          tier: Tier.Exact,
         },
       ]}
       signDatabase={smallDatabase}
@@ -51,17 +47,14 @@ test("signs the font lacks: AN, greyed, and NIN, written with its parts", async 
         {
           found: smallDatabase.sign(ŠA)!,
           match: { text: "ša", kind: "value" },
-          tier: Tier.Exact,
         },
         {
           found: smallDatabase.sign(AN)!,
           match: { text: "AN", kind: "name" },
-          tier: Tier.Exact,
         },
         {
           found: smallDatabase.sign(NIN)!,
           match: { text: "nin", kind: "value" },
-          tier: Tier.Exact,
         },
       ]}
       signDatabase={smallDatabaseLacking(AN, NIN)}

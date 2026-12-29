@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { buildIndex, fold, search, shortUnicodeName, Tier } from "./lookup"
+import { buildIndex, fold, search, shortUnicodeName } from "./lookup"
 import { charsOf, SignDatabase } from "./signs"
 import type { OslSign } from "./types"
 
@@ -87,7 +87,6 @@ describe("search", () => {
     expect(first).toMatchObject({
       found: { char: "𒄑" },
       match: { text: "ĝeš₂", kind: "value" },
-      tier: Tier.Index,
     })
   })
 
