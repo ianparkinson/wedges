@@ -6,6 +6,7 @@
     "unitsPerEm": 2048,
     "sha256": "73165645732beb72f89d9c6a154124b671752585d29de804ebd8af81a7f9ff4c"
   },
+  "credit": "Based on CuneiformComposite by Steve Tinney and Michael Everson, licensed under the SIL Open Font License 1.0.",
   "wedges": "headed",
   "headAspect": 0.7,
   "headLean": 0,
