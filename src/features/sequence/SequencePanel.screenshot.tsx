@@ -33,11 +33,8 @@ test("three signs", async () => {
 test("a sign the font lacks", async () => {
   // As if the font drew AN and PA but lacked ŠA.
   const database = new SignDatabase(
-    [],
     { signs: [], sequences: [] },
-    {},
-    {},
-    AN + PA,
+    { fontChars: AN + PA },
   )
   const shot = renderForScreenshot(
     <SequencePanel

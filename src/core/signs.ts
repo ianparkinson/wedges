@@ -20,13 +20,16 @@ import {
   type VariantModifier,
 } from "./types"
 
-/** A sign, with the samples to match drawings against, if it has any. */
+/** A sign, with the sample to match drawings against, if it has a skeleton. */
 export interface Sign extends OslSign {
   readonly kind: "sign"
   readonly unicodeName?: string
   readonly valuesByUse: readonly string[]
-  readonly samples: readonly PreparedSample[]
+  readonly sample?: PreparedSample
 }
+
+/** A sign with a skeleton, which drawings can be matched against. */
+export type DrawableSign = Sign & { readonly sample: PreparedSample }
 
 /** A sequence of signs with readings of its own, such as |PA.TE.SI|, read ensi₂. */
 export interface Sequence extends OslSequence {
@@ -74,12 +77,26 @@ export function modifierName(modifier: VariantModifier): string {
   return VARIANT_MODIFIERS[modifier]
 }
 
+/** What a {@link SignDatabase} joins with the Oracc data. All are optional. */
+export interface SignDatabaseSources {
+  /** The skeletons that drawings are matched against. */
+  readonly skeletons?: SkeletonFile
+  /**
+   * Each sign's and sequence's common values by language, by its characters.
+   */
+  readonly usage?: Readonly<Record<string, SignUsage>>
+  /** Each character's Unicode name. */
+  readonly unicodeNames?: Readonly<Record<string, string>>
+  /** The characters that the skeletons' font draws. Every one, if left out. */
+  readonly fontChars?: Iterable<string>
+}
+
 /** Every sign and sequence, found by character, with the samples drawings are ranked against. */
 export class SignDatabase {
   /** Every sign, in code point order. */
   readonly signs: readonly Sign[]
-  /** The signs that have samples, in skeleton file order. */
-  readonly drawable: readonly Sign[]
+  /** The signs that have skeletons, in skeleton file order. */
+  readonly drawable: readonly DrawableSign[]
   /** Every sequence the Oracc data lists. */
   readonly sequences: readonly Sequence[]
   /** How many signs the longest sequence has. */
@@ -95,32 +112,30 @@ export class SignDatabase {
   private readonly usageByChars: Readonly<Record<string, SignUsage>>
 
   /**
-   * Joins skeleton files with the Oracc data, with each sign's and sequence's
-   * common values by language, and with each character's Unicode name, both
-   * keyed by characters, and with the characters that the skeletons' font
-   * draws, or every character if they aren't given. Skeletons for characters the Oracc data doesn't list, and entries
-   * with no shapes, are left out; the data tests check that every skeleton's
-   * characters are listed.
+   * Joins the Oracc data with the sources given. Skeletons for characters the
+   * Oracc data doesn't list, and entries with no shapes, are left out; the
+   * data tests check that every skeleton's characters are listed.
    */
   constructor(
-    skeletonFiles: readonly SkeletonFile[],
     osl: OslData,
-    usage: Readonly<Record<string, SignUsage>> = {},
-    unicodeNames: Readonly<Record<string, string>> = {},
-    fontChars?: Iterable<string>,
+    {
+      skeletons,
+      usage = {},
+      unicodeNames = {},
+      fontChars,
+    }: SignDatabaseSources = {},
   ) {
-    const samples = new Map<string, PreparedSample[]>()
-    for (const file of skeletonFiles) {
-      const shapesOf = entryShapes(file)
-      for (const entry of file.skeletons) {
-        const { text } = entry
+    const samples = new Map<string, PreparedSample>()
+    if (skeletons) {
+      const shapesOf = entryShapes(skeletons)
+      for (const entry of skeletons.skeletons) {
         const shapes = shapesOf(entry)
         if (shapes) {
           const sample = prepareSkeleton(
             shapes.map(parseShape),
-            file.winkelhakenAngle,
+            skeletons.winkelhakenAngle,
           )
-          samples.set(text, [...(samples.get(text) ?? []), sample])
+          samples.set(entry.text, sample)
         }
       }
     }
@@ -130,13 +145,13 @@ export class SignDatabase {
       kind: "sign",
       ...(unicodeNames[sign.char] && { unicodeName: unicodeNames[sign.char] }),
       valuesByUse: sign.valuesByUse ?? sign.values,
-      samples: samples.get(sign.char) ?? [],
+      ...(samples.has(sign.char) && { sample: samples.get(sign.char) }),
     }))
     this.fontChars = fontChars === undefined ? undefined : new Set(fontChars)
     this.byChar = new Map(this.signs.map((s) => [s.char, s]))
     this.drawable = [...samples.keys()]
       .map((char) => this.byChar.get(char))
-      .filter((sign) => sign !== undefined)
+      .filter((sign): sign is DrawableSign => sign?.sample !== undefined)
     this.variantsByBase = groupBy(this.signs, (s) => s.variant?.of)
     const compounds = groupBy(this.signs, (s) => s.compound?.parts.join(""))
     for (const group of compounds.values()) group.sort(byOperator)

@@ -14,7 +14,6 @@ const KA = "𒅗"
 
 // As if the font drew AN but lacked KA.
 const database = new SignDatabase(
-  [],
   {
     signs: [
       { char: AN, name: "AN", oslId: "o0000099", values: ["an"] },
@@ -22,9 +21,7 @@ const database = new SignDatabase(
     ],
     sequences: [],
   },
-  {},
-  {},
-  AN,
+  { fontChars: AN },
 )
 
 function renderPanel(sequence: SequenceState) {

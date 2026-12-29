@@ -47,7 +47,7 @@ const BEST_MATCHES: [query: string, chars: string, why: string][] = [
 ]
 
 describe("lookup on the real data", () => {
-  const index = buildIndex(new SignDatabase([], osl, {}, unicodeNames))
+  const index = buildIndex(new SignDatabase(osl, { unicodeNames }))
 
   it.each(BEST_MATCHES)('"%s" finds %s first: %s', (query, chars) => {
     const [best] = search(index, query, 1)

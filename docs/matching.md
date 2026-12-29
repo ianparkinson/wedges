@@ -23,7 +23,7 @@ How a set of drawn strokes is compared with sign skeletons to produce a ranked l
 2. Describe each stroke by a few features.
 3. For each skeleton, find the cheapest one-to-one pairing between drawn and skeleton strokes, where unpaired strokes pay a fixed penalty.
 4. Score = total cost ÷ the larger stroke count. Lower is better.
-5. Rank signs by their best score over all their samples, skipping signs that can't make the top results.
+5. Rank signs by their scores, skipping signs that can't make the top results.
 
 ## 1. Normalization
 
@@ -100,7 +100,7 @@ Dividing by the larger stroke count keeps big signs comparable with small ones: 
 
 ## 5. Ranking
 
-A sign can have several samples. Its score is the best score over all of them, so each sample effectively votes for the sign. This lets variant forms, such as different script styles, sit side by side without averaging. `rank()` takes any list of objects with `samples`, and an optional `filter` to leave some signs out, for example numerals.
+Each sign has one sample, from its skeleton in the chosen typeface's file. `rank()` takes any list of objects with a `sample`, and an optional `filter` to leave some signs out, for example numerals.
 
 ### Skipping signs that can't reach the top results
 
@@ -173,7 +173,7 @@ The commonest confusions are signs that look identical: DIŠ, ONE GEŠ₂, and O
 
 ## Known weaknesses and ideas
 
-- **Script styles:** the skeletons follow the Noto font's older style. Signs that a user learned in another style (for example Neo-Assyrian) need extra samples in that style. No weight change will fix that.
+- **Script styles:** drawings are matched only against the chosen typeface's skeletons, so a sign drawn in another script style, such as Neo-Assyrian, matches poorly unless the user picks a typeface in that style.
 - **Close neighbors:** signs that differ by one wedge or a small shift can only be separated by careful drawing. Showing three candidates is the main defence.
 - **Normalization:** a bounding box is sensitive to outlying strokes. A centroid with spread-based scaling, or a search over small scale and offset adjustments, would be more robust.
 - **Frequency weighting:** how often each sign is used could break near ties between candidates. [Usage data](usage-data.md) counts how often each value is used, from which a count for each sign could be derived.

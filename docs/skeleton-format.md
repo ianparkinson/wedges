@@ -217,7 +217,7 @@ A font can use private-use code points, U+E000–U+F8FF or in planes 15 and 16, 
 
 Where a font draws the same glyph in more than one way, such as for a ligature and for a private-use code point, the file has an entry for each. The app decides which to offer.
 
-A file can have several entries with the same `text`, for example for variant forms. The matcher treats each one as a separate sample of the sign.
+Each `text` has at most one entry in a file.
 
 The file doesn't record glyph names. Fonts don't have to include them, and many name each glyph only after its code point.
 
@@ -239,6 +239,7 @@ After editing a file by hand, run `npm run sort-skeletons` to put every file in 
 The schema is `data/schemas/skeletons.schema.json`. The tests in `test/data/skeletons.test.ts` check each file in `data/skeletons/` against it, and also check the following:
 
 - Templates, entries, parts, and shapes are in order.
+- Each `text` has at most one entry.
 - Each template's name is unique, every template is used, and every template use names a template in the file.
 - Every direction is at least 0 and less than 360.
 - Every `length` and `leg` is greater than 0, every `head` is at least 0, and every wedge is at least as long as its head is deep.

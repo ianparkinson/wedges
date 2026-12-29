@@ -102,7 +102,7 @@ const osl: OslData = {
   ],
 }
 
-const database = new SignDatabase([], osl)
+const database = new SignDatabase(osl)
 
 function text(items: string[], cursor = items.length): SequenceState {
   return { items, cursor, cursorPlaced: false }
@@ -207,14 +207,9 @@ describe("suggestionsAt's changes", () => {
 
   it("leaves out changes that put in signs the font lacks", () => {
     // As if the font drew neither |GA₂×AN|, DU@s nor LAGAR@g.
-    const inFont = new SignDatabase([], osl, {}, {}, [
-      GA2,
-      AN,
-      DU,
-      DU_GUNU,
-      A,
-      A_TIMES_LAGAR_GUNU,
-    ])
+    const inFont = new SignDatabase(osl, {
+      fontChars: [GA2, AN, DU, DU_GUNU, A, A_TIMES_LAGAR_GUNU],
+    })
     const offered = (state: SequenceState) =>
       suggestionsAt(state, inFont).changes
     expect(offered(text([GA2, AN]))).toEqual([])

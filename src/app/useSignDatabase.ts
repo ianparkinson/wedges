@@ -52,8 +52,12 @@ async function load(typeface: Typeface): Promise<SignDatabase> {
       import("virtual:font-chars"),
       loadSkeletons(typeface),
     ])
-  const chars = fontChars[typeface.name]
-  return new SignDatabase([skeletons], osl, usage, unicodeNames, chars)
+  return new SignDatabase(osl, {
+    skeletons,
+    usage,
+    unicodeNames,
+    fontChars: fontChars[typeface.name],
+  })
 }
 
 /**

@@ -51,6 +51,11 @@ describe.each(entries)("%s", (_, file) => {
     expect(texts).toEqual(texts.toSorted(compareTexts))
   })
 
+  it("has at most one skeleton for each text", () => {
+    const texts = file.skeletons.map((e) => e.text)
+    expect(texts.filter((text, i) => texts.indexOf(text) !== i)).toEqual([])
+  })
+
   it("lists each skeleton's shapes in order", () => {
     for (const { text, shapes = [] } of file.skeletons) {
       expect(shapes, text).toEqual(shapes.toSorted(compareShapes))
