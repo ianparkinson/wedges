@@ -1,6 +1,5 @@
 import { expect, test } from "vitest"
 
-import { typefaces } from "@/features/typeface/typefaces"
 import { renderForScreenshot } from "@test/screenshot"
 import {
   PA,
@@ -31,7 +30,6 @@ test("a sequence with a sign the typeface lacks", async () => {
     <SignInfo
       about={lacking.sequence(PA + TE + SI)!}
       signDatabase={lacking}
-      typeface={typefaces[1]}
       onInsert={() => {}}
     />,
     { fullWidth: true },

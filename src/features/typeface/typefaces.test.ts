@@ -4,6 +4,7 @@ import {
   chosenTypeface,
   defaultTypeface,
   fallbackTypeface,
+  fontNames,
   fontStack,
   saveTypeface,
   showTypeface,
@@ -66,6 +67,16 @@ describe("fontStack", () => {
     expect(fontStack(fallbackTypeface)).toBe(
       `"Noto Sans Cuneiform", sans-serif`,
     )
+  })
+})
+
+describe("fontNames", () => {
+  it("names the typeface's font, then the fallback's, each once", () => {
+    expect(fontNames(composite)).toEqual([
+      "CuneiformComposite",
+      "Noto Sans Cuneiform",
+    ])
+    expect(fontNames(fallbackTypeface)).toEqual(["Noto Sans Cuneiform"])
   })
 })
 

@@ -3,7 +3,6 @@ import userEvent from "@testing-library/user-event"
 import { describe, expect, it, vi } from "vitest"
 
 import type { SignListEntry } from "@/core/signs"
-import { typefaces } from "@/features/typeface/typefaces"
 import {
   AN,
   GA2,
@@ -114,11 +113,7 @@ describe("SignInfo", () => {
   it("shows a diri compound the typeface lacks with its parts, not greyed", () => {
     const lacking = smallDatabaseLacking(NIN)
     const { container } = render(
-      <SignInfo
-        about={lacking.sign(NIN)!}
-        signDatabase={lacking}
-        typeface={typefaces[1]}
-      />,
+      <SignInfo about={lacking.sign(NIN)!} signDatabase={lacking} />,
     )
     expect(container.querySelector("p")).toHaveTextContent(SAL + TUG2)
     expect(container.querySelector("[data-fallback]")).toBeNull()
@@ -146,13 +141,7 @@ describe("SignInfo", () => {
 
   it("greys a sign the typeface lacks, and notes it beside its code point", () => {
     const lacking = smallDatabaseLacking(ŠA)
-    render(
-      <SignInfo
-        about={lacking.sign(ŠA)!}
-        signDatabase={lacking}
-        typeface={typefaces[1]}
-      />,
-    )
+    render(<SignInfo about={lacking.sign(ŠA)!} signDatabase={lacking} />)
     expect(screen.getByText(ŠA, { selector: "[data-fallback]" })).toBeVisible()
     expect(fact("Unicode")).toContain("Not available in CuneiformComposite")
   })
@@ -163,7 +152,6 @@ describe("SignInfo", () => {
       <SignInfo
         about={lacking.sequence(PA + TE + SI)!}
         signDatabase={lacking}
-        typeface={typefaces[1]}
       />,
     )
     const greyed = [...document.querySelectorAll("[data-fallback]")]

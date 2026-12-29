@@ -2,7 +2,6 @@ import { render, screen, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { describe, expect, it, vi } from "vitest"
 
-import { typefaces } from "@/features/typeface/typefaces"
 import {
   NIN,
   PA,
@@ -104,7 +103,6 @@ describe("LookupSheet", () => {
     render(
       <LookupSheet
         signDatabase={smallDatabaseLacking(ŠA)}
-        typeface={typefaces[1]}
         isOpen
         onClose={() => {}}
         onInsert={() => {}}

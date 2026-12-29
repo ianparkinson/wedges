@@ -208,7 +208,10 @@ describe("suggestionsAt's changes", () => {
   it("leaves out changes that put in signs the font lacks", () => {
     // As if the font drew neither |GA₂×AN|, DU@s nor LAGAR@g.
     const inFont = new SignDatabase(osl, {
-      fontChars: [GA2, AN, DU, DU_GUNU, A, A_TIMES_LAGAR_GUNU],
+      font: {
+        name: "Test Font",
+        chars: [GA2, AN, DU, DU_GUNU, A, A_TIMES_LAGAR_GUNU],
+      },
     })
     const offered = (state: SequenceState) =>
       suggestionsAt(state, inFont).changes

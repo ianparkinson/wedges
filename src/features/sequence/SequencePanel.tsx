@@ -9,7 +9,7 @@ import {
 import type { SignDatabase } from "@/core/signs"
 import {
   defaultTypeface,
-  fallbackTypeface,
+  fontNames,
   type Typeface,
 } from "@/features/typeface/typefaces"
 import type { Box } from "@/lib/geometry"
@@ -60,7 +60,7 @@ export function SequencePanel({
   const isFallback = (item: string) =>
     signDatabase !== undefined && !signDatabase.isInFont(item)
   // A copy names the fonts as the page's font stack does.
-  const fonts = [...new Set([typeface.name, fallbackTypeface.name])]
+  const fonts = fontNames(typeface)
 
   const editByKey = (event: KeyboardEvent<HTMLDivElement>) => {
     const hasModifier =

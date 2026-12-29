@@ -56,7 +56,7 @@ async function load(typeface: Typeface): Promise<SignDatabase> {
     skeletons,
     usage,
     unicodeNames,
-    fontChars: fontChars[typeface.name],
+    font: { name: typeface.name, chars: fontChars[typeface.name] ?? "" },
   })
 }
 
