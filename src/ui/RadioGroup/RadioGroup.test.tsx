@@ -7,7 +7,7 @@ import { Radio, RadioGroup } from "./RadioGroup"
 function renderGroup(onChange = vi.fn()) {
   render(
     <RadioGroup
-      label="Size"
+      aria-label="Size"
       description="Pick one."
       value="small"
       onChange={onChange}
@@ -26,21 +26,12 @@ function renderGroup(onChange = vi.fn()) {
 }
 
 describe("RadioGroup", () => {
-  it("is a labelled group with its description, the chosen option checked", () => {
+  it("is a named group with its description, the chosen option checked", () => {
     renderGroup()
     const group = screen.getByRole("radiogroup", { name: "Size" })
     expect(group).toHaveAccessibleDescription("Pick one.")
     expect(screen.getByRole("radio", { name: "Small" })).toBeChecked()
     expect(screen.getByRole("radio", { name: "Large" })).not.toBeChecked()
-  })
-
-  it("can be named without showing a label", () => {
-    render(
-      <RadioGroup aria-label="Size" value="small" onChange={() => {}}>
-        <Radio value="small">Small</Radio>
-      </RadioGroup>,
-    )
-    expect(screen.getByRole("radiogroup", { name: "Size" })).toBeInTheDocument()
   })
 
   it("describes an option, with its details outside its radio", () => {
@@ -60,7 +51,7 @@ describe("RadioGroup", () => {
   it("reports a press on an option, but not a move to it with the arrow keys", async () => {
     const onPress = vi.fn()
     render(
-      <RadioGroup label="Size" value="small" onChange={() => {}}>
+      <RadioGroup aria-label="Size" value="small" onChange={() => {}}>
         <Radio value="small">Small</Radio>
         <Radio value="large" onPress={onPress}>
           Large

@@ -2,7 +2,6 @@ import { useId, type ReactNode } from "react"
 import {
   Radio as AriaRadio,
   RadioGroup as AriaRadioGroup,
-  Label,
   Text,
 } from "react-aria-components"
 
@@ -10,10 +9,8 @@ import styles from "./RadioGroup.module.css"
 
 /** Props for {@link RadioGroup}. */
 export interface RadioGroupProps {
-  /** The label shown above the options. */
-  label?: string
-  /** The group's name when it shows no label. */
-  "aria-label"?: string
+  /** The group's accessible name. */
+  "aria-label": string
   /** A line under the options, which is also the group's description. */
   description?: string
   /** The chosen option's value. */
@@ -28,7 +25,6 @@ export interface RadioGroupProps {
  * The arrow keys move between them.
  */
 export function RadioGroup({
-  label,
   "aria-label": ariaLabel,
   description,
   value,
@@ -42,7 +38,6 @@ export function RadioGroup({
       value={value}
       onChange={onChange}
     >
-      {label && <Label className={styles.groupLabel}>{label}</Label>}
       {children}
       {description && (
         <Text slot="description" className={styles.description}>

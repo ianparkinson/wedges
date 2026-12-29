@@ -7,7 +7,7 @@ import { Radio, RadioGroup } from "./RadioGroup"
 test("default", async () => {
   const shot = renderForScreenshot(
     <RadioGroup
-      label="Size"
+      aria-label="Size"
       description="Pick one."
       value="small"
       onChange={() => {}}
