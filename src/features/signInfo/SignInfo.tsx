@@ -1,9 +1,8 @@
 import { Fragment } from "react"
 
-import { blockNames, cuneiformBlock } from "@/core/cuneiform"
+import { blockNames, codePoints, cuneiformBlock } from "@/core/cuneiform"
 import {
   charsOf,
-  codePoint,
   isSideBySide,
   modifierName,
   oslUrl,
@@ -145,7 +144,7 @@ function SignList({
           {chars.map((char, i) => (
             <li key={i}>
               <SmallGlyph char={char} signDatabase={signDatabase} />{" "}
-              {signDatabase.sign(char)?.name} {codePoint(char)}
+              {signDatabase.sign(char)?.name} {codePoints(char)}
               {!signDatabase.isInFont(char) && (
                 <span className={styles.note}>
                   Not available in {typeface.name}
@@ -224,7 +223,7 @@ function SignFacts({
       )}
       <dt>Unicode</dt>
       <dd>
-        {`${codePoint(sign.char)} ${sign.unicodeName ?? ""}`}
+        {`${codePoints(sign.char)} ${sign.unicodeName ?? ""}`}
         {block && (
           <span className={styles.note}>{`${blockNames[block]} block`}</span>
         )}
