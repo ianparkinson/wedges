@@ -13,6 +13,7 @@ const AN: Sign = {
   oslId: "o0000099",
   values: [],
   valuesByUse: [],
+  encodings: ["𒀭"],
 }
 
 describe("AcceptButton", () => {

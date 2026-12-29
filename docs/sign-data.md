@@ -22,17 +22,18 @@ One entry per Unicode cuneiform character (U+12000–U+1254F) that OSL lists, in
 }
 ```
 
-| Field         | Meaning                                                                                                                 |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `char`        | the character                                                                                                           |
-| `name`        | the OSL name, such as `AN`, `LAGAR@g` or `\|GA₂×AN\|`                                                                   |
-| `oslId`       | the id of the OSL page, `https://oracc.museum.upenn.edu/osl/<oslId>`                                                    |
-| `values`      | readings, in OSL order, as OSL's pages show them: without a trailing `?` (uncertain) or a language tag (`%akk`)         |
-| `valuesByUse` | the same values, most used first ([usage-data.md](usage-data.md))                                                       |
-| `formOf`      | when OSL lists the character as a form of another sign, rather than as a sign: that sign's name. The page is the sign's |
-| `compound`    | for a compound of encoded signs: the operator and the parts' characters (below)                                         |
-| `variant`     | for a variant of an encoded sign: the base sign's character and the modifier (below)                                    |
-| `deprecated`  | OSL deprecates the sign. It is kept only so its character has a name; deprecated values are still left out              |
+| Field          | Meaning                                                                                                                 |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `char`         | the character                                                                                                           |
+| `name`         | the OSL name, such as `AN`, `LAGAR@g` or `\|GA₂×AN\|`                                                                   |
+| `oslId`        | the id of the OSL page, `https://oracc.museum.upenn.edu/osl/<oslId>`                                                    |
+| `values`       | readings, in OSL order, as OSL's pages show them: without a trailing `?` (uncertain) or a language tag (`%akk`)         |
+| `valuesByUse`  | the same values, most used first ([usage-data.md](usage-data.md))                                                       |
+| `formOf`       | when OSL lists the character as a form of another sign, rather than as a sign: that sign's name. The page is the sign's |
+| `compound`     | for a compound of encoded signs: the operator and the parts' characters (below)                                         |
+| `variant`      | for a variant of an encoded sign: the base sign's character and the modifier (below)                                    |
+| `deprecated`   | OSL deprecates the sign. It is kept only so its character has a name; deprecated values are still left out              |
+| `alternatives` | other characters that write the sign, for a compound side by side: its parts (below)                                    |
 
 How a character's entry is chosen: a sign before a form, and a current entry before a deprecated one. Deprecated forms and values (`@form-`, `@v-`) are skipped, and so are entries that exist only as parts of compounds (`@compoundonly`). One sign is encoded twice in Unicode (`@unote double-encoded as x1243A`); both characters get the entry.
 
@@ -51,6 +52,8 @@ A compound's OSL name spells its parts: `|GA₂×AN|` is AN written inside GA₂
 | `&`      | each above the next, as in `\|AŠ&AŠ&AŠ\|`         |
 | `%`      | the two crossed                                   |
 | `.`, `+` | side by side                                      |
+
+A compound side by side can also be written as its parts, so `|SAL.TUG₂|` (NIN) has `"alternatives": ["𒊩𒌆"]`, SAL TUG₂. OSL gives only the compound's own character; the parts come from its name.
 
 ### Variants
 
@@ -74,7 +77,7 @@ Entries whose characters are two or more signs, with values of their own. These 
 }
 ```
 
-The fields mean the same as for signs. Sequences without values are left out.
+The fields mean the same as for signs. A sequence that holds a compound side by side has `alternatives` with the compound's parts in its place, so `|AN.SAL.TUG₂.IB|` can also be written AN SAL TUG₂ IB. Sequences without values are left out.
 
 ## Unicode names
 

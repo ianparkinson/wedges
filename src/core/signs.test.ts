@@ -180,6 +180,24 @@ describe("charsToWrite", () => {
     const ensi = smallDatabase.sequence(PA + TE + SI)!
     expect(smallDatabase.charsToWrite(ensi)).toBe(PA + TE + SI)
   })
+
+  it("writes a sequence with the parts of a diri compound the font lacks", () => {
+    // As |AN.SAL.TUG₂.IB| holds NIN, here PA NIN holds it.
+    const sequence = {
+      chars: PA + NIN,
+      name: "|PA.SAL.TUG₂|",
+      oslId: "",
+      values: ["test"],
+      alternatives: [PA + SAL + TUG2],
+    }
+    const db = new SignDatabase(
+      { signs: [], sequences: [sequence] },
+      {
+        font: { name: "Test Font", chars: [PA, SAL, TUG2] },
+      },
+    )
+    expect(db.charsToWrite(db.sequence(PA + NIN)!)).toBe(PA + SAL + TUG2)
+  })
 })
 
 describe("charsOf", () => {

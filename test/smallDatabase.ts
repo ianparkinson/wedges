@@ -91,6 +91,7 @@ const osl: OslData = {
       oslId: "o0002323",
       values: ["ereš", "nin"],
       compound: { operator: ".", parts: [SAL, TUG2] },
+      alternatives: [SAL + TUG2],
     },
   ],
   sequences: [
