@@ -3,7 +3,6 @@ import { useEffect, useMemo, useState } from "react"
 
 import type { CuneiformBlock } from "@/core/cuneiform"
 import type { OslData, SkeletonFile } from "@/core/types"
-import { useUrlState } from "@/ui/hooks/useUrlState"
 import { Link } from "@/ui/Link/Link"
 
 import { MarkShown } from "./MarkShown"
@@ -34,6 +33,7 @@ import { useComparison } from "./useComparison"
 import { useProgress } from "./useProgress"
 import { useReviewed } from "./useReviewed"
 import { useScores } from "./useScores"
+import { useUrlState } from "./useUrlState"
 
 const DEFAULT_FILE = "noto"
 

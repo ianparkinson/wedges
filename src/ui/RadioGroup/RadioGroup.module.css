@@ -4,10 +4,6 @@
   gap: var(--space-4);
 }
 
-.groupLabel {
-  font-weight: 600;
-}
-
 .option {
   --button-size: 22px;
 

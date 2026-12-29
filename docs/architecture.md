@@ -20,7 +20,7 @@ The code in `src/` is split into layers:
 src/
   lib/       pure TypeScript helpers that know nothing of the app: geometry, collections, numbers
   core/      pure TypeScript: recognition, matching, lookup, sequence editing
-  ui/        thin wrappers over React Aria Components, styled with CSS Modules, and general-purpose hooks in ui/hooks
+  ui/        thin wrappers over React Aria Components, styled with CSS Modules
   features/  the app's panels: drawing, candidates, sequence, sign info, lookup, about
   app/       the app shell, layout, providers, and tokens.css
   review/    development-only tools for reviewing skeletons, never shipped; reusable controls in review/ui
