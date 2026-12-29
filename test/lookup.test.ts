@@ -7,7 +7,7 @@ import { unicodeNames } from "virtual:unicode"
 import { describe, expect, it } from "vitest"
 
 import { buildIndex, search } from "@/core/lookup"
-import { charsOf, SignDatabase } from "@/core/signs"
+import { SignDatabase } from "@/core/signs"
 
 const BEST_MATCHES: [query: string, chars: string, why: string][] = [
   ["a", "𒀀", "A, by its name"],
@@ -51,7 +51,7 @@ describe("lookup on the real data", () => {
 
   it.each(BEST_MATCHES)('"%s" finds %s first: %s', (query, chars) => {
     const [best] = search(index, query, 1)
-    expect(best && charsOf(best.found)).toBe(chars)
+    expect(best && best.found.chars).toBe(chars)
   })
 
   it("finds nothing for a word that isn't a sign", () => {

@@ -54,7 +54,7 @@ describe("ResultList", () => {
 
   it("greys only the signs the font lacks", () => {
     const ensi: LookupResult = {
-      found: smallDatabase.sequence(PA + TE + SI)!,
+      found: smallDatabase.sign(PA + TE + SI)!,
       match: { text: "ensi₂", kind: "value" },
     }
     render(

@@ -21,7 +21,7 @@ export const OTHER_BLOCK_OFFSET = 0.03
 export interface Rankable {
   readonly sample: PreparedSample
   /** The sign's character, if any, whose block sets its default offset. */
-  readonly char?: string
+  readonly chars?: string
 }
 
 /**
@@ -105,7 +105,8 @@ export function rank<S extends Rankable>(
  * none.
  */
 function blockOffset(sign: Rankable): number {
-  const block = sign.char === undefined ? undefined : cuneiformBlock(sign.char)
+  const block =
+    sign.chars === undefined ? undefined : cuneiformBlock(sign.chars)
   return block === "numbers" || block === "earlyDynastic"
     ? OTHER_BLOCK_OFFSET
     : 0

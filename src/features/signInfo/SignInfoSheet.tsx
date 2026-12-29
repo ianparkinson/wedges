@@ -1,4 +1,4 @@
-import type { SignDatabase, SignListEntry } from "@/core/signs"
+import type { Sign, SignDatabase } from "@/core/signs"
 import { Sheet } from "@/ui/Sheet/Sheet"
 
 import { SignInfo } from "./SignInfo"
@@ -6,7 +6,7 @@ import { SignInfo } from "./SignInfo"
 /** Props for {@link SignInfoSheet}. */
 export interface SignInfoSheetProps {
   /** The sign or sequence to show, or undefined to show none. */
-  about: SignListEntry | undefined
+  about: Sign | undefined
   signDatabase: SignDatabase
   onClose: () => void
   /** Inserts the characters at the cursor; leave it out when they are already there. The sheet closes after. */

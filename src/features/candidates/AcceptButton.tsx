@@ -21,7 +21,7 @@ export function AcceptButton({ best, onPick }: AcceptButtonProps) {
       <span className={styles.content}>
         Accept
         <span className={styles.glyph} aria-hidden="true">
-          {best?.char}
+          {best?.chars}
         </span>
       </span>
     </Button>

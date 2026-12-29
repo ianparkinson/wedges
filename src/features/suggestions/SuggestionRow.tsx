@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from "react"
 
-import { charsOf, type SignDatabase, type SignListEntry } from "@/core/signs"
+import type { Sign, SignDatabase } from "@/core/signs"
 import type { Change, Suggestions } from "@/core/suggest"
 import { clamp } from "@/lib/numbers"
 import { InfoChip } from "@/ui/InfoChip/InfoChip"
@@ -12,7 +12,7 @@ import styles from "./SuggestionRow.module.css"
 export interface SuggestionRowProps {
   suggestions: Suggestions
   /** Opens the Sign List entry of a sign or sequence, when its chip is tapped. */
-  onOpen: (listed: SignListEntry) => void
+  onOpen: (sign: Sign) => void
   /** Makes a change, when its chip is tapped. */
   onChange: (change: Change) => void
   /** Names the signs in the changes, for screen readers. */
@@ -36,7 +36,7 @@ export function SuggestionRow({
   signDatabase,
 }: SuggestionRowProps) {
   const { changes, sign, entries } = suggestions
-  const listed: SignListEntry[] = [...(sign ? [sign] : []), ...entries]
+  const listed: Sign[] = [...(sign ? [sign] : []), ...entries]
   const rowRef = useRef<HTMLDivElement>(null)
 
   useLayoutEffect(() => {
@@ -56,7 +56,7 @@ export function SuggestionRow({
     >
       {listed.map((item) => (
         <InfoChip
-          key={`${item.kind} ${charsOf(item)}`}
+          key={item.chars}
           label={item.name}
           detail={item.valuesByUse.join(", ")}
           onPress={() => onOpen(item)}

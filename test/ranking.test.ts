@@ -19,12 +19,12 @@ describe("rank on clean drawings of every skeleton", () => {
   const db = signDatabase(osl)
   const random = new Random(SEED)
   const cases = skeletonDrawings(db).map(({ sign, strokes }) => ({
-    char: sign.char,
+    char: sign.chars,
     drawing: synthesizeDrawing(strokes, 0, random),
   }))
 
   it.each(cases)("shows $char among the candidates", ({ char, drawing }) => {
     const results = rank(prepareDrawing(drawing), db.drawable)
-    expect(results.map((r) => r.sign.char)).toContain(char)
+    expect(results.map((r) => r.sign.chars)).toContain(char)
   })
 })

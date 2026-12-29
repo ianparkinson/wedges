@@ -17,7 +17,7 @@ import {
 import { SuggestionRow, type SuggestionRowProps } from "./SuggestionRow"
 
 const si = smallDatabase.sign(SI)!
-const paTeSi = smallDatabase.sequence(PA + TE + SI)!
+const paTeSi = smallDatabase.sign(PA + TE + SI)!
 const combine: Change = {
   kind: "combine",
   replaced: GA2 + AN,

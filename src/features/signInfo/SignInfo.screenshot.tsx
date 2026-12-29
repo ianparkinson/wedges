@@ -28,7 +28,7 @@ test("a sequence with a sign the typeface lacks", async () => {
   const lacking = smallDatabaseLacking(TE)
   const shot = renderForScreenshot(
     <SignInfo
-      about={lacking.sequence(PA + TE + SI)!}
+      about={lacking.sign(PA + TE + SI)!}
       signDatabase={lacking}
       onInsert={() => {}}
     />,

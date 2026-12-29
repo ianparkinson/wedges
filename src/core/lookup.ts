@@ -3,12 +3,7 @@
  * characters themselves. See docs/lookup.md.
  */
 import { cuneiformChars } from "./cuneiform"
-import {
-  charsOf,
-  type Sign,
-  type SignDatabase,
-  type SignListEntry,
-} from "./signs"
+import { hasOwnChar, type Sign, type SignDatabase } from "./signs"
 
 interface Key {
   readonly text: string
@@ -21,9 +16,9 @@ interface Key {
   readonly strict: string
 }
 
-/** A sign or sequence, with the keys it can be found by. */
+/** A sign, with the keys it can be found by. */
 interface Indexed {
-  readonly listed: SignListEntry
+  readonly sign: Sign
   readonly keys: readonly Key[]
 }
 
@@ -35,7 +30,7 @@ export interface LookupIndex {
 
 /** One result of {@link search}: the sign or sequence found, and what about it matched. */
 export interface LookupResult {
-  readonly found: SignListEntry
+  readonly found: Sign
   /** The name or value that matched; null when the query was the characters or a code point. */
   readonly match: {
     readonly text: string
@@ -141,31 +136,22 @@ function keysFor(text: string, kind: Key["kind"], uses = 0): Key[] {
  * every sign and sequence in the database.
  */
 export function buildIndex(database: SignDatabase): LookupIndex {
-  const listed: SignListEntry[] = [...database.signs, ...database.sequences]
   return {
     database,
-    indexed: listed.map((item) => ({
-      listed: item,
+    indexed: database.signs.map((sign) => ({
+      sign,
       keys: [
-        ...namesOf(item).flatMap((t) => keysFor(t, "name")),
-        ...item.values.flatMap((t) => keysFor(t, "value", database.uses(t))),
+        ...namesOf(sign).flatMap((t) => keysFor(t, "name")),
+        ...sign.values.flatMap((t) => keysFor(t, "value", database.uses(t))),
       ],
     })),
   }
 }
 
-/** The OSL name, then for a sign its short Unicode name if that differs. */
-function namesOf(listed: SignListEntry): string[] {
-  switch (listed.kind) {
-    case "sign": {
-      const unicode = listed.unicodeName && shortUnicodeName(listed.unicodeName)
-      return unicode && unicode !== listed.name
-        ? [listed.name, unicode]
-        : [listed.name]
-    }
-    case "sequence":
-      return [listed.name]
-  }
+/** The OSL name, then the short Unicode name if there is one and it differs. */
+function namesOf(sign: Sign): string[] {
+  const unicode = sign.unicodeName && shortUnicodeName(sign.unicodeName)
+  return unicode && unicode !== sign.name ? [sign.name, unicode] : [sign.name]
 }
 
 /**
@@ -187,7 +173,7 @@ function tierOf(folded: string, query: string): Tier | null {
 }
 
 interface Hit {
-  readonly found: SignListEntry
+  readonly found: Sign
   readonly key: Key
   readonly tier: Tier
   /** 0 when the key's exact spelling also matches at this tier, else 1. */
@@ -198,7 +184,8 @@ interface Hit {
  * Best first: by tier; then a key whose spelling matches exactly (with "sh"
  * and "sz" read as š), so "sha" finds ŠA before SA; then names before values,
  * more used values, a sign list entry before the forms OSL lists under
- * another, shorter keys, signs before sequences, and code point.
+ * another, shorter keys, signs with a character of their own before those
+ * written with several, and code point.
  */
 function compare(a: Hit, b: Hit): number {
   return (
@@ -208,8 +195,8 @@ function compare(a: Hit, b: Hit): number {
     b.key.uses - a.key.uses ||
     (a.found.formOf ? 1 : 0) - (b.found.formOf ? 1 : 0) ||
     a.key.folded.length - b.key.folded.length ||
-    (a.found.kind === "sign" ? 0 : 1) - (b.found.kind === "sign" ? 0 : 1) ||
-    compareChars(charsOf(a.found), charsOf(b.found))
+    (hasOwnChar(a.found) ? 0 : 1) - (hasOwnChar(b.found) ? 0 : 1) ||
+    compareChars(a.found.chars, b.found.chars)
   )
 }
 
@@ -273,12 +260,12 @@ export function search(
       : 1
 
   const hits: Hit[] = []
-  for (const { listed, keys } of index.indexed) {
+  for (const { sign, keys } of index.indexed) {
     let best: Hit | undefined
     for (const k of keys) {
       const tier = tierOf(k.folded, folded)
       if (tier === null) continue
-      const hit = { found: listed, key: k, tier, spelling: spelling(k, tier) }
+      const hit = { found: sign, key: k, tier, spelling: spelling(k, tier) }
       if (!best || compare(hit, best) < 0) best = hit
     }
     if (best) hits.push(best)
@@ -298,10 +285,7 @@ export function search(
  * sequence or sign that they write together, as SAL TUG₂ writes NIN.
  * Characters the database doesn't list are left out.
  */
-function pastedSigns(
-  database: SignDatabase,
-  chars: readonly string[],
-): SignListEntry[] {
+function pastedSigns(database: SignDatabase, chars: readonly string[]): Sign[] {
   const whole = chars.length > 1 ? database.written(chars.join("")) : []
   const signs = [...new Set(chars)]
     .map((char) => database.sign(char))

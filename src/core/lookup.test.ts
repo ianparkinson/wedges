@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest"
 import { NIN, SAL, smallDatabase, TUG2 } from "@test/smallDatabase"
 
 import { buildIndex, fold, search, shortUnicodeName } from "./lookup"
-import { charsOf, SignDatabase } from "./signs"
+import { SignDatabase } from "./signs"
 import type { OslSign } from "./types"
 
 function sign(char: string, name: string, values: string[]): OslSign {
@@ -45,7 +45,7 @@ const index = buildIndex(
 
 /** The characters of what a query finds, best first. */
 function chars(query: string): string[] {
-  return search(index, query).map((r) => charsOf(r.found))
+  return search(index, query).map((r) => r.found.chars)
 }
 
 describe("fold", () => {
@@ -87,7 +87,7 @@ describe("search", () => {
   it("finds a value without its index", () => {
     const [first] = search(index, "ges")
     expect(first).toMatchObject({
-      found: { char: "𒄑" },
+      found: { chars: "𒄑" },
       match: { text: "ĝeš₂", kind: "value" },
     })
   })
@@ -120,7 +120,7 @@ describe("search", () => {
 
   it("finds the diri compound that pasted parts write", () => {
     const found = search(buildIndex(smallDatabase), SAL + TUG2)
-    expect(found.map((r) => charsOf(r.found))).toEqual([NIN, SAL, TUG2])
+    expect(found.map((r) => r.found.chars)).toEqual([NIN, SAL, TUG2])
   })
 
   it("leaves out pasted characters the database doesn't list", () => {
@@ -146,8 +146,7 @@ describe("search", () => {
     const used = buildIndex(
       new SignDatabase({ signs, sequences: [], valueUses: { "du₃": 10 } }),
     )
-    const found = (i: typeof index) =>
-      search(i, "du").map((r) => charsOf(r.found))
+    const found = (i: typeof index) => search(i, "du").map((r) => r.found.chars)
 
     expect(found(unused)).toEqual(["𒂃", "𒆕"])
     expect(found(used)).toEqual(["𒆕", "𒂃"])
@@ -160,10 +159,7 @@ describe("search", () => {
     ]
     const forms = buildIndex(new SignDatabase({ signs, sequences: [] }))
 
-    expect(search(forms, "bad3").map((r) => charsOf(r.found))).toEqual([
-      "𒂦",
-      "𒂥",
-    ])
+    expect(search(forms, "bad3").map((r) => r.found.chars)).toEqual(["𒂦", "𒂥"])
   })
 
   it("stops at the limit", () => {
