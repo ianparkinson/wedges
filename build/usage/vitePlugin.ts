@@ -1,7 +1,7 @@
 /**
  * Serves what the sign info panel shows about each sign's usage, built from
  * data/usage/ and data/osl.asl, as the module "virtual:usage". The app loads
- * it when the panel first opens. See docs/usage-data.md.
+ * it with the rest of the sign data. See docs/usage-data.md.
  */
 import { existsSync } from "node:fs"
 import { fileURLToPath } from "node:url"

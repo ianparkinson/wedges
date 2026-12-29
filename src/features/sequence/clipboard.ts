@@ -27,9 +27,9 @@ export function setClipboardData(
 }
 
 /**
- * Copies the text to the clipboard as plain text and as HTML in the fonts,
- * the first one first, and says whether it worked. A browser without `ClipboardItem` gets the
- * plain text alone.
+ * Copies the text to the clipboard as plain text and as HTML in the fonts, the
+ * first one first, and says whether it worked. A browser without
+ * `ClipboardItem` gets the plain text alone.
  */
 export async function copySigns(
   text: string,

@@ -33,13 +33,13 @@ export interface SignInfoProps {
 
 /**
  * What the Oracc Sign List says about a sign or a sequence: its characters,
- * values and code points, its common values in Sumerian and Akkadian with
- * the words they write, the parts of a compound, how a sign and its
- * variants are related, and a link to its page there. Insert, when
- * offered, inserts its characters at the cursor, a sequence's as one sign each.
- * A compound written side by side that the typeface lacks shows its parts.
- * Other signs the typeface lacks are drawn in the fallback font, greyed, and
- * the Unicode fact or the list of signs notes that the typeface lacks them.
+ * values and code points, its common values in Sumerian and Akkadian with the
+ * words they write, the parts of a compound, how a sign and its variants are
+ * related, and a link to its page there. Insert, when offered, inserts its
+ * characters at the cursor, a sequence's as one sign each. A compound written
+ * side by side that the typeface lacks shows its parts. Other signs the
+ * typeface lacks are drawn in the fallback font, greyed, and the Unicode fact
+ * or the list of signs notes that the typeface lacks them.
  */
 export function SignInfo({
   about,

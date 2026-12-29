@@ -20,10 +20,10 @@ export interface CopyButtonProps {
 
 /**
  * Copies the text to the clipboard, in the fonts, for pasting into a word
- * processor. For a moment afterwards the button says
- * whether it worked, and a status says the same to screen readers. Browsers
- * offer the clipboard only to pages served over HTTPS or from localhost, so
- * elsewhere the button is disabled.
+ * processor. For a moment afterwards the button says whether it worked, and a
+ * status says the same to screen readers. Browsers offer the clipboard only to
+ * pages served over HTTPS or from localhost, so elsewhere the button is
+ * disabled.
  */
 export function CopyButton({ text, fonts }: CopyButtonProps) {
   const [outcome, setOutcome] = useState<Outcome>("none")

@@ -1,10 +1,10 @@
 /**
- * The accuracy benchmark: for each skeleton file in data/skeletons, draws
- * every skeleton many times with noise and shuffled stroke order, ranks each
- * drawing against that file's skeletons as the app does, and reports how
- * often the right sign comes first and in the top three. Matching only ever uses one file, so the
- * files are never ranked against each other. Run by hand before merging a
- * change to matching or skeletons:
+ * The accuracy benchmark: for each skeleton file in data/skeletons, draws every
+ * skeleton many times with noise and shuffled stroke order, ranks each drawing
+ * against that file's skeletons as the app does, and reports how often the
+ * right sign comes first and in the top three. Matching only ever uses one
+ * file, so the files are never ranked against each other. Run by hand before
+ * merging a change to matching or skeletons:
  *
  *   npm run bench:accuracy [-- --noise 0.06 --trials 40]
  *
