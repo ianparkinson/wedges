@@ -48,6 +48,7 @@ const osl: OslData = {
       oslId: "o0002323",
       values: ["nin"],
       compound: { operator: ".", parts: [SAL, TUG2] },
+      alternatives: [SAL + TUG2],
     },
     { char: MUŠ, name: "MUŠ", oslId: "o0000375", values: ["muš"] },
     {
@@ -99,6 +100,13 @@ const osl: OslData = {
     { chars: PA + TE, name: "|PA.TE|", oslId: "o1", values: ["en₅"] },
     { chars: PA + TE + SI, name: "|PA.TE.SI|", oslId: "o2", values: ["ensi₂"] },
     { chars: TE + SI, name: "|TE.SI|", oslId: "o3", values: ["x"] },
+    {
+      chars: PA + NIN,
+      name: "|PA.SAL.TUG₂|",
+      oslId: "o4",
+      values: ["y"],
+      alternatives: [PA + SAL + TUG2],
+    },
   ],
 }
 
@@ -139,6 +147,13 @@ describe("suggestionsAt", () => {
 
   it("gives a compound written side by side that ends at the cursor", () => {
     expect(names(text([SAL, TUG2]))).toEqual(["|SAL.TUG₂|"])
+  })
+
+  it("gives a sequence typed with the parts of a diri compound in it", () => {
+    expect(names(text([PA, SAL, TUG2]))).toEqual([
+      "|PA.SAL.TUG₂|",
+      "|SAL.TUG₂|",
+    ])
   })
 
   it("gives a compound written side by side only in the order of its name", () => {

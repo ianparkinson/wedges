@@ -294,17 +294,17 @@ export function search(
 }
 
 /**
- * The signs for pasted characters, in order and without repeats, after the
- * sequence they spell if there is one. Characters the database doesn't list
- * are left out.
+ * The signs for pasted characters, in order and without repeats, after any
+ * sequence or sign that they write together, as SAL TUG₂ writes NIN.
+ * Characters the database doesn't list are left out.
  */
 function pastedSigns(
   database: SignDatabase,
   chars: readonly string[],
 ): SignListEntry[] {
-  const sequence = database.sequence(chars.join(""))
+  const whole = chars.length > 1 ? database.written(chars.join("")) : []
   const signs = [...new Set(chars)]
     .map((char) => database.sign(char))
     .filter((sign): sign is Sign => sign !== undefined)
-  return sequence ? [sequence, ...signs] : signs
+  return [...whole, ...signs]
 }

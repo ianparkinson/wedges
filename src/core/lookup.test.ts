@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest"
 
+import { NIN, SAL, smallDatabase, TUG2 } from "@test/smallDatabase"
+
 import { buildIndex, fold, search, shortUnicodeName } from "./lookup"
 import { charsOf, SignDatabase } from "./signs"
 import type { OslSign } from "./types"
@@ -114,6 +116,11 @@ describe("search", () => {
   it("finds pasted characters, and the sequence they spell", () => {
     expect(chars("𒀭 𒊭𒀭")).toEqual(["𒀭", "𒊭"])
     expect(chars("𒉺𒋼𒋛")).toEqual(["𒉺𒋼𒋛", "𒉺", "𒋼", "𒋛"])
+  })
+
+  it("finds the diri compound that pasted parts write", () => {
+    const found = search(buildIndex(smallDatabase), SAL + TUG2)
+    expect(found.map((r) => charsOf(r.found))).toEqual([NIN, SAL, TUG2])
   })
 
   it("leaves out pasted characters the database doesn't list", () => {
