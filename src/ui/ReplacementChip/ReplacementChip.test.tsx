@@ -20,4 +20,18 @@ describe("ReplacementChip", () => {
     await userEvent.click(chip)
     expect(onPress).toHaveBeenCalledOnce()
   })
+
+  it("marks the signs the fallback font draws", () => {
+    render(
+      <ReplacementChip
+        onPress={() => {}}
+        from="𒎏"
+        to="𒊩𒌆"
+        aria-label="Split into SAL and TUG₂"
+        isFallback={(char) => char === "𒎏"}
+      />,
+    )
+    const marked = [...document.querySelectorAll("[data-fallback]")]
+    expect(marked.map((sign) => sign.textContent)).toEqual(["𒎏"])
+  })
 })

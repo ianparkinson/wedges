@@ -69,6 +69,7 @@ export function SuggestionRow({
           from={change.replaced}
           to={change.chars}
           aria-label={changeName(change, signDatabase)}
+          isFallback={(char) => signDatabase?.isInFont(char) === false}
           onPress={() => onChange(change)}
         />
       ))}

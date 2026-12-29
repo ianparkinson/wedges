@@ -10,6 +10,7 @@ import {
   PA,
   SI,
   smallDatabase,
+  smallDatabaseLacking,
   TE,
 } from "@test/smallDatabase"
 
@@ -77,6 +78,19 @@ describe("SuggestionRow", () => {
     expect(screen.getByRole("button")).toHaveAccessibleName(
       "Split into GA₂ and AN",
     )
+  })
+
+  it("greys a sign it replaces that the font lacks", () => {
+    render(
+      <SuggestionRow
+        suggestions={{ changes: [split], sign: undefined, entries: [] }}
+        onOpen={() => {}}
+        onChange={() => {}}
+        signDatabase={smallDatabaseLacking(GA2_TIMES_AN)}
+      />,
+    )
+    const marked = [...document.querySelectorAll("[data-fallback]")]
+    expect(marked.map((sign) => sign.textContent)).toEqual([GA2_TIMES_AN])
   })
 
   it("makes the change tapped", async () => {

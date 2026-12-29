@@ -15,3 +15,16 @@ test("default", async () => {
   )
   await expect(shot).toMatchScreenshot("default")
 })
+
+test("a sign in the fallback font", async () => {
+  const shot = renderForScreenshot(
+    <ReplacementChip
+      onPress={() => {}}
+      from="𒎏"
+      to="𒊩𒌆"
+      aria-label="Split into SAL and TUG₂"
+      isFallback={(char) => char === "𒎏"}
+    />,
+  )
+  await expect(shot).toMatchScreenshot("fallback")
+})
