@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
+import { fontSamples } from "virtual:font-samples"
 import { describe, expect, it, vi } from "vitest"
 
 import { TypefaceButton } from "./TypefaceButton"
@@ -13,11 +14,11 @@ describe("TypefaceButton", () => {
     const button = screen.getByRole("button", {
       name: "Typeface: CuneiformComposite",
     })
-    expect(button).toHaveTextContent("𒅆")
     expect(button).toHaveAccessibleName("Typeface: CuneiformComposite")
-    expect(
-      screen.getByText("𒅆").style.getPropertyValue("--font-cuneiform"),
-    ).toBe(`"CuneiformComposite", "Noto Sans Cuneiform", sans-serif`)
+    expect(button.querySelector("path")).toHaveAttribute(
+      "d",
+      fontSamples["CuneiformComposite"]!["𒅆"]!.d,
+    )
   })
 
   it("reports a press", async () => {

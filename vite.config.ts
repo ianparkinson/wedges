@@ -5,6 +5,7 @@ import { playwright } from "@vitest/browser-playwright"
 import { defineConfig } from "vitest/config"
 
 import { fontCharsPlugin } from "./build/fontChars/vitePlugin.ts"
+import { fontSamplesPlugin } from "./build/fontSamples/vitePlugin.ts"
 import { oslPlugin } from "./build/osl/vitePlugin.ts"
 import { touchIconPlugin } from "./build/touchIcon/vitePlugin.ts"
 import { unicodePlugin } from "./build/unicode/vitePlugin.ts"
@@ -30,6 +31,7 @@ export default defineConfig({
     usagePlugin(),
     unicodePlugin(),
     fontCharsPlugin(),
+    fontSamplesPlugin(),
     touchIconPlugin(),
     woff2Plugin(),
     reviewPlugin(),

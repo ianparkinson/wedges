@@ -22,15 +22,20 @@ async function chooseComposite(page: Page) {
   ).toBeVisible()
 }
 
-/** Whether the browser has loaded a font family. */
-function isLoaded(page: Page, family: string): Promise<boolean> {
+/**
+ * Whether the browser has fetched a font's WOFF2, named for its family.
+ * WebKit can't say whether it has loaded the font: its document.fonts reports
+ * an @font-face rule's font as unloaded until a sign is drawn in it, even
+ * after document.fonts.load() has loaded it.
+ */
+function hasFetched(page: Page, family: string): Promise<boolean> {
   return page.evaluate(
     (family) =>
-      [...document.fonts].some(
-        (face) =>
-          face.family.replaceAll('"', "") === family &&
-          face.status === "loaded",
-      ),
+      performance
+        .getEntriesByType("resource")
+        .some(
+          ({ name }) => name.includes(`/${family}`) && name.includes(".woff2"),
+        ),
     family,
   )
 }
@@ -40,7 +45,7 @@ test("picking CuneiformComposite loads its font, and matches drawings against it
 }) => {
   await page.goto("./")
   await chooseComposite(page)
-  expect(await isLoaded(page, "CuneiformComposite")).toBe(true)
+  await expect.poll(() => hasFetched(page, "CuneiformComposite")).toBe(true)
 
   const pad = page.getByRole("img", { name: /Drawing pad/ })
   await drawSign(page, pad, KA, composite as SkeletonFile)
@@ -57,7 +62,7 @@ test("the chosen typeface is kept after a reload", async ({ page }) => {
   await expect(
     page.getByRole("button", { name: "Typeface: CuneiformComposite" }),
   ).toBeVisible()
-  await expect.poll(() => isLoaded(page, "CuneiformComposite")).toBe(true)
+  await expect.poll(() => hasFetched(page, "CuneiformComposite")).toBe(true)
 })
 
 test("in CuneiformComposite, NIN is written with its parts, and a sign it lacks is drawn in Noto", async ({

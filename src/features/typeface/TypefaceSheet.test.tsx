@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
+import { fontSamples } from "virtual:font-samples"
 import { describe, expect, it, vi } from "vitest"
 
 import { defaultTypeface, typefaces } from "./typefaces"
@@ -29,7 +30,7 @@ describe("TypefaceSheet", () => {
     ).toHaveAccessibleDescription("Your choice is saved in this browser.")
   })
 
-  it("shows sample signs in each typeface's font", () => {
+  it("shows sample signs drawn in each typeface's font", () => {
     render(
       <TypefaceSheet
         isOpen
@@ -38,15 +39,12 @@ describe("TypefaceSheet", () => {
         onChoose={() => {}}
       />,
     )
-    const samples = screen.getAllByText("𒀀").map((sign) => sign.parentElement!)
+    const rows = screen
+      .getAllByRole("radio")
+      .map((radio) => radio.closest("label")!)
     expect(
-      samples.map((sample) =>
-        sample.style.getPropertyValue("--font-cuneiform"),
-      ),
-    ).toEqual([
-      `"Noto Sans Cuneiform", sans-serif`,
-      `"CuneiformComposite", "Noto Sans Cuneiform", sans-serif`,
-    ])
+      rows.map((row) => row.querySelector("path")?.getAttribute("d")),
+    ).toEqual(typefaces.map(({ name }) => fontSamples[name]!["𒀀"]!.d))
   })
 
   it("describes each typeface, with links to its source and its TTF", () => {
