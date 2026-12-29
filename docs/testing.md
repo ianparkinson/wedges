@@ -43,7 +43,9 @@ The tests in `test/data/` check the data in `data/`:
 
 The Playwright tests in `e2e/` run against the production build on an emulated Pixel 7, in Chromium, and an emulated iPhone 14, in WebKit. They include accessibility checks with axe-core.
 
-In CI, they run in Playwright's Docker image, `mcr.microsoft.com/playwright`, which has the browsers and their system packages installed. Installing the browsers on each run could take long enough to time the job out. The workflow reads the image's tag from the Playwright version in `package-lock.json`, so a Dependabot update moves both.
+They always run in Playwright's Docker image, `mcr.microsoft.com/playwright`, which has the browsers and their system packages installed. In CI, the job runs in the image, because installing the browsers on each run could take long enough to time the job out. The workflow reads the image's tag from the Playwright version in `package-lock.json`, so a Dependabot update moves both. Elsewhere, `npm run e2e` runs itself inside the image with Docker, using the repo's `node_modules`, as the [screenshot tests](#run-and-update-them) do. Options after `--` go to `playwright test`, such as `npm run e2e -- --grep "Look up"`.
+
+`npm run e2e:ui` opens the tests in Playwright's [UI mode](https://playwright.dev/docs/test-ui-mode), which lists the tests, runs them on demand, and shows a snapshot of the page at each step. The container has no display, so UI mode is served at http://localhost:8080 for a browser on your own machine to open.
 
 ## Screenshot tests
 

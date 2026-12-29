@@ -20,7 +20,8 @@ npm run dev
 | --------------------------------- | ---------------------------------------------------------------------------------------------- |
 | `npm run dev`                     | Starts the development server.                                                                 |
 | `npm run check`                   | Runs the type checks, lint, format check, and unit, component, and data tests.                 |
-| `npm run e2e`                     | Runs the Playwright tests on emulated phones, against the production build.                    |
+| `npm run e2e`                     | Runs the Playwright tests on emulated phones, against the production build, in Docker.         |
+| `npm run e2e:ui`                  | Opens the Playwright tests in Playwright's UI mode, at http://localhost:8080.                  |
 | `npm run screenshots`             | Runs the screenshot tests in Docker. See [Testing](docs/testing.md#screenshot-tests).          |
 | `npm run screenshots:update`      | Takes the screenshots afresh, in Docker.                                                       |
 | `npm test` / `npm run test:watch` | Runs Vitest's unit, component, and data tests only.                                            |
