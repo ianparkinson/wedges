@@ -37,7 +37,13 @@ for (const colorScheme of ["light", "dark"] as const) {
     test("look up", async ({ page }) => {
       await page.goto("./")
       await page.getByRole("button", { name: "Look up" }).click()
-      await page.getByRole("searchbox").fill("ensi2")
+      // On a touch screen, React Aria hides a sheet until the keyboard opens
+      // if a text field has focus two frames after it opens. Typing at once
+      // can do that, and here no keyboard opens, so the sheet would stay
+      // hidden for 0.6 s. A person types once the sheet has focused the field.
+      const search = page.getByRole("searchbox")
+      await expect(search).toBeFocused()
+      await search.fill("ensi2")
       await expect(
         page.getByRole("grid", { name: "Results" }).getByRole("row").first(),
       ).toBeVisible()
