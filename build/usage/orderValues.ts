@@ -19,13 +19,11 @@ export type UsageCounts = Partial<
  * languages together.
  */
 export function orderValues(osl: OslData, usage: UsageCounts): OslData {
-  const order = <T extends { values: readonly string[] }>(item: T): T => ({
-    ...item,
-    valuesByUse: byShare(item.values, usage),
-  })
   return {
-    signs: osl.signs.map(order),
-    sequences: osl.sequences.map(order),
+    signs: osl.signs.map((sign) => ({
+      ...sign,
+      valuesByUse: byShare(sign.values, usage),
+    })),
     valueUses: valueUses(osl, usage),
   }
 }
@@ -54,8 +52,8 @@ function sharesOf(
 
 function valueUses(osl: OslData, usage: UsageCounts): Record<string, number> {
   const uses: Record<string, number> = {}
-  for (const item of [...osl.signs, ...osl.sequences]) {
-    for (const value of item.values) {
+  for (const sign of osl.signs) {
+    for (const value of sign.values) {
       const n = LANGUAGES.reduce(
         (sum, language) => sum + (usage[language]?.[value]?.n ?? 0),
         0,

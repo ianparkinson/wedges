@@ -242,13 +242,9 @@ export function compareFirstValues(
 }
 
 function firstValues(osl: OslData): Map<string, string> {
-  const items = [
-    ...osl.signs.map((s) => ({ chars: s.char, values: s.valuesByUse })),
-    ...osl.sequences.map((s) => ({ chars: s.chars, values: s.valuesByUse })),
-  ]
   return new Map(
-    items.flatMap(({ chars, values }) =>
-      values?.[0] !== undefined ? [[chars, values[0]]] : [],
+    osl.signs.flatMap(({ chars, valuesByUse }) =>
+      valuesByUse?.[0] !== undefined ? [[chars, valuesByUse[0]]] : [],
     ),
   )
 }

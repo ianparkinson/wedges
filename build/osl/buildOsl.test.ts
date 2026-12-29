@@ -69,11 +69,18 @@ const SAMPLE = `@sign AN
 `
 
 describe("buildOsl", () => {
-  const { signs, sequences } = buildOsl(parseAsl(SAMPLE))
-  const byName = new Map(signs.map((s) => [s.name, s]))
+  const all = buildOsl(parseAsl(SAMPLE)).signs
+  // Spreading splits a string into whole characters.
+  const signs = all.filter((s) => [...s.chars].length === 1)
+  const sequences = all.filter((s) => [...s.chars].length > 1)
+  const byName = new Map(all.map((s) => [s.name, s]))
+
+  it("lists signs with a character of their own first", () => {
+    expect(all).toEqual([...signs, ...sequences])
+  })
 
   it("lists each character once, preferring current signs", () => {
-    expect(signs.map((s) => s.char)).toEqual([
+    expect(signs.map((s) => s.chars)).toEqual([
       "𒀭",
       "𒀸",
       "𒀼",

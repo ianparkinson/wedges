@@ -4,8 +4,7 @@ import type { OslData } from "../../src/core/types"
 import { usageReport } from "./usageReport"
 
 const osl: OslData = {
-  signs: [{ char: "𒆕", name: "KAK", oslId: "", values: ["du₃", "ru₂"] }],
-  sequences: [],
+  signs: [{ chars: "𒆕", name: "KAK", oslId: "", values: ["du₃", "ru₂"] }],
 }
 
 describe("usageReport", () => {

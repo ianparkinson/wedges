@@ -18,83 +18,81 @@ export const NIN = "𒎏"
 const osl: OslData = {
   signs: [
     {
-      char: ŠA,
+      chars: ŠA,
       name: "ŠA",
       oslId: "o0002824",
       values: ["ša", "ša₃"],
     },
     {
-      char: PA,
+      chars: PA,
       name: "PA",
       oslId: "o0000497",
       values: ["pa", "ugula"],
     },
     {
-      char: TE,
+      chars: TE,
       name: "TE",
       oslId: "o0000550",
       values: ["te"],
     },
     {
-      char: SI,
+      chars: SI,
       name: "SI",
       oslId: "o0000525",
       values: ["si"],
     },
     {
-      char: AN,
+      chars: AN,
       name: "AN",
       oslId: "o0000099",
       values: ["an", "dingir"],
     },
     {
-      char: GA2,
+      chars: GA2,
       name: "GA₂",
       oslId: "o0000206",
       values: ["ga₂"],
     },
     {
-      char: GA2_TIMES_AN,
+      chars: GA2_TIMES_AN,
       name: "|GA₂×AN|",
       oslId: "o0001286",
       values: ["ama", "dagal"],
       compound: { operator: "×", parts: [GA2, AN] },
     },
     {
-      char: LAGAR,
+      chars: LAGAR,
       name: "LAGAR",
       oslId: "o0000307",
       values: ["lagal", "lagar", "nagal"],
     },
     {
-      char: LAGAR_GUNU,
+      chars: LAGAR_GUNU,
       name: "LAGAR@g",
       oslId: "o0000308",
       values: ["du₆", "dul₆"],
       variant: { of: LAGAR, modifier: "g" },
     },
     {
-      char: SAL,
+      chars: SAL,
       name: "SAL",
       oslId: "o0000522",
       values: ["munus", "sal"],
     },
     {
-      char: TUG2,
+      chars: TUG2,
       name: "TUG₂",
       oslId: "o0000557",
       values: ["tug₂", "tuku₂"],
     },
     {
-      char: NIN,
+      chars: NIN,
       name: "|SAL.TUG₂|",
       oslId: "o0002323",
       values: ["ereš", "nin"],
       compound: { operator: ".", parts: [SAL, TUG2] },
       alternatives: [SAL + TUG2],
     },
-  ],
-  sequences: [
     {
       chars: PA + TE + SI,
       name: "|PA.TE.SI|",
@@ -142,7 +140,7 @@ export const smallDatabase = new SignDatabase(osl, { usage, unicodeNames })
  * lacked these signs.
  */
 export function smallDatabaseLacking(...lacked: string[]): SignDatabase {
-  const chars = osl.signs.map((sign) => sign.char)
+  const chars = osl.signs.map((sign) => sign.chars)
   return new SignDatabase(osl, {
     usage,
     unicodeNames,

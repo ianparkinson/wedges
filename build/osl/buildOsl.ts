@@ -7,7 +7,6 @@ import { isCuneiform } from "../../src/core/cuneiform.ts"
 import {
   VARIANT_MODIFIERS,
   type OslData,
-  type OslSequence,
   type OslSign,
   type VariantModifier,
 } from "../../src/core/types.ts"
@@ -24,7 +23,8 @@ type CharOfName = ReadonlyMap<string, string>
 
 /**
  * Builds the sign data from parsed osl.asl entries: one sign per cuneiform
- * character, in code point order, and the sequences with readings of their own.
+ * character, in code point order, then the signs written with several
+ * characters that have readings of their own.
  */
 export function buildOsl(entries: readonly AslEntry[]): OslData {
   const usable = byPreference(entries.filter(hasCuneiformPage))
@@ -40,9 +40,8 @@ export function buildOsl(entries: readonly AslEntry[]): OslData {
     .map(([char, entry]) => toSign(char, entry, charOfName))
   const partsOf = sideBySideParts(signs)
   return {
-    signs: signs.map((sign) => withAlternative(sign, sign.char, partsOf)),
-    sequences: sequences.map((sequence) =>
-      withAlternative(sequence, sequence.chars, partsOf),
+    signs: [...signs, ...sequences].map((sign) =>
+      withAlternative(sign, partsOf),
     ),
   }
 }
@@ -55,30 +54,28 @@ function sideBySideParts(
   signs: readonly OslSign[],
 ): ReadonlyMap<string, string> {
   const parts = new Map<string, string>()
-  for (const { char, compound } of signs) {
+  for (const { chars, compound } of signs) {
     if (compound?.operator === "." || compound?.operator === "+") {
-      parts.set(char, compound.parts.join(""))
+      parts.set(chars, compound.parts.join(""))
     }
   }
   return parts
 }
 
 /**
- * An entry with its characters written another way, if there is one: each
+ * A sign with its characters written another way, if there is one: each
  * compound written side by side among them replaced by its parts, so that
  * NIN is SAL TUG₂, and |AN.SAL.TUG₂.IB| is AN SAL TUG₂ IB as well as AN NIN
  * IB.
  */
-function withAlternative<E extends OslSign | OslSequence>(
-  entry: E,
-  chars: string,
+function withAlternative(
+  sign: OslSign,
   partsOf: ReadonlyMap<string, string>,
-): E {
+): OslSign {
+  const { chars } = sign
   // Spreading splits a string into whole characters.
   const alternative = [...chars].map((c) => partsOf.get(c) ?? c).join("")
-  return alternative === chars
-    ? entry
-    : { ...entry, alternatives: [alternative] }
+  return alternative === chars ? sign : { ...sign, alternatives: [alternative] }
 }
 
 function charsOf(entry: AslEntry): string[] {
@@ -130,11 +127,12 @@ function claimCharacters(entries: readonly AslEntry[]): Map<string, AslEntry> {
 }
 
 /**
- * The sequences of characters with values of their own, each from its first
- * entry in order of preference. Deprecated entries are left out.
+ * The signs written with several characters that have values of their own,
+ * each from its first entry in order of preference. Deprecated entries are
+ * left out.
  */
-function collectSequences(entries: readonly AslEntry[]): OslSequence[] {
-  const sequences = new Map<string, OslSequence>()
+function collectSequences(entries: readonly AslEntry[]): OslSign[] {
+  const sequences = new Map<string, OslSign>()
   const current = entries.filter((e) => !e.deprecated && e.values.length > 0)
   for (const entry of current) {
     const chars = entry.chars!
@@ -167,7 +165,7 @@ function toSign(
   charOfName: CharOfName,
 ): OslSign {
   return {
-    char,
+    chars: char,
     name: entry.name,
     oslId: pageId(entry)!,
     values: unique(entry.values),

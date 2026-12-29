@@ -7,7 +7,7 @@ import { SignDatabase } from "./signs"
 import type { OslSign } from "./types"
 
 function sign(char: string, name: string, values: string[]): OslSign {
-  return { char, name, oslId: "", values }
+  return { chars: char, name, oslId: "", values }
 }
 
 const index = buildIndex(
@@ -24,8 +24,6 @@ const index = buildIndex(
         sign("𒂷", "GA₂", ["zaŋa"]),
         sign("𒋃", "SIG₇", ["zanga"]),
         sign("𒁻", "|DU&DU|", []),
-      ],
-      sequences: [
         {
           chars: "𒉺𒋼𒋛",
           name: "|PA.TE.SI|",
@@ -142,9 +140,9 @@ describe("search", () => {
 
   it("puts the more used of two equally good values first", () => {
     const signs = [sign("𒂃", "DUL", ["du₆"]), sign("𒆕", "KAK", ["du₃"])]
-    const unused = buildIndex(new SignDatabase({ signs, sequences: [] }))
+    const unused = buildIndex(new SignDatabase({ signs }))
     const used = buildIndex(
-      new SignDatabase({ signs, sequences: [], valueUses: { "du₃": 10 } }),
+      new SignDatabase({ signs, valueUses: { "du₃": 10 } }),
     )
     const found = (i: typeof index) => search(i, "du").map((r) => r.found.chars)
 
@@ -157,7 +155,7 @@ describe("search", () => {
       { ...sign("𒂥", "|EZEN×AN|", ["bad₃"]), formOf: "|EZEN×BAD|" },
       sign("𒂦", "|EZEN×BAD|", ["bad₃"]),
     ]
-    const forms = buildIndex(new SignDatabase({ signs, sequences: [] }))
+    const forms = buildIndex(new SignDatabase({ signs }))
 
     expect(search(forms, "bad3").map((r) => r.found.chars)).toEqual(["𒂦", "𒂥"])
   })

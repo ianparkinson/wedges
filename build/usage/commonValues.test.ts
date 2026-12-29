@@ -7,9 +7,13 @@ const KAK = "𒆕"
 
 const osl: OslData = {
   signs: [
-    { char: KAK, name: "KAK", oslId: "", values: ["da₃", "du₃", "gag", "ru₂"] },
+    {
+      chars: KAK,
+      name: "KAK",
+      oslId: "",
+      values: ["da₃", "du₃", "gag", "ru₂"],
+    },
   ],
-  sequences: [],
 }
 
 function word(gw: string, n: number) {

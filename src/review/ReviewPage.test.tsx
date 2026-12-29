@@ -19,8 +19,7 @@ const { file, before, osl, saveShapes } = vi.hoisted(() => {
     ],
   }
   const osl: OslData = {
-    signs: [{ char: "𒁹", name: "DIŠ", oslId: "1", values: ["diš"] }],
-    sequences: [],
+    signs: [{ chars: "𒁹", name: "DIŠ", oslId: "1", values: ["diš"] }],
   }
   const before: SkeletonFile = {
     ...file,

@@ -35,8 +35,7 @@ describe("reviewSigns", () => {
     skeletons: [{ text: "𒀀", comments: "Left out." }],
   }
   const osl: OslData = {
-    signs: [{ char: "𒁹", name: "DIŠ", oslId: "1", values: ["diš"] }],
-    sequences: [],
+    signs: [{ chars: "𒁹", name: "DIŠ", oslId: "1", values: ["diš"] }],
   }
 
   it("adds a sign for each cuneiform glyph the file leaves out", () => {
@@ -51,14 +50,13 @@ describe("reviewSigns", () => {
     const deprecated: OslData = {
       signs: [
         {
-          char: "𒀀",
+          chars: "𒀀",
           name: "A",
           oslId: "2",
           values: [],
           deprecated: true,
         },
       ],
-      sequences: [],
     }
     const [a] = reviewSigns(file, testFont(), deprecated)
     expect(a?.group).toBe("deprecated")
@@ -128,8 +126,7 @@ describe("partSources", () => {
     ],
   }
   const osl: OslData = {
-    signs: [{ char: "𒁹", name: "DIŠ", oslId: "1", values: ["diš"] }],
-    sequences: [],
+    signs: [{ chars: "𒁹", name: "DIŠ", oslId: "1", values: ["diš"] }],
   }
 
   it("offers each template, then each sign with shapes once", () => {

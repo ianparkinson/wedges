@@ -17,41 +17,39 @@ import type { OslData, SkeletonFile } from "./types"
 
 const osl: OslData = {
   signs: [
-    { char: "𒀀", name: "A", oslId: "o0000087", values: ["a"] },
-    { char: "𒀭", name: "AN", oslId: "o0000099", values: ["an"] },
-    { char: "𒁹", name: "DIŠ", oslId: "o0000150", values: ["diš"] },
-    { char: "𒁺", name: "DU", oslId: "o0000149", values: ["du"] },
+    { chars: "𒀀", name: "A", oslId: "o0000087", values: ["a"] },
+    { chars: "𒀭", name: "AN", oslId: "o0000099", values: ["an"] },
+    { chars: "𒁹", name: "DIŠ", oslId: "o0000150", values: ["diš"] },
+    { chars: "𒁺", name: "DU", oslId: "o0000149", values: ["du"] },
     {
-      char: "𒁼",
+      chars: "𒁼",
       name: "DU@g",
       oslId: "o0000150",
       values: ["gim₅"],
       variant: { of: "𒁺", modifier: "g" },
     },
     {
-      char: "𒁽",
+      chars: "𒁽",
       name: "DU@s",
       oslId: "o0000152",
       values: ["gim₄"],
       variant: { of: "𒁺", modifier: "s" },
     },
-    { char: "𒈲", name: "MUŠ", oslId: "o0000375", values: ["muš"] },
+    { chars: "𒈲", name: "MUŠ", oslId: "o0000375", values: ["muš"] },
     {
-      char: "𒈸",
+      chars: "𒈸",
       name: "|MUŠ%MUŠ|",
       oslId: "o0000378",
       values: ["hubₓ"],
       compound: { operator: "%", parts: ["𒈲", "𒈲"] },
     },
     {
-      char: "𒈶",
+      chars: "𒈶",
       name: "|MUŠ&MUŠ|",
       oslId: "o0000377",
       values: ["sir₂"],
       compound: { operator: "&", parts: ["𒈲", "𒈲"] },
     },
-  ],
-  sequences: [
     { chars: "𒀭𒀭", name: "|AN.AN|", oslId: "o0000100", values: ["didli"] },
   ],
 }
@@ -208,7 +206,7 @@ describe("charsToWrite", () => {
       alternatives: [PA + SAL + TUG2],
     }
     const db = new SignDatabase(
-      { signs: [], sequences: [sequence] },
+      { signs: [sequence] },
       {
         font: { name: "Test Font", chars: [PA, SAL, TUG2] },
       },
