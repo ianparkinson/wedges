@@ -69,9 +69,9 @@ describe("ResultList", () => {
       />,
     )
     const greyed = (row: number) =>
-      [...screen.getAllByRole("row")[row]!.querySelectorAll(".missing")].map(
-        (sign) => sign.textContent,
-      )
+      [
+        ...screen.getAllByRole("row")[row]!.querySelectorAll("[data-fallback]"),
+      ].map((sign) => sign.textContent)
     expect(greyed(0)).toEqual([TE])
     expect(greyed(1)).toEqual([])
   })

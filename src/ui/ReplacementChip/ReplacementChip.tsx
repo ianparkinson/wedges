@@ -33,17 +33,15 @@ export function ReplacementChip({
 }: ReplacementChipProps) {
   const signs = (chars: string) => (
     <span className={styles.signs}>
-      {[...chars].map((char, i) =>
-        isFallback(char) ? (
-          <span key={i} className={styles.fallbackSign} data-fallback>
-            {char}
-          </span>
-        ) : (
-          <span key={i} className={styles.sign}>
-            {char}
-          </span>
-        ),
-      )}
+      {[...chars].map((char, i) => (
+        <span
+          key={i}
+          className={styles.sign}
+          data-fallback={isFallback(char) ? "" : undefined}
+        >
+          {char}
+        </span>
+      ))}
     </span>
   )
   return (

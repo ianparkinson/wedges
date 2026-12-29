@@ -55,17 +55,15 @@ export function SignInfo({
   return (
     <div className={styles.panel}>
       <p className={styles.glyphs} aria-hidden="true">
-        {[...chars].map((char, i) =>
-          signDatabase.isInFont(char) ? (
-            <span key={i} className={styles.glyph}>
-              {char}
-            </span>
-          ) : (
-            <span key={i} className={styles.missingGlyph} data-fallback>
-              {char}
-            </span>
-          ),
-        )}
+        {[...chars].map((char, i) => (
+          <span
+            key={i}
+            className={styles.glyph}
+            data-fallback={signDatabase.isInFont(char) ? undefined : ""}
+          >
+            {char}
+          </span>
+        ))}
       </p>
       {onInsert && (
         <Button onPress={onInsert} isProminent>
@@ -246,7 +244,8 @@ function SmallGlyph({
 }) {
   return (
     <span
-      className={signDatabase.isInFont(char) ? styles.sign : styles.missingSign}
+      className={styles.sign}
+      data-fallback={signDatabase.isInFont(char) ? undefined : ""}
       aria-hidden="true"
     >
       {char}

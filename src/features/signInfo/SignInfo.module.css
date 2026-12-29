@@ -19,12 +19,6 @@
   translate: 0 calc(-1 * var(--sign-lift));
 }
 
-/* Greyed, as a stand-in for a sign the chosen font lacks. */
-.missingGlyph {
-  composes: glyph;
-  color: var(--color-text-muted);
-}
-
 .facts {
   display: grid;
   grid-template-columns: max-content 1fr;
@@ -63,11 +57,6 @@
 
 .sign {
   font-family: var(--font-cuneiform);
-}
-
-.missingSign {
-  composes: sign;
-  color: var(--color-text-muted);
 }
 
 .link {

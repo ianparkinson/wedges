@@ -12,10 +12,6 @@
   line-height: 1.2;
 }
 
-.missing {
-  color: var(--color-text-muted);
-}
-
 .text {
   overflow-wrap: anywhere;
 }
