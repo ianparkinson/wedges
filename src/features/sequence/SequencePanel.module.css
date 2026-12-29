@@ -30,11 +30,6 @@
   translate: 0 calc(-1 * var(--sign-lift));
 }
 
-/* Greyed, as a stand-in for the sign the chosen font lacks. */
-.sign[data-fallback] {
-  color: var(--color-text-muted);
-}
-
 .item {
   position: relative;
   display: flex;

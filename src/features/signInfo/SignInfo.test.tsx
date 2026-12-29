@@ -166,8 +166,9 @@ describe("SignInfo", () => {
         typeface={typefaces[1]}
       />,
     )
+    // TE is greyed in the glyphs at the top, and in the list of signs.
     const greyed = [...document.querySelectorAll("[data-fallback]")]
-    expect(greyed.map((sign) => sign.textContent)).toEqual([TE])
+    expect(greyed.map((sign) => sign.textContent)).toEqual([TE, TE])
     const lines = within(
       screen.getByText("Signs", { selector: "dt" })
         .nextElementSibling as HTMLElement,

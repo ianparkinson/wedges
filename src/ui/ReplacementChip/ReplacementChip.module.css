@@ -10,8 +10,3 @@
   display: inline-block;
   translate: 0 calc(-1 * var(--sign-lift));
 }
-
-.fallbackSign {
-  composes: sign;
-  color: var(--color-text-muted);
-}

@@ -53,7 +53,7 @@ export function ResultList({
               signDatabase.isInFont(char) ? (
                 char
               ) : (
-                <span key={i} className={styles.missing}>
+                <span key={i} data-fallback>
                   {char}
                 </span>
               ),
