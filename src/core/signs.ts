@@ -11,6 +11,7 @@ import { entryShapes } from "./skeletonParts"
 import {
   COMPOUND_OPERATORS,
   VARIANT_MODIFIERS,
+  type CompoundOperator,
   type OslData,
   type OslSequence,
   type OslSign,
@@ -39,6 +40,11 @@ export interface Sequence extends OslSequence {
  * an OSL page.
  */
 export type SignListEntry = Sign | Sequence
+
+/** Whether a compound's parts are written side by side, as in a diri compound such as |SAL.TUG₂|. */
+export function isSideBySide(operator: CompoundOperator): boolean {
+  return operator === "." || operator === "+"
+}
 
 /** The characters of a sign or sequence: one for a sign, several for a sequence. */
 export function charsOf(listed: SignListEntry): string {
@@ -84,21 +90,24 @@ export class SignDatabase {
   private readonly sequenceByChars: ReadonlyMap<string, Sequence>
   private readonly variantsByBase: ReadonlyMap<string, readonly Sign[]>
   private readonly compoundsByParts: ReadonlyMap<string, readonly Sign[]>
+  private readonly fontChars: ReadonlySet<string> | undefined
   private readonly valueUses: Readonly<Record<string, number>>
   private readonly usageByChars: Readonly<Record<string, SignUsage>>
 
   /**
    * Joins skeleton files with the Oracc data, with each sign's and sequence's
    * common values by language, and with each character's Unicode name, both
-   * keyed by characters. Skeletons for characters the Oracc data doesn't
-   * list, and entries with no shapes, are left out; the data tests check that
-   * every skeleton's characters are listed.
+   * keyed by characters, and with the characters that the skeletons' font
+   * draws, or every character if they aren't given. Skeletons for characters the Oracc data doesn't list, and entries
+   * with no shapes, are left out; the data tests check that every skeleton's
+   * characters are listed.
    */
   constructor(
     skeletonFiles: readonly SkeletonFile[],
     osl: OslData,
     usage: Readonly<Record<string, SignUsage>> = {},
     unicodeNames: Readonly<Record<string, string>> = {},
+    fontChars?: Iterable<string>,
   ) {
     const samples = new Map<string, PreparedSample[]>()
     for (const file of skeletonFiles) {
@@ -123,6 +132,7 @@ export class SignDatabase {
       valuesByUse: sign.valuesByUse ?? sign.values,
       samples: samples.get(sign.char) ?? [],
     }))
+    this.fontChars = fontChars === undefined ? undefined : new Set(fontChars)
     this.byChar = new Map(this.signs.map((s) => [s.char, s]))
     this.drawable = [...samples.keys()]
       .map((char) => this.byChar.get(char))
@@ -184,6 +194,30 @@ export class SignDatabase {
    */
   compounds(parts: string): readonly Sign[] {
     return this.compoundsByParts.get(parts) ?? []
+  }
+
+  /** Whether the font draws this character. */
+  isInFont(char: string): boolean {
+    return this.fontChars?.has(char) ?? true
+  }
+
+  /**
+   * The characters to write a sign or sequence with: its own, or, for a
+   * compound written side by side that the font lacks but whose parts it
+   * draws, its parts, as for a diri compound with no code point. So NIN,
+   * |SAL.TUG₂|, is written SAL TUG₂ in a font without NIN.
+   */
+  charsToWrite(listed: SignListEntry): string {
+    if (
+      listed.kind === "sign" &&
+      listed.compound &&
+      isSideBySide(listed.compound.operator) &&
+      !this.isInFont(listed.char) &&
+      listed.compound.parts.every((part) => this.isInFont(part))
+    ) {
+      return listed.compound.parts.join("")
+    }
+    return charsOf(listed)
   }
 
   /** The sequence with these characters, if the Oracc data lists one. */

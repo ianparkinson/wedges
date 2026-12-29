@@ -18,7 +18,7 @@ test("a sign, a sequence and a change", async () => {
     <SuggestionRow
       suggestions={{
         sign: smallDatabase.sign(SI)!,
-        sequences: [smallDatabase.sequence(PA + TE + SI)!],
+        entries: [smallDatabase.sequence(PA + TE + SI)!],
         changes: [{ kind: "combine", replaced: GA2 + AN, chars: GA2_TIMES_AN }],
       }}
       onOpen={() => {}}

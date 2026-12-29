@@ -4,8 +4,7 @@ import { useMemo } from "react"
 import type { OslData } from "@/core/types"
 
 import { changedGlyphs, compareSigns } from "./compare"
-import { skeletonFonts } from "./redraw/fonts"
-import type { StrokeStyle } from "./redraw/impression"
+import { skeletonFonts, type SkeletonFont } from "./redraw/fonts"
 import { useFont, useSkeletonFile } from "./reviewData"
 import { reviewSigns, type ReviewSign } from "./reviewSigns"
 
@@ -13,7 +12,7 @@ import { reviewSigns, type ReviewSign } from "./reviewSigns"
 export interface ComparedWith {
   readonly font: Font
   readonly winkelhakenAngle: number
-  readonly style: StrokeStyle
+  readonly skeletonFont: SkeletonFont
 }
 
 /** The signs to show, each with how it was before when comparing. */
@@ -54,7 +53,7 @@ export function useComparison(
       comparedWith: {
         font: beforeFont,
         winkelhakenAngle: file.winkelhakenAngle,
-        style: target.style,
+        skeletonFont: target,
       },
     }
   }, [signs, font, osl, target, file, beforeFont])

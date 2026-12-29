@@ -18,6 +18,7 @@ import {
   traceLeg,
   turnShape,
   widenHead,
+  withRoomForHead,
 } from "./shapeEdits"
 
 const wedge = parseShape("w 10 50 0 30 12") as WedgeShape
@@ -155,6 +156,21 @@ describe("turnShape and lengthenShape", () => {
     expect(edited(turnShape(wedge, -1))).toBe("w 10 50 359 30 12")
     expect(edited(lengthenShape(wedge, 5))).toBe("w 10 50 0 35 12")
     expect(edited(lengthenShape(winkelhaken, -20))).toBe("k 10 50 0 1")
+  })
+})
+
+describe("withRoomForHead", () => {
+  it("makes a wedge shorter than its head a bare head", () => {
+    // A head 12 wide is 8.4 deep, which rounds up to stay long enough.
+    const short = parseShape("w 10 50 0 5 12")
+    expect(edited(withRoomForHead(short, 0.7))).toBe("w 10 50 0 9 12")
+  })
+
+  it("leaves other shapes as they are", () => {
+    const line = parseShape("w 10 50 0 1 0")
+    for (const shape of [wedge, winkelhaken, line]) {
+      expect(withRoomForHead(shape, 0.7)).toBe(shape)
+    }
   })
 })
 

@@ -6,6 +6,14 @@ declare module "virtual:osl" {
 }
 
 /**
+ * The cuneiform characters that each of the app's fonts draws, as a string,
+ * by font family, built at build time by build/fontChars/vitePlugin.ts.
+ */
+declare module "virtual:font-chars" {
+  export const fontChars: Readonly<Record<string, string>>
+}
+
+/**
  * Each cuneiform character's Unicode name, by character, built at build time
  * by build/unicode/vitePlugin.ts.
  */

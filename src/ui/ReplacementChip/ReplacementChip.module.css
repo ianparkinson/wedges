@@ -4,3 +4,14 @@
   line-height: 1;
   white-space: nowrap;
 }
+
+/* Each sign is lifted by its own font's amount. */
+.sign {
+  display: inline-block;
+  translate: 0 calc(-1 * var(--sign-lift));
+}
+
+.fallbackSign {
+  composes: sign;
+  color: var(--color-text-muted);
+}

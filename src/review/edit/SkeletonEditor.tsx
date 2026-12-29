@@ -1,7 +1,7 @@
 import type { Font } from "opentype.js"
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react"
 
-import { parseShape } from "@/core/skeleton"
+import { parseShape, type Shape } from "@/core/skeleton"
 import { compareShapes } from "@/core/skeletonOrder"
 import { isPageKey } from "@/review/pageKeys"
 import { glyph as readGlyph } from "@/review/redraw/glyphs"
@@ -20,7 +20,7 @@ import {
 import type { EditTool } from "./EditablePicture"
 import { fitToInk } from "./fitToInk"
 import { PartPicker } from "./PartPicker"
-import { formatShape, moveShape } from "./shapeEdits"
+import { formatShape, moveShape, withRoomForHead } from "./shapeEdits"
 import { ShapesText } from "./ShapesText"
 import styles from "./SkeletonEditor.module.css"
 import { turnTogether } from "./turnTogether"
@@ -45,6 +45,8 @@ export interface SkeletonEditorProps {
   others?: readonly string[]
   showGlyph: boolean
   showSkeleton: boolean
+  /** Whether to draw the shapes as lines through their key points. */
+  lines?: boolean
   /** Saves the shapes, in their parts. Rejects, saying why, if it can't. */
   onSave: (saved: SavedShapes) => Promise<void>
   /** Ends the edit, after a save or on cancelling. */
@@ -106,6 +108,20 @@ function reviewPart(
   }
 }
 
+/** A message for each wedge shorter than its head, saying how long to make it. */
+function shortWedgeProblems(
+  shapes: readonly string[],
+  headAspect: number,
+): string[] {
+  return [...new Set(shapes)].flatMap((text) => {
+    const shape = parseShape(text)
+    const roomy = withRoomForHead(shape, headAspect)
+    return roomy === shape
+      ? []
+      : [`Wedge shorter than its head: ${text} (try ${formatShape(roomy)})`]
+  })
+}
+
 const NO_SOURCES: readonly PartSource[] = []
 
 /** The drawing tools, with the keys that choose them. */
@@ -139,6 +155,7 @@ export function SkeletonEditor({
   others,
   showGlyph,
   showSkeleton,
+  lines,
   onSave,
   onDone,
   onReviewed,
@@ -152,9 +169,17 @@ export function SkeletonEditor({
   const [saving, setSaving] = useState<{ error?: string; isSaving: boolean }>({
     isSaving: false,
   })
+  // A tapered wedge has no head to leave room for.
+  const headAspect = style.kind === "outlined" ? style.headAspect : 0
+  const problems = [
+    ...draft.problems,
+    ...shortWedgeProblems(draft.shapes, headAspect),
+  ]
+  // Dragging can lengthen a wedge that's too short, so only lines that can't
+  // be read stop it.
   const canDrag = draft.problems.length === 0
   const canSave =
-    draft.problems.length === 0 && draft.text.trim() !== "" && !saving.isSaving
+    problems.length === 0 && draft.text.trim() !== "" && !saving.isSaving
   const view = useRef<HTMLDivElement>(null)
 
   const save = (then?: (shapes: readonly string[]) => void) => {
@@ -231,6 +256,14 @@ export function SkeletonEditor({
     [draft.parts, partSources],
   )
 
+  /** Changes the shapes, lengthening any wedge left shorter than its head. */
+  const setShapes = (shapes: readonly Shape[], continuing = false) =>
+    draft.setShapes(
+      shapes.map((shape) => formatShape(withRoomForHead(shape, headAspect))),
+      continuing,
+      into,
+    )
+
   const remove = () => {
     if (chosen.length === 0) return
     draft.remove(chosen)
@@ -268,7 +301,7 @@ export function SkeletonEditor({
       winkelhakenAngle,
       style,
     )
-    draft.setShapes(fitted.map(formatShape))
+    setShapes(fitted)
   }
 
   /** Turns the selected shapes together, anticlockwise by `degrees`. */
@@ -280,7 +313,7 @@ export function SkeletonEditor({
       degrees,
       winkelhakenAngle,
     )
-    draft.setShapes(turned.map(formatShape))
+    setShapes(turned)
   }
 
   const insert = ({ head, shapes }: PartSource) => {
@@ -405,6 +438,7 @@ export function SkeletonEditor({
           unmatched="new"
           showGlyph={showGlyph}
           showSkeleton={showSkeleton}
+          lines={lines}
           pictureClassName={pictureClassName}
           edit={
             canDrag
@@ -415,7 +449,7 @@ export function SkeletonEditor({
                   drawAt: into.at,
                   faded,
                   onEdit: (shapes, continuing) =>
-                    draft.setShapes(shapes, continuing, into),
+                    setShapes(shapes.map(parseShape), continuing),
                   onUndo: draft.undo,
                   onRedo: draft.redo,
                   onDrawn: () => setTool("select"),
@@ -444,7 +478,7 @@ export function SkeletonEditor({
       <ShapesText
         value={draft.text}
         onChange={draft.setText}
-        problems={draft.problems}
+        problems={problems}
         canSave={canSave}
         error={saving.error}
         isSaving={saving.isSaving}

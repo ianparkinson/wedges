@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest"
 import { parseShape } from "@/core/skeleton"
 import { entryShapes } from "@/core/skeletonParts"
 import type { SkeletonFile } from "@/core/types"
-import { skeletonFonts } from "@/review/redraw/fonts"
+import { skeletonFonts, strokeStyle } from "@/review/redraw/fonts"
 import { glyph, readFont } from "@/review/redraw/glyphs"
 import { redrawLimits as limits } from "@/review/redraw/limits"
 import { redraw } from "@/review/redraw/redraw"
@@ -31,8 +31,8 @@ describe.each(Object.entries(limits))("data/skeletons/%s.json", (id, limit) => {
   const file = JSON.parse(
     readFileSync(`data/skeletons/${id}.json`, "utf8"),
   ) as SkeletonFile
-  const { path, style } = skeletonFonts[id]!
-  const bytes = readFileSync(`data/fonts/${path}`)
+  const skeletonFont = skeletonFonts[id]!
+  const bytes = readFileSync(`data/fonts/${skeletonFont.path}`)
   const font = readFont(
     bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength),
   )
@@ -47,7 +47,7 @@ describe.each(Object.entries(limits))("data/skeletons/%s.json", (id, limit) => {
         glyph(font, text)!,
         shapes.map(parseShape),
         file.winkelhakenAngle,
-        style,
+        strokeStyle(skeletonFont, text),
       )
       return { text, shapes, partial, ...score }
     })

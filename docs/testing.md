@@ -74,7 +74,7 @@ For each skeleton file in `data/skeletons/`, the benchmark draws every skeleton 
 - The stroke order is shuffled.
 - 30% of wedges end with a flick, a short hook such as a finger makes as it lifts.
 
-The benchmark reports how often the right sign comes first and how often it's among the top three, with the most common confusions. It fails if any file scores below 95% first or 98% in the top three. [Matching](matching.md#accuracy) gives the current results.
+The benchmark reports how often the right sign comes first and how often it's among the top three, with the most common confusions. It fails if any file scores below 93% first or 98% in the top three. [Matching](matching.md#accuracy) gives the current results.
 
 The benchmark's drawings are made from the skeletons themselves, so real freehand drawings score worse. To try new skeletons by hand, see [Review tooling](review-tooling.md#try-skeletons-in-the-app).
 

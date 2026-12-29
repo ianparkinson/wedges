@@ -4,13 +4,13 @@ import { parseShape } from "@/core/skeleton"
 import { boundingBox } from "@/lib/geometry"
 import { maxOf, minOf } from "@/lib/numbers"
 
-import { impression, type StrokeStyle } from "./impression"
+import { taperedImpression, type TaperedStyle } from "./tapered"
 
-const style: StrokeStyle = { tailEnd: 2, taper: 2, legWidth: 0.2 }
+const style: TaperedStyle = { tailEnd: 2, taper: 2, legWidth: 0.2 }
 
-describe("impression", () => {
+describe("taperedImpression", () => {
   it("draws a wedge from its head's width down to its tail end", () => {
-    const outline = impression(parseShape("w 10 50 0 40 12"), 100, style)
+    const outline = taperedImpression(parseShape("w 10 50 0 40 12"), 100, style)
     expect(boundingBox(outline)).toEqual({
       left: 10,
       right: 50,
@@ -23,20 +23,20 @@ describe("impression", () => {
   })
 
   it("curves a wedge's sides in, so it is narrow well before the end", () => {
-    const outline = impression(parseShape("w 0 0 0 40 12"), 100, style)
+    const outline = taperedImpression(parseShape("w 0 0 0 40 12"), 100, style)
     const halfway = outline.filter((p) => Math.abs(p.x - 20) < 1e-9)
     const width = Math.abs(halfway[0]!.y - halfway[1]!.y)
     expect(width).toBeLessThan((12 + 2) / 2)
   })
 
   it("draws a headless line at the tail end's width all along", () => {
-    const outline = impression(parseShape("w 0 0 0 40 0"), 100, style)
+    const outline = taperedImpression(parseShape("w 0 0 0 40 0"), 100, style)
     const { top, bottom } = boundingBox(outline)
     expect(bottom - top).toBeCloseTo(2)
   })
 
   it("draws a headless line at the line width when the font has one", () => {
-    const outline = impression(parseShape("w 0 0 0 40 0"), 100, {
+    const outline = taperedImpression(parseShape("w 0 0 0 40 0"), 100, {
       ...style,
       lineWidth: 1.5,
     })
@@ -45,7 +45,7 @@ describe("impression", () => {
   })
 
   it("draws a Winkelhaken's legs out to their tips at the given angle", () => {
-    const outline = impression(parseShape("k 0 0 0 20"), 90, style)
+    const outline = taperedImpression(parseShape("k 0 0 0 20"), 90, style)
     const reach = maxOf(outline.map((p) => p.x))
     expect(reach).toBeCloseTo(
       20 * Math.cos(Math.PI / 4) + 1 * Math.sin(Math.PI / 4),
@@ -54,7 +54,7 @@ describe("impression", () => {
 
   it("draws a Winkelhaken as six points, symmetric about its bisector", () => {
     // Opening to the right, with its legs 45° above and below the x axis.
-    const outline = impression(parseShape("k 0 0 0 20"), 90, style)
+    const outline = taperedImpression(parseShape("k 0 0 0 20"), 90, style)
     expect(outline).toHaveLength(6)
     const onBisector = outline.filter((p) => Math.abs(p.y) < 1e-9)
     const [outer, inner] = onBisector.map((p) => p.x).toSorted((a, b) => a - b)

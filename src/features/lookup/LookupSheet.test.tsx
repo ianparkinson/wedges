@@ -2,7 +2,18 @@ import { render, screen, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { describe, expect, it, vi } from "vitest"
 
-import { PA, SI, smallDatabase, TE } from "@test/smallDatabase"
+import { typefaces } from "@/features/typeface/typefaces"
+import {
+  NIN,
+  PA,
+  ŠA,
+  SAL,
+  SI,
+  smallDatabase,
+  smallDatabaseLacking,
+  TE,
+  TUG2,
+} from "@test/smallDatabase"
 
 import { LookupSheet } from "./LookupSheet"
 
@@ -89,6 +100,23 @@ describe("LookupSheet", () => {
     expect(screen.getByRole("searchbox")).toHaveValue("sza")
   })
 
+  it("names the typeface in an entry's note that the font lacks the sign", async () => {
+    render(
+      <LookupSheet
+        signDatabase={smallDatabaseLacking(ŠA)}
+        typeface={typefaces[1]}
+        isOpen
+        onClose={() => {}}
+        onInsert={() => {}}
+      />,
+    )
+    await userEvent.type(screen.getByRole("searchbox"), "sza")
+    await userEvent.click(screen.getByRole("button", { name: "About ŠA" }))
+    expect(
+      screen.getByText(/Not available in CuneiformComposite/),
+    ).toBeVisible()
+  })
+
   it("inserts all the signs of a sequence from its entry, clears the search, and closes", async () => {
     const onInsert = vi.fn()
     const onClose = vi.fn()
@@ -101,5 +129,27 @@ describe("LookupSheet", () => {
     expect(onInsert).toHaveBeenCalledExactlyOnceWith(PA + TE + SI)
     expect(onClose).toHaveBeenCalledOnce()
     expect(screen.getByRole("searchbox")).toHaveValue("")
+  })
+
+  it("inserts the parts of a diri compound the font lacks, from the results and from its entry", async () => {
+    const onInsert = vi.fn()
+    render(
+      <LookupSheet
+        signDatabase={smallDatabaseLacking(NIN)}
+        isOpen
+        onClose={() => {}}
+        onInsert={onInsert}
+      />,
+    )
+    await userEvent.type(screen.getByRole("searchbox"), "nin")
+    await userEvent.click(results()[0]!)
+    expect(onInsert).toHaveBeenLastCalledWith(SAL + TUG2)
+
+    await userEvent.type(screen.getByRole("searchbox"), "nin")
+    await userEvent.click(
+      screen.getByRole("button", { name: "About |SAL.TUG₂|" }),
+    )
+    await userEvent.click(screen.getByRole("button", { name: "Insert" }))
+    expect(onInsert).toHaveBeenLastCalledWith(SAL + TUG2)
   })
 })

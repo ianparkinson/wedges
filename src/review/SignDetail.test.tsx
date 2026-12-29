@@ -22,6 +22,7 @@ function renderDetail(props: Partial<Parameters<typeof SignDetail>[0]> = {}) {
   const handlers = {
     onShowGlyphChange: vi.fn(),
     onShowSkeletonChange: vi.fn(),
+    onLinesChange: vi.fn(),
     onExpandedChange: vi.fn(),
     onReviewedChange: vi.fn(),
     onSave: vi.fn<(saved: SavedShapes) => Promise<void>>(() =>
@@ -41,6 +42,7 @@ function renderDetail(props: Partial<Parameters<typeof SignDetail>[0]> = {}) {
       isReviewed={false}
       showGlyph
       showSkeleton
+      lines={false}
       isExpanded={false}
       {...handlers}
       {...props}
@@ -152,6 +154,12 @@ describe("SignDetail", () => {
     expect(onShowSkeletonChange).toHaveBeenCalledWith(false)
   })
 
+  it("asks to draw the skeleton as lines", async () => {
+    const { onLinesChange } = renderDetail()
+    await userEvent.click(screen.getByRole("checkbox", { name: "Lines (L)" }))
+    expect(onLinesChange).toHaveBeenCalledWith(true)
+  })
+
   it("marks the sign reviewed", async () => {
     const { onReviewedChange } = renderDetail()
     await userEvent.click(
@@ -205,9 +213,9 @@ describe("SignDetail", () => {
         screen.getByRole("button", { name: "Edit shapes (E)" }),
       )
       await userEvent.type(shapesField(), "\nw 1 2")
-      expect(
-        screen.getByRole("list", { name: "Not shapes" }),
-      ).toHaveTextContent("Line 3: w 1 2")
+      expect(screen.getByRole("list", { name: "Problems" })).toHaveTextContent(
+        "Line 3: w 1 2",
+      )
       expect(
         screen.getByRole("button", { name: "Save (Ctrl+Enter)" }),
       ).toBeDisabled()

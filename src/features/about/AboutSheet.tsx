@@ -14,6 +14,8 @@ const LICENSE_URL = `${REPO_URL}/blob/main/LICENSE`
 const OSL_URL = "https://oracc.museum.upenn.edu/osl/"
 const ORACC_URL = "https://oracc.museum.upenn.edu/"
 const NOTO_URL = "https://github.com/notofonts/cuneiform"
+const COMPOSITE_URL =
+  "https://oracc.museum.upenn.edu/doc/help/visitingoracc/fonts/index.html"
 const OFL_URL = "https://openfontlicense.org/"
 const GOATCOUNTER_URL = "https://www.goatcounter.com/"
 
@@ -49,7 +51,7 @@ export interface AboutSheetProps {
 /**
  * About Wedges: how to draw a wedge and a Winkelhaken, where the source code
  * is, how visits are counted, and the licences of the code and the data and
- * font it uses.
+ * fonts it uses.
  */
 export function AboutSheet({ isOpen, onClose }: AboutSheetProps) {
   return (
@@ -99,7 +101,7 @@ export function AboutSheet({ isOpen, onClose }: AboutSheetProps) {
             Wedges counts visits with{" "}
             <Link href={GOATCOUNTER_URL}>GoatCounter</Link>, which sets no
             cookies and keeps no personal data. The text you write stays on your
-            device.
+            device, and the typeface you choose is saved in your browser.
           </p>
         </section>
 
@@ -120,8 +122,13 @@ export function AboutSheet({ isOpen, onClose }: AboutSheetProps) {
               released under CC0.
             </li>
             <li>
-              Signs are shown in{" "}
-              <Link href={NOTO_URL}>Noto Sans Cuneiform</Link>, under the{" "}
+              <Link href={NOTO_URL}>Noto Sans Cuneiform</Link>, by Monotype for
+              Google, is released under the{" "}
+              <Link href={OFL_URL}>SIL Open Font License</Link>.
+            </li>
+            <li>
+              <Link href={COMPOSITE_URL}>CuneiformComposite</Link>, by Steve
+              Tinney and Michael Everson, is released under the{" "}
               <Link href={OFL_URL}>SIL Open Font License</Link>.
             </li>
           </ul>

@@ -2,7 +2,16 @@ import { expect, test } from "vitest"
 
 import { Tier } from "@/core/lookup"
 import { renderForScreenshot } from "@test/screenshot"
-import { AN, PA, ŠA, SI, smallDatabase, TE } from "@test/smallDatabase"
+import {
+  AN,
+  NIN,
+  PA,
+  ŠA,
+  SI,
+  smallDatabase,
+  smallDatabaseLacking,
+  TE,
+} from "@test/smallDatabase"
 
 import { ResultList } from "./ResultList"
 
@@ -26,10 +35,40 @@ test("signs and a sequence", async () => {
           tier: Tier.Exact,
         },
       ]}
+      signDatabase={smallDatabase}
       onInsert={() => {}}
       onInfo={() => {}}
     />,
     { fullWidth: true },
   )
   await expect(shot).toMatchScreenshot("default")
+})
+
+test("signs the font lacks: AN, greyed, and NIN, written with its parts", async () => {
+  const shot = renderForScreenshot(
+    <ResultList
+      results={[
+        {
+          found: smallDatabase.sign(ŠA)!,
+          match: { text: "ša", kind: "value" },
+          tier: Tier.Exact,
+        },
+        {
+          found: smallDatabase.sign(AN)!,
+          match: { text: "AN", kind: "name" },
+          tier: Tier.Exact,
+        },
+        {
+          found: smallDatabase.sign(NIN)!,
+          match: { text: "nin", kind: "value" },
+          tier: Tier.Exact,
+        },
+      ]}
+      signDatabase={smallDatabaseLacking(AN, NIN)}
+      onInsert={() => {}}
+      onInfo={() => {}}
+    />,
+    { fullWidth: true },
+  )
+  await expect(shot).toMatchScreenshot("missing")
 })

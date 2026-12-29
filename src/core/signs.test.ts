@@ -1,5 +1,17 @@
 import { describe, expect, it } from "vitest"
 
+import {
+  GA2_TIMES_AN,
+  NIN,
+  PA,
+  SAL,
+  SI,
+  smallDatabase,
+  smallDatabaseLacking,
+  TE,
+  TUG2,
+} from "@test/smallDatabase"
+
 import { charsOf, codePoint, modifierName, oslUrl, SignDatabase } from "./signs"
 import type { OslData, SkeletonFile } from "./types"
 
@@ -70,6 +82,20 @@ describe("SignDatabase", () => {
     expect(db.sign("𒀀")?.samples).toEqual([])
   })
 
+  it("knows which signs the font draws", () => {
+    const inFont = new SignDatabase([], osl, {}, {}, "𒁹𒀭")
+    expect(inFont.isInFont("𒀭")).toBe(true)
+    expect(inFont.isInFont("𒀀")).toBe(false)
+  })
+
+  it("takes the font to draw every sign when it isn't told which", () => {
+    expect(new SignDatabase([], osl).isInFont("𒀀")).toBe(true)
+  })
+
+  it("takes the font to draw no sign when told it draws none", () => {
+    expect(new SignDatabase([], osl, {}, {}, "").isInFont("𒀀")).toBe(false)
+  })
+
   it("leaves out entries with no shapes", () => {
     const file: SkeletonFile = {
       ...skeletons("𒁹"),
@@ -119,6 +145,32 @@ describe("SignDatabase", () => {
 
   it("knows how many signs the longest sequence has", () => {
     expect(db.longestSequence).toBe(2)
+  })
+})
+
+describe("charsToWrite", () => {
+  it("writes a sign the font draws with its own character", () => {
+    expect(smallDatabase.charsToWrite(smallDatabase.sign(NIN)!)).toBe(NIN)
+  })
+
+  it("writes a diri compound the font lacks with its parts", () => {
+    const lacking = smallDatabaseLacking(NIN)
+    expect(lacking.charsToWrite(lacking.sign(NIN)!)).toBe(SAL + TUG2)
+  })
+
+  it("keeps a diri compound's own character when the font lacks a part too", () => {
+    const lacking = smallDatabaseLacking(NIN, SAL)
+    expect(lacking.charsToWrite(lacking.sign(NIN)!)).toBe(NIN)
+  })
+
+  it("keeps the character of a compound whose parts aren't side by side", () => {
+    const lacking = smallDatabaseLacking(GA2_TIMES_AN)
+    expect(lacking.charsToWrite(lacking.sign(GA2_TIMES_AN)!)).toBe(GA2_TIMES_AN)
+  })
+
+  it("writes a sequence with its characters", () => {
+    const ensi = smallDatabase.sequence(PA + TE + SI)!
+    expect(smallDatabase.charsToWrite(ensi)).toBe(PA + TE + SI)
   })
 })
 

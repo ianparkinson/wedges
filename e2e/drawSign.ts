@@ -14,16 +14,21 @@ const DRAWING_FRACTION = 0.8
 const STEPS = 12
 
 /**
- * Draws a sign's Noto skeleton on the pad, stroke by stroke, as a person
- * would: each wedge from head to tail, and each Winkelhaken from one leg's end
- * round the vertex to the other's. Playwright can only tap a touchscreen, so
- * the strokes are drawn with the mouse, which the pad handles in the same way.
+ * Draws a sign's skeleton on the pad, stroke by stroke, as a person would:
+ * each wedge from head to tail, and each Winkelhaken from one leg's end round
+ * the vertex to the other's. The skeleton is Noto's, unless another skeleton
+ * file is given. Playwright can only tap a touchscreen, so the strokes are
+ * drawn with the mouse, which the pad handles in the same way.
  */
-export async function drawSign(page: Page, pad: Locator, char: string) {
-  const file = noto as SkeletonFile
+export async function drawSign(
+  page: Page,
+  pad: Locator,
+  char: string,
+  file: SkeletonFile = noto as SkeletonFile,
+) {
   const entry = file.skeletons.find((s) => s.text === char)
   const shapes = entry && entryShapes(file)(entry)
-  if (!shapes) throw new Error(`No Noto skeleton for ${char}`)
+  if (!shapes) throw new Error(`No ${file.font.family} skeleton for ${char}`)
   const strokes = skeletonStrokes(shapes, file.winkelhakenAngle)
 
   const box = await pad.boundingBox()

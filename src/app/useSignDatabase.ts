@@ -2,49 +2,69 @@ import { useEffect, useState } from "react"
 
 import { SignDatabase } from "@/core/signs"
 import type { SkeletonFile } from "@/core/types"
+import { byId, type Typeface } from "@/features/typeface/typefaces"
 
-let loading: Promise<SignDatabase> | undefined
+const loading = new Map<string, Promise<SignDatabase>>()
+const loaded = new Map<string, SignDatabase>()
 
 /**
- * The sign database, or undefined until it has loaded. The data loads after
- * the first paint, in chunks of its own, so the pad appears at once. It loads
- * only once, however many components ask.
+ * The sign database for a typeface: its skeletons to match against, and the
+ * signs its font draws. Each loads once, however many times it's asked for,
+ * so switching back to a typeface is instant.
  */
-export function useSignDatabase(): SignDatabase | undefined {
-  const [database, setDatabase] = useState<SignDatabase>()
-
-  useEffect(() => {
-    let mounted = true
-    loading ??= loadSignDatabase()
-    void loading.then((db) => {
-      if (mounted) setDatabase(db)
-    })
-    return () => {
-      mounted = false
-    }
-  }, [])
-
+export function loadSignDatabase(typeface: Typeface): Promise<SignDatabase> {
+  let database = loading.get(typeface.id)
+  if (!database) {
+    database = load(typeface)
+    loading.set(typeface.id, database)
+    void database.then((db) => loaded.set(typeface.id, db))
+  }
   return database
 }
 
-async function loadSignDatabase(): Promise<SignDatabase> {
-  const [{ osl }, { usage }, { unicodeNames }, skeletons] = await Promise.all([
-    import("virtual:osl"),
-    import("virtual:usage"),
-    import("virtual:unicode"),
-    loadSkeletons(),
-  ])
-  return new SignDatabase([skeletons], osl, usage, unicodeNames)
+/**
+ * The sign database for a typeface. The data loads after the first paint, in
+ * chunks of its own, so the pad appears at once. Until it has loaded, this is
+ * the database last shown, or undefined at first.
+ */
+export function useSignDatabase(typeface: Typeface): SignDatabase | undefined {
+  const [shown, setShown] = useState<SignDatabase>()
+
+  useEffect(() => {
+    let isCurrent = true
+    void loadSignDatabase(typeface).then((db) => {
+      if (isCurrent) setShown(db)
+    })
+    return () => {
+      isCurrent = false
+    }
+  }, [typeface])
+
+  return loaded.get(typeface.id) ?? shown
+}
+
+async function load(typeface: Typeface): Promise<SignDatabase> {
+  const [{ osl }, { usage }, { unicodeNames }, { fontChars }, skeletons] =
+    await Promise.all([
+      import("virtual:osl"),
+      import("virtual:usage"),
+      import("virtual:unicode"),
+      import("virtual:font-chars"),
+      loadSkeletons(typeface),
+    ])
+  const chars = fontChars[typeface.name]
+  return new SignDatabase([skeletons], osl, usage, unicodeNames, chars)
 }
 
 /**
- * The skeletons to match against: noto.json or, in development, the file
- * the URL names, as in `?skeletons=noto-next` for noto-next.json, to try
- * out new skeletons.
+ * The typeface's skeletons to match against or, in development, the file the
+ * URL names, as in `?skeletons=noto-next` for noto-next.json, to try out new
+ * skeletons. A URL that names a typeface's own file chooses that typeface
+ * instead (see `chosenTypeface`), so switching away from it still works.
  */
-async function loadSkeletons(): Promise<SkeletonFile> {
+async function loadSkeletons(typeface: Typeface): Promise<SkeletonFile> {
   const id = new URLSearchParams(location.search).get("skeletons")
-  if (import.meta.env.DEV && id) {
+  if (import.meta.env.DEV && id && !byId(id)) {
     const files = import.meta.glob<SkeletonFile>(
       "../../data/skeletons/*.json",
       { import: "default" },
@@ -53,6 +73,5 @@ async function loadSkeletons(): Promise<SkeletonFile> {
     if (load) return load()
   }
 
-  const { default: noto } = await import("../../data/skeletons/noto.json")
-  return noto as SkeletonFile
+  return typeface.loadSkeletons()
 }

@@ -36,7 +36,7 @@ export function fitToInk(
   const chosen = new Set(indices)
   const canScale = chosen.size > 1
   const outlines = shapes.map((s) => impression(s, winkelhakenAngle, style))
-  const around = boundingBox(outlines.filter((_, i) => chosen.has(i)).flat())
+  const around = boundingBox(outlines.filter((_, i) => chosen.has(i)).flat(2))
   const centre = {
     x: (around.left + around.right) / 2,
     y: -(around.top + around.bottom) / 2,
@@ -47,7 +47,7 @@ export function fitToInk(
     SCALE_STEPS *
       SCALE_STEP *
       Math.max(around.right - around.left, around.bottom - around.top)
-  const all = boundingBox(outlines.flat())
+  const all = boundingBox(outlines.flat(2))
   const overlap = overlapScorer(glyph, winkelhakenAngle, style, {
     left: Math.min(all.left, around.left - room),
     right: Math.max(all.right, around.right + room),

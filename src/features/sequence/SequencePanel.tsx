@@ -7,6 +7,11 @@ import {
   type SequenceState,
 } from "@/core/sequence"
 import type { SignDatabase } from "@/core/signs"
+import {
+  defaultTypeface,
+  fallbackTypeface,
+  type Typeface,
+} from "@/features/typeface/typefaces"
 import type { Box } from "@/lib/geometry"
 import { Button } from "@/ui/Button/Button"
 import { ButtonBar } from "@/ui/ButtonBar/ButtonBar"
@@ -22,6 +27,8 @@ export interface SequencePanelProps {
   onAction: (action: SequenceAction) => void
   /** Names the signs, once it has loaded; until then they are named by their characters. */
   signDatabase: SignDatabase | undefined
+  /** The typeface the signs are shown in, which a copy keeps. */
+  typeface?: Typeface
   /** The text's element, for focusing it from elsewhere. */
   ref?: Ref<HTMLDivElement>
 }
@@ -42,6 +49,7 @@ export function SequencePanel({
   sequence,
   onAction,
   signDatabase,
+  typeface = defaultTypeface,
   ref,
 }: SequencePanelProps) {
   const { items, cursor } = sequence
@@ -49,6 +57,10 @@ export function SequencePanel({
   const hintId = useId()
 
   const nameOf = (item: string) => signDatabase?.sign(item)?.name ?? item
+  const isFallback = (item: string) =>
+    signDatabase !== undefined && !signDatabase.isInFont(item)
+  // A copy names the fonts as the page's font stack does.
+  const fonts = [...new Set([typeface.name, fallbackTypeface.name])]
 
   const editByKey = (event: KeyboardEvent<HTMLDivElement>) => {
     const hasModifier =
@@ -92,7 +104,7 @@ export function SequencePanel({
             .filter((sign) => selection.containsNode(sign, true))
             .map((sign) => sign.textContent)
             .join("")
-          setClipboardData(event.clipboardData, signs)
+          setClipboardData(event.clipboardData, signs, fonts)
           event.preventDefault()
         }}
       >
@@ -101,7 +113,11 @@ export function SequencePanel({
         )}
         {items.map((item, i) => (
           <span key={i} className={styles.item} aria-hidden="true">
-            <span className={styles.sign} data-sign>
+            <span
+              className={styles.sign}
+              data-sign
+              data-fallback={isFallback(item) ? "" : undefined}
+            >
               {item}
             </span>
             {caretAt === 0 && i === 0 && (
@@ -115,7 +131,9 @@ export function SequencePanel({
       <span id={hintId} className={styles.hidden}>
         Draw or look up signs to add them
       </span>
-      <ButtonBar end={<CopyButton text={sequenceText(sequence)} />}>
+      <ButtonBar
+        end={<CopyButton text={sequenceText(sequence)} fonts={fonts} />}
+      >
         <Button
           onPress={() => onAction({ kind: "deleteBackward" })}
           isDisabled={cursor === 0}
@@ -138,9 +156,15 @@ function signElements(text: HTMLElement): HTMLElement[] {
   return [...text.querySelectorAll<HTMLElement>("[data-sign]")]
 }
 
-/** The boxes of the signs in the text, as laid out. */
+/**
+ * The boxes of the signs in the text, as laid out. Each is the box of the
+ * sign's item, which isn't lifted as the sign is, so the signs of a row
+ * share a top even when the fallback font lifts some by another amount.
+ */
 function signBoxes(text: HTMLElement): Box[] {
-  return signElements(text).map((sign) => sign.getBoundingClientRect())
+  return signElements(text).map((sign) =>
+    sign.parentElement!.getBoundingClientRect(),
+  )
 }
 
 /**

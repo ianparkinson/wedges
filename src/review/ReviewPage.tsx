@@ -8,7 +8,7 @@ import { Link } from "@/ui/Link/Link"
 
 import { MarkShown } from "./MarkShown"
 import { isPageKey } from "./pageKeys"
-import { skeletonFonts } from "./redraw/fonts"
+import { skeletonFonts, strokeStyle } from "./redraw/fonts"
 import { redrawLimits } from "./redraw/limits"
 import { saveShapes, skeletonFiles, useFont, useOsl } from "./reviewData"
 import styles from "./ReviewPage.module.css"
@@ -129,7 +129,7 @@ function LoadedReview({
   fontPath,
   osl,
 }: LoadedReviewProps) {
-  const { style } = skeletonFonts[fileId]!
+  const skeletonFont = skeletonFonts[fileId]!
   const limits = redrawLimits[fileId]
   const reviewed = useReviewed(fileId)
   const [group, setGroup] = useUrlState("group", "all", GROUPS)
@@ -141,6 +141,7 @@ function LoadedReview({
   const [ref, setRef] = useUrlState("ref", "")
   const [showGlyph, setShowGlyph] = useState(true)
   const [showSkeleton, setShowSkeleton] = useState(true)
+  const [lines, setLines] = useState(false)
   const [isExpanded, setExpanded] = useState(false)
 
   const current = useMemo(() => reviewSigns(file, font, osl), [file, font, osl])
@@ -156,9 +157,8 @@ function LoadedReview({
   const { signs, pending } = useScores(
     compared,
     font,
-    fontPath,
+    skeletonFont,
     file.winkelhakenAngle,
-    style,
   )
   const shown = useMemo(
     () =>
@@ -222,6 +222,9 @@ function LoadedReview({
           break
         case "s":
           setShowSkeleton(!showSkeleton)
+          break
+        case "l":
+          setLines(!lines)
           break
         case "f":
           setExpanded(!isExpanded)
@@ -295,9 +298,10 @@ function LoadedReview({
                 sign={sign}
                 font={font}
                 winkelhakenAngle={file.winkelhakenAngle}
-                style={style}
+                style={strokeStyle(skeletonFont, sign.text)}
                 limits={limits}
                 comparedWith={comparedWith}
+                lines={lines}
                 isReviewed={
                   sign.shapes !== undefined &&
                   reviewed.isReviewed(sign.text, sign.shapes)
@@ -317,7 +321,7 @@ function LoadedReview({
               partSources={partSources}
               font={font}
               winkelhakenAngle={file.winkelhakenAngle}
-              style={style}
+              style={strokeStyle(skeletonFont, selected.text)}
               limits={limits}
               comparedWith={comparedWith}
               isReviewed={
@@ -326,9 +330,11 @@ function LoadedReview({
               }
               showGlyph={showGlyph}
               showSkeleton={showSkeleton}
+              lines={lines}
               isExpanded={isExpanded}
               onShowGlyphChange={setShowGlyph}
               onShowSkeletonChange={setShowSkeleton}
+              onLinesChange={setLines}
               onExpandedChange={setExpanded}
               onReviewedChange={(value, shapes) =>
                 markReviewed(selected, value, shapes)

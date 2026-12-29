@@ -33,6 +33,8 @@ export interface RedrawViewProps {
   unmatched?: string
   showGlyph?: boolean
   showSkeleton?: boolean
+  /** Whether to draw the shapes as lines through their key points. */
+  lines?: boolean
   /** How to edit the shapes, to draw them so they can be dragged. */
   edit?: PictureEdit
   /** A class for the picture, to size or place it. */
@@ -71,6 +73,7 @@ export function RedrawView({
   unmatched,
   showGlyph,
   showSkeleton,
+  lines,
   edit,
   pictureClassName,
 }: RedrawViewProps) {
@@ -109,6 +112,7 @@ export function RedrawView({
           unclaimed={unclaimed}
           showGlyph={showGlyph}
           showSkeleton={showSkeleton}
+          lines={lines}
           className={pictureClassName}
           {...edit}
         />
@@ -126,6 +130,7 @@ export function RedrawView({
           unclaimed={unclaimed}
           showGlyph={showGlyph}
           showSkeleton={showSkeleton}
+          lines={lines}
           numbered
         />
       )}

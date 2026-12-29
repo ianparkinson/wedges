@@ -9,11 +9,13 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
+const NOTO = ["Noto Sans Cuneiform"]
+
 describe("CopyButton", () => {
   it("copies the text, and says so on the button and to screen readers", async () => {
     // setup() gives jsdom a clipboard that the test can read back.
     const user = userEvent.setup()
-    render(<CopyButton text="𒀭𒅗" />)
+    render(<CopyButton text="𒀭𒅗" fonts={NOTO} />)
 
     await user.click(screen.getByRole("button", { name: "Copy" }))
     expect(await navigator.clipboard.readText()).toBe("𒀭𒅗")
@@ -26,7 +28,7 @@ describe("CopyButton", () => {
   it("goes back to Copy after a couple of seconds", async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true })
     const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
-    render(<CopyButton text="𒀭" />)
+    render(<CopyButton text="𒀭" fonts={NOTO} />)
 
     await user.click(screen.getByRole("button", { name: "Copy" }))
     await waitFor(() =>
@@ -43,7 +45,7 @@ describe("CopyButton", () => {
       new DOMException("Denied", "NotAllowedError"),
     )
     vi.spyOn(console, "warn").mockImplementation(() => {})
-    render(<CopyButton text="𒀭" />)
+    render(<CopyButton text="𒀭" fonts={NOTO} />)
 
     await user.click(screen.getByRole("button", { name: "Copy" }))
     await waitFor(() =>
@@ -53,7 +55,7 @@ describe("CopyButton", () => {
 
   it("is disabled when there is nothing to copy", () => {
     userEvent.setup()
-    render(<CopyButton text="" />)
+    render(<CopyButton text="" fonts={NOTO} />)
     expect(screen.getByRole("button", { name: "Copy" })).toBeDisabled()
   })
 
@@ -62,7 +64,7 @@ describe("CopyButton", () => {
     vi.spyOn(navigator, "clipboard", "get").mockReturnValue(
       undefined as unknown as Clipboard,
     )
-    render(<CopyButton text="𒀭" />)
+    render(<CopyButton text="𒀭" fonts={NOTO} />)
     expect(screen.getByRole("button", { name: "Copy" })).toBeDisabled()
   })
 })

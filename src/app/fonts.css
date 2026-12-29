@@ -1,7 +1,17 @@
 /*
- * The cuneiform font, vendored unmodified in data/fonts/noto/. The app loads
- * the WOFF2, which build/woff2/ converts from the TTF at build time and which
- * index.html preloads, so it arrives before the first sign is drawn.
+ * The cuneiform fonts, one for each typeface in typefaces.ts. A font loads
+ * only when a sign is drawn in it.
+ *
+ * The app loads each as a WOFF2, which build/woff2/ converts from the TTF
+ * vendored unmodified in data/fonts/.
+ *
+ * Each covers U+0020 SPACE as well as the cuneiform blocks. A browser takes the
+ * height of a line from the first font in the stack that covers the space,
+ * so without it, lines of signs would take their height from the system's
+ * sans-serif font, which differs from device to device, and the signs
+ * wouldn't sit where typefaces.ts expects.
+ *
+ * Noto Sans Cuneiform, the default typeface.
  */
 @font-face {
   font-family: "Noto Sans Cuneiform";
@@ -10,5 +20,19 @@
   font-display: swap;
   src: url("/node_modules/.cache/woff2/noto/NotoSansCuneiform-Regular.woff2")
     format("woff2");
-  unicode-range: U+12000-1254F;
+  unicode-range: U+0020, U+12000-1254F;
+}
+
+/*
+ * CuneiformComposite, from Oracc. It lacks some signs that Noto has, which
+ * the font stack draws in Noto.
+ */
+@font-face {
+  font-family: "CuneiformComposite";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/node_modules/.cache/woff2/oracc/cuneiformComposite/CuneiformComposite.woff2")
+    format("woff2");
+  unicode-range: U+0020, U+12000-1254F;
 }

@@ -132,4 +132,36 @@ describe("App", () => {
     await userEvent.click(screen.getByRole("button", { name: "About Wedges" }))
     expect(screen.getByRole("dialog", { name: "About Wedges" })).toBeVisible()
   })
+
+  it("opens the Typeface sheet from the header, and saves the choice it closes with", async () => {
+    render(<App />)
+    await userEvent.click(
+      screen.getByRole("button", { name: "Typeface: Noto Sans Cuneiform" }),
+    )
+    expect(screen.getByRole("dialog", { name: "Typeface" })).toBeVisible()
+
+    await userEvent.click(
+      screen.getByRole("radio", { name: "CuneiformComposite" }),
+    )
+    expect(localStorage.getItem("wedges:typeface")).toBe("cuneiformComposite")
+    expect(screen.queryByRole("dialog", { name: "Typeface" })).toBeNull()
+    expect(
+      screen.getByRole("button", { name: "Typeface: CuneiformComposite" }),
+    ).toBeInTheDocument()
+  })
+
+  it("shows signs in a typeface once someone picks it", async () => {
+    render(<App />)
+    await userEvent.click(
+      screen.getByRole("button", { name: "Typeface: Noto Sans Cuneiform" }),
+    )
+    await userEvent.click(
+      screen.getByRole("radio", { name: "CuneiformComposite" }),
+    )
+    await waitFor(() =>
+      expect(
+        document.documentElement.style.getPropertyValue("--font-cuneiform"),
+      ).toBe('"CuneiformComposite", "Noto Sans Cuneiform", sans-serif'),
+    )
+  })
 })

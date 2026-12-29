@@ -4,14 +4,16 @@ import { blockNames, cuneiformBlock } from "@/core/cuneiform"
 import {
   charsOf,
   codePoint,
+  isSideBySide,
   modifierName,
   oslUrl,
   type Sign,
   type SignDatabase,
   type SignListEntry,
 } from "@/core/signs"
-import type { CompoundOperator, SignUsage, UsageLanguage } from "@/core/types"
+import type { SignUsage, UsageLanguage } from "@/core/types"
 import { describeWord } from "@/core/usage"
+import { defaultTypeface, type Typeface } from "@/features/typeface/typefaces"
 import { Button } from "@/ui/Button/Button"
 import { Link } from "@/ui/Link/Link"
 
@@ -23,6 +25,8 @@ export interface SignInfoProps {
   about: SignListEntry
   /** Names the signs a sequence is made of. */
   signDatabase: SignDatabase
+  /** The typeface the signs are shown in. Defaults to the default typeface. */
+  typeface?: Typeface
   /** Inserts the characters at the cursor; leave it out when they are already there. */
   onInsert?: () => void
 }
@@ -33,17 +37,35 @@ export interface SignInfoProps {
  * the words they write, the parts of a compound, how a sign and its
  * variants are related, and a link to its page there. Insert, when
  * offered, inserts its characters at the cursor, a sequence's as one sign each.
+ * A compound written side by side that the typeface lacks shows its parts.
+ * Other signs the typeface lacks are drawn in the fallback font, greyed, and
+ * the Unicode fact or the list of signs notes that the typeface lacks them.
  */
-export function SignInfo({ about, signDatabase, onInsert }: SignInfoProps) {
-  const chars = charsOf(about)
-  const usage = signDatabase.usage(chars)
+export function SignInfo({
+  about,
+  signDatabase,
+  typeface = defaultTypeface,
+  onInsert,
+}: SignInfoProps) {
+  const chars = signDatabase.charsToWrite(about)
+  const usage = signDatabase.usage(charsOf(about))
   const { values, formOf } = about
   const signs = signsOf(about)
 
   return (
     <div className={styles.panel}>
       <p className={styles.glyphs} aria-hidden="true">
-        {chars}
+        {[...chars].map((char, i) =>
+          signDatabase.isInFont(char) ? (
+            <span key={i} className={styles.glyph}>
+              {char}
+            </span>
+          ) : (
+            <span key={i} className={styles.missingGlyph} data-fallback>
+              {char}
+            </span>
+          ),
+        )}
       </p>
       {onInsert && (
         <Button onPress={onInsert} isProminent>
@@ -63,9 +85,19 @@ export function SignInfo({ about, signDatabase, onInsert }: SignInfoProps) {
             <dd>{formOf}</dd>
           </>
         )}
-        {signs && <SignList chars={signs} signDatabase={signDatabase} />}
+        {signs && (
+          <SignList
+            chars={signs}
+            signDatabase={signDatabase}
+            typeface={typeface}
+          />
+        )}
         {about.kind === "sign" && (
-          <SignFacts sign={about} signDatabase={signDatabase} />
+          <SignFacts
+            sign={about}
+            signDatabase={signDatabase}
+            typeface={typeface}
+          />
         )}
         {usage && <UsageFacts usage={usage} />}
       </dl>
@@ -92,13 +124,18 @@ function signsOf(about: SignListEntry): readonly string[] | undefined {
   }
 }
 
-/** Signs written in a row, one per line, by name and code point. */
+/**
+ * Signs written in a row, one per line, by name and code point, noting
+ * those the typeface lacks.
+ */
 function SignList({
   chars,
   signDatabase,
+  typeface,
 }: {
   chars: readonly string[]
   signDatabase: SignDatabase
+  typeface: Typeface
 }) {
   return (
     <>
@@ -107,10 +144,13 @@ function SignList({
         <ul className={styles.signs}>
           {chars.map((char, i) => (
             <li key={i}>
-              <span className={styles.sign} aria-hidden="true">
-                {char}
-              </span>{" "}
+              <SmallGlyph char={char} signDatabase={signDatabase} />{" "}
               {signDatabase.sign(char)?.name} {codePoint(char)}
+              {!signDatabase.isInFont(char) && (
+                <span className={styles.note}>
+                  Not available in {typeface.name}
+                </span>
+              )}
             </li>
           ))}
         </ul>
@@ -122,21 +162,24 @@ function SignList({
 /**
  * The facts about a sign alone: the parts of a compound whose parts aren't
  * written side by side, the sign a variant is a variant of, the sign's own
- * variants, its code point and Unicode block.
+ * variants, its code point and Unicode block, and whether the typeface
+ * lacks it.
  */
 function SignFacts({
   sign,
   signDatabase,
+  typeface,
 }: {
   sign: Sign
   signDatabase: SignDatabase
+  typeface: Typeface
 }) {
   const { compound, variant } = sign
   const variants = signDatabase.variants(sign.char)
   const block = cuneiformBlock(sign.char)
   const nameOf = (char: string) => (
     <>
-      <span className={styles.sign}>{char}</span>{" "}
+      <SmallGlyph char={char} signDatabase={signDatabase} />{" "}
       {signDatabase.sign(char)?.name}
     </>
   )
@@ -183,16 +226,32 @@ function SignFacts({
       <dd>
         {`${codePoint(sign.char)} ${sign.unicodeName ?? ""}`}
         {block && (
-          <span className={styles.block}>{`${blockNames[block]} block`}</span>
+          <span className={styles.note}>{`${blockNames[block]} block`}</span>
+        )}
+        {!signDatabase.isInFont(sign.char) && (
+          <span className={styles.note}>Not available in {typeface.name}</span>
         )}
       </dd>
     </>
   )
 }
 
-/** Whether a compound's parts are written side by side, as in a diri compound. */
-function isSideBySide(operator: CompoundOperator): boolean {
-  return operator === "." || operator === "+"
+/** A sign in a list of facts, greyed if the typeface lacks it. */
+function SmallGlyph({
+  char,
+  signDatabase,
+}: {
+  char: string
+  signDatabase: SignDatabase
+}) {
+  return (
+    <span
+      className={signDatabase.isInFont(char) ? styles.sign : styles.missingSign}
+      aria-hidden="true"
+    >
+      {char}
+    </span>
+  )
 }
 
 /** The languages with usage data, in the order the panel shows them. */

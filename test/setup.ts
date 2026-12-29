@@ -7,11 +7,14 @@ import { afterEach } from "vitest"
 afterEach(() => {
   cleanup()
   sessionStorage.clear()
+  localStorage.clear()
+  document.documentElement.removeAttribute("style")
 })
 
-// jsdom implements neither canvas drawing, pointer capture, ResizeObserver
-// nor matchMedia. Components that use them get a context-less canvas, capture
-// that does nothing, and an observer and media queries that never fire.
+// jsdom implements neither canvas drawing, pointer capture, ResizeObserver,
+// matchMedia nor font loading. Components that use them get a context-less
+// canvas, capture that does nothing, an observer and media queries that never
+// fire, and fonts that load at once.
 HTMLCanvasElement.prototype.getContext = () => null
 Element.prototype.setPointerCapture = () => {}
 globalThis.ResizeObserver = class {
@@ -19,6 +22,9 @@ globalThis.ResizeObserver = class {
   unobserve() {}
   disconnect() {}
 }
+Object.defineProperty(document, "fonts", {
+  value: { load: () => Promise.resolve([]) },
+})
 globalThis.matchMedia = (query) =>
   ({
     media: query,

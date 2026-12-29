@@ -1,8 +1,12 @@
 #!/usr/bin/env bash
-# Checks whether each font in data/fonts/ has changed upstream, and for each
+# Checks whether certain fonts in data/fonts/ have changed upstream, and for each
 # one that has, opens an issue saying so, or updates the open one:
 #
 #   scripts/checkFonts.sh
+#
+# Presently supports only the Noto font. The Cuneiform Composite font (from
+# https://oracc.museum.upenn.edu/doc/help/visitingoracc/fonts/) only has a versioned
+# URL so new versions cannot easily be detected.
 #
 # Needs the GitHub CLI, signed in. Run from the repo root.
 set -euo pipefail

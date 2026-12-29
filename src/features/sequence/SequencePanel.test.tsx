@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vitest"
 
 import { type SequenceState } from "@/core/sequence"
 import { SignDatabase } from "@/core/signs"
+import { typefaces } from "@/features/typeface/typefaces"
 import { tapText } from "@test/tapText"
 
 import { SequencePanel } from "./SequencePanel"
@@ -11,13 +12,20 @@ import { SequencePanel } from "./SequencePanel"
 const AN = "𒀭"
 const KA = "𒅗"
 
-const database = new SignDatabase([], {
-  signs: [
-    { char: AN, name: "AN", oslId: "o0000099", values: ["an"] },
-    { char: KA, name: "KA", oslId: "o0000342", values: ["ka"] },
-  ],
-  sequences: [],
-})
+// As if the font drew AN but lacked KA.
+const database = new SignDatabase(
+  [],
+  {
+    signs: [
+      { char: AN, name: "AN", oslId: "o0000099", values: ["an"] },
+      { char: KA, name: "KA", oslId: "o0000342", values: ["ka"] },
+    ],
+    sequences: [],
+  },
+  {},
+  {},
+  AN,
+)
 
 function renderPanel(sequence: SequenceState) {
   const onAction = vi.fn()
@@ -39,6 +47,15 @@ describe("SequencePanel", () => {
       "Draw or look up signs to add them",
     )
     expect(within(text).getByText("AN KA AN")).toBeInTheDocument()
+  })
+
+  it("marks the signs that the font lacks, to be drawn in the fallback's", () => {
+    renderPanel({ items: [AN, KA], cursor: 2, cursorPlaced: false })
+    const text = screen.getByRole("textbox", { name: "Signs" })
+    const marked = [...text.querySelectorAll("[data-sign]")].map((sign) =>
+      sign.hasAttribute("data-fallback"),
+    )
+    expect(marked).toEqual([false, true])
   })
 
   it("names a sign by its character until the sign data has loaded", () => {
@@ -68,6 +85,22 @@ describe("SequencePanel", () => {
     tapText(300)
     expect(onAction.mock.calls).toEqual([
       [{ kind: "moveCursor", to: 0 }],
+      [{ kind: "moveCursor", to: 1 }],
+      [{ kind: "moveCursor", to: 2 }],
+    ])
+  })
+
+  it("puts the cursor either side of a sign the font lacks, though it is lifted by another amount", () => {
+    const onAction = renderPanel({
+      items: [AN, KA, AN],
+      cursor: 3,
+      cursorPlaced: false,
+    })
+
+    // KA, from 40 to 80, is drawn in the fallback font.
+    tapText(45)
+    tapText(75)
+    expect(onAction.mock.calls).toEqual([
       [{ kind: "moveCursor", to: 1 }],
       [{ kind: "moveCursor", to: 2 }],
     ])
@@ -175,6 +208,26 @@ describe("SequencePanel", () => {
 
     fireEvent.copy(text, { clipboardData: { setData } })
     expect(setData).toHaveBeenCalledWith("text/plain", AN + KA)
+  })
+
+  it("copies the signs in the typeface's font, then the fallback's", () => {
+    render(
+      <SequencePanel
+        sequence={{ items: [AN, KA], cursor: 2, cursorPlaced: false }}
+        onAction={() => {}}
+        signDatabase={database}
+        typeface={typefaces[1]}
+      />,
+    )
+    const text = screen.getByRole("textbox", { name: "Signs" })
+    document.getSelection()!.selectAllChildren(text)
+    const setData = vi.fn()
+
+    fireEvent.copy(text, { clipboardData: { setData } })
+    expect(setData).toHaveBeenCalledWith(
+      "text/html",
+      `<span style="font-family: 'CuneiformComposite', 'Noto Sans Cuneiform'">${AN}${KA}</span>`,
+    )
   })
 
   it("leaves a selection that reaches beyond the text to the browser", () => {

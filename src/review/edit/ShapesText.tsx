@@ -7,7 +7,7 @@ export interface ShapesTextProps {
   /** The shapes as typed, one to a line. */
   value: string
   onChange: (value: string) => void
-  /** Messages about lines that aren't shapes, which stop the save. */
+  /** Messages about what's wrong with the shapes, which stop the save. */
   problems: readonly string[]
   /** Whether the shapes can be saved as they are. */
   canSave: boolean
@@ -48,7 +48,7 @@ export function ShapesText({
         />
       </label>
       {problems.length > 0 && (
-        <ul className={styles.problems} aria-label="Not shapes">
+        <ul className={styles.problems} aria-label="Problems">
           {problems.map((problem) => (
             <li key={problem}>{problem}</li>
           ))}

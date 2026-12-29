@@ -14,12 +14,21 @@ import { SequencePanel } from "@/features/sequence/SequencePanel"
 import { useSequence } from "@/features/sequence/useSequence"
 import { SignInfoSheet } from "@/features/signInfo/SignInfoSheet"
 import { SuggestionRow } from "@/features/suggestions/SuggestionRow"
+import { TypefaceButton } from "@/features/typeface/TypefaceButton"
+import {
+  chosenTypeface,
+  loadFont,
+  saveTypeface,
+  showTypeface,
+  type Typeface,
+} from "@/features/typeface/typefaces"
+import { TypefaceSheet } from "@/features/typeface/TypefaceSheet"
 import { Button } from "@/ui/Button/Button"
 import { HelpIcon } from "@/ui/HelpIcon/HelpIcon"
 import { IconButton } from "@/ui/IconButton/IconButton"
 
 import styles from "./App.module.css"
-import { useSignDatabase } from "./useSignDatabase"
+import { loadSignDatabase, useSignDatabase } from "./useSignDatabase"
 
 /**
  * The sign or sequence shown in a sheet over the app, and the candidate its
@@ -33,17 +42,24 @@ interface ShownSignInfo {
 /**
  * The app shell: the text written so far, suggestions for the signs before
  * the cursor, the drawing pad, and the candidates for what is drawn on it,
- * with Look up, Sign List entries and About in sheets over them.
+ * with Look up, Sign List entries, the typeface and About in sheets over
+ * them.
  */
 export function App() {
-  const database = useSignDatabase()
+  const [typeface, setTypeface] = useState<Typeface>(chosenTypeface)
+  const database = useSignDatabase(typeface)
   const [strokes, setStrokes] = useState<readonly Stroke[]>([])
   const [sequence, editSequence] = useSequence()
   const [isLookupOpen, setLookupOpen] = useState(false)
   const [isAboutOpen, setAboutOpen] = useState(false)
+  const [isTypefaceOpen, setTypefaceOpen] = useState(false)
+  // The typeface someone picked last, which may still be loading.
+  const [picked, setPicked] = useState<Typeface>(typeface)
+  const lastPicked = useRef(picked)
   const [info, setInfo] = useState<ShownSignInfo>()
   const textRef = useRef<HTMLDivElement>(null)
-  const isSheetOpen = isLookupOpen || isAboutOpen || info !== undefined
+  const isSheetOpen =
+    isLookupOpen || isAboutOpen || isTypefaceOpen || info !== undefined
 
   // Adding signs to the text puts focus in it, ready for the arrow keys. A
   // sheet gives focus back to whatever opened it when it closes, so a sign
@@ -75,7 +91,7 @@ export function App() {
     () =>
       database
         ? suggestionsAt(sequence, database)
-        : { changes: [], sign: undefined, sequences: [] },
+        : { changes: [], sign: undefined, entries: [] },
     [database, sequence],
   )
 
@@ -85,6 +101,19 @@ export function App() {
     focusText()
   }
   const insertShown = info?.insert
+
+  // Signs switch to a typeface once its font and skeletons have loaded, so
+  // they never show in a font still on its way, and the pad's drawing is
+  // matched again against the new skeletons.
+  const pickTypeface = async (chosen: Typeface) => {
+    saveTypeface(chosen)
+    setPicked(chosen)
+    lastPicked.current = chosen
+    await Promise.all([loadFont(chosen), loadSignDatabase(chosen)])
+    if (lastPicked.current !== chosen) return
+    showTypeface(chosen, document.documentElement)
+    setTypeface(chosen)
+  }
 
   return (
     <main className={styles.page}>
@@ -96,7 +125,13 @@ export function App() {
               <HelpIcon />
             </IconButton>
           </div>
-          <Button onPress={() => setLookupOpen(true)}>Look up</Button>
+          <div className={styles.headerButtons}>
+            <TypefaceButton
+              chosen={picked}
+              onPress={() => setTypefaceOpen(true)}
+            />
+            <Button onPress={() => setLookupOpen(true)}>Look up</Button>
+          </div>
         </header>
         <div className={styles.text}>
           <SuggestionRow
@@ -116,6 +151,7 @@ export function App() {
             sequence={sequence}
             onAction={editSequence}
             signDatabase={database}
+            typeface={typeface}
           />
         </div>
         <DrawingPanel strokes={strokes} onStrokesChange={setStrokes}>
@@ -130,6 +166,7 @@ export function App() {
       </div>
       <LookupSheet
         signDatabase={database}
+        typeface={typeface}
         isOpen={isLookupOpen}
         onClose={() => setLookupOpen(false)}
         onInsert={(chars) => {
@@ -138,10 +175,17 @@ export function App() {
         }}
       />
       <AboutSheet isOpen={isAboutOpen} onClose={() => setAboutOpen(false)} />
+      <TypefaceSheet
+        isOpen={isTypefaceOpen}
+        onClose={() => setTypefaceOpen(false)}
+        chosen={picked}
+        onChoose={(chosen) => void pickTypeface(chosen)}
+      />
       {database && (
         <SignInfoSheet
           about={info?.about}
           signDatabase={database}
+          typeface={typeface}
           onClose={() => setInfo(undefined)}
           {...(insertShown && { onInsert: () => pick(insertShown) })}
         />

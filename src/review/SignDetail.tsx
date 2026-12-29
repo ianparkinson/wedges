@@ -10,6 +10,7 @@ import { isChanged } from "./compare"
 import type { PartSource, SavedShapes } from "./edit/draftShapes"
 import { SkeletonEditor } from "./edit/SkeletonEditor"
 import { isPageKey } from "./pageKeys"
+import { strokeStyle } from "./redraw/fonts"
 import type { StrokeStyle } from "./redraw/impression"
 import type { RedrawLimits } from "./redraw/limits"
 import { RedrawView } from "./RedrawView"
@@ -34,10 +35,13 @@ export interface SignDetailProps {
   isReviewed: boolean
   showGlyph: boolean
   showSkeleton: boolean
+  /** Whether to draw the shapes as lines through their key points. */
+  lines: boolean
   /** Whether the detail fills the window, with a larger picture. */
   isExpanded: boolean
   onShowGlyphChange: (show: boolean) => void
   onShowSkeletonChange: (show: boolean) => void
+  onLinesChange: (lines: boolean) => void
   onExpandedChange: (expanded: boolean) => void
   /**
    * Marks the sign reviewed or not: its shapes, or those R has just saved
@@ -70,9 +74,11 @@ export function SignDetail({
   isReviewed,
   showGlyph,
   showSkeleton,
+  lines,
   isExpanded,
   onShowGlyphChange,
   onShowSkeletonChange,
+  onLinesChange,
   onExpandedChange,
   onReviewedChange,
   onSave,
@@ -141,6 +147,14 @@ export function SignDetail({
         <label>
           <input
             type="checkbox"
+            checked={lines}
+            onChange={(e) => onLinesChange(e.target.checked)}
+          />{" "}
+          Lines (L)
+        </label>
+        <label>
+          <input
+            type="checkbox"
             checked={isExpanded}
             onChange={(e) => onExpandedChange(e.target.checked)}
           />{" "}
@@ -162,6 +176,7 @@ export function SignDetail({
           others={before?.shapes}
           showGlyph={showGlyph}
           showSkeleton={showSkeleton}
+          lines={lines}
           pictureClassName={pictureClassName}
           onSave={onSave}
           onDone={() => setEditing(false)}
@@ -181,6 +196,7 @@ export function SignDetail({
             unmatched="new"
             showGlyph={showGlyph}
             showSkeleton={showSkeleton}
+            lines={lines}
             pictureClassName={pictureClassName}
           />
           <div>
@@ -216,11 +232,12 @@ export function SignDetail({
             shapes={before.shapes}
             font={comparedWith.font}
             winkelhakenAngle={comparedWith.winkelhakenAngle}
-            style={comparedWith.style}
+            style={strokeStyle(comparedWith.skeletonFont, sign.text)}
             others={sign.shapes}
             unmatched="removed"
             showGlyph={showGlyph}
             showSkeleton={showSkeleton}
+            lines={lines}
           />
         </>
       )}

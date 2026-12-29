@@ -10,6 +10,7 @@ import {
   PA,
   SI,
   smallDatabase,
+  smallDatabaseLacking,
   TE,
 } from "@test/smallDatabase"
 
@@ -37,7 +38,7 @@ function renderRow(
       suggestions={{
         changes: [],
         sign: undefined,
-        sequences: [],
+        entries: [],
         ...suggestions,
       }}
       onOpen={handlers.onOpen ?? (() => {})}
@@ -49,7 +50,7 @@ function renderRow(
 
 describe("SuggestionRow", () => {
   it("offers the sign first, then the sequence, each by name with its readings", () => {
-    renderRow({ sign: si, sequences: [paTeSi] })
+    renderRow({ sign: si, entries: [paTeSi] })
     expect(
       screen.getAllByRole("button").map((chip) => chip.textContent),
     ).toEqual(["SI si", "|PA.TE.SI| ensag, ensi₂, ensik"])
@@ -57,7 +58,7 @@ describe("SuggestionRow", () => {
 
   it("opens the entry for the chip tapped", async () => {
     const onOpen = vi.fn()
-    renderRow({ sign: si, sequences: [paTeSi] }, { onOpen })
+    renderRow({ sign: si, entries: [paTeSi] }, { onOpen })
     await userEvent.click(screen.getByRole("button", { name: /ensi₂/ }))
     expect(onOpen).toHaveBeenCalledExactlyOnceWith(paTeSi)
   })
@@ -79,6 +80,19 @@ describe("SuggestionRow", () => {
     )
   })
 
+  it("greys a sign it replaces that the font lacks", () => {
+    render(
+      <SuggestionRow
+        suggestions={{ changes: [split], sign: undefined, entries: [] }}
+        onOpen={() => {}}
+        onChange={() => {}}
+        signDatabase={smallDatabaseLacking(GA2_TIMES_AN)}
+      />,
+    )
+    const marked = [...document.querySelectorAll("[data-fallback]")]
+    expect(marked.map((sign) => sign.textContent)).toEqual([GA2_TIMES_AN])
+  })
+
   it("makes the change tapped", async () => {
     const onChange = vi.fn()
     renderRow({ changes: [combine] }, { onChange })
@@ -94,7 +108,7 @@ describe("SuggestionRow", () => {
   })
 
   it("fades an edge in proportion to how far the row could scroll that way", () => {
-    renderRow({ sign: si, sequences: [paTeSi] })
+    renderRow({ sign: si, entries: [paTeSi] })
     const row = screen.getByRole("group", { name: "Suggestions" })
     Object.defineProperties(row, {
       scrollWidth: { value: 500 },

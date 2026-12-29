@@ -7,12 +7,15 @@ Skeletons are traced over a font's glyphs, so the way to check one is to draw it
 The redraw check draws a skeleton in its font's own style and compares it with the font's glyph, pixel by pixel. The code is in `src/review/redraw/`.
 
 1. Read the glyph's outline from the font file in `data/fonts/`, at 1 em = 100, the skeleton's frame.
-1. Draw each shape as the font draws its strokes. Skeleton files don't record stroke widths, so `src/review/redraw/fonts.ts` gives each font a _stroke style_: in a tapered font such as Noto, a wedge narrows from its head to a flat tail end, and each leg of a Winkelhaken narrows from the vertex to its tip.
+1. Draw each shape as the font draws its strokes. Skeleton files don't record stroke widths, so `src/review/redraw/fonts.ts` gives each font a _stroke style_:
+   - In a tapered font such as Noto, a wedge narrows from its head to a flat tail end, and each leg of a Winkelhaken narrows from the vertex to its tip.
+   - In an outlined font such as CuneiformComposite, a head and a Winkelhaken are each the outline of a triangle with its sides bowed in, and a tail is a plain line. Lines are wider on bigger heads and Winkelhaken.
+   - Where necessary, `fonts.ts` overrides the style for specific signs.
 1. Draw the glyph and the shapes on a canvas, two pixels to the unit, and count the pixels where they agree. A pixel counts as covered when it's at least half filled.
 
 The check runs in the review page and in a data test, from the same code, so the two always agree. It reads fonts with [opentype.js](https://github.com/opentypejs/opentype.js), which runs in Node and in the browser alike, and draws on an `OffscreenCanvas`. Node has no canvas, so the tests provide one from [@napi-rs/canvas](https://github.com/Brooooooklyn/canvas), which has the same API and draws with Skia, as Chrome does. Scores in the two agree to about 0.01. A rasterizer of our own would give identical scores everywhere, but it would be more code to maintain than a development dependency.
 
-Stroke styles live beside the check, not in the skeleton files, which describe where strokes are, not how thick a font draws them. A font that draws strokes in a way no stroke style can describe, such as with distinct heads, needs a new style.
+Stroke styles live beside the check, not in the skeleton files, which describe where strokes are, not how thick a font draws them. A font that draws strokes in a way no stroke style can describe needs a new style.
 
 The check gives three scores for each sign, and one for each shape, all from 0 to 1:
 
@@ -25,7 +28,7 @@ The check gives three scores for each sign, and one for each shape, all from 0 t
 
 For the score by shape, ink within half a unit of the shape counts as ink. Skeletons round to whole units, and a small stroke in a part of a compound may be only a unit or two wide, so rounding alone could put much of it off the ink.
 
-A good skeleton doesn't reach an overlap of 1, because a font's strokes don't follow the stroke style exactly. A good Noto skeleton scores about 0.85–0.95.
+A good skeleton doesn't reach an overlap of 1, because a font's strokes don't follow the stroke style exactly. For example, a good Noto skeleton scores about 0.85–0.95.
 
 ### Flags
 
@@ -50,6 +53,7 @@ The review page shows every glyph in a skeleton file's font, with its skeleton d
 - **Tiles** show each glyph in gray with the skeleton's shapes over it, the sign's OSL name, and its overlap score. A shape outside the data test's limit is red, a dashed red box surrounds unclaimed ink, and ⚑ marks a sign with [flags](#flags). Glyphs with no skeleton have tiles too, so you can see what's left to trace. Scores fill in over the first few seconds after the page opens.
 - **Filters** show one group of signs by OSL entry, one Unicode block, or one status, such as untraced, unreviewed, failing the data test, or flagged. **Sort** orders the tiles by file order, by overlap with the worst first, or by each sign's worst shape.
 - **Detail.** Select a tile to see it larger, with each shape numbered and scored, each part's overlap, why the sign fails the data test if it does, and its flags.
+- **Lines.** In the detail, choose **Lines** to draw the skeleton in the tiles and the detail as the file describes it rather than as the font draws it. The scores are still those of the stroke style. You can edit in either view.
 - **Reviewed marks.** Select **Reviewed** to mark a sign and move on to the next. A mark records the sign's shapes, so editing the skeleton clears it. Marks are kept in your browser's local storage, not in the repository. **Mark shown reviewed** and **Mark shown unreviewed** change every traced sign that the filters show.
 - **Compare.** Choose a skeleton file under **Compare with**, and optionally a git ref, such as `main`, under **At ref**, to see which signs have changed: their shapes differ, or their font draws the glyph differently. Only the development server can read files from git history, through `src/review/server/vitePlugin.ts`.
 
@@ -72,6 +76,7 @@ The page updates as soon as a skeleton file changes, whether the page saved it o
 | ------------------------------ | -------------------------------------------------------------------------------------- |
 | Left arrow, Right arrow        | Move to the previous or next sign shown.                                               |
 | G, S                           | Hide or show the glyph, or the skeleton.                                               |
+| L                              | Draw the skeleton as lines, or in the font's stroke style.                             |
 | F                              | Fill the window with the detail, or shrink it back.                                    |
 | Esc                            | Clear the selection, cancel drawing, shrink, or close.                                 |
 | R                              | Mark the sign reviewed and move on. While editing, save first.                         |
@@ -90,4 +95,4 @@ The page updates as soon as a skeleton file changes, whether the page saved it o
 
 ## Try skeletons in the app
 
-The accuracy benchmark draws its test signs from the skeletons it tests, so it can't show whether new skeletons match what people draw. To try them by hand, open the app in development with the skeleton file named in the URL, such as http://localhost:5173/wedges/?skeletons=noto-next for `noto-next.json`, or follow **Draw with these skeletons** on the review page. The app then matches against that file instead of `noto.json`. The production build ignores the parameter.
+The accuracy benchmark draws its test signs from the skeletons it tests, so it can't show whether new skeletons match what people draw. To try them by hand, open the app in development with the skeleton file named in the URL, such as http://localhost:5173/wedges/?skeletons=noto-next for `noto-next.json`, or follow **Draw with these skeletons** on the review page. The app then matches against that file instead of the default typeface's, `noto.json`, and when the file is a typeface's, such as `cuneiformComposite`, shows signs in that typeface's font. The production build ignores the parameter.

@@ -8,7 +8,7 @@ const run = promisify(execFile)
 
 /** The data files the review page may read from history. */
 const ALLOWED_PATH =
-  /^data\/(skeletons\/[\w-]+\.json|fonts\/[\w-]+\/[\w.-]+\.ttf)$/
+  /^data\/(skeletons\/[\w-]+\.json|fonts\/([\w-]+\/)+[\w.-]+\.ttf)$/
 
 /**
  * Characters a ref can use, such as main, HEAD~2, v1.0 or a commit hash. A
