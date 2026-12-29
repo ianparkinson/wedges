@@ -66,12 +66,6 @@ export function oslUrl(listed: SignListEntry): string {
   return OSL_PAGE + listed.oslId
 }
 
-/** A character's Unicode code point, written as U+ and hexadecimal: 𒀭 is U+1202D. */
-export function codePoint(char: string): string {
-  const hex = (char.codePointAt(0) ?? 0).toString(16).toUpperCase()
-  return "U+" + hex.padStart(4, "0")
-}
-
 /** A variant modifier's name: g is gunû, the sign with extra strokes. */
 export function modifierName(modifier: VariantModifier): string {
   return VARIANT_MODIFIERS[modifier]

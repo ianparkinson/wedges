@@ -12,7 +12,7 @@ import {
   TUG2,
 } from "@test/smallDatabase"
 
-import { charsOf, codePoint, modifierName, oslUrl, SignDatabase } from "./signs"
+import { charsOf, modifierName, oslUrl, SignDatabase } from "./signs"
 import type { OslData, SkeletonFile } from "./types"
 
 const osl: OslData = {
@@ -201,16 +201,6 @@ describe("oslUrl", () => {
     expect(oslUrl(db.sequence("𒀭𒀭")!)).toBe(
       "https://oracc.museum.upenn.edu/osl/o0000100",
     )
-  })
-})
-
-describe("codePoint", () => {
-  it("writes a cuneiform character's code point in hexadecimal", () => {
-    expect(codePoint("𒀭")).toBe("U+1202D")
-  })
-
-  it("pads a short code point to four digits", () => {
-    expect(codePoint("A")).toBe("U+0041")
   })
 })
 
