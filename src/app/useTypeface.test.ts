@@ -1,5 +1,5 @@
 import { act, renderHook, waitFor } from "@testing-library/react"
-import { describe, expect, it } from "vitest"
+import { describe, expect, it, vi } from "vitest"
 
 import { typefaces } from "@/features/typeface/typefaces"
 
@@ -32,5 +32,16 @@ describe("useTypeface", () => {
     await act(() => loadSignDatabase(composite))
     expect(result.current.picked).toBe(noto)
     expect(result.current.shown).toBe(noto)
+  })
+
+  it("goes back to the typeface shown if a pick fails to load", async () => {
+    vi.spyOn(document.fonts, "load").mockRejectedValueOnce(
+      new DOMException("Offline", "NetworkError"),
+    )
+    const { result } = renderHook(() => useTypeface())
+    act(() => result.current.pick(composite))
+    await waitFor(() => expect(result.current.picked).toBe(noto))
+    expect(result.current.shown).toBe(noto)
+    expect(localStorage.getItem("wedges:typeface")).toBe(noto.id)
   })
 })

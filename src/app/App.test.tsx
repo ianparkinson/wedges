@@ -1,6 +1,6 @@
 import { render, screen, waitFor, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
-import { describe, expect, it } from "vitest"
+import { describe, expect, it, vi } from "vitest"
 
 import { drag } from "@test/drag"
 import { tapText } from "@test/tapText"
@@ -163,5 +163,35 @@ describe("App", () => {
         document.documentElement.style.getPropertyValue("--font-cuneiform"),
       ).toBe('"CuneiformComposite", "Noto Sans Cuneiform", sans-serif'),
     )
+  })
+
+  it("covers the app, saying so, while a picked typeface loads", async () => {
+    let fontLoaded = () => {}
+    const font = new Promise<FontFace[]>((resolve) => {
+      fontLoaded = () => resolve([])
+    })
+    const load = vi.spyOn(document.fonts, "load").mockReturnValue(font)
+    render(<App />)
+    await userEvent.click(
+      screen.getByRole("button", { name: "Typeface: Noto Sans Cuneiform" }),
+    )
+    await userEvent.click(
+      screen.getByRole("radio", { name: "CuneiformComposite" }),
+    )
+    expect(screen.getByText(/^Loading/)).toHaveTextContent(
+      "Loading CuneiformComposite…",
+    )
+    expect(
+      screen.getByRole("heading", { level: 1 }).closest("[inert]"),
+    ).not.toBeNull()
+
+    fontLoaded()
+    load.mockRestore()
+    await waitFor(() =>
+      expect(screen.queryByText("Loading CuneiformComposite…")).toBeNull(),
+    )
+    expect(
+      screen.getByRole("heading", { level: 1 }).closest("[inert]"),
+    ).toBeNull()
   })
 })

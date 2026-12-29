@@ -11,7 +11,10 @@ const TUG2 = "𒌆"
 /** ELAMITE KAP, which CuneiformComposite lacks. */
 const KAP = "𒍯"
 
-/** Picks CuneiformComposite in the Typeface sheet, which closes. */
+/**
+ * Picks CuneiformComposite in the Typeface sheet, which closes, and waits for
+ * it to load.
+ */
 async function chooseComposite(page: Page) {
   await page.getByRole("button", { name: /^Typeface/ }).click()
   const sheet = page.getByRole("dialog", { name: "Typeface" })
@@ -20,6 +23,7 @@ async function chooseComposite(page: Page) {
   await expect(
     page.getByRole("button", { name: "Typeface: CuneiformComposite" }),
   ).toBeVisible()
+  await expect(page.getByText("Loading CuneiformComposite…")).toBeHidden()
 }
 
 /**
