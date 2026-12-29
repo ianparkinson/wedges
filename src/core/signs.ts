@@ -106,13 +106,14 @@ export class SignDatabase {
   readonly drawable: readonly DrawableSign[]
   /** Every sequence the Oracc data lists. */
   readonly sequences: readonly Sequence[]
-  /** How many signs the longest sequence has. */
-  readonly longestSequence: number
+  /** How many characters the longest encoding of a sign or sequence has. */
+  readonly longestEncoding: number
   /** How many parts the compound with the most parts has. */
   readonly mostCompoundParts: number
   readonly fontName: string | undefined
   private readonly byChar: ReadonlyMap<string, Sign>
   private readonly sequenceByChars: ReadonlyMap<string, Sequence>
+  private readonly byEncoding: ReadonlyMap<string, readonly SignListEntry[]>
   private readonly variantsByBase: ReadonlyMap<string, readonly Sign[]>
   private readonly compoundsByParts: ReadonlyMap<string, readonly Sign[]>
   private readonly fontChars: ReadonlySet<string> | undefined
@@ -180,10 +181,20 @@ export class SignDatabase {
     this.sequenceByChars = new Map(this.sequences.map((s) => [s.chars, s]))
     this.valueUses = osl.valueUses ?? {}
     this.usageByChars = usage
+    const listed = [...this.sequences, ...this.signs]
+    const encodings = listed.flatMap((entry) =>
+      entry.encodings.map((chars) => ({ entry, chars })),
+    )
+    this.byEncoding = new Map(
+      [...groupBy(encodings, (e) => e.chars)].map(([chars, group]) => [
+        chars,
+        group.map((e) => e.entry),
+      ]),
+    )
     // Spreading splits a string into whole characters, each two UTF-16 units.
-    this.longestSequence = Math.max(
+    this.longestEncoding = Math.max(
       0,
-      maxOf(this.sequences.map((s) => [...s.chars].length)),
+      maxOf(encodings.map((e) => [...e.chars].length)),
     )
   }
 
@@ -238,6 +249,15 @@ export class SignDatabase {
       [...chars].every((char) => this.isInFont(char)),
     )
     return drawn ?? charsOf(listed)
+  }
+
+  /**
+   * The signs and sequences that these characters write, by any of their
+   * encodings, sequences first: SAL TUG₂ writes NIN, and PA TE SI writes the
+   * sequence PA.TE.SI.
+   */
+  written(chars: string): readonly SignListEntry[] {
+    return this.byEncoding.get(chars) ?? []
   }
 
   /** The sequence with these characters, if the Oracc data lists one. */

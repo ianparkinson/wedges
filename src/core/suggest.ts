@@ -5,12 +5,7 @@
  * compounds, with readings of their own, end there.
  */
 import type { SequenceState } from "./sequence"
-import {
-  isSideBySide,
-  type Sign,
-  type SignDatabase,
-  type SignListEntry,
-} from "./signs"
+import type { Sign, SignDatabase, SignListEntry } from "./signs"
 
 /**
  * A change to the signs before the cursor: combining the last few into a
@@ -56,19 +51,12 @@ export function suggestionsAt(
   const sign = last === undefined ? undefined : database.sign(last)
 
   const entries: SignListEntry[] = []
-  const longest = Math.min(
-    before.length,
-    Math.max(database.longestSequence, database.mostCompoundParts),
-  )
-  for (let length = longest; length >= 2; length--) {
-    const chars = before.slice(-length).join("")
-    const sequence = database.sequence(chars)
-    if (sequence) entries.push(sequence)
-    entries.push(
-      ...database
-        .compounds(chars)
-        .filter(({ compound }) => compound && isSideBySide(compound.operator)),
-    )
+  for (
+    let length = Math.min(before.length, database.longestEncoding);
+    length >= 2;
+    length--
+  ) {
+    entries.push(...database.written(before.slice(-length).join("")))
   }
 
   return {

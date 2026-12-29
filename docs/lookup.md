@@ -8,7 +8,7 @@ Lookup finds signs (one character each) and sequences (several characters with r
 
 Two kinds of query skip the keys:
 
-- **Cuneiform characters,** typed or pasted: the signs for each character, in order and without repeats, leaving out characters the data doesn't list. When the characters spell a sequence, the sequence comes first.
+- **Cuneiform characters,** typed or pasted: the signs for each character, in order and without repeats, leaving out characters the data doesn't list. When the characters together write a sequence or a sign, it comes first, so SAL TUG₂ finds NIN, |SAL.TUG₂|, before SAL and TUG₂.
 - **A code point,** such as `U+1202D` or `1202D`: that sign, if the data has it.
 
 ## Folding

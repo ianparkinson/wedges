@@ -151,8 +151,26 @@ describe("SignDatabase", () => {
     expect(db.mostCompoundParts).toBe(2)
   })
 
-  it("knows how many signs the longest sequence has", () => {
-    expect(db.longestSequence).toBe(2)
+  it("knows how many characters the longest encoding has", () => {
+    expect(db.longestEncoding).toBe(2)
+  })
+})
+
+describe("written", () => {
+  it("finds a sequence by its characters", () => {
+    expect(smallDatabase.written(PA + TE + SI).map((e) => e.name)).toEqual([
+      "|PA.TE.SI|",
+    ])
+  })
+
+  it("finds a diri compound by its parts", () => {
+    expect(smallDatabase.written(SAL + TUG2).map((e) => e.name)).toEqual([
+      "|SAL.TUG₂|",
+    ])
+  })
+
+  it("finds nothing for characters that write nothing", () => {
+    expect(smallDatabase.written(TUG2 + SAL)).toEqual([])
   })
 })
 
