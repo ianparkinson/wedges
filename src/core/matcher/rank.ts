@@ -2,7 +2,6 @@
  * Ranks signs against a drawing. See docs/matching.md#5-ranking.
  */
 import { cuneiformBlock } from "@/core/cuneiform"
-import { minOf } from "@/lib/numbers"
 
 import { match, type Match, type PreparedSample } from "./match"
 import { defaultWeights, type MatchWeights } from "./pairCost"
@@ -18,21 +17,19 @@ const CANDIDATE_COUNT = 3
  */
 export const OTHER_BLOCK_OFFSET = 0.03
 
-/** Anything with samples to match against, usually a sign. */
+/** Anything with a sample to match against, usually a sign. */
 export interface Rankable {
-  readonly samples: readonly PreparedSample[]
+  readonly sample: PreparedSample
   /** The sign's character, if any, whose block sets its default offset. */
   readonly char?: string
 }
 
 /**
- * One result of {@link rank}: a sign, how well it matched, and the sample
- * that matched. The score includes the sign's offset, if any.
+ * One result of {@link rank}: a sign, and how well it matched. The score
+ * includes the sign's offset, if any.
  */
 export interface Ranked<S extends Rankable> extends Match {
   readonly sign: S
-  /** The sample that matched best. */
-  readonly sample: PreparedSample
 }
 
 /** Options for {@link rank}. */
@@ -54,9 +51,8 @@ export interface RankOptions<S extends Rankable> {
 }
 
 /**
- * The best `limit` signs for a drawing, prepared by
- * `prepareDrawing()`, best first, each scored by its best
- * sample. Signs whose score can't reach the top `limit` are skipped without
+ * The best `limit` signs for a drawing, prepared by `prepareDrawing()`, best
+ * first. Signs whose score can't reach the top `limit` are skipped without
  * being matched. Ties keep the order of `signs`. Each sign's score includes
  * its `offset`.
  */
@@ -73,34 +69,28 @@ export function rank<S extends Rankable>(
   if (drawing.features.length === 0) return []
   const queue = signs
     .filter((sign) => filter?.(sign) ?? true)
-    .map((sign) => {
-      const samples = sign.samples.map((sample) => ({
-        sample,
-        bound: scoreLowerBound(drawing, sample, weights),
-      }))
-      return {
-        sign,
-        samples,
-        offset: offset(sign),
-        bound: minOf(samples.map((s) => s.bound)),
-      }
-    })
+    .map((sign) => ({
+      sign,
+      offset: offset(sign),
+      bound: scoreLowerBound(drawing, sign.sample, weights),
+    }))
     .sort((a, b) => a.bound + a.offset - (b.bound + b.offset))
 
   const results: Ranked<S>[] = []
   const topScores: number[] = []
   let cutoff = Infinity
 
-  for (const { sign, samples, offset, bound } of queue) {
+  for (const { sign, offset, bound } of queue) {
     // The queue is in order of bound, so no later sign can make the top
     // `limit` either.
     if (bound + offset > cutoff) break
-    const best = bestMatch(drawing, sign, samples, offset, weights, cutoff)
-    if (best) {
-      results.push(best)
+    const result = match(drawing, sign.sample, weights, cutoff - offset)
+    if (result) {
+      const score = result.score + offset
+      results.push({ ...result, score, sign })
 
       // Once there are `limit` results, a sign must beat the worst of them.
-      insertSorted(topScores, best.score)
+      insertSorted(topScores, score)
       if (topScores.length > limit) topScores.pop()
       if (topScores.length === limit) cutoff = topScores[limit - 1]!
     }
@@ -119,37 +109,6 @@ function blockOffset(sign: Rankable): number {
   return block === "numbers" || block === "earlyDynastic"
     ? OTHER_BLOCK_OFFSET
     : 0
-}
-
-/** A sample, with the lowest score it could get against the drawing. */
-interface BoundedSample {
-  readonly sample: PreparedSample
-  readonly bound: number
-}
-
-/**
- * The best match among the sign's samples, with the sign's offset added to
- * its score, or undefined if none scores within `cutoff`.
- */
-function bestMatch<S extends Rankable>(
-  drawn: PreparedSample,
-  sign: S,
-  samples: readonly BoundedSample[],
-  offset: number,
-  weights: MatchWeights,
-  cutoff: number,
-): Ranked<S> | undefined {
-  let best: Ranked<S> | undefined
-  for (const { sample, bound } of samples) {
-    const result =
-      bound + offset <= cutoff
-        ? match(drawn, sample, weights, cutoff - offset)
-        : null
-    if (result && (!best || result.score + offset < best.score)) {
-      best = { ...result, score: result.score + offset, sign, sample }
-    }
-  }
-  return best
 }
 
 /**

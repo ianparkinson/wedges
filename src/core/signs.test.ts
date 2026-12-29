@@ -71,29 +71,29 @@ const skeletons = (...texts: string[]): SkeletonFile => ({
 })
 
 describe("SignDatabase", () => {
-  const db = new SignDatabase([skeletons("𒁹", "𒀭", "𒐀"), skeletons("𒀭")], osl)
+  const db = new SignDatabase(osl, { skeletons: skeletons("𒁹", "𒀭", "𒐀") })
 
   it("lists drawable signs in skeleton order, leaving out unknown characters", () => {
     expect(db.drawable.map((s) => s.name)).toEqual(["DIŠ", "AN"])
   })
 
-  it("collects every sample of a sign", () => {
-    expect(db.sign("𒀭")?.samples).toHaveLength(2)
-    expect(db.sign("𒀀")?.samples).toEqual([])
+  it("gives a sign a sample only when it has a skeleton", () => {
+    expect(db.sign("𒀭")?.sample).toBeDefined()
+    expect(db.sign("𒀀")).not.toHaveProperty("sample")
   })
 
   it("knows which signs the font draws", () => {
-    const inFont = new SignDatabase([], osl, {}, {}, "𒁹𒀭")
+    const inFont = new SignDatabase(osl, { fontChars: "𒁹𒀭" })
     expect(inFont.isInFont("𒀭")).toBe(true)
     expect(inFont.isInFont("𒀀")).toBe(false)
   })
 
   it("takes the font to draw every sign when it isn't told which", () => {
-    expect(new SignDatabase([], osl).isInFont("𒀀")).toBe(true)
+    expect(new SignDatabase(osl).isInFont("𒀀")).toBe(true)
   })
 
   it("takes the font to draw no sign when told it draws none", () => {
-    expect(new SignDatabase([], osl, {}, {}, "").isInFont("𒀀")).toBe(false)
+    expect(new SignDatabase(osl, { fontChars: "" }).isInFont("𒀀")).toBe(false)
   })
 
   it("leaves out entries with no shapes", () => {
@@ -101,13 +101,15 @@ describe("SignDatabase", () => {
       ...skeletons("𒁹"),
       skeletons: [{ text: "𒀀", comments: "Not drawable" }],
     }
-    const withEmpty = new SignDatabase([file, skeletons("𒁹")], osl)
-    expect(withEmpty.drawable.map((s) => s.name)).toEqual(["DIŠ"])
-    expect(withEmpty.sign("𒀀")?.samples).toEqual([])
+    const withEmpty = new SignDatabase(osl, { skeletons: file })
+    expect(withEmpty.drawable).toEqual([])
+    expect(withEmpty.sign("𒀀")).not.toHaveProperty("sample")
   })
 
   it("gives signs their Unicode names", () => {
-    const named = new SignDatabase([], osl, {}, { "𒀭": "CUNEIFORM SIGN AN" })
+    const named = new SignDatabase(osl, {
+      unicodeNames: { "𒀭": "CUNEIFORM SIGN AN" },
+    })
     expect(named.sign("𒀭")?.unicodeName).toBe("CUNEIFORM SIGN AN")
     expect(named.sign("𒀀")).not.toHaveProperty("unicodeName")
   })
@@ -175,7 +177,7 @@ describe("charsToWrite", () => {
 })
 
 describe("charsOf", () => {
-  const db = new SignDatabase([], osl)
+  const db = new SignDatabase(osl)
 
   it("gives a sign's one character", () => {
     expect(charsOf(db.sign("𒀭")!)).toBe("𒀭")
@@ -187,7 +189,7 @@ describe("charsOf", () => {
 })
 
 describe("oslUrl", () => {
-  const db = new SignDatabase([], osl)
+  const db = new SignDatabase(osl)
 
   it("links to a sign's Oracc page", () => {
     expect(oslUrl(db.sign("𒀭")!)).toBe(

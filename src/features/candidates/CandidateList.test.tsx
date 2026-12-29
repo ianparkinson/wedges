@@ -14,7 +14,6 @@ function sign(char: string, name: string): Sign {
     oslId: name,
     values: [],
     valuesByUse: [],
-    samples: [],
   }
 }
 

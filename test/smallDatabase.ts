@@ -134,16 +134,14 @@ const unicodeNames: Readonly<Record<string, string>> = {
  * compound |SAL.TUG₂|, read nin, with its parts, and LAGAR with its variant
  * LAGAR@g. None has samples. Only ŠA has usage data.
  */
-export const smallDatabase = new SignDatabase([], osl, usage, unicodeNames)
+export const smallDatabase = new SignDatabase(osl, { usage, unicodeNames })
 
 /** The {@link smallDatabase}, as if the font lacked these signs. */
 export function smallDatabaseLacking(...lacked: string[]): SignDatabase {
   const chars = osl.signs.map((sign) => sign.char)
-  return new SignDatabase(
-    [],
-    osl,
+  return new SignDatabase(osl, {
     usage,
     unicodeNames,
-    chars.filter((char) => !lacked.includes(char)),
-  )
+    fontChars: chars.filter((char) => !lacked.includes(char)),
+  })
 }

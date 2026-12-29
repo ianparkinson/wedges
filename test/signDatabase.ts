@@ -17,7 +17,7 @@ export function signDatabase(
   osl: OslData,
   file: SkeletonFile = notoFile,
 ): SignDatabase {
-  return new SignDatabase([file], osl)
+  return new SignDatabase(osl, { skeletons: file })
 }
 
 /**

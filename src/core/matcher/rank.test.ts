@@ -50,7 +50,7 @@ const forms = {
 }
 const signs = Object.entries(forms).map(([name, form]) => ({
   name,
-  samples: [form],
+  sample: form,
 }))
 
 describe("rank", () => {
@@ -84,7 +84,7 @@ describe("rank", () => {
   })
 
   it("adds a sign's offset to its score, so it loses a near tie", () => {
-    const twin = { name: "twin", samples: [forms.one] }
+    const twin = { name: "twin", sample: forms.one }
     const offset = (sign: { name: string }) => (sign.name === "one" ? 0.1 : 0)
     const [best, second] = rank(forms.one, [...signs, twin], { offset })
     expect(best?.sign.name).toBe("twin")
@@ -116,23 +116,16 @@ describe("rank", () => {
   })
 
   it("puts a main-block sign before a number drawn the same way by default", () => {
-    const number = { char: "𒐕", samples: [forms.one] }
-    const main = { char: "𒁹", samples: [forms.one] }
+    const number = { char: "𒐕", sample: forms.one }
+    const main = { char: "𒁹", sample: forms.one }
     const results = rank(forms.one, [number, main])
     expect(results.map((r) => r.sign.char)).toEqual(["𒁹", "𒐕"])
     expect(results[1]?.score).toBe(OTHER_BLOCK_OFFSET)
   })
 
   it("gives Early Dynastic signs the same default offset as numbers", () => {
-    const early = { char: "𒒀", samples: [forms.one] }
+    const early = { char: "𒒀", sample: forms.one }
     const [result] = rank(forms.one, [early])
     expect(result?.score).toBe(OTHER_BLOCK_OFFSET)
-  })
-
-  it("scores a sign by its best sample", () => {
-    const twoForms = { name: "either", samples: [forms.hook, forms.one] }
-    const [best] = rank(forms.one, [twoForms])
-    expect(best?.score).toBe(0)
-    expect(best?.sample).toBe(forms.one)
   })
 })
