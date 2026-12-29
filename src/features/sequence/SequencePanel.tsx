@@ -34,13 +34,13 @@ export interface SequencePanelProps {
 }
 
 /**
- * The text being written, with a cursor after the selected sign, and buttons
- * to delete the sign before the cursor, clear it all, or copy it. The text is
- * one focusable field. Tapping it moves the cursor to the gap between signs
- * nearest the tap, and while it has focus the arrow keys, Home and End move
- * the cursor too, and Backspace and Delete delete a sign. The cursor takes no width, so the signs stay put as it
- * moves. Copying a selection of signs within the text copies them as one run
- * of text.
+ * The text being written, with a cursor after the selected sign, and buttons to
+ * delete the sign before the cursor, clear it all, or copy it. The text is one
+ * focusable field. Tapping it moves the cursor to the gap between signs nearest
+ * the tap, and while it has focus the arrow keys, Home and End move the cursor
+ * too, and Backspace and Delete delete a sign. The cursor takes no width, so
+ * the signs stay put as it moves. Copying a selection of signs within the text
+ * copies them as one run of text.
  *
  * Screen readers have no names for most cuneiform characters, so the field
  * reads out the signs' names instead.

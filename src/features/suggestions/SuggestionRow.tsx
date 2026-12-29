@@ -20,15 +20,14 @@ export interface SuggestionRowProps {
 }
 
 /**
- * A row of chips for the text before the cursor. First come the sign there,
- * and each sequence or diri compound that ends there, each with its name and
- * readings; then
- * the changes that can be made there, each showing the signs it replaces, an
- * arrow, and what it puts in their place. A change's chip makes the change,
- * and the others open their Sign List entries. The row keeps its height when it is
- * empty, so what is below it doesn't move. When the chips don't fit, the row
- * scrolls sideways, and goes back to its start whenever they change. An edge
- * with more chips beyond it fades out.
+ * A row of chips for the text before the cursor. First come the sign there, and
+ * each sequence or diri compound that ends there, each with its name and
+ * readings; then the changes that can be made there, each showing the signs it
+ * replaces, an arrow, and what it puts in their place. A change's chip makes
+ * the change, and the others open their Sign List entries. The row keeps its
+ * height when it is empty, so what is below it doesn't move. When the chips
+ * don't fit, the row scrolls sideways, and goes back to its start whenever they
+ * change. An edge with more chips beyond it fades out.
  */
 export function SuggestionRow({
   suggestions,

@@ -86,11 +86,10 @@ export function suggestionsAt(
 }
 
 /**
- * The compounds the last few signs make that the font draws, most parts
- * first. Two parts make a
- * compound in either order, so GA₂ AN and AN GA₂ both make |GA₂×AN|; when
- * both orders are compounds, as with |A×MUŠ| and |MUŠ×A|, the order typed
- * comes first.
+ * The compounds the last few signs make that the font draws, most parts first.
+ * Two parts make a compound in either order, so GA₂ AN and AN GA₂ both make
+ * |GA₂×AN|; when both orders are compounds, as with |A×MUŠ| and |MUŠ×A|, the
+ * order typed comes first.
  */
 function combinations(
   before: readonly string[],

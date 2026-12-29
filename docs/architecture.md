@@ -42,7 +42,7 @@ Tools enforce these rules, not convention. `no-restricted-imports` rules in `esl
 
 ## UI components
 
-The app's widgets are mostly plain HTML, but a few are hard to get right: a sheet, tabs, and a toast need focus handling, screen reader support, touch handling, and dismissal. [React Aria Components](https://react-spectrum.adobe.com/react-aria/) provides these as accessible, unstyled primitives, styled with plain class names.
+The app's widgets are mostly plain HTML, but a few are hard to get right: a sheet, a list of actions, and a group of radio buttons need focus handling, screen reader support, touch handling, and dismissal. [React Aria Components](https://react-spectrum.adobe.com/react-aria/) provides these as accessible, unstyled primitives, styled with plain class names.
 
 Components import React Aria only through the wrappers in `src/ui`, such as `ui/Button` and `ui/Sheet`. Each wrapper exposes only the props the app uses, which keeps the surface small, and swapping the primitive library later touches only `src/ui`.
 

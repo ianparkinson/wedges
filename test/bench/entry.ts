@@ -1,6 +1,6 @@
 /**
- * Runs in the browser for scripts/benchPerformance.ts: times ranking synthetic drawings
- * with a given number of strokes against every drawable sign.
+ * Runs in the browser for scripts/benchPerformance.ts: times ranking synthetic
+ * drawings with a given number of strokes against every drawable sign.
  */
 import { osl } from "virtual:osl"
 

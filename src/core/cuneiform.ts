@@ -3,6 +3,7 @@
  * Punctuation, and Early Dynastic Cuneiform, which run together from U+12000
  * to U+1254F.
  */
+
 /** The first code point of the cuneiform blocks. */
 export const FIRST_CUNEIFORM = 0x12000
 /** The last code point of the cuneiform blocks. */

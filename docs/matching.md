@@ -132,7 +132,7 @@ A setting that leaves these groups out of matching was considered instead. Ranki
 
 Cost per comparison is O(min(n, m)² · max(n, m)). A ranking does at most one comparison per sample: linear in database size, cubic in stroke counts.
 
-The [performance benchmark](testing.md#performance-benchmark) times a ranking with `limit = 3` in headless Chromium, with the CPU throttled four times to stand in for a mid-range phone. These results were measured in November 2026, against 832 skeletons:
+The [performance benchmark](testing.md#performance-benchmark) times a ranking with `limit = 3` in headless Chromium, with the CPU throttled four times to stand in for a mid-range phone. These results were measured in November 2026, with the Noto skeletons of the time:
 
 | Strokes drawn | Time  |
 | ------------- | ----- |

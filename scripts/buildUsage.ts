@@ -6,7 +6,8 @@
  *
  * Prints a summary in Markdown for the update's pull request. Glossaries that
  * Oracc has cut short are skipped, named on stderr and counted in the summary.
- * scripts/updateUsage.sh downloads the zips and runs this. See docs/usage-data.md.
+ * scripts/updateUsage.sh downloads the zips and runs this. See
+ * docs/usage-data.md.
  */
 import { spawnSync } from "node:child_process"
 import { mkdirSync, writeFileSync } from "node:fs"
