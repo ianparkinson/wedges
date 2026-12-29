@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react"
 
 import { prepareDrawing } from "@/core/matcher/match"
 import { rank } from "@/core/matcher/rank"
-import type { Sign, SignListEntry } from "@/core/signs"
+import type { Sign } from "@/core/signs"
 import type { Stroke } from "@/core/strokes"
 import { suggestionsAt } from "@/core/suggest"
 import { AboutSheet } from "@/features/about/AboutSheet"
@@ -29,7 +29,7 @@ import { useTypeface } from "./useTypeface"
  * Insert picks, when it was opened from a candidate.
  */
 interface ShownSignInfo {
-  readonly about: SignListEntry
+  readonly about: Sign
   readonly insert?: Sign
 }
 
@@ -87,7 +87,7 @@ export function App() {
   )
 
   const pick = (sign: Sign) => {
-    editSequence({ kind: "insert", chars: sign.char })
+    editSequence({ kind: "insert", chars: sign.chars })
     setStrokes([])
     focusText()
   }

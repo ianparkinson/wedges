@@ -78,8 +78,8 @@ function benchmark(id: string, file: SkeletonFile, osl: OslData): boolean {
       total++
       if (position === 0) top1++
       else {
-        const top = results[0]?.sign.char
-        const key = `${signName(sign.char)} → ${top ? signName(top) : "nothing"}`
+        const top = results[0]?.sign.chars
+        const key = `${signName(sign.chars)} → ${top ? signName(top) : "nothing"}`
         confusions.set(key, (confusions.get(key) ?? 0) + 1)
       }
       if (position >= 0) top3++

@@ -27,7 +27,7 @@ test("signs and a sequence", async () => {
           match: { text: "AN", kind: "name" },
         },
         {
-          found: smallDatabase.sequence(PA + TE + SI)!,
+          found: smallDatabase.sign(PA + TE + SI)!,
           match: { text: "ensi₂", kind: "value" },
         },
       ]}

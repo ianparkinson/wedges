@@ -116,15 +116,15 @@ describe("rank", () => {
   })
 
   it("puts a main-block sign before a number drawn the same way by default", () => {
-    const number = { char: "𒐕", sample: forms.one }
-    const main = { char: "𒁹", sample: forms.one }
+    const number = { chars: "𒐕", sample: forms.one }
+    const main = { chars: "𒁹", sample: forms.one }
     const results = rank(forms.one, [number, main])
-    expect(results.map((r) => r.sign.char)).toEqual(["𒁹", "𒐕"])
+    expect(results.map((r) => r.sign.chars)).toEqual(["𒁹", "𒐕"])
     expect(results[1]?.score).toBe(OTHER_BLOCK_OFFSET)
   })
 
   it("gives Early Dynastic signs the same default offset as numbers", () => {
-    const early = { char: "𒒀", sample: forms.one }
+    const early = { chars: "𒒀", sample: forms.one }
     const [result] = rank(forms.one, [early])
     expect(result?.score).toBe(OTHER_BLOCK_OFFSET)
   })

@@ -20,9 +20,17 @@ import {
   type VariantModifier,
 } from "./types"
 
-/** A sign, with the sample to match drawings against, if it has a skeleton. */
-export interface Sign extends OslSign {
-  readonly kind: "sign"
+/**
+ * A sign with an entry of its own in the Oracc Sign List, with a name, values
+ * and an OSL page. Unicode gives most signs a character of their own, such
+ * as AN; others, such as |PA.TE.SI|, read ensi₂, are written with several.
+ * Only a sign with one character of its own can have a Unicode name, a
+ * compound, a variant or a sample to match drawings against.
+ */
+export interface Sign
+  extends Omit<OslSign, "char">, Omit<OslSequence, "chars"> {
+  /** The sign's own characters, one or more, as OSL gives them. */
+  readonly chars: string
   readonly unicodeName?: string
   readonly valuesByUse: readonly string[]
   /**
@@ -36,44 +44,22 @@ export interface Sign extends OslSign {
 /** A sign with a skeleton, which drawings can be matched against. */
 export type DrawableSign = Sign & { readonly sample: PreparedSample }
 
-/** A sequence of signs with readings of its own, such as |PA.TE.SI|, read ensi₂. */
-export interface Sequence extends OslSequence {
-  readonly kind: "sequence"
-  readonly valuesByUse: readonly string[]
-  /**
-   * The ways to write it, each one or more characters: its own characters
-   * first, then any {@link OslSign.alternatives}.
-   */
-  readonly encodings: readonly string[]
-}
-
-/**
- * Something with an entry of its own in the Oracc Sign List: one sign, or a
- * sequence of signs with readings of its own. Both have a name, values and
- * an OSL page.
- */
-export type SignListEntry = Sign | Sequence
-
 /** Whether a compound's parts are written side by side, as in a diri compound such as |SAL.TUG₂|. */
 export function isSideBySide(operator: CompoundOperator): boolean {
   return operator === "." || operator === "+"
 }
 
-/** The characters of a sign or sequence: one for a sign, several for a sequence. */
-export function charsOf(listed: SignListEntry): string {
-  switch (listed.kind) {
-    case "sign":
-      return listed.char
-    case "sequence":
-      return listed.chars
-  }
+/** Whether the sign has a character of its own, as AN does and |PA.TE.SI| doesn't. */
+export function hasOwnChar(sign: Sign): boolean {
+  // Spreading splits a string into whole characters, each two UTF-16 units.
+  return [...sign.chars].length === 1
 }
 
 const OSL_PAGE = "https://oracc.museum.upenn.edu/osl/"
 
 /** The page of a sign or sequence in the Oracc Sign List. */
-export function oslUrl(listed: SignListEntry): string {
-  return OSL_PAGE + listed.oslId
+export function oslUrl(sign: Sign): string {
+  return OSL_PAGE + sign.oslId
 }
 
 /** A variant modifier's name: g is gunû, the sign with extra strokes. */
@@ -98,22 +84,22 @@ export interface SignDatabaseSources {
   readonly font?: { readonly name: string; readonly chars: Iterable<string> }
 }
 
-/** Every sign and sequence, found by character, with the samples drawings are ranked against. */
+/** Every sign, found by its characters, with the samples drawings are ranked against. */
 export class SignDatabase {
-  /** Every sign, in code point order. */
+  /**
+   * Every sign: those with a character of their own, in code point order,
+   * then those written with several.
+   */
   readonly signs: readonly Sign[]
   /** The signs that have skeletons, in skeleton file order. */
   readonly drawable: readonly DrawableSign[]
-  /** Every sequence the Oracc data lists. */
-  readonly sequences: readonly Sequence[]
   /** How many characters the longest encoding of a sign or sequence has. */
   readonly longestEncoding: number
   /** How many parts the compound with the most parts has. */
   readonly mostCompoundParts: number
   readonly fontName: string | undefined
-  private readonly byChar: ReadonlyMap<string, Sign>
-  private readonly sequenceByChars: ReadonlyMap<string, Sequence>
-  private readonly byEncoding: ReadonlyMap<string, readonly SignListEntry[]>
+  private readonly byChars: ReadonlyMap<string, Sign>
+  private readonly byEncoding: ReadonlyMap<string, readonly Sign[]>
   private readonly variantsByBase: ReadonlyMap<string, readonly Sign[]>
   private readonly compoundsByParts: ReadonlyMap<string, readonly Sign[]>
   private readonly fontChars: ReadonlySet<string> | undefined
@@ -149,19 +135,25 @@ export class SignDatabase {
       }
     }
 
-    this.signs = osl.signs.map((sign) => ({
+    const ownChars: readonly Sign[] = osl.signs.map(({ char, ...sign }) => ({
       ...sign,
-      kind: "sign",
-      ...(unicodeNames[sign.char] && { unicodeName: unicodeNames[sign.char] }),
+      chars: char,
+      ...(unicodeNames[char] && { unicodeName: unicodeNames[char] }),
       valuesByUse: sign.valuesByUse ?? sign.values,
-      encodings: [sign.char, ...(sign.alternatives ?? [])],
-      ...(samples.has(sign.char) && { sample: samples.get(sign.char) }),
+      encodings: [char, ...(sign.alternatives ?? [])],
+      ...(samples.has(char) && { sample: samples.get(char) }),
     }))
+    const severalChars: readonly Sign[] = osl.sequences.map((sequence) => ({
+      ...sequence,
+      valuesByUse: sequence.valuesByUse ?? sequence.values,
+      encodings: [sequence.chars, ...(sequence.alternatives ?? [])],
+    }))
+    this.signs = [...ownChars, ...severalChars]
     this.fontName = font?.name
     this.fontChars = font && new Set(font.chars)
-    this.byChar = new Map(this.signs.map((s) => [s.char, s]))
+    this.byChars = new Map(this.signs.map((s) => [s.chars, s]))
     this.drawable = [...samples.keys()]
-      .map((char) => this.byChar.get(char))
+      .map((char) => this.byChars.get(char))
       .filter((sign): sign is DrawableSign => sign?.sample !== undefined)
     this.variantsByBase = groupBy(this.signs, (s) => s.variant?.of)
     const compounds = groupBy(this.signs, (s) => s.compound?.parts.join(""))
@@ -172,23 +164,17 @@ export class SignDatabase {
       maxOf(this.signs.map((s) => s.compound?.parts.length ?? 0)),
     )
 
-    this.sequences = osl.sequences.map((sequence) => ({
-      ...sequence,
-      kind: "sequence",
-      valuesByUse: sequence.valuesByUse ?? sequence.values,
-      encodings: [sequence.chars, ...(sequence.alternatives ?? [])],
-    }))
-    this.sequenceByChars = new Map(this.sequences.map((s) => [s.chars, s]))
     this.valueUses = osl.valueUses ?? {}
     this.usageByChars = usage
-    const listed = [...this.sequences, ...this.signs]
-    const encodings = listed.flatMap((entry) =>
-      entry.encodings.map((chars) => ({ entry, chars })),
+    // Signs written with several characters first, so that PA TE SI is the
+    // sequence before it is anything else.
+    const encodings = [...severalChars, ...ownChars].flatMap((sign) =>
+      sign.encodings.map((chars) => ({ sign, chars })),
     )
     this.byEncoding = new Map(
       [...groupBy(encodings, (e) => e.chars)].map(([chars, group]) => [
         chars,
-        group.map((e) => e.entry),
+        group.map((e) => e.sign),
       ]),
     )
     // Spreading splits a string into whole characters, each two UTF-16 units.
@@ -207,16 +193,19 @@ export class SignDatabase {
   }
 
   /**
-   * A sign's or sequence's common values in Sumerian and Akkadian, by its
+   * A sign's common values in Sumerian and Akkadian, by its
    * characters, if the glossaries count any. See docs/usage-data.md.
    */
   usage(chars: string): SignUsage | undefined {
     return this.usageByChars[chars]
   }
 
-  /** The sign for a character, if it is in the Oracc data. */
-  sign(char: string): Sign | undefined {
-    return this.byChar.get(char)
+  /**
+   * The sign with these characters of its own, if the Oracc data lists one:
+   * AN for 𒀭, and |PA.TE.SI| for 𒉺𒋼𒋛.
+   */
+  sign(chars: string): Sign | undefined {
+    return this.byChars.get(chars)
   }
 
   /** The variants of a sign, such as LAGAR@g for LAGAR, in code point order. */
@@ -239,30 +228,25 @@ export class SignDatabase {
   }
 
   /**
-   * The characters to write a sign or sequence with: its first encoding that
-   * the font draws in full, or its own characters if there is none. So NIN,
+   * The characters to write a sign with: its first encoding that the font
+   * draws in full, or its own characters if there is none. So NIN,
    * |SAL.TUG₂|, is written SAL TUG₂ in a font without NIN, and so is NIN
-   * within a sequence.
+   * within |AN.SAL.TUG₂.IB|.
    */
-  charsToWrite(listed: SignListEntry): string {
-    const drawn = listed.encodings.find((chars) =>
+  charsToWrite(sign: Sign): string {
+    const drawn = sign.encodings.find((chars) =>
       [...chars].every((char) => this.isInFont(char)),
     )
-    return drawn ?? charsOf(listed)
+    return drawn ?? sign.chars
   }
 
   /**
-   * The signs and sequences that these characters write, by any of their
-   * encodings, sequences first: SAL TUG₂ writes NIN, and PA TE SI writes the
-   * sequence PA.TE.SI.
+   * The signs that these characters write, by any of their encodings, those
+   * written with several characters of their own first: SAL TUG₂ writes NIN,
+   * and PA TE SI writes |PA.TE.SI|.
    */
-  written(chars: string): readonly SignListEntry[] {
+  written(chars: string): readonly Sign[] {
     return this.byEncoding.get(chars) ?? []
-  }
-
-  /** The sequence with these characters, if the Oracc data lists one. */
-  sequence(chars: string): Sequence | undefined {
-    return this.sequenceByChars.get(chars)
   }
 }
 

@@ -25,7 +25,7 @@ export function CandidateList({
   onPick,
   onInfo,
 }: CandidateListProps) {
-  const byChar = new Map(candidates.map((sign) => [sign.char, sign]))
+  const byChar = new Map(candidates.map((sign) => [sign.chars, sign]))
   return (
     <section className={styles.panel} aria-label="Candidates">
       <ScreenReaderStatus message={announcement(candidates)} />
@@ -35,7 +35,7 @@ export function CandidateList({
             label="Candidates"
             orientation="horizontal"
             items={candidates.map((sign, i) => ({
-              id: sign.char,
+              id: sign.chars,
               label: sign.name,
               infoLabel: `About ${sign.name}`,
               isProminent: i === 0,
@@ -47,7 +47,7 @@ export function CandidateList({
                     }
                     aria-hidden="true"
                   >
-                    {sign.char}
+                    {sign.chars}
                   </span>
                   <span className={styles.name}>{sign.name}</span>
                 </span>

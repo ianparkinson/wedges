@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from "react"
 
 import { buildIndex, search } from "@/core/lookup"
-import type { SignDatabase, SignListEntry } from "@/core/signs"
+import type { Sign, SignDatabase } from "@/core/signs"
 import { SignInfo } from "@/features/signInfo/SignInfo"
 import { Button } from "@/ui/Button/Button"
 import { SearchField } from "@/ui/SearchField/SearchField"
@@ -34,7 +34,7 @@ export function LookupSheet({
   onInsert,
 }: LookupSheetProps) {
   const [query, setQuery] = useState("")
-  const [opened, setOpened] = useState<SignListEntry>()
+  const [opened, setOpened] = useState<Sign>()
   const resultsRef = useRef<HTMLDivElement>(null)
   const searchRef = useRef<HTMLInputElement>(null)
 

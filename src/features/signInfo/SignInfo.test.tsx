@@ -2,7 +2,7 @@ import { render, screen, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { describe, expect, it, vi } from "vitest"
 
-import type { SignListEntry } from "@/core/signs"
+import type { Sign } from "@/core/signs"
 import {
   AN,
   GA2,
@@ -23,7 +23,7 @@ import {
 import { SignInfo } from "./SignInfo"
 
 const ša = smallDatabase.sign(ŠA)!
-const ensi = smallDatabase.sequence(PA + TE + SI)!
+const ensi = smallDatabase.sign(PA + TE + SI)!
 
 const sign = (char: string) => smallDatabase.sign(char)!
 
@@ -33,7 +33,7 @@ function fact(term: string): string | null | undefined {
     ?.textContent
 }
 
-function renderPanel(about: SignListEntry, onInsert?: () => void) {
+function renderPanel(about: Sign, onInsert?: () => void) {
   render(
     <SignInfo about={about} signDatabase={smallDatabase} onInsert={onInsert} />,
   )
@@ -149,10 +149,7 @@ describe("SignInfo", () => {
   it("greys only the signs of a sequence the typeface lacks, and notes them in its list of signs", () => {
     const lacking = smallDatabaseLacking(TE)
     render(
-      <SignInfo
-        about={lacking.sequence(PA + TE + SI)!}
-        signDatabase={lacking}
-      />,
+      <SignInfo about={lacking.sign(PA + TE + SI)!} signDatabase={lacking} />,
     )
     // TE is greyed in the glyphs at the top, and in the list of signs.
     const greyed = [...document.querySelectorAll("[data-fallback]")]

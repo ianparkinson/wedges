@@ -1,7 +1,7 @@
 import type { Ref } from "react"
 
 import type { LookupResult } from "@/core/lookup"
-import { charsOf, type SignDatabase } from "@/core/signs"
+import type { SignDatabase } from "@/core/signs"
 import { ActionList } from "@/ui/ActionList/ActionList"
 
 import styles from "./ResultList.module.css"
@@ -85,5 +85,5 @@ export function ResultList({
 }
 
 function idOf({ found }: LookupResult): string {
-  return `${found.kind} ${charsOf(found)}`
+  return found.chars
 }

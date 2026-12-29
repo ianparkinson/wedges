@@ -12,7 +12,7 @@ import {
   TUG2,
 } from "@test/smallDatabase"
 
-import { charsOf, modifierName, oslUrl, SignDatabase } from "./signs"
+import { hasOwnChar, modifierName, oslUrl, SignDatabase } from "./signs"
 import type { OslData, SkeletonFile } from "./types"
 
 const osl: OslData = {
@@ -120,14 +120,13 @@ describe("SignDatabase", () => {
     expect(named.sign("𒀀")).not.toHaveProperty("unicodeName")
   })
 
-  it("tells signs and sequences apart by kind", () => {
-    expect(db.sign("𒀀")?.kind).toBe("sign")
-    expect(db.sequence("𒀭𒀭")?.kind).toBe("sequence")
+  it("lists signs with a character of their own before sequences", () => {
+    expect(db.signs.at(-1)?.chars).toBe("𒀭𒀭")
   })
 
   it("finds signs and sequences by their characters", () => {
     expect(db.sign("𒀀")?.name).toBe("A")
-    expect(db.sequence("𒀭𒀭")?.values).toEqual(["didli"])
+    expect(db.sign("𒀭𒀭")?.values).toEqual(["didli"])
     expect(db.sign("𒐀")).toBeUndefined()
   })
 
@@ -195,7 +194,7 @@ describe("charsToWrite", () => {
   })
 
   it("writes a sequence with its characters", () => {
-    const ensi = smallDatabase.sequence(PA + TE + SI)!
+    const ensi = smallDatabase.sign(PA + TE + SI)!
     expect(smallDatabase.charsToWrite(ensi)).toBe(PA + TE + SI)
   })
 
@@ -214,19 +213,19 @@ describe("charsToWrite", () => {
         font: { name: "Test Font", chars: [PA, SAL, TUG2] },
       },
     )
-    expect(db.charsToWrite(db.sequence(PA + NIN)!)).toBe(PA + SAL + TUG2)
+    expect(db.charsToWrite(db.sign(PA + NIN)!)).toBe(PA + SAL + TUG2)
   })
 })
 
-describe("charsOf", () => {
+describe("hasOwnChar", () => {
   const db = new SignDatabase(osl)
 
-  it("gives a sign's one character", () => {
-    expect(charsOf(db.sign("𒀭")!)).toBe("𒀭")
+  it("is true of a sign with a character of its own", () => {
+    expect(hasOwnChar(db.sign("𒀭")!)).toBe(true)
   })
 
-  it("gives all of a sequence's characters", () => {
-    expect(charsOf(db.sequence("𒀭𒀭")!)).toBe("𒀭𒀭")
+  it("is false of a sequence", () => {
+    expect(hasOwnChar(db.sign("𒀭𒀭")!)).toBe(false)
   })
 })
 
@@ -240,7 +239,7 @@ describe("oslUrl", () => {
   })
 
   it("links to a sequence's Oracc page", () => {
-    expect(oslUrl(db.sequence("𒀭𒀭")!)).toBe(
+    expect(oslUrl(db.sign("𒀭𒀭")!)).toBe(
       "https://oracc.museum.upenn.edu/osl/o0000100",
     )
   })

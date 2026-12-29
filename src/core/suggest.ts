@@ -5,7 +5,7 @@
  * compounds, with readings of their own, end there.
  */
 import type { SequenceState } from "./sequence"
-import type { Sign, SignDatabase, SignListEntry } from "./signs"
+import type { Sign, SignDatabase } from "./signs"
 
 /**
  * A change to the signs before the cursor: combining the last few into a
@@ -31,7 +31,7 @@ export interface Suggestions {
    * The sequences, and compounds written side by side, that the signs before
    * the cursor end with, longest first.
    */
-  readonly entries: readonly SignListEntry[]
+  readonly entries: readonly Sign[]
 }
 
 /**
@@ -50,7 +50,7 @@ export function suggestionsAt(
   const last = before.at(-1)
   const sign = last === undefined ? undefined : database.sign(last)
 
-  const entries: SignListEntry[] = []
+  const entries: Sign[] = []
   for (
     let length = Math.min(before.length, database.longestEncoding);
     length >= 2;
@@ -64,7 +64,7 @@ export function suggestionsAt(
       ...combinations(before, database),
       ...(sign?.compound &&
       sign.compound.parts.every((part) => database.isInFont(part))
-        ? [split(sign.char, sign.compound.parts)]
+        ? [split(sign.chars, sign.compound.parts)]
         : []),
       ...(sign ? swaps(sign, database) : []),
     ],
@@ -93,8 +93,8 @@ function combinations(
     if (count === 2 && reversed !== replaced) orders.push(reversed)
     for (const order of orders) {
       for (const compound of database.compounds(order)) {
-        if (!database.isInFont(compound.char)) continue
-        changes.push({ kind: "combine", replaced, chars: compound.char })
+        if (!database.isInFont(compound.chars)) continue
+        changes.push({ kind: "combine", replaced, chars: compound.chars })
       }
     }
   }
@@ -110,11 +110,11 @@ function swaps(sign: Sign, database: SignDatabase): Change[] {
   const base = sign.variant?.of
   const others =
     base === undefined
-      ? database.variants(sign.char).map((v) => v.char)
-      : [base, ...database.variants(base).map((v) => v.char)]
+      ? database.variants(sign.chars).map((v) => v.chars)
+      : [base, ...database.variants(base).map((v) => v.chars)]
   return others
-    .filter((char) => char !== sign.char && database.isInFont(char))
-    .map((char) => ({ kind: "swap", replaced: sign.char, chars: char }))
+    .filter((char) => char !== sign.chars && database.isInFont(char))
+    .map((char) => ({ kind: "swap", replaced: sign.chars, chars: char }))
 }
 
 /** The change that splits a compound back into its parts, in the order its name gives them. */

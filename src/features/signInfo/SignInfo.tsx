@@ -2,13 +2,12 @@ import { Fragment } from "react"
 
 import { blockNames, codePoints, cuneiformBlock } from "@/core/cuneiform"
 import {
-  charsOf,
+  hasOwnChar,
   isSideBySide,
   modifierName,
   oslUrl,
   type Sign,
   type SignDatabase,
-  type SignListEntry,
 } from "@/core/signs"
 import type { SignUsage, UsageLanguage } from "@/core/types"
 import { describeWord } from "@/core/usage"
@@ -20,7 +19,7 @@ import styles from "./SignInfo.module.css"
 /** Props for {@link SignInfo}. */
 export interface SignInfoProps {
   /** The sign or sequence to show. */
-  about: SignListEntry
+  about: Sign
   /** Names the signs a sequence is made of. */
   signDatabase: SignDatabase
   /** Inserts the characters at the cursor; leave it out when they are already there. */
@@ -39,7 +38,7 @@ export interface SignInfoProps {
  */
 export function SignInfo({ about, signDatabase, onInsert }: SignInfoProps) {
   const chars = signDatabase.charsToWrite(about)
-  const usage = signDatabase.usage(charsOf(about))
+  const usage = signDatabase.usage(about.chars)
   const { values, formOf } = about
   const signs = signsOf(about)
 
@@ -75,7 +74,7 @@ export function SignInfo({ about, signDatabase, onInsert }: SignInfoProps) {
           </>
         )}
         {signs && <SignList chars={signs} signDatabase={signDatabase} />}
-        {about.kind === "sign" && (
+        {hasOwnChar(about) && (
           <SignFacts sign={about} signDatabase={signDatabase} />
         )}
         {usage && <UsageFacts usage={usage} />}
@@ -88,19 +87,14 @@ export function SignInfo({ about, signDatabase, onInsert }: SignInfoProps) {
 }
 
 /**
- * The signs that a sign list entry is written with, in a row: a sequence's,
- * or the parts of a compound written side by side, such as |SAL.TUG₂|. Other
- * signs have none.
+ * The signs that a sign is written with in a row, from its first encoding
+ * with several characters: a sequence's own, such as |PA.TE.SI|, or the
+ * parts of a compound written side by side, such as |SAL.TUG₂|. Other signs
+ * have none.
  */
-function signsOf(about: SignListEntry): readonly string[] | undefined {
-  switch (about.kind) {
-    case "sequence":
-      return [...about.chars]
-    case "sign":
-      return about.compound && isSideBySide(about.compound.operator)
-        ? about.compound.parts
-        : undefined
-  }
+function signsOf(about: Sign): readonly string[] | undefined {
+  const inRow = about.encodings.find((chars) => [...chars].length > 1)
+  return inRow === undefined ? undefined : [...inRow]
 }
 
 /**
@@ -150,8 +144,8 @@ function SignFacts({
   signDatabase: SignDatabase
 }) {
   const { compound, variant } = sign
-  const variants = signDatabase.variants(sign.char)
-  const block = cuneiformBlock(sign.char)
+  const variants = signDatabase.variants(sign.chars)
+  const block = cuneiformBlock(sign.chars)
   const nameOf = (char: string) => (
     <>
       <SmallGlyph char={char} signDatabase={signDatabase} />{" "}
@@ -188,8 +182,8 @@ function SignFacts({
           <dd>
             <ul className={styles.signs}>
               {variants.map((v) => (
-                <li key={v.char}>
-                  {nameOf(v.char)}
+                <li key={v.chars}>
+                  {nameOf(v.chars)}
                   {v.variant && `, ${modifierName(v.variant.modifier)}`}
                 </li>
               ))}
@@ -199,11 +193,11 @@ function SignFacts({
       )}
       <dt>Unicode</dt>
       <dd>
-        {`${codePoints(sign.char)} ${sign.unicodeName ?? ""}`}
+        {`${codePoints(sign.chars)} ${sign.unicodeName ?? ""}`}
         {block && (
           <span className={styles.note}>{`${blockNames[block]} block`}</span>
         )}
-        {!signDatabase.isInFont(sign.char) && (
+        {!signDatabase.isInFont(sign.chars) && (
           <span className={styles.note}>
             Not available in {signDatabase.fontName}
           </span>

@@ -8,8 +8,7 @@ import { CandidateList } from "./CandidateList"
 
 function sign(char: string, name: string): Sign {
   return {
-    kind: "sign",
-    char,
+    chars: char,
     name,
     oslId: name,
     values: [],
