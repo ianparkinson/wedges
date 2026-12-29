@@ -2,6 +2,12 @@
 
 Major changes to Wedges, newest first.
 
+## December 29, 2026
+
+Added support for the CuneiformComposite font by Steve Tinney and Michael Everson, covering the Cuneiform block of Unicode v5. When selected, drawings will only be matched against the signs present in that font.
+
+As with Noto Sans Cuneiform, SHAR2 is rendered as a circle and so can't be drawn. Signs with curves can be drawn by leaving out the curved part.
+
 ## December 2, 2026
 
 Full support for the Noto Sans Cuneiform font. That covers all of Unicode's Cuneiform, Cuneiform Numbers and Punctuation, and Early Dynastic Cuneiform blocks.
