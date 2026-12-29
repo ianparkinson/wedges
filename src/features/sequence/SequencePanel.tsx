@@ -156,9 +156,15 @@ function signElements(text: HTMLElement): HTMLElement[] {
   return [...text.querySelectorAll<HTMLElement>("[data-sign]")]
 }
 
-/** The boxes of the signs in the text, as laid out. */
+/**
+ * The boxes of the signs in the text, as laid out. Each is the box of the
+ * sign's item, which isn't lifted as the sign is, so the signs of a row
+ * share a top even when the fallback font lifts some by another amount.
+ */
 function signBoxes(text: HTMLElement): Box[] {
-  return signElements(text).map((sign) => sign.getBoundingClientRect())
+  return signElements(text).map((sign) =>
+    sign.parentElement!.getBoundingClientRect(),
+  )
 }
 
 /**
