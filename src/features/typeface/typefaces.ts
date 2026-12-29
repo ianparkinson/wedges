@@ -104,8 +104,20 @@ export function saveTypeface(typeface: Typeface) {
  * signs it lacks.
  */
 export function fontStack(typeface: Typeface): string {
-  const fonts = new Set([typeface.name, fallbackTypeface.name])
-  return [...fonts].map((name) => `"${name}"`).join(", ") + ", sans-serif"
+  const fonts = fontNames(typeface).map((name) => `"${name}"`)
+  return fonts.join(", ") + ", sans-serif"
+}
+
+/**
+ * The names of the fonts that show signs in a typeface: its own, then the
+ * fallback's, if that's another.
+ */
+export function fontNames(typeface: Typeface): string[] {
+  if (typeface.name === fallbackTypeface.name) {
+    return [typeface.name]
+  } else {
+    return [typeface.name, fallbackTypeface.name]
+  }
 }
 
 /**

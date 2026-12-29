@@ -136,12 +136,18 @@ const unicodeNames: Readonly<Record<string, string>> = {
  */
 export const smallDatabase = new SignDatabase(osl, { usage, unicodeNames })
 
-/** The {@link smallDatabase}, as if the font lacked these signs. */
+/**
+ * The {@link smallDatabase}, as if its font were CuneiformComposite and
+ * lacked these signs.
+ */
 export function smallDatabaseLacking(...lacked: string[]): SignDatabase {
   const chars = osl.signs.map((sign) => sign.char)
   return new SignDatabase(osl, {
     usage,
     unicodeNames,
-    fontChars: chars.filter((char) => !lacked.includes(char)),
+    font: {
+      name: "CuneiformComposite",
+      chars: chars.filter((char) => !lacked.includes(char)),
+    },
   })
 }

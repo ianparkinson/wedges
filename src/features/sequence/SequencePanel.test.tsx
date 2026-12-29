@@ -21,7 +21,7 @@ const database = new SignDatabase(
     ],
     sequences: [],
   },
-  { fontChars: AN },
+  { font: { name: "Test Font", chars: AN } },
 )
 
 function renderPanel(sequence: SequenceState) {

@@ -81,8 +81,11 @@ export interface SignDatabaseSources {
   readonly usage?: Readonly<Record<string, SignUsage>>
   /** Each character's Unicode name. */
   readonly unicodeNames?: Readonly<Record<string, string>>
-  /** The characters that the skeletons' font draws. Every one, if left out. */
-  readonly fontChars?: Iterable<string>
+  /**
+   * The font that signs are shown in: its name, and the characters it draws.
+   * Without it, every character counts as drawn.
+   */
+  readonly font?: { readonly name: string; readonly chars: Iterable<string> }
 }
 
 /** Every sign and sequence, found by character, with the samples drawings are ranked against. */
@@ -97,6 +100,7 @@ export class SignDatabase {
   readonly longestSequence: number
   /** How many parts the compound with the most parts has. */
   readonly mostCompoundParts: number
+  readonly fontName: string | undefined
   private readonly byChar: ReadonlyMap<string, Sign>
   private readonly sequenceByChars: ReadonlyMap<string, Sequence>
   private readonly variantsByBase: ReadonlyMap<string, readonly Sign[]>
@@ -116,7 +120,7 @@ export class SignDatabase {
       skeletons,
       usage = {},
       unicodeNames = {},
-      fontChars,
+      font,
     }: SignDatabaseSources = {},
   ) {
     const samples = new Map<string, PreparedSample>()
@@ -141,7 +145,8 @@ export class SignDatabase {
       valuesByUse: sign.valuesByUse ?? sign.values,
       ...(samples.has(sign.char) && { sample: samples.get(sign.char) }),
     }))
-    this.fontChars = fontChars === undefined ? undefined : new Set(fontChars)
+    this.fontName = font?.name
+    this.fontChars = font && new Set(font.chars)
     this.byChar = new Map(this.signs.map((s) => [s.char, s]))
     this.drawable = [...samples.keys()]
       .map((char) => this.byChar.get(char))

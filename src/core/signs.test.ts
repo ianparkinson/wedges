@@ -83,7 +83,9 @@ describe("SignDatabase", () => {
   })
 
   it("knows which signs the font draws", () => {
-    const inFont = new SignDatabase(osl, { fontChars: "𒁹𒀭" })
+    const inFont = new SignDatabase(osl, {
+      font: { name: "Test Font", chars: "𒁹𒀭" },
+    })
     expect(inFont.isInFont("𒀭")).toBe(true)
     expect(inFont.isInFont("𒀀")).toBe(false)
   })
@@ -93,7 +95,11 @@ describe("SignDatabase", () => {
   })
 
   it("takes the font to draw no sign when told it draws none", () => {
-    expect(new SignDatabase(osl, { fontChars: "" }).isInFont("𒀀")).toBe(false)
+    expect(
+      new SignDatabase(osl, {
+        font: { name: "Test Font", chars: "" },
+      }).isInFont("𒀀"),
+    ).toBe(false)
   })
 
   it("leaves out entries with no shapes", () => {

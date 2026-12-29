@@ -144,7 +144,6 @@ export function App() {
       </div>
       <LookupSheet
         signDatabase={database}
-        typeface={typeface}
         isOpen={isLookupOpen}
         onClose={() => setLookupOpen(false)}
         onInsert={(chars) => {
@@ -163,7 +162,6 @@ export function App() {
         <SignInfoSheet
           about={info?.about}
           signDatabase={database}
-          typeface={typeface}
           onClose={() => setInfo(undefined)}
           {...(insertShown && { onInsert: () => pick(insertShown) })}
         />

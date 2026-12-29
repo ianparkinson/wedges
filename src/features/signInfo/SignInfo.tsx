@@ -12,7 +12,6 @@ import {
 } from "@/core/signs"
 import type { SignUsage, UsageLanguage } from "@/core/types"
 import { describeWord } from "@/core/usage"
-import { defaultTypeface, type Typeface } from "@/features/typeface/typefaces"
 import { Button } from "@/ui/Button/Button"
 import { Link } from "@/ui/Link/Link"
 
@@ -24,8 +23,6 @@ export interface SignInfoProps {
   about: SignListEntry
   /** Names the signs a sequence is made of. */
   signDatabase: SignDatabase
-  /** The typeface the signs are shown in. Defaults to the default typeface. */
-  typeface?: Typeface
   /** Inserts the characters at the cursor; leave it out when they are already there. */
   onInsert?: () => void
 }
@@ -40,12 +37,7 @@ export interface SignInfoProps {
  * typeface lacks are drawn in the fallback font, greyed, and the Unicode fact
  * or the list of signs notes that the typeface lacks them.
  */
-export function SignInfo({
-  about,
-  signDatabase,
-  typeface = defaultTypeface,
-  onInsert,
-}: SignInfoProps) {
+export function SignInfo({ about, signDatabase, onInsert }: SignInfoProps) {
   const chars = signDatabase.charsToWrite(about)
   const usage = signDatabase.usage(charsOf(about))
   const { values, formOf } = about
@@ -82,19 +74,9 @@ export function SignInfo({
             <dd>{formOf}</dd>
           </>
         )}
-        {signs && (
-          <SignList
-            chars={signs}
-            signDatabase={signDatabase}
-            typeface={typeface}
-          />
-        )}
+        {signs && <SignList chars={signs} signDatabase={signDatabase} />}
         {about.kind === "sign" && (
-          <SignFacts
-            sign={about}
-            signDatabase={signDatabase}
-            typeface={typeface}
-          />
+          <SignFacts sign={about} signDatabase={signDatabase} />
         )}
         {usage && <UsageFacts usage={usage} />}
       </dl>
@@ -128,11 +110,9 @@ function signsOf(about: SignListEntry): readonly string[] | undefined {
 function SignList({
   chars,
   signDatabase,
-  typeface,
 }: {
   chars: readonly string[]
   signDatabase: SignDatabase
-  typeface: Typeface
 }) {
   return (
     <>
@@ -145,7 +125,7 @@ function SignList({
               {signDatabase.sign(char)?.name} {codePoints(char)}
               {!signDatabase.isInFont(char) && (
                 <span className={styles.note}>
-                  Not available in {typeface.name}
+                  Not available in {signDatabase.fontName}
                 </span>
               )}
             </li>
@@ -165,11 +145,9 @@ function SignList({
 function SignFacts({
   sign,
   signDatabase,
-  typeface,
 }: {
   sign: Sign
   signDatabase: SignDatabase
-  typeface: Typeface
 }) {
   const { compound, variant } = sign
   const variants = signDatabase.variants(sign.char)
@@ -226,7 +204,9 @@ function SignFacts({
           <span className={styles.note}>{`${blockNames[block]} block`}</span>
         )}
         {!signDatabase.isInFont(sign.char) && (
-          <span className={styles.note}>Not available in {typeface.name}</span>
+          <span className={styles.note}>
+            Not available in {signDatabase.fontName}
+          </span>
         )}
       </dd>
     </>

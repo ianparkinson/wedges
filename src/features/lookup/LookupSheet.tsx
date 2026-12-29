@@ -3,7 +3,6 @@ import { useMemo, useRef, useState } from "react"
 import { buildIndex, search } from "@/core/lookup"
 import type { SignDatabase, SignListEntry } from "@/core/signs"
 import { SignInfo } from "@/features/signInfo/SignInfo"
-import type { Typeface } from "@/features/typeface/typefaces"
 import { Button } from "@/ui/Button/Button"
 import { SearchField } from "@/ui/SearchField/SearchField"
 import { Sheet } from "@/ui/Sheet/Sheet"
@@ -15,8 +14,6 @@ import { ResultList } from "./ResultList"
 export interface LookupSheetProps {
   /** The sign signDatabase, or undefined until it has loaded. */
   signDatabase: SignDatabase | undefined
-  /** The typeface the signs are shown in. Defaults to the default typeface. */
-  typeface?: Typeface
   isOpen: boolean
   onClose: () => void
   /** Inserts characters at the cursor. The sheet closes after. */
@@ -32,7 +29,6 @@ export interface LookupSheetProps {
  */
 export function LookupSheet({
   signDatabase,
-  typeface,
   isOpen,
   onClose,
   onInsert,
@@ -74,7 +70,6 @@ export function LookupSheet({
           <SignInfo
             about={opened}
             signDatabase={signDatabase}
-            typeface={typeface}
             onInsert={() => insert(signDatabase.charsToWrite(opened))}
           />
         </div>
