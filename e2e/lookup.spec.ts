@@ -50,6 +50,8 @@ test("the keyboard moves through the results, back up to the search, and across 
   await page.getByRole("button", { name: "Look up" }).click()
   await page.getByRole("searchbox").fill("sza")
   const rows = page.getByRole("grid", { name: "Results" }).getByRole("row")
+  // The signs may still be loading.
+  await expect(rows.first()).toBeVisible()
 
   await page.keyboard.press("ArrowDown")
   await expect(rows.first()).toBeFocused()
