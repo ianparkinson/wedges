@@ -23,10 +23,20 @@ export interface Typeface {
   readonly description: string
   /** Where the font comes from, and what to call that place in a link. */
   readonly source: { readonly url: string; readonly name: string }
+  /** Who made the font, as the About sheet credits them. */
+  readonly makers: string
+  /** The font's license. */
+  readonly license: { readonly url: string; readonly name: string }
   /** The font's TTF, as vendored in data/fonts/, to download. */
   readonly ttf: { readonly url: string; readonly fileName: string }
   /** Loads the skeletons traced over the font, in a chunk of their own. */
   readonly loadSkeletons: () => Promise<SkeletonFile>
+}
+
+/** The SIL Open Font License. */
+const OFL = {
+  url: "https://openfontlicense.org/",
+  name: "SIL Open Font License",
 }
 
 /** The typefaces that the app offers. */
@@ -42,6 +52,8 @@ export const typefaces: readonly Typeface[] = [
       url: "https://github.com/notofonts/cuneiform",
       name: "notofonts on GitHub",
     },
+    makers: "Monotype for Google",
+    license: OFL,
     ttf: { url: notoTtf, fileName: "NotoSansCuneiform-Regular.ttf" },
     loadSkeletons: async () =>
       (await import("../../../data/skeletons/noto.json"))
@@ -58,6 +70,8 @@ export const typefaces: readonly Typeface[] = [
       url: "https://oracc.museum.upenn.edu/doc/help/visitingoracc/fonts/index.html",
       name: "Oracc",
     },
+    makers: "Steve Tinney and Michael Everson",
+    license: OFL,
     ttf: { url: compositeTtf, fileName: "CuneiformComposite.ttf" },
     loadSkeletons: async () =>
       (await import("../../../data/skeletons/cuneiformComposite.json"))

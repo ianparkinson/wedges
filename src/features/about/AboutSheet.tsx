@@ -1,4 +1,5 @@
 import type { Stroke } from "@/core/strokes"
+import { typefaces } from "@/features/typeface/typefaces"
 import type { Point } from "@/lib/geometry"
 import { Link } from "@/ui/Link/Link"
 import { Sheet } from "@/ui/Sheet/Sheet"
@@ -13,10 +14,6 @@ const DISCUSSIONS_URL = `${REPO_URL}/discussions/new/choose`
 const LICENSE_URL = `${REPO_URL}/blob/main/LICENSE`
 const OSL_URL = "https://oracc.museum.upenn.edu/osl/"
 const ORACC_URL = "https://oracc.museum.upenn.edu/"
-const NOTO_URL = "https://github.com/notofonts/cuneiform"
-const COMPOSITE_URL =
-  "https://oracc.museum.upenn.edu/doc/help/visitingoracc/fonts/index.html"
-const OFL_URL = "https://openfontlicense.org/"
 const GOATCOUNTER_URL = "https://www.goatcounter.com/"
 
 // The diagrams' strokes and finger paths, in StrokeDiagram's 120 × 80 units.
@@ -121,16 +118,12 @@ export function AboutSheet({ isOpen, onClose }: AboutSheetProps) {
               glossaries of the <Link href={ORACC_URL}>Oracc</Link> projects,
               released under CC0.
             </li>
-            <li>
-              <Link href={NOTO_URL}>Noto Sans Cuneiform</Link>, by Monotype for
-              Google, is released under the{" "}
-              <Link href={OFL_URL}>SIL Open Font License</Link>.
-            </li>
-            <li>
-              <Link href={COMPOSITE_URL}>CuneiformComposite</Link>, by Steve
-              Tinney and Michael Everson, is released under the{" "}
-              <Link href={OFL_URL}>SIL Open Font License</Link>.
-            </li>
+            {typefaces.map(({ id, name, source, makers, license }) => (
+              <li key={id}>
+                <Link href={source.url}>{name}</Link>, by {makers}, is released
+                under the <Link href={license.url}>{license.name}</Link>.
+              </li>
+            ))}
           </ul>
         </section>
       </div>
