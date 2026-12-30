@@ -17,7 +17,6 @@ test("drawing AN puts AN first, and accepting it adds it to the text", async ({
 
   await page.getByRole("button", { name: "Accept" }).click()
   const text = page.getByRole("textbox", { name: "Signs" })
-  await expect(text.locator("[data-sign]")).toHaveCount(1)
   await expect(text.getByText("AN", { exact: true })).toBeAttached()
   await expect(text).toBeFocused()
   await expect(pad).toHaveAccessibleName("Drawing pad, 0 strokes")

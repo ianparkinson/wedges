@@ -45,13 +45,29 @@ describe("SequencePanel", () => {
     expect(within(text).getByText("AN KA AN")).toBeInTheDocument()
   })
 
-  it("marks the signs that the font lacks, to be drawn in the fallback's", () => {
-    renderPanel({ items: [AN, KA], cursor: 2, cursorPlaced: false })
-    const text = screen.getByRole("textbox", { name: "Signs" })
-    const marked = [...text.querySelectorAll("[data-sign]")].map((sign) =>
-      sign.hasAttribute("data-fallback"),
+  it("lays the signs out as runs of text, marking those the font lacks, to be drawn in the fallback's", () => {
+    renderPanel({ items: [AN, AN, KA, KA, AN], cursor: 5, cursorPlaced: false })
+    const signs = screen
+      .getByRole("textbox", { name: "Signs" })
+      .querySelector("[data-signs]")!
+    const runs = [...signs.childNodes].map((node) =>
+      node instanceof Element && node.hasAttribute("data-fallback")
+        ? { fallback: node.textContent }
+        : node.textContent,
     )
-    expect(marked).toEqual([false, true])
+    expect(runs).toEqual([AN + AN, { fallback: KA + KA }, AN])
+  })
+
+  it("parts the text at the cursor", () => {
+    renderPanel({ items: [AN, AN, AN], cursor: 1, cursorPlaced: true })
+    const signs = screen
+      .getByRole("textbox", { name: "Signs" })
+      .querySelector("[data-signs]")!
+    expect([...signs.childNodes].map((node) => node.textContent)).toEqual([
+      AN,
+      "",
+      AN + AN,
+    ])
   })
 
   it("names a sign by its character until the sign data has loaded", () => {
@@ -63,9 +79,7 @@ describe("SequencePanel", () => {
       />,
     )
     const text = screen.getByRole("textbox", { name: "Signs" })
-    expect(
-      within(text).getByText(AN, { selector: "span:not([data-sign])" }),
-    ).toBeInTheDocument()
+    expect(within(text).getByText(AN, { selector: "span" })).toBeInTheDocument()
   })
 
   it("moves the cursor to the gap between signs nearest a tap", () => {

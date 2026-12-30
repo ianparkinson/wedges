@@ -7,13 +7,12 @@
 .line {
   position: relative;
   display: flex;
-  align-items: stretch;
+  align-items: center;
   min-height: var(--touch-target);
-  padding: 0 var(--space-1);
+  padding: 0 var(--space-2);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   background: var(--color-surface);
-  flex-wrap: wrap;
   cursor: text;
 }
 
@@ -22,43 +21,44 @@
   outline-offset: 2px;
 }
 
-.sign {
-  padding: 0 var(--space-1);
+/*
+ * Cuneiform has no places to break a line between signs, so it may break
+ * anywhere.
+ */
+.signs {
+  --text-lift: var(--sign-lift);
+  flex: 1;
+  min-width: 0;
+  min-height: 1.2em;
   font-family: var(--font-cuneiform);
   font-size: var(--text-sign);
   line-height: 1.2;
-  translate: 0 calc(-1 * var(--sign-lift));
+  overflow-wrap: anywhere;
+  translate: 0 calc(-1 * var(--text-lift));
 }
 
-.item {
+/*
+ * The signs the fallback font draws are lifted by its amount instead. A
+ * translation doesn't move inline text, so this moves them relatively, which
+ * keeps them in the same run of text as their neighbors.
+ */
+.signs [data-fallback] {
   position: relative;
-  display: flex;
-  align-self: stretch;
-  align-items: center;
+  top: calc(var(--text-lift) - var(--sign-lift));
 }
 
-/* The cursor is drawn over the edge between two signs, taking no width. */
+/*
+ * The cursor is drawn over the edge between two signs, taking no width. It
+ * isn't lifted as the signs are.
+ */
 .caret {
   position: absolute;
-  top: var(--space-1);
-  bottom: var(--space-1);
   width: 1.5px;
+  height: 1em;
+  margin-top: calc(0.1em + var(--text-lift));
+  translate: -50%;
   background: var(--color-text-muted);
   pointer-events: none;
-}
-
-.caretAfter {
-  right: 0;
-  transform: translateX(50%);
-}
-
-.caretStart {
-  left: 0;
-  transform: translateX(-50%);
-}
-
-.caretEmpty {
-  inset: var(--space-2) auto var(--space-2) var(--space-1);
 }
 
 /* Heard by screen readers, but not seen. */

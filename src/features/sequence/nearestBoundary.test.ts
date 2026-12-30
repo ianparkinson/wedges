@@ -45,6 +45,12 @@ describe("nearestBoundary", () => {
   it("gives the start when there are no boxes", () => {
     expect(nearestBoundary([], { x: 10, y: 10 })).toBe(0)
   })
+
+  it("keeps a box on its row though its top is a little higher", () => {
+    const lifted = { ...box(0, 1), top: -6, bottom: 46 }
+    const boxes = [box(0, 0), lifted, box(0, 2), box(1, 0)]
+    expect(nearestBoundary(boxes, { x: 300, y: 25 })).toBe(3)
+  })
 })
 
 describe("boundaryOnNextRow", () => {
@@ -71,6 +77,12 @@ describe("boundaryOnNextRow", () => {
 
   it("moves down from the last row to the end", () => {
     expect(boundaryOnNextRow(twoRows, 4, "down")).toBe(5)
+  })
+
+  it("moves down past a box whose top is a little higher", () => {
+    const lifted = { ...box(0, 2), top: -6, bottom: 46 }
+    const boxes = [box(0, 0), box(0, 1), lifted, box(1, 0), box(1, 1)]
+    expect(boundaryOnNextRow(boxes, 1, "down")).toBe(4)
   })
 
   it("gives the start when there are no boxes", () => {
