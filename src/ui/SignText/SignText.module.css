@@ -1,0 +1,16 @@
+/*
+ * The text is lifted by the chosen font's amount. A translation doesn't move
+ * inline text, so the signs the fallback font draws are moved relatively to
+ * its own amount, which keeps them in the same run of text as their
+ * neighbors.
+ */
+.lifted {
+  --text-lift: var(--sign-lift);
+  display: inline-block;
+  translate: 0 calc(-1 * var(--text-lift));
+}
+
+.lifted [data-fallback] {
+  position: relative;
+  top: calc(var(--text-lift) - var(--sign-lift));
+}

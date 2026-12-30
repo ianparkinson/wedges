@@ -3,6 +3,7 @@ import type { Ref } from "react"
 import type { LookupResult } from "@/core/lookup"
 import type { SignDatabase } from "@/core/signs"
 import { ActionList } from "@/ui/ActionList/ActionList"
+import { SignText } from "@/ui/SignText/SignText"
 
 import styles from "./ResultList.module.css"
 
@@ -49,15 +50,11 @@ export function ResultList({
       content: (
         <span className={styles.result}>
           <span className={styles.glyphs} aria-hidden="true">
-            {[...chars].map((char, i) =>
-              signDatabase.isInFont(char) ? (
-                char
-              ) : (
-                <span key={i} data-fallback>
-                  {char}
-                </span>
-              ),
-            )}
+            <SignText
+              chars={chars}
+              isFallback={(char) => !signDatabase.isInFont(char)}
+              lifted={false}
+            />
           </span>
           <span className={styles.text}>
             <span className={styles.name}>{name}</span>

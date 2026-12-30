@@ -15,6 +15,7 @@ import {
 import type { Box } from "@/lib/geometry"
 import { Button } from "@/ui/Button/Button"
 import { ButtonBar } from "@/ui/ButtonBar/ButtonBar"
+import { signRuns, type SignRun } from "@/ui/SignText/SignText"
 
 import { setClipboardData } from "./clipboard"
 import { CopyButton } from "./CopyButton"
@@ -141,13 +142,6 @@ export function SequencePanel({
   )
 }
 
-/** A run of signs drawn in one font, as one string so that ligatures can join them. */
-interface Run {
-  text: string
-  /** True if the signs are drawn in the fallback font. */
-  fallback: boolean
-}
-
 /**
  * The signs as runs of text, parted where the font changes and at the
  * cursor, if it's shown.
@@ -156,20 +150,13 @@ function runs(
   items: readonly string[],
   isFallback: (item: string) => boolean,
   caretAt: number | undefined,
-): (Run | "caret")[] {
-  const result: (Run | "caret")[] = []
-  items.forEach((item, i) => {
-    if (i === caretAt) result.push("caret")
-    const fallback = isFallback(item)
-    const last = result.at(-1)
-    if (last && last !== "caret" && last.fallback === fallback) {
-      last.text += item
-    } else {
-      result.push({ text: item, fallback })
-    }
-  })
-  if (caretAt === items.length) result.push("caret")
-  return result
+): (SignRun | "caret")[] {
+  if (caretAt === undefined) return signRuns(items, isFallback)
+  return [
+    ...signRuns(items.slice(0, caretAt), isFallback),
+    "caret",
+    ...signRuns(items.slice(caretAt), isFallback),
+  ]
 }
 
 /**

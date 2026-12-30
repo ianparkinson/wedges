@@ -1,5 +1,6 @@
 import { ArrowIcon } from "@/ui/ArrowIcon/ArrowIcon"
 import { Chip } from "@/ui/Chip/Chip"
+import { SignText } from "@/ui/SignText/SignText"
 
 import styles from "./ReplacementChip.module.css"
 
@@ -32,17 +33,7 @@ export function ReplacementChip({
   isFallback = () => false,
 }: ReplacementChipProps) {
   const signs = (chars: string) => (
-    <span className={styles.signs}>
-      {[...chars].map((char, i) => (
-        <span
-          key={i}
-          className={styles.sign}
-          data-fallback={isFallback(char) ? "" : undefined}
-        >
-          {char}
-        </span>
-      ))}
-    </span>
+    <SignText chars={chars} isFallback={isFallback} className={styles.signs} />
   )
   return (
     <Chip onPress={onPress} keepWidth aria-label={ariaLabel}>
