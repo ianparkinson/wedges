@@ -35,12 +35,12 @@ export interface SequencePanelProps {
 
 /**
  * The text being written, with a cursor after the selected sign, and buttons to
- * delete the sign before the cursor, clear it all, or copy it. The text is one
- * focusable field. Tapping it moves the cursor to the gap between signs nearest
+ * delete the sign before the cursor, clear it all, or copy it. The signs are
+ * laid out as plain text, as they would be wherever they're pasted, so a
+ * font's ligatures join them. The text is one focusable field. Tapping it moves the cursor to the gap between signs nearest
  * the tap, and while it has focus the arrow keys, Home and End move the cursor
  * too, and Backspace and Delete delete a sign. The cursor takes no width, so
- * the signs stay put as it moves. Copying a selection of signs within the text
- * copies them as one run of text.
+ * the signs stay put as it moves, though it parts a ligature it sits within.
  *
  * Screen readers have no names for most cuneiform characters, so the field
  * reads out the signs' names instead.
@@ -67,7 +67,7 @@ export function SequencePanel({
       event.altKey || event.ctrlKey || event.metaKey || event.shiftKey
     if (hasModifier) return
     const action = keyAction(event.key, sequence, () =>
-      signBoxes(event.currentTarget),
+      signBoxes(event.currentTarget, items),
     )
     if (action === undefined) return
     event.preventDefault()
@@ -88,44 +88,34 @@ export function SequencePanel({
           const point = { x: event.clientX, y: event.clientY }
           onAction({
             kind: "moveCursor",
-            to: nearestBoundary(signBoxes(event.currentTarget), point),
+            to: nearestBoundary(signBoxes(event.currentTarget, items), point),
           })
         }}
         onKeyDown={editByKey}
         onCopy={(event) => {
-          // Each sign is laid out as its own box, so a selection would copy
-          // with a line break between signs, and with the names read out to
-          // screen readers. The HTML keeps the font for word processors. A
-          // selection that reaches beyond the text is copied as the browser
-          // would.
+          // A selection would copy the names read out to screen readers too.
+          // The HTML keeps the font for word processors. A selection that
+          // reaches beyond the text is copied as the browser would.
           const selection = document.getSelection()
           if (!selection || !isWithin(selection, event.currentTarget)) return
-          const signs = signElements(event.currentTarget)
-            .filter((sign) => selection.containsNode(sign, true))
-            .map((sign) => sign.textContent)
-            .join("")
+          const signs = selectedSigns(selection, event.currentTarget)
           setClipboardData(event.clipboardData, signs, fonts)
           event.preventDefault()
         }}
       >
-        {caretAt === 0 && items.length === 0 && (
-          <Caret className={styles.caretEmpty} />
-        )}
-        {items.map((item, i) => (
-          <span key={i} className={styles.item} aria-hidden="true">
-            <span
-              className={styles.sign}
-              data-sign
-              data-fallback={isFallback(item) ? "" : undefined}
-            >
-              {item}
-            </span>
-            {caretAt === 0 && i === 0 && (
-              <Caret className={styles.caretStart} />
-            )}
-            {caretAt === i + 1 && <Caret className={styles.caretAfter} />}
-          </span>
-        ))}
+        <div className={styles.signs} data-signs aria-hidden="true">
+          {runs(items, isFallback, caretAt).map((run, i) =>
+            run === "caret" ? (
+              <span key={i} className={styles.caret} />
+            ) : run.fallback ? (
+              <span key={i} data-fallback>
+                {run.text}
+              </span>
+            ) : (
+              run.text
+            ),
+          )}
+        </div>
         <span className={styles.hidden}>{items.map(nameOf).join(" ")}</span>
       </div>
       <span id={hintId} className={styles.hidden}>
@@ -151,20 +141,77 @@ export function SequencePanel({
   )
 }
 
-/** The elements of the signs in the text, in order. */
-function signElements(text: HTMLElement): HTMLElement[] {
-  return [...text.querySelectorAll<HTMLElement>("[data-sign]")]
+/** A run of signs drawn in one font, as one string so that ligatures can join them. */
+interface Run {
+  text: string
+  /** True if the signs are drawn in the fallback font. */
+  fallback: boolean
 }
 
 /**
- * The boxes of the signs in the text, as laid out. Each is the box of the
- * sign's item, which isn't lifted as the sign is, so the signs of a row
- * share a top even when the fallback font lifts some by another amount.
+ * The signs as runs of text, parted where the font changes and at the
+ * cursor, if it's shown.
  */
-function signBoxes(text: HTMLElement): Box[] {
-  return signElements(text).map((sign) =>
-    sign.parentElement!.getBoundingClientRect(),
+function runs(
+  items: readonly string[],
+  isFallback: (item: string) => boolean,
+  caretAt: number | undefined,
+): (Run | "caret")[] {
+  const result: (Run | "caret")[] = []
+  items.forEach((item, i) => {
+    if (i === caretAt) result.push("caret")
+    const fallback = isFallback(item)
+    const last = result.at(-1)
+    if (last && last !== "caret" && last.fallback === fallback) {
+      last.text += item
+    } else {
+      result.push({ text: item, fallback })
+    }
+  })
+  if (caretAt === items.length) result.push("caret")
+  return result
+}
+
+/**
+ * The boxes of the signs in the text, as laid out. The text's text nodes hold
+ * the signs in order, so each sign is measured as a range of characters. A
+ * ligature's width is shared among the signs it joins.
+ */
+function signBoxes(text: HTMLElement, items: readonly string[]): Box[] {
+  const walker = document.createTreeWalker(
+    text.querySelector("[data-signs]")!,
+    NodeFilter.SHOW_TEXT,
   )
+  const boxes: Box[] = []
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    const range = document.createRange()
+    let offset = 0
+    while (offset < node.textContent!.length && boxes.length < items.length) {
+      range.setStart(node, offset)
+      offset += items[boxes.length]!.length
+      range.setEnd(node, offset)
+      boxes.push(range.getBoundingClientRect())
+    }
+  }
+  return boxes
+}
+
+/** The signs that the selection covers, as one string, leaving out the names. */
+function selectedSigns(selection: Selection, text: HTMLElement): string {
+  const signs = document.createRange()
+  signs.selectNodeContents(text.querySelector("[data-signs]")!)
+  let result = ""
+  for (let i = 0; i < selection.rangeCount; i++) {
+    const range = selection.getRangeAt(i).cloneRange()
+    if (range.compareBoundaryPoints(Range.START_TO_START, signs) < 0) {
+      range.setStart(signs.startContainer, signs.startOffset)
+    }
+    if (range.compareBoundaryPoints(Range.END_TO_END, signs) > 0) {
+      range.setEnd(signs.endContainer, signs.endOffset)
+    }
+    result += range.toString()
+  }
+  return result
 }
 
 /**
@@ -209,8 +256,4 @@ function isWithin(selection: Selection, element: Element): boolean {
     }
   }
   return selection.rangeCount > 0
-}
-
-function Caret({ className }: { className: string | undefined }) {
-  return <span className={`${styles.caret} ${className}`} aria-hidden="true" />
 }

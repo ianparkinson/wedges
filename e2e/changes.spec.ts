@@ -25,7 +25,6 @@ for (const order of [
     await write(page, ...order)
     await page.getByRole("button", { name: "Combine into |GA₂×AN|" }).click()
     const text = page.getByRole("textbox", { name: "Signs" })
-    await expect(text.locator("[data-sign]")).toHaveCount(1)
     await expect(text.getByText("|GA₂×AN|", { exact: true })).toBeAttached()
   })
 }

@@ -76,7 +76,7 @@ test("in CuneiformComposite, NIN is written with its parts, and a sign it lacks 
   await chooseComposite(page)
   const signs = page
     .getByRole("textbox", { name: "Signs" })
-    .locator("[data-sign]")
+    .locator("[data-signs]")
 
   await page.getByRole("button", { name: "Look up" }).click()
   await page.getByRole("searchbox").fill("nin")
@@ -84,7 +84,7 @@ test("in CuneiformComposite, NIN is written with its parts, and a sign it lacks 
     .getByRole("grid", { name: "Results" })
     .getByRole("row", { name: /^\|SAL\.TUG₂\|/ })
     .click()
-  await expect(signs).toHaveText([SAL, TUG2])
+  await expect(signs).toHaveText(SAL + TUG2)
 
   await page.getByRole("button", { name: "Look up" }).click()
   await page.getByRole("searchbox").fill(KAP)
@@ -93,9 +93,8 @@ test("in CuneiformComposite, NIN is written with its parts, and a sign it lacks 
     .getByRole("row")
     .first()
     .click()
-  await expect(signs).toHaveText([SAL, TUG2, KAP])
-  await expect(signs.nth(2)).toHaveAttribute("data-fallback")
-  await expect(signs.nth(0)).not.toHaveAttribute("data-fallback")
+  await expect(signs).toHaveText(SAL + TUG2 + KAP)
+  await expect(signs.locator("[data-fallback]")).toHaveText(KAP)
 })
 
 test("the Typeface sheet has no serious accessibility violations", async ({

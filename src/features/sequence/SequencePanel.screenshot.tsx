@@ -46,3 +46,43 @@ test("a sign the font lacks", async () => {
   )
   await expect(shot).toMatchScreenshot("missing")
 })
+
+test("the cursor between signs", async () => {
+  const shot = renderForScreenshot(
+    <SequencePanel
+      sequence={{ items: [AN, ŠA, PA], cursor: 1, cursorPlaced: true }}
+      onAction={() => {}}
+      signDatabase={smallDatabase}
+    />,
+    { fullWidth: true },
+  )
+  await expect(shot).toMatchScreenshot("cursor")
+})
+
+test("the cursor in an empty text", async () => {
+  const shot = renderForScreenshot(
+    <SequencePanel
+      sequence={{ items: [], cursor: 0, cursorPlaced: true }}
+      onAction={() => {}}
+      signDatabase={smallDatabase}
+    />,
+    { fullWidth: true },
+  )
+  await expect(shot).toMatchScreenshot("empty-cursor")
+})
+
+test("signs that wrap onto a second row", async () => {
+  const shot = renderForScreenshot(
+    <SequencePanel
+      sequence={{
+        items: Array.from({ length: 24 }, (_, i) => [AN, ŠA, PA][i % 3]!),
+        cursor: 20,
+        cursorPlaced: true,
+      }}
+      onAction={() => {}}
+      signDatabase={smallDatabase}
+    />,
+    { fullWidth: true },
+  )
+  await expect(shot).toMatchScreenshot("wrapped")
+})

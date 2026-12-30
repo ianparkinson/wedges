@@ -26,8 +26,8 @@ test("tapping a sequence adds each of its signs to the text", async ({
 
   const signs = page
     .getByRole("textbox", { name: "Signs" })
-    .locator("[data-sign]")
-  await expect(signs).toHaveText(["𒉺", "𒋼", "𒋛"])
+    .locator("[data-signs]")
+  await expect(signs).toHaveText("𒉺𒋼𒋛")
 })
 
 test("Look up has no serious accessibility violations", async ({ page }) => {
