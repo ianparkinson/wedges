@@ -1267,31 +1267,37 @@
 @oid	o0000672
 @useq	x12000.x12111.x12305.x120EE.x121FA
 @ucun	𒀀𒄑𒌅𒃮𒇺
+@v	asal₂
 @@
 @form |A.TU|
 @oid	o0000728
 @useq	x12000.x12305
 @ucun	𒀀𒌅
+@v	asal₂
 @@
 @form |A.TU.A.TU.GABA.LIŠ|
 @oid	o0021766
 @useq	x12000.x12305.x12000.x12305.x120EE.x121FA
 @ucun	𒀀𒌅𒀀𒌅𒃮𒇺
+@v	asal₂
 @@
 @form |A.TU.GABA|
 @oid	o0000725
 @useq	x12000.x12305.x120EE
 @ucun	𒀀𒌅𒃮
+@v	asal₂
 @@
 @form |A.TU.GABA.LIŠ.GAR|
 @oid	o0027841
 @useq	x12000.x12305.x120EE.x121FA.x120FB
 @ucun	𒀀𒌅𒃮𒇺𒃻
+@v	asal₂
 @@
 @form |A.TU.GABA.SIG.GAR|
 @oid	o0000724
 @useq	x12000.x12305.x120EE.x122DD.x120FB
 @ucun	𒀀𒌅𒃮𒋝𒃻
+@v	asal₂
 @@
 @form |A.TU.NUN&NUN|
 @oid	o0000726
@@ -1303,11 +1309,13 @@
 @oid	o0152713
 @useq	x12000.x12305.x1226A.x120EE.x121FA
 @ucun	𒀀𒌅𒉪𒃮𒇺
+@v	asal₃
 @@
 @form |A.TU.NUN&NUN.LIŠ|
 @oid	o0152714
 @useq	x12000.x12305.x1226A.x121FA
 @ucun	𒀀𒌅𒉪𒇺
+@v	asal₃
 @@
 @form |ASAL₂×A|
 @oid	o0031720
@@ -1329,6 +1337,7 @@
 @oid	o0001182
 @useq	x120EE.x121FA
 @ucun	𒃮𒇺
+@v	asal₂
 @@
 @form |TU.NUN&NUN.LIŠ.A|
 @oid	o0002417
@@ -5906,6 +5915,7 @@
 
 @sign- |BURU₅×AMAR@t|
 @oid	o0025788
+@list	KWU161
 @v	buruₓ
 @v	uₓ
 @inote	dupfix MZL u₅(|HU.SI|)
@@ -13806,8 +13816,8 @@
 @form- GAN₂@c
 @inote This is surely a non-standard notation for 1(aš@c) for 1(iku@c)
 @oid	o0028134
-@v	iku@c
-@v	1(iku@c)
+@v-	iku@c
+@v-	1(iku@c)
 @@
 @form GAN₂@c@v
 @oid	o0028136
@@ -31970,8 +31980,8 @@
 @oid	o0002051
 @useq	x1223E.x12292
 @ucun	𒈾𒊒
-@v	hurim?
-@v	hurin?
+@v-	hurim?
+@v-	hurin?
 @inote	Unclear where these values come from. ##CHECK. Delete?
 @end sign
 
@@ -51606,15 +51616,15 @@
 @inote removed because this is a duplicate of its parent.
 @oid	o0000251
 @unote	check stacking pattern identity because of duplicate value ilimmu₃
-@v	ilimmu₃
-@v	9(aš@v)
+@v-	ilimmu₃
+@v-	9(aš@v)
 @v-	9(aš@v@c)
 @inote nonsense duplicate@c
 @@
 @form- 9(DIŠ@c)@v~a
 @inote doubtful that this exists
 @oid	o0223455
-@v	9(diš@c)@v~a
+@v-	9(diš@c)@v~a
 @@
 @end sign
 
@@ -51632,7 +51642,7 @@
 @form- 9(DIŠ@c)@v
 @inote doubtful that this exists
 @oid	o0223454
-@v	9(diš@c)@v
+@v-	9(diš@c)@v
 @@
 @end sign
 
@@ -51650,7 +51660,7 @@
 @form- 9(DIŠ@v@c)
 @inote Nonexistent
 @oid	o0223457
-@v	9(diš@v@c)
+@v-	9(diš@v@c)
 @@
 @end sign
 
@@ -51658,31 +51668,31 @@
 @inote Merged with AŠ@t series
 @oid	o0038164
 @inote	Restricted distribution; formally similar to left-leaning cuneiform DIŠ-signs
-@v	1(iku@t)
+@v-	1(iku@t)
 @end sign
 
 @sign- 2(IKU@t)
 @oid	o0038166
 @inote	Restricted distribution; formally similar to left-leaning cuneiform DIŠ-signs
-@v	2(iku@t)
+@v-	2(iku@t)
 @end sign
 
 @sign- 3(IKU@t)
 @oid	o0038168
 @inote	Restricted distribution; formally similar to left-leaning cuneiform DIŠ-signs
-@v	3(iku@t)
+@v-	3(iku@t)
 @end sign
 
 @sign- 4(IKU@t)
 @oid	o0038169
 @inote	Restricted distribution; formally similar to left-leaning cuneiform DIŠ-signs
-@v	4(iku@t)
+@v-	4(iku@t)
 @end sign
 
 @sign- 5(IKU@t)
 @oid	o0038171
 @inote	Restricted distribution; formally similar to left-leaning cuneiform DIŠ-signs
-@v	5(iku@t)
+@v-	5(iku@t)
 @end sign
 
 @sign 4(BAN₂@v)
@@ -51698,8 +51708,8 @@
 @form- 4(BAN₂@c)@v
 @inote non-existent
 @oid	o0223414
-@v	4(ban₂@c)@v
-@v	4(ban₂@v@c)
+@v-	4(ban₂@c)@v
+@v-	4(ban₂@v@c)
 @@
 @end sign
 
@@ -51716,8 +51726,8 @@
 @form- 5(BAN₂@c)@v
 @inote non-existent
 @oid	o0223425
-@v	5(ban₂@c)@v
-@v	5(ban₂@v@c)
+@v-	5(ban₂@c)@v
+@v-	5(ban₂@v@c)
 @@
 @end sign
 
@@ -51986,7 +51996,7 @@
 @inote Removed until proved attested.
 @oid	o0223412
 @inote	@ucode	xeb85
-@v	4(aš@v@c)
+@v-	4(aš@v@c)
 @@
 @end sign
 
@@ -52004,8 +52014,8 @@
 @form- 6(AŠ@c)@v
 @inote Removed until proved attested.
 @oid	o0223433
-@v	aš₉
-@v	6(aš@v@c)
+@v-	aš₉
+@v-	6(aš@v@c)
 @@
 @end sign
 
@@ -52022,8 +52032,8 @@
 @form- 7(AŠ@c)@v
 @inote Removed until proved attested.
 @oid	o0223439
-@v	imin₃
-@v	7(aš@v@c)
+@v-	imin₃
+@v-	7(aš@v@c)
 @@
 @end sign
 
@@ -53370,5 +53380,280 @@
 @upua	U+F0047
 @ucun	󰁇
 @uage	9.1
+@end sign
+
+@sign	BUR₂@g
+@oid	o0000567
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	DIŠ@v
+@oid	o0018585
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	KIB@s
+@oid	o0025671
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	KWU435
+@oid	o0036453
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	KWU443
+@oid	o0036466
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	KWU544
+@oid	o0036468
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	UR@g
+@oid	o0036865
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	UTUL₁₂
+@oid	o0037692
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	|A.TU.LIŠ|
+@oid	o0038053
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	|AB₂×(BI.ME)|
+@oid	o0038089
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	|AB₂×UD|
+@oid	o0038131
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	|A×MUŠ₃|
+@oid	o0038192
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	|BI.AŠ₂|
+@oid	o0038198
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	|E₂×UD|
+@oid	o0038200
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	|GA×U|
+@oid	o0038315
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	|GA×X|
+@oid	o0037183
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	GA₂@s
+@oid	o0038404
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	|GA₂×GIR₃|
+@oid	o0038432
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	|GI.NA.AB.DU|
+@oid	o0038433
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	|GI.NA.TUM|
+@oid	o0038435
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	GIR₃@s
+@oid	o0038437
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	|GIŠ×LU₂|
+@oid	o0038439
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	|HI×U.NE|
+@oid	o0038444
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	|IM×GAN₂@t|
+@oid	o0038445
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	|KAL.KAL|
+@oid	o0038447
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	|KISIM₅×LU₃|
+@oid	o0038455
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	|KU.GUL|
+@oid	o0038457
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	|KU×GAR|
+@oid	o0199002
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	|KU×X|
+@oid	o0038461
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	|LAGAB×(DIŠ+(BAD&BAD))|
+@oid	o0038465
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	|LAGAB×UD@g|
+@oid	o0038467
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	|LAGAB×ŠA₃|
+@oid	o0038469
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	|LI@LI|
+@oid	o0038470
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	|LUL.ŠE|
+@oid	o0038472
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	|LU×X|
+@oid	o0038474
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	|LU₂×GA₂|
+@oid	o0038475
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	NIM@g
+@oid	o0038476
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	|NINDA₂×2(AŠ)|
+@oid	o0038477
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	|NUNUZ.KISIM₅×LU₃|
+@oid	o0038480
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	|NUNUZ.KISIM₅×X|
+@oid	o0038481
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	|NUNUZ.AB₂×(BI.ME)|
+@oid	o0038482
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	|SU.KU.EŠ₂.KI.GAR.RA|
+@oid	o0038485
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	|SU.LU.SU.KI.GAR|
+@oid	o0038486
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	|TA×AŠ₂|
+@oid	o0038488
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	|TE×X|
+@oid	o0038489
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	|TU.NUN&NUN|
+@oid	o0038491
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	|TUG₂.HI|
+@oid	o0038492
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	|TUG₂.NUN|
+@oid	o0038493
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	TUM@s
+@oid	o0038494
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	UG@g
+@oid	o0038495
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	|UR×X|
+@oid	o0038496
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	UŠ@g
+@oid	o0038498
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	|UŠ×SA|
+@oid	o0038500
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	|ŠIM×AN|
+@oid	o0038501
+@inote CDLI alignment--may be rescinded after further review
+@end sign
+
+@sign	|ŠIM×X|
+@oid	o0038502
+@inote CDLI alignment--may be rescinded after further review
 @end sign
 
