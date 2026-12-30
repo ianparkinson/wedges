@@ -13,6 +13,7 @@ import type { SignUsage, UsageLanguage } from "@/core/types"
 import { describeWord } from "@/core/usage"
 import { Button } from "@/ui/Button/Button"
 import { Link } from "@/ui/Link/Link"
+import { SignText } from "@/ui/SignText/SignText"
 
 import styles from "./SignInfo.module.css"
 
@@ -45,15 +46,10 @@ export function SignInfo({ about, signDatabase, onInsert }: SignInfoProps) {
   return (
     <div className={styles.panel}>
       <p className={styles.glyphs} aria-hidden="true">
-        {[...chars].map((char, i) => (
-          <span
-            key={i}
-            className={styles.glyph}
-            data-fallback={signDatabase.isInFont(char) ? undefined : ""}
-          >
-            {char}
-          </span>
-        ))}
+        <SignText
+          chars={chars}
+          isFallback={(char) => !signDatabase.isInFont(char)}
+        />
       </p>
       {onInsert && (
         <Button onPress={onInsert} isProminent>

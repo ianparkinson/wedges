@@ -13,12 +13,6 @@
   overflow-wrap: anywhere;
 }
 
-/* Each sign is lifted by its own font's amount. */
-.glyph {
-  display: inline-block;
-  translate: 0 calc(-1 * var(--sign-lift));
-}
-
 .facts {
   display: grid;
   grid-template-columns: max-content 1fr;
