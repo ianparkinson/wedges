@@ -4,9 +4,15 @@ import { describe, expect, it, vi } from "vitest"
 
 import { AboutSheet } from "./AboutSheet"
 
+async function openTab(name: string) {
+  render(<AboutSheet isOpen onClose={() => {}} />)
+  await userEvent.click(screen.getByRole("tab", { name }))
+}
+
 describe("AboutSheet", () => {
-  it("says how to draw a wedge and a Winkelhaken", () => {
+  it("opens on How to, which says how to draw a wedge and a Winkelhaken", () => {
     render(<AboutSheet isOpen onClose={() => {}} />)
+    expect(screen.getByRole("tabpanel", { name: "How to" })).toBeVisible()
     expect(screen.getByText("A wedge:").parentElement).toHaveTextContent(
       "drag towards its tail",
     )
@@ -15,16 +21,23 @@ describe("AboutSheet", () => {
     )
   })
 
-  it("links to the source repository", () => {
-    render(<AboutSheet isOpen onClose={() => {}} />)
+  it("gives the contact email address", async () => {
+    await openTab("About")
+    expect(
+      screen.getByRole("link", { name: "wedges@ianparkinson.uk" }),
+    ).toHaveAttribute("href", "mailto:wedges@ianparkinson.uk")
+  })
+
+  it("links to the source repository", async () => {
+    await openTab("About")
     expect(screen.getByRole("link", { name: "GitHub" })).toHaveAttribute(
       "href",
       "https://github.com/ianparkinson/wedges",
     )
   })
 
-  it("sends bugs to GitHub issues, and questions and suggestions to discussions", () => {
-    render(<AboutSheet isOpen onClose={() => {}} />)
+  it("sends bugs to GitHub issues, and questions and suggestions to discussions", async () => {
+    await openTab("About")
     expect(screen.getByRole("link", { name: "report a bug" })).toHaveAttribute(
       "href",
       "https://github.com/ianparkinson/wedges/issues/new?title=",
@@ -37,8 +50,8 @@ describe("AboutSheet", () => {
     )
   })
 
-  it("says that visits are counted with GoatCounter, without cookies", () => {
-    render(<AboutSheet isOpen onClose={() => {}} />)
+  it("says that visits are counted with GoatCounter, without cookies", async () => {
+    await openTab("About")
     expect(screen.getByRole("link", { name: "GoatCounter" })).toHaveAttribute(
       "href",
       "https://www.goatcounter.com/",
@@ -48,12 +61,14 @@ describe("AboutSheet", () => {
     ).toHaveTextContent("sets no cookies")
   })
 
-  it("names the licences of the code, the sign data and the fonts", () => {
-    render(<AboutSheet isOpen onClose={() => {}} />)
+  it("credits the author and names the licences of the code, the sign data and the fonts", async () => {
+    await openTab("About")
     const licences = screen.getByRole("list")
+    expect(licences).toHaveTextContent("Ian Parkinson")
     expect(licences).toHaveTextContent("MIT licence")
-    expect(licences).toHaveTextContent("Oracc Sign List, released under CC0")
+    expect(licences).toHaveTextContent("Oracc Sign List")
     expect(licences).toHaveTextContent("glossaries of the Oracc projects")
+    expect(licences).toHaveTextContent("released under CC0")
     expect(licences).toHaveTextContent("SIL Open Font License")
     expect(licences).toHaveTextContent("Steve Tinney and Michael Everson")
   })
