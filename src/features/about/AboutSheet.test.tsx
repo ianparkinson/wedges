@@ -21,6 +21,14 @@ describe("AboutSheet", () => {
     )
   })
 
+  it("lists what's new under dates", async () => {
+    await openTab("What's new")
+    expect(
+      screen.getByRole("heading", { name: "November 11, 2026" }),
+    ).toBeInTheDocument()
+    expect(screen.getByText(/^First release\./)).toBeInTheDocument()
+  })
+
   it("gives the contact email address", async () => {
     await openTab("About")
     expect(
