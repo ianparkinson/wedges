@@ -1,0 +1,52 @@
+.tabs {
+  display: flex;
+  flex-direction: column;
+}
+
+/*
+ * Inside a sheet, the row covers the body's top padding too, so that nothing
+ * shows above it once it sticks.
+ */
+.list {
+  position: sticky;
+  top: calc(-1 * var(--sheet-padding, 0px));
+  margin-top: calc(-1 * var(--sheet-padding, 0px));
+  padding-top: var(--sheet-padding, 0px);
+  z-index: 1;
+  display: flex;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+
+.tab {
+  flex: 1;
+  min-height: var(--touch-target);
+  box-sizing: border-box;
+  padding: var(--space-2);
+  border-bottom: 3px solid transparent;
+  color: var(--color-text-muted);
+  text-align: center;
+  cursor: pointer;
+  outline: none;
+}
+
+.tab[data-selected] {
+  border-bottom-color: var(--color-accent);
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.tab[data-focus-visible] {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+  border-radius: 2px;
+}
+
+.panel {
+  padding-top: var(--space-4);
+  outline: none;
+}
+
+.panel[data-focus-visible] {
+  outline: 2px solid var(--color-focus);
+}
