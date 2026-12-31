@@ -5,7 +5,9 @@ import { Sheet } from "@/ui/Sheet/Sheet"
 import { Tabs } from "@/ui/Tabs/Tabs"
 
 import styles from "./AboutSheet.module.css"
+import { NEWS } from "./news"
 import { StrokeDiagram } from "./StrokeDiagram"
+import { WhatsNew } from "./WhatsNew"
 
 const EMAIL = "wedges@ianparkinson.uk"
 const REPO_URL = "https://github.com/ianparkinson/wedges"
@@ -51,8 +53,8 @@ export interface AboutSheetProps {
 }
 
 /**
- * About Wedges, in two tabs: how to draw and look up signs, and how to get
- * in touch, how visits are counted, and the credits and
+ * About Wedges, in three tabs: how to draw and look up signs, what's new,
+ * and how to get in touch, how visits are counted, and the credits and
  * licences.
  */
 export function AboutSheet({ isOpen, onClose }: AboutSheetProps) {
@@ -62,6 +64,11 @@ export function AboutSheet({ isOpen, onClose }: AboutSheetProps) {
         aria-label="About Wedges"
         tabs={[
           { id: "howTo", title: "How to", content: <HowTo /> },
+          {
+            id: "whatsNew",
+            title: "What's new",
+            content: <WhatsNew entries={NEWS} />,
+          },
           { id: "about", title: "About", content: <About /> },
         ]}
       />
