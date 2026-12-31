@@ -4393,6 +4393,7 @@
 @inote New 20240923 aš@t and diš@t considered synonyms and all diš@t moved to corresponding aš@t.
 @oid	o0223363
 @aka	GE₂₃
+@aka	1(IKU@t)
 @list	ABZL901
 @list	ELLES104
 @list	GCSL188a
@@ -5907,21 +5908,18 @@
 @inote	salgues
 @link	eBL NAM https://www.ebl.lmu.de/signs/NAM
 @@
+@form |HU@n×AMAR@t|
+@aka |BURU₅×AMAR@t|
+@aka KWU161
+@oid o0025788
+@list KWU161
+@inote	AbS P225926 = OIP 099, 048 v 2′
+@inote 20261230 removed @sign |BURU₅×AMAR@t|
+@@
 @end sign
 
 @sign |BURU₅×A|
 @oid	o0031848
-@end sign
-
-@sign- |BURU₅×AMAR@t|
-@oid	o0025788
-@list	KWU161
-@v	buruₓ
-@v	uₓ
-@inote	dupfix MZL u₅(|HU.SI|)
-@inote	AbS P225926 = OIP 099, 048 v 2′
-@inote	FIXME: if it is really u₅ it needs to be moved to be a @form of |HU.SI|. Or read uₓ.
-@inote 20250801 this is BURU₅; moved AbS instance there
 @end sign
 
 @sign DA
@@ -7282,7 +7280,6 @@
 @list	LAK854^a
 @aka 1(N08)
 @oid	o0223336
-@aka	N8
 @list	RSP035
 @inote	@ucode	xebc2
 @v	barig@c
@@ -31772,6 +31769,7 @@
 
 @sign N08
 @oid	o0025669
+@aka N8
 @fake	1
 @inote	UET II
 @end sign
@@ -31941,11 +31939,6 @@
 
 @sign |N8×DIŠ|
 @oid	o0025707
-@inote	for ed3b
-@end sign
-
-@sign N8
-@oid	o0025703
 @inote	for ed3b
 @end sign
 
@@ -44388,6 +44381,7 @@
 @uage	8.0
 @v	egirₓ
 @v	tumₓ
+@v	zibₓ
 @link	eBL |TUM×GAN₂@t| https://www.ebl.lmu.de/signs/|TUM×GAN₂@t|
 @link	Wikidata Q87557463 http://www.wikidata.org/entity/Q87557463
 @end sign
@@ -45508,6 +45502,7 @@
 @@
 @form 1(BURU@c)
 @list	LAK858^a
+@aka BURU@c
 @oid	o0223372
 @list	RSP034^a
 @inote	@ucode	xebb7
@@ -50628,6 +50623,7 @@
 @sign 2(AŠ@t)
 @list	LAK185
 @oid	o0000010
+@aka	2(IKU@t)
 @list	ELLES109
 @list	GCSL094
 @list	MZL593
@@ -50650,6 +50646,7 @@
 @sign 3(AŠ@t)
 @list	LAK191
 @oid	o0000021
+@aka	3(IKU@t)
 @list	MZL629
 @list	SLLHA325an
 @uname	CUNEIFORM NUMERIC SIGN THREE ASH TENU
@@ -50668,6 +50665,7 @@
 
 @sign 4(AŠ@t)
 @oid	o0000035
+@aka	4(IKU@t)
 @uname	CUNEIFORM NUMERIC SIGN FOUR ASH TENU
 @list	U+1244C
 @ucun	𒑌
@@ -50684,6 +50682,7 @@
 
 @sign 5(AŠ@t)
 @oid	o0000048
+@aka	5(IKU@t)
 @list	RSP119
 @uname	CUNEIFORM NUMERIC SIGN FIVE ASH TENU
 @list	U+1244D
@@ -51612,15 +51611,7 @@
 @v-	9(diš~a)
 @v-	9(diš)@v~a
 @link	Wikidata Q87556990 http://www.wikidata.org/entity/Q87556990
-@form- ILIMMU3
-@inote removed because this is a duplicate of its parent.
-@oid	o0000251
-@unote	check stacking pattern identity because of duplicate value ilimmu₃
-@v-	ilimmu₃
-@v-	9(aš@v)
-@v-	9(aš@v@c)
-@inote nonsense duplicate@c
-@@
+@inote 20261230 removed @form ILIMMU3
 @form- 9(DIŠ@c)@v~a
 @inote doubtful that this exists
 @oid	o0223455
@@ -51630,6 +51621,7 @@
 
 @sign 9(DIŠ~b)
 @oid	o0000082
+@aka DIŠ~b
 @list	MZL577
 @list	SLLHA363
 @uname	CUNEIFORM NUMERIC SIGN NINE VARIANT FORM ILIMMU4
@@ -51648,6 +51640,7 @@
 
 @sign 9(DIŠ~c)
 @oid	o0000083
+@aka DIŠ~c
 @list	MZL865
 @list	SLLHA598en
 @uname	CUNEIFORM NUMERIC SIGN NINE VARIANT FORM ILIMMU A
@@ -52095,6 +52088,7 @@
 @form 1(ŠARU@v)
 @list	LAK827^b
 @oid	o0223374
+@aka ŠARU@v
 @upua	U+F0035
 @ucun	󰀵
 @uage	9.1
@@ -52302,6 +52296,7 @@
 @v	ban₂@v
 @@
 @form 1(BAN₂@t)
+@aka BAN₂@t
 @oid	o0038369
 @inote Not the same as ED IIIa MAŠ@t
 @upua	U+F0045
@@ -52316,6 +52311,7 @@
 @list	LAK829^a
 @list	LAK838
 @oid	o0223385
+@aka	BAN₂@c
 @list	RSP036 .1
 @list	RSP036bis .0
 @inote Merged @form 1/2(DIŠ@c) into here 2024-09-22
@@ -52699,7 +52695,7 @@
 @uage	7.0
 @end sign
 
-@sign 3(BURU@v)
+@sign 3(BURU)@v
 @oid	o0000026
 @uname	CUNEIFORM NUMERIC SIGN THREE BURU VARIANT FORM
 @list	U+12437
