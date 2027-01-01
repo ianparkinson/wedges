@@ -25081,6 +25081,7 @@
 @end sign
 
 @sign |LAGAB×(DIŠ.BAD&BAD)|
+@aka  |LAGAB×(DIŠ+(BAD&BAD))|
 @oid	o0038216
 @v	dibₓ
 @inote	epsd2/admin/ur3 needs collation
@@ -27522,12 +27523,6 @@
 @oid	o0221878
 @useq	x1226D.X
 @ucun	𒉭X
-@@
-@form- |NUNUZ.AB₂×(LU₃.PAP.PAP)|
-@oid	o0002145
-@useq	x1226D.X
-@ucun	𒉭X
-@link	eBL |NUNUZ.AB₂×(LU₃.PAP.PAP)| https://www.ebl.lmu.de/signs/|NUNUZ.AB₂×(LU₃.PAP.PAP)|
 @@
 @form |NUNUZ.KISIM₅×(LU₃.PAP.PAP)|
 @oid	o0002159
@@ -53520,11 +53515,6 @@
 
 @sign	|KU×X|
 @oid	o0038461
-@inote CDLI alignment--may be rescinded after further review
-@end sign
-
-@sign	|LAGAB×(DIŠ+(BAD&BAD))|
-@oid	o0038465
 @inote CDLI alignment--may be rescinded after further review
 @end sign
 
