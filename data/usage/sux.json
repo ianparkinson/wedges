@@ -61,7 +61,7 @@
     "2/3(diš)": { "n": 16 },
     "7(AŠ@c)@l": { "n": 2 },
     "a": {
-      "n": 141311,
+      "n": 141312,
       "words": [
         { "cf": "a", "gw": "water", "pos": "N", "n": 6062 },
         { "cf": "e", "gw": "leave", "pos": "V/i", "n": 1683 },
@@ -456,9 +456,9 @@
     },
     "aia": { "n": 31 },
     "ak": {
-      "n": 8959,
+      "n": 8962,
       "words": [
-        { "cf": "ak", "gw": "do", "pos": "V/t", "n": 6673 },
+        { "cf": "ak", "gw": "do", "pos": "V/t", "n": 6676 },
         { "cf": "GI%GI.ak", "gw": "arrow?", "pos": "N", "n": 1 },
         { "cf": "AK", "gw": "1", "pos": "PN", "n": 1 }
       ]
@@ -720,7 +720,7 @@
     },
     "am₂": { "n": 69 },
     "am₃": {
-      "n": 13262,
+      "n": 13266,
       "words": [
         { "cf": "me", "gw": "be", "pos": "V/i", "n": 197 },
         { "cf": "heʾam", "gw": "so be it", "pos": "N", "n": 23 },
@@ -733,7 +733,7 @@
       "words": [{ "cf": "me", "gw": "be", "pos": "V/i", "n": 2 }]
     },
     "an": {
-      "n": 40769,
+      "n": 40771,
       "words": [
         { "cf": "an", "gw": "sky", "pos": "N", "n": 6429 },
         { "cf": "An", "gw": "1", "pos": "DN", "n": 1257 },
@@ -1299,7 +1299,7 @@
         { "cf": "pad", "gw": "find", "pos": "V/t", "n": 74 },
         { "cf": "bad", "gw": "open", "pos": "V/t", "n": 68 },
         { "cf": "bar", "gw": "outside", "pos": "N", "n": 62 },
-        { "cf": "Bau", "gw": "1", "pos": "DN", "n": 33 },
+        { "cf": "Bau", "gw": "1", "pos": "DN", "n": 32 },
         { "cf": "ba", "gw": "garment", "pos": "N", "n": 18 },
         { "cf": "bad", "gw": "wall", "pos": "N", "n": 12 },
         { "cf": "babbar", "gw": "white", "pos": "V/i", "n": 11 },
@@ -2114,7 +2114,7 @@
     "bu₇(KU)": { "n": 1 },
     "bu₈": { "n": 1 },
     "d": {
-      "n": 115347,
+      "n": 115351,
       "words": [
         { "cf": "Suen", "gw": "1", "pos": "DN", "n": 384 },
         { "cf": "Ištaran", "gw": "1", "pos": "DN", "n": 132 },
@@ -2158,7 +2158,7 @@
       ]
     },
     "da": {
-      "n": 41221,
+      "n": 41222,
       "words": [
         { "cf": "mada", "gw": "land", "pos": "N", "n": 2608 },
         { "cf": "dag", "gw": "side", "pos": "N", "n": 971 },
@@ -2678,8 +2678,8 @@
     "dima": { "n": 3 },
     "dimgal": { "n": 2 },
     "dimgul": {
-      "n": 12,
-      "words": [{ "cf": "dimgal", "gw": "pole", "pos": "N", "n": 10 }]
+      "n": 13,
+      "words": [{ "cf": "dimgal", "gw": "pole", "pos": "N", "n": 11 }]
     },
     "dimgulₓ(|MA₂.KAK|)": { "n": 1 },
     "dimma": {
@@ -3232,7 +3232,7 @@
       ]
     },
     "du₁₁": {
-      "n": 9423,
+      "n": 9425,
       "words": [
         { "cf": "dug", "gw": "speak", "pos": "V/t", "n": 3451 },
         { "cf": "du", "gw": "build", "pos": "V/t", "n": 3 },
@@ -3345,7 +3345,7 @@
     },
     "duₓ(GIN₂)": { "n": 41 },
     "e": {
-      "n": 42299,
+      "n": 42304,
       "words": [
         { "cf": "e", "gw": "house", "pos": "N", "n": 429 },
         { "cf": "e", "gw": "speak", "pos": "V/t", "n": 346 },
@@ -3695,10 +3695,10 @@
     "emmen₂": { "n": 5 },
     "em₃": { "n": 102 },
     "en": {
-      "n": 40249,
+      "n": 40251,
       "words": [
         { "cf": "en", "gw": "priest", "pos": "N", "n": 11154 },
-        { "cf": "en", "gw": "lord", "pos": "N", "n": 1879 },
+        { "cf": "en", "gw": "lord", "pos": "N", "n": 1878 },
         { "cf": "enna", "gw": "until", "pos": "CNJ", "n": 213 },
         { "cf": "e", "gw": "speak", "pos": "V/t", "n": 123 },
         { "cf": "EN", "gw": "~basket", "pos": "AJ", "n": 113 },
@@ -3879,7 +3879,7 @@
     },
     "epir₂(BI)": { "n": 1 },
     "er": {
-      "n": 1857,
+      "n": 1858,
       "words": [
         { "cf": "ere", "gw": "go", "pos": "V/i", "n": 31 },
         { "cf": "er", "gw": "tears", "pos": "N", "n": 22 },
@@ -4351,7 +4351,7 @@
     "eₓ(|LAGAB×HAL|)": { "n": 1 },
     "f": { "n": 14 },
     "ga": {
-      "n": 59679,
+      "n": 59682,
       "words": [
         { "cf": "ga", "gw": "milk", "pos": "N", "n": 5602 },
         { "cf": "deg", "gw": "collect", "pos": "V/t", "n": 1301 },
@@ -4459,7 +4459,7 @@
     },
     "gakkul₃(|U.DIM|)": { "n": 1 },
     "gal": {
-      "n": 27986,
+      "n": 27987,
       "words": [
         { "cf": "gal", "gw": "big", "pos": "V/i", "n": 8141 },
         { "cf": "gal", "gw": "cup", "pos": "N", "n": 126 },
@@ -5127,14 +5127,14 @@
     },
     "gina(|TUR.DIŠ|)": { "n": 1 },
     "gin₂": { "n": 66169 },
-    "gin₃": { "n": 1404 },
+    "gin₃": { "n": 1405 },
     "gin₄": { "n": 4 },
     "gin₆": {
       "n": 427,
       "words": [{ "cf": "gin", "gw": "firm", "pos": "V/i", "n": 335 }]
     },
     "gin₇": {
-      "n": 5031,
+      "n": 5032,
       "words": [
         { "cf": "ŋen", "gw": "go", "pos": "V/i", "n": 10 },
         { "cf": "ŋešgen", "gw": "limbs", "pos": "N", "n": 2 }
@@ -5603,7 +5603,7 @@
       "n": 1,
       "words": [{ "cf": "gunni", "gw": "brazier", "pos": "N", "n": 1 }]
     },
-    "gunu₃": { "n": 15 },
+    "gunu₃": { "n": 16 },
     "gunu₄": {
       "n": 2,
       "words": [{ "cf": "gunu", "gw": "dwelling", "pos": "N", "n": 2 }]
@@ -5613,8 +5613,8 @@
       "words": [{ "cf": "gun", "gw": "load", "pos": "N", "n": 7558 }]
     },
     "gun₃": {
-      "n": 1031,
-      "words": [{ "cf": "gunu", "gw": "speckled", "pos": "V/i", "n": 870 }]
+      "n": 1030,
+      "words": [{ "cf": "gunu", "gw": "speckled", "pos": "V/i", "n": 869 }]
     },
     "gun₄": { "n": 78 },
     "gun₅": {
@@ -6517,7 +6517,7 @@
       "words": [{ "cf": "ya", "gw": "five", "pos": "NU", "n": 4 }]
     },
     "ib": {
-      "n": 2983,
+      "n": 2984,
       "words": [
         { "cf": "IB", "gw": "profession", "pos": "N", "n": 74 },
         { "cf": "ub", "gw": "corner", "pos": "N", "n": 6 },
@@ -7339,8 +7339,8 @@
       ]
     },
     "kalam": {
-      "n": 1272,
-      "words": [{ "cf": "kalam", "gw": "land", "pos": "N", "n": 1041 }]
+      "n": 1273,
+      "words": [{ "cf": "kalam", "gw": "land", "pos": "N", "n": 1042 }]
     },
     "kala₃": {
       "n": 2,
@@ -8038,7 +8038,7 @@
     "ki₃": { "n": 7 },
     "ki₉": { "n": 2 },
     "ku": {
-      "n": 2575,
+      "n": 2576,
       "words": [
         { "cf": "ku", "gw": "place", "pos": "V/t", "n": 449 },
         { "cf": "kur", "gw": "enter", "pos": "V/i", "n": 70 },
@@ -8190,9 +8190,9 @@
     },
     "kup₄": { "n": 818 },
     "kur": {
-      "n": 7563,
+      "n": 7564,
       "words": [
-        { "cf": "kur", "gw": "mountain", "pos": "N", "n": 5773 },
+        { "cf": "kur", "gw": "mountain", "pos": "N", "n": 5774 },
         { "cf": "kurku", "gw": "flood", "pos": "N", "n": 39 },
         { "cf": "kur", "gw": "different", "pos": "V/i", "n": 22 },
         { "cf": "kur", "gw": "enter", "pos": "V/i", "n": 20 },
@@ -9024,7 +9024,7 @@
         { "cf": "lu", "gw": "abundant", "pos": "V/i", "n": 586 },
         { "cf": "lu", "gw": "mix", "pos": "V/t", "n": 197 },
         { "cf": "lulu", "gw": "man", "pos": "N", "n": 87 },
-        { "cf": "lu", "gw": "person", "pos": "N", "n": 73 },
+        { "cf": "lu", "gw": "person", "pos": "N", "n": 62 },
         { "cf": "alulu", "gw": "woe!", "pos": "J", "n": 60 },
         { "cf": "lub", "gw": "bag", "pos": "N", "n": 40 },
         { "cf": "lul", "gw": "false", "pos": "V/i", "n": 9 },
@@ -9229,7 +9229,7 @@
     },
     "m": { "n": 775 },
     "ma": {
-      "n": 47580,
+      "n": 47581,
       "words": [
         { "cf": "mana", "gw": "unit", "pos": "N", "n": 18248 },
         { "cf": "mada", "gw": "land", "pos": "N", "n": 2700 },
@@ -9434,12 +9434,12 @@
       "words": [{ "cf": "ma", "gw": "ship", "pos": "N", "n": 1 }]
     },
     "me": {
-      "n": 27095,
+      "n": 27103,
       "words": [
-        { "cf": "me", "gw": "be", "pos": "V/i", "n": 3033 },
+        { "cf": "me", "gw": "be", "pos": "V/i", "n": 3034 },
         { "cf": "me", "gw": "Being", "pos": "N", "n": 1204 },
         { "cf": "meʾe", "gw": "I", "pos": "IP", "n": 758 },
-        { "cf": "e", "gw": "speak", "pos": "V/t", "n": 549 },
+        { "cf": "e", "gw": "speak", "pos": "V/t", "n": 551 },
         { "cf": "mea", "gw": "where?", "pos": "QP", "n": 128 },
         { "cf": "e", "gw": "leave", "pos": "V/i", "n": 59 },
         { "cf": "e", "gw": "house", "pos": "N", "n": 48 },
@@ -9603,7 +9603,7 @@
     },
     "meš₂": { "n": 2 },
     "meš₃": {
-      "n": 74,
+      "n": 75,
       "words": [{ "cf": "meš", "gw": "tree", "pos": "N", "n": 5 }]
     },
     "meṭu": { "n": 1 },
@@ -9739,7 +9739,7 @@
     },
     "mi₃": { "n": 6 },
     "mu": {
-      "n": 135419,
+      "n": 135420,
       "words": [
         { "cf": "mu", "gw": "year", "pos": "N", "n": 71239 },
         { "cf": "mu", "gw": "name", "pos": "N", "n": 11290 },
@@ -9840,7 +9840,7 @@
     },
     "muh₂": { "n": 5 },
     "mul": {
-      "n": 752,
+      "n": 754,
       "words": [
         { "cf": "mul", "gw": "star", "pos": "N", "n": 358 },
         { "cf": "gamun", "gw": "cumin", "pos": "N", "n": 45 },
@@ -9985,7 +9985,7 @@
     "munₓ(BULUG₃)": { "n": 1 },
     "munₓ(|KA×LI|)": { "n": 2 },
     "mur": {
-      "n": 733,
+      "n": 734,
       "words": [
         { "cf": "murgu", "gw": "fodder", "pos": "N", "n": 383 },
         { "cf": "mur", "gw": "noise", "pos": "N", "n": 38 },
@@ -10335,7 +10335,7 @@
       "words": [{ "cf": "namšeše", "gw": "administrator", "pos": "N", "n": 2 }]
     },
     "nam₂": {
-      "n": 105,
+      "n": 106,
       "words": [
         { "cf": "nam", "gw": "lord", "pos": "N", "n": 35 },
         { "cf": "nam", "gw": "thought", "pos": "N", "n": 6 },
@@ -10521,7 +10521,7 @@
       "words": [{ "cf": "ne", "gw": "brazier", "pos": "N", "n": 1 }]
     },
     "ni": {
-      "n": 28441,
+      "n": 28442,
       "words": [
         { "cf": "nin", "gw": "lady", "pos": "N", "n": 59 },
         { "cf": "ni", "gw": "self", "pos": "RP", "n": 46 },
@@ -10609,7 +10609,7 @@
     },
     "nimur": { "n": 3 },
     "nin": {
-      "n": 19789,
+      "n": 19791,
       "words": [
         { "cf": "nin", "gw": "lady", "pos": "N", "n": 2198 },
         { "cf": "Nin.X", "gw": "", "pos": "DN", "n": 287 },
@@ -11285,7 +11285,7 @@
     "pirig₂": { "n": 8 },
     "pirig₃": { "n": 3 },
     "piriŋ": {
-      "n": 374,
+      "n": 375,
       "words": [{ "cf": "piriŋ", "gw": "lion", "pos": "N", "n": 322 }]
     },
     "piriŋ₃": {
@@ -11484,7 +11484,7 @@
     },
     "reₓ(HU)": { "n": 2 },
     "ri": {
-      "n": 10429,
+      "n": 10430,
       "words": [
         { "cf": "ri", "gw": "impose", "pos": "V/t", "n": 928 },
         { "cf": "ri", "gw": "distant", "pos": "V/i", "n": 87 },
@@ -11957,7 +11957,7 @@
     "sas(|KI.KAL|)": { "n": 3 },
     "sasₓ(|KI.KAL|)": { "n": 18 },
     "saŋ": {
-      "n": 8868,
+      "n": 8869,
       "words": [
         { "cf": "saŋ", "gw": "head", "pos": "N", "n": 3225 },
         { "cf": "saŋ", "gw": "choose", "pos": "V/t", "n": 12 },
@@ -13302,7 +13302,7 @@
       "words": [{ "cf": "sug", "gw": "stand", "pos": "V/i", "n": 1 }]
     },
     "ta": {
-      "n": 42974,
+      "n": 42977,
       "words": [
         { "cf": "ta", "gw": "what?", "pos": "QP", "n": 541 },
         { "cf": "teŋ", "gw": "near", "pos": "V/i", "n": 40 },
@@ -14338,8 +14338,8 @@
       "words": [{ "cf": "udub", "gw": "coal", "pos": "N", "n": 2 }]
     },
     "udug": {
-      "n": 297,
-      "words": [{ "cf": "udug", "gw": "demon", "pos": "N", "n": 294 }]
+      "n": 298,
+      "words": [{ "cf": "udug", "gw": "demon", "pos": "N", "n": 295 }]
     },
     "udugabaₓ(|NINDA₂×U|)": {
       "n": 2,
@@ -14399,7 +14399,7 @@
     "ud₅": { "n": 5575 },
     "ud₆": { "n": 3 },
     "ug": {
-      "n": 199,
+      "n": 198,
       "words": [
         { "cf": "ug", "gw": "lion", "pos": "N", "n": 46 },
         { "cf": "ug", "gw": "furious", "pos": "V/i", "n": 1 },
@@ -14865,7 +14865,7 @@
       "words": [{ "cf": "umuš", "gw": "planning", "pos": "N", "n": 103 }]
     },
     "un": {
-      "n": 10976,
+      "n": 10977,
       "words": [
         { "cf": "gun", "gw": "load", "pos": "N", "n": 76 },
         { "cf": "en", "gw": "lord", "pos": "N", "n": 2 },
@@ -14966,7 +14966,7 @@
     },
     "uq": { "n": 2 },
     "ur": {
-      "n": 9082,
+      "n": 9083,
       "words": [
         { "cf": "ur", "gw": "dog", "pos": "N", "n": 833 },
         { "cf": "urur", "gw": "functionary", "pos": "N", "n": 84 },
@@ -15271,7 +15271,7 @@
       ]
     },
     "ur₅": {
-      "n": 3846,
+      "n": 3845,
       "words": [
         { "cf": "ura", "gw": "loan", "pos": "N", "n": 2173 },
         { "cf": "ur", "gw": "he", "pos": "IP", "n": 302 },
@@ -15730,7 +15730,7 @@
     "u₂₂": { "n": 4 },
     "u₂₄": { "n": 9 },
     "u₃": {
-      "n": 20979,
+      "n": 20980,
       "words": [
         { "cf": "u", "gw": "and", "pos": "CNJ", "n": 11868 },
         { "cf": "umun", "gw": "lord", "pos": "N", "n": 545 },
@@ -15832,7 +15832,7 @@
     "x₂": { "n": 1 },
     "ya": { "n": 4 },
     "za": {
-      "n": 15920,
+      "n": 15921,
       "words": [
         { "cf": "zaʾe", "gw": "you", "pos": "IP", "n": 1111 },
         { "cf": "za", "gw": "bead", "pos": "N", "n": 152 },
@@ -16587,7 +16587,7 @@
     "ŋessal": { "n": 2 },
     "ŋessu": { "n": 4 },
     "ŋeš": {
-      "n": 14562,
+      "n": 14563,
       "words": [
         { "cf": "ŋeš", "gw": "tree", "pos": "N", "n": 549 },
         { "cf": "suhub", "gw": "bolt", "pos": "N", "n": 45 },
@@ -16854,7 +16854,7 @@
     "ŋu₁₀": { "n": 9979 },
     "ŋu₉": { "n": 62 },
     "ša": {
-      "n": 10217,
+      "n": 10218,
       "words": [
         { "cf": "šag", "gw": "heart", "pos": "N", "n": 114 },
         { "cf": "šanšaša", "gw": "cvve", "pos": "V/t", "n": 36 },
@@ -17183,7 +17183,7 @@
       ]
     },
     "ša₄": {
-      "n": 1068,
+      "n": 1069,
       "words": [
         { "cf": "ša", "gw": "cvve", "pos": "V/t", "n": 414 },
         { "cf": "sa", "gw": "equal", "pos": "V/t", "n": 17 },
@@ -17787,7 +17787,7 @@
     "šitim": { "n": 2202 },
     "ši₅": { "n": 19 },
     "šu": {
-      "n": 117810,
+      "n": 117811,
       "words": [
         { "cf": "šu", "gw": "hand", "pos": "N", "n": 28226 },
         { "cf": "šu", "gw": "pestle", "pos": "N", "n": 158 },
