@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "font": {
+    "family": "CuneiformNA",
+    "version": "1.002",
+    "unitsPerEm": 1000,
+    "sha256": "f5b4ff9956be25ea8d687f28b679c55b1a852a02bc58e59d5a98f38b58e9edd1"
+  },
+  "credit": "Based on CuneiformNA by Steve Tinney, from fonts by Karel Píška, licensed under the SIL Open Font License 1.1.",
+  "wedges": "headed",
+  "headAspect": 0.8,
+  "headLean": 0,
+  "winkelhakenAngle": 104,
+  "skeletons": []
+}

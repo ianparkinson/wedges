@@ -25,5 +25,6 @@ export const redrawLimits: Readonly<Record<string, RedrawLimits>> = {
   // Thin lines lose more overlap to a small misplacement than Noto's
   // wedges do, so good skeletons score about 0.75–0.85.
   cuneiformComposite: { overlap: 0.7, shapeOutside: 0.3, partOverlap: 0.6 },
+  cuneiformNA: { overlap: 0.7, shapeOutside: 0.3, partOverlap: 0.6 },
   noto: { overlap: 0.75, shapeOutside: 0.3, partOverlap: 0.65 },
 }
