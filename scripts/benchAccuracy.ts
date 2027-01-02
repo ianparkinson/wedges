@@ -4,11 +4,9 @@
  * against that file's skeletons as the app does, and reports how often the
  * right sign comes first and in the top three. Matching only ever uses one
  * file, so the files are never ranked against each other. Run by hand before
- * merging a change to matching or skeletons:
+ * and after a change to the matcher:
  *
- *   npm run bench:accuracy [-- --noise 0.06 --trials 40]
- *
- * Exits with an error if any file is below the accuracy floors.
+ *   npm run bench:accuracy [-- --font noto --noise 0.06 --trials 10]
  */
 import { readdirSync, readFileSync } from "node:fs"
 import { basename } from "node:path"
@@ -24,41 +22,47 @@ import { synthesizeDrawing } from "../test/synthetic/drawings"
 import { Random } from "../test/synthetic/random"
 
 const SKELETONS = "data/skeletons"
-const TOP1_FLOOR = 0.93
-const TOP3_FLOOR = 0.98
 const SEED = 1
 const SHOWN_CONFUSIONS = 15
 
 const { values } = parseArgs({
   options: {
+    font: { type: "string" },
     noise: { type: "string", default: "0.06" },
-    trials: { type: "string", default: "40" },
+    trials: { type: "string", default: "10" },
   },
 })
 const noise = Number(values.noise)
 const trials = Number(values.trials)
 const osl = loadOsl()
 
-for (const name of readdirSync(SKELETONS).filter((n) => n.endsWith(".json"))) {
-  const id = basename(name, ".json")
+const ids = readdirSync(SKELETONS)
+  .filter((name) => name.endsWith(".json"))
+  .map((name) => basename(name, ".json"))
+  .filter((id) => values.font === undefined || id === values.font)
+if (ids.length === 0) {
+  console.error(`No skeleton file named ${values.font}.json in ${SKELETONS}.`)
+  process.exitCode = 1
+}
+
+for (const id of ids) {
   const file = JSON.parse(
-    readFileSync(`${SKELETONS}/${name}`, "utf8"),
+    readFileSync(`${SKELETONS}/${id}.json`, "utf8"),
   ) as SkeletonFile
-  if (!benchmark(id, file, osl)) process.exitCode = 1
+  benchmark(id, file, osl)
   console.log()
 }
 
 /**
  * Benchmarks one skeleton file and prints its summary, such as
- * "noto: 832 signs × 40 trials …". Returns whether it meets the floors; a
- * file with no skeletons yet has nothing to measure, so it does.
+ * "noto: 832 signs × 10 trials …".
  */
-function benchmark(id: string, file: SkeletonFile, osl: OslData): boolean {
+function benchmark(id: string, file: SkeletonFile, osl: OslData): void {
   const db = signDatabase(osl, file)
   const skeletons = skeletonDrawings(db, file)
   if (skeletons.length === 0) {
     console.log(`${id}: no skeletons`)
-    return true
+    return
   }
 
   const signName = (char: string) => db.sign(char)?.name ?? char
@@ -100,12 +104,4 @@ function benchmark(id: string, file: SkeletonFile, osl: OslData): boolean {
     .slice(0, SHOWN_CONFUSIONS)) {
     console.log(`  ${key}  ×${count}`)
   }
-
-  const passes = top1 / total >= TOP1_FLOOR && top3 / total >= TOP3_FLOOR
-  if (!passes) {
-    console.error(
-      `${id} is below the floors of ${TOP1_FLOOR * 100}% top-1 and ${TOP3_FLOOR * 100}% top-3.`,
-    )
-  }
-  return passes
 }

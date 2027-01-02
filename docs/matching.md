@@ -151,7 +151,7 @@ So ranking runs on the main thread when a stroke ends, with no Web Worker. A wor
 
 ## Accuracy
 
-The [accuracy benchmark](testing.md#accuracy-benchmark) draws every skeleton 40 times with noise, and ranks each drawing against all the skeletons in its file. With the Noto skeletons, it gives the following results:
+The [accuracy benchmark](testing.md#accuracy-benchmark) draws every skeleton many times with noise, and ranks each drawing against all the skeletons in its file. With the Noto skeletons, it gives the following results:
 
 | Skeletons | Right sign first | In top 3 |
 | --------- | ---------------- | -------- |
