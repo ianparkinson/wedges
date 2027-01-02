@@ -38,13 +38,15 @@ const LEG_NOISE = 3
  * A noisy trace of one skeleton stroke. `noise` jitters a wedge's ends and a
  * Winkelhaken's vertex, in the strokes' own units: a fraction of the sign's
  * size, for normalised strokes. A Winkelhaken's tips are jittered relative to
- * its vertex, in proportion to its legs.
+ * its vertex, in proportion to its legs. Some wedges end with a flick unless
+ * `flicks` is false.
  */
 export function synthesizeTrace(
   stroke: Stroke,
   placement: Placement,
   noise: number,
   random: Random,
+  { flicks = true }: { flicks?: boolean } = {},
 ): Point[] {
   const { scale, offset } = placement
   const place = (p: Point): Point => ({
@@ -58,7 +60,7 @@ export function synthesizeTrace(
       const tail = place(stroke.tail)
       const points = line(head, tail, WEDGE_STEPS, WEDGE_JITTER, random)
 
-      if (random.next() < FLICK_CHANCE) {
+      if (flicks && random.next() < FLICK_CHANCE) {
         const end = points[points.length - 1]!
         const angle = random.next() * 2 * Math.PI
         const flickEnd = {

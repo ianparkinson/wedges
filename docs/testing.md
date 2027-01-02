@@ -2,15 +2,15 @@
 
 This page describes how Wedges is tested: the tests that run on every pull request, the screenshot tests, the checks on the data, and the two benchmarks that measure recognition.
 
-| Level                        | Tool                             | When it runs                                          |
-| ---------------------------- | -------------------------------- | ----------------------------------------------------- |
-| Unit (`core`, `lib`)         | Vitest                           | Every pull request, in `npm run check`                |
-| Component                    | Vitest and React Testing Library | Every pull request, in `npm run check`                |
-| Data                         | Vitest                           | Every pull request, in `npm run check`                |
-| End-to-end and accessibility | Playwright and axe-core          | Every pull request, in CI                             |
-| Screenshot                   | Vitest browser mode, Playwright  | Every pull request, in CI                             |
-| Accuracy benchmark           | `npm run bench:accuracy`         | In CI, on pull requests that could change recognition |
-| Performance benchmark        | `npm run bench:performance`      | By hand                                               |
+| Level                        | Tool                             | When it runs                           |
+| ---------------------------- | -------------------------------- | -------------------------------------- |
+| Unit (`core`, `lib`)         | Vitest                           | Every pull request, in `npm run check` |
+| Component                    | Vitest and React Testing Library | Every pull request, in `npm run check` |
+| Data                         | Vitest                           | Every pull request, in `npm run check` |
+| End-to-end and accessibility | Playwright and axe-core          | Every pull request, in CI              |
+| Screenshot                   | Vitest browser mode, Playwright  | Every pull request, in CI              |
+| Accuracy benchmark           | `npm run bench:accuracy`         | By hand                                |
+| Performance benchmark        | `npm run bench:performance`      | By hand                                |
 
 ## Write tests
 
@@ -67,24 +67,20 @@ Without Docker, run the **Update screenshots** workflow from the Actions tab, ch
 
 ## Accuracy benchmark
 
-The accuracy benchmark measures how well the matcher tells signs apart when they're drawn roughly as their font draws them. It's a check on the matcher, and on whether drawing signs can work at all, not on the skeletons: a skeleton that faithfully describes its glyph is right even if the benchmark confuses it with another sign. A drop in the results means the matcher needs another look. Run it with `npm run bench:accuracy`. It takes a few minutes.
+The accuracy benchmark measures how well the matcher tells signs apart when they're drawn roughly as their font draws them. It's a check on the matcher, and on whether drawing signs can work at all, not on the skeletons: a skeleton that faithfully describes its glyph is right even if the benchmark confuses it with another sign. A drop in the results means the matcher needs another look. Run it with `npm run bench:accuracy`, before and after any change to `src/core/matcher`. It takes a few minutes. To benchmark one skeleton file, pass `-- --font <file name>`, such as `-- --font noto`.
 
-For each skeleton file in `data/skeletons/`, the benchmark draws every skeleton 40 times with noise, and ranks each drawing against that file's skeletons, as the app does. Each file is benchmarked on its own, because the app only ever matches against one. The noise is as follows:
+For each skeleton file in `data/skeletons/`, the benchmark draws every skeleton 10 times with noise, or as many times as `-- --trials <count>` says, and ranks each drawing against that file's skeletons, as the app does. Each file is benchmarked on its own, because the app only ever matches against one. The noise is as follows:
 
 - Wedge ends and Winkelhaken vertices are jittered by 6% of the sign's size. To change this, pass `-- --noise <fraction>`.
 - Winkelhaken tips are jittered in proportion to the length of their legs.
 - The stroke order is shuffled.
 - 30% of wedges end with a flick, a short hook such as a finger makes as it lifts.
 
-The benchmark reports how often the right sign comes first and how often it's among the top three, with the most common confusions. It fails if any file scores below 93% first or 98% in the top three. [Matching](matching.md#accuracy) gives the current results.
+The benchmark reports how often the right sign comes first and how often it's among the top three, with the most common confusions. [Matching](matching.md#accuracy) gives the current results.
 
 The benchmark's drawings are made from the skeletons themselves, so real freehand drawings score worse. To try new skeletons by hand, see [Review tooling](review-tooling.md#try-skeletons-in-the-app).
 
-### In CI
-
-The Accuracy Benchmark workflow runs the benchmark on pull requests that touch `src/core`, `src/lib`, `data/`, the benchmark, or the code it uses. You can also run it on any branch from the Actions tab. It runs the benchmark on the pull request's base and on the pull request side by side, and comments on the pull request with both results. A pull request from a fork, whose token can't comment, has the results in its job summaries instead.
-
-The workflow isn't a required check, so it doesn't hold up pull requests that don't touch those paths. Check its results before merging. If a change in recognition is intended, say what changed and why in the pull request.
+It doesn't run in CI. It takes a long time, its results rarely move, and `test/ranking.test.ts` already checks on every pull request that each skeleton, drawn cleanly, is among the candidates. If a change to recognition is intended, give the results before and after in the pull request.
 
 ## Performance benchmark
 

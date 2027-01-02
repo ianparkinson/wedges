@@ -1,6 +1,6 @@
 # Automated updates
 
-Wedges depends on data and fonts that change upstream, and on npm packages and GitHub Actions that get new releases. Scheduled workflows check for these changes and open a pull request or an issue for each one, so that nothing has to be remembered. Nothing is merged without review: CI and, where relevant, the accuracy benchmark run on each pull request as on any other.
+Wedges depends on data and fonts that change upstream, and on npm packages and GitHub Actions that get new releases. Scheduled workflows check for these changes and open a pull request or an issue for each one, so that nothing has to be remembered. Nothing is merged without review: CI runs on each pull request as on any other.
 
 | What                   | How often | Opens             | Workflow                               |
 | ---------------------- | --------- | ----------------- | -------------------------------------- |
@@ -26,7 +26,7 @@ Dependabot skips major updates of TypeScript, until typescript-eslint supports t
 
 ## The Wedges Updates app
 
-Pull requests opened with a workflow's own `GITHUB_TOKEN` don't start other workflows, so CI and the accuracy benchmark wouldn't run on them. The data workflows instead open their pull requests as a GitHub App, Wedges Updates, with a token from `actions/create-github-app-token`.
+Pull requests opened with a workflow's own `GITHUB_TOKEN` don't start other workflows, so CI wouldn't run on them. The data workflows instead open their pull requests as a GitHub App, Wedges Updates, with a token from `actions/create-github-app-token`.
 
 - The app can write contents and pull requests in this repository only.
 - Its client ID is the repository variable `UPDATES_APP_CLIENT_ID`, and its private key is the secret `UPDATES_APP_PRIVATE_KEY`.

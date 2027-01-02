@@ -1,8 +1,8 @@
 name: Update OSL
 
 # Copies the latest osl.asl from github.com/oracc/osl over data/osl.asl and
-# opens a pull request, or updates the open one, when it has changed. CI and
-# the accuracy benchmark then run on that pull request.
+# opens a pull request, or updates the open one, when it has changed. CI then
+# runs on that pull request.
 on:
   schedule:
     # Daily at 06:00 UTC.
