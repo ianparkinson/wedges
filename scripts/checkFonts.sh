@@ -4,20 +4,24 @@
 #
 #   scripts/checkFonts.sh
 #
-# Presently supports only the Noto font. The Cuneiform Composite font (from
-# https://oracc.museum.upenn.edu/doc/help/visitingoracc/fonts/) only has a versioned
-# URL so new versions cannot easily be detected.
+# CuneiformComposite, from Oracc, isn't checked: its URL names its version, so
+# a new version would be at a new URL.
 #
-# Needs the GitHub CLI, signed in. Run from the repo root.
+# Needs the GitHub CLI, signed in, and curl, openssl and unzip. Run from the
+# repo root.
 set -euo pipefail
 
-# Each font's path in data/fonts/, and the URL of its upstream copy.
+# Each font's path in data/fonts/, and the URL of its upstream copy,
+# or of a zip file that holds only the font.
 fonts=(
   "noto/NotoSansCuneiform-Regular.ttf https://raw.githubusercontent.com/notofonts/notofonts.github.io/main/fonts/NotoSansCuneiform/unhinted/ttf/NotoSansCuneiform-Regular.ttf"
+  "oracc/cuneiformNA/CuneiformNA.ttf https://oracc.museum.upenn.edu/downloads/CuneiformNA.zip"
 )
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
+
+source scripts/oracc.sh
 
 # The font's version, such as 2.001, from the "Version 2.001" string that
 # OpenType recommends for the name table's version record, or "unknown".
@@ -35,7 +39,12 @@ check() {
   local path=$1 url=$2
   local ours=data/fonts/$path theirs=$work/upstream
 
-  curl --fail --silent --show-error --location --output "$theirs" "$url"
+  if [[ $url == *.zip ]]; then
+    oracc --output "$work/upstream.zip" "$url"
+    unzip -p "$work/upstream.zip" > "$theirs"
+  else
+    curl --fail --silent --show-error --location --output "$theirs" "$url"
+  fi
   if cmp --silent "$theirs" "$ours"; then
     echo "$ours is up to date."
     return
