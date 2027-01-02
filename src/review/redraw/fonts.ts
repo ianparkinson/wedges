@@ -64,20 +64,21 @@ const CUNEIFORM_COMPOSITE: SkeletonFont = {
 
 /**
  * CuneiformNA, from Oracc, which outlines its heads and Winkelhaken with
- * straight lines. The style is a rough placeholder, to be fitted to
- * hand-traced skeletons.
+ * straight lines. Its style is fitted to hand-traced skeletons of A, AMAR, AN,
+ * HI, KUR, LI, ŠE and U.
  */
 const CUNEIFORM_NA: SkeletonFont = {
   path: "oracc/cuneiformNA/CuneiformNA.ttf",
   style: {
     kind: "outlined",
-    lineWidth: { base: 0.4, growth: 0.1 },
-    winkelhakenLineWidth: { base: 2.6, growth: 0 },
-    headAspect: 0.8,
+    sharp: true,
+    lineWidth: { base: 3.5, growth: 0 },
+    winkelhakenLineWidth: { base: 3, growth: 0 },
+    headDepth: 26,
     headBackBow: 0,
     headSideBow: 0,
-    winkelhakenPoint: 0.13,
-    winkelhakenBackBow: 0.45,
+    winkelhakenPoint: 0.19,
+    winkelhakenBackBow: 0.32,
     winkelhakenSideBow: 0,
   },
 }

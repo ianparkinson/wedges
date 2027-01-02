@@ -169,8 +169,9 @@ export function SkeletonEditor({
   const [saving, setSaving] = useState<{ error?: string; isSaving: boolean }>({
     isSaving: false,
   })
-  // A tapered wedge has no head to leave room for.
-  const headAspect = style.kind === "outlined" ? style.headAspect : 0
+  // A tapered wedge has no head to leave room for, and a font whose heads have
+  // no constant aspect doesn't say how much room they need.
+  const headAspect = (style.kind === "outlined" && style.headAspect) || 0
   const problems = [
     ...draft.problems,
     ...shortWedgeProblems(draft.shapes, headAspect),

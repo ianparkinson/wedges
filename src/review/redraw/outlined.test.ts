@@ -128,4 +128,67 @@ describe("outlinedImpression", () => {
     expect(box.left).toBeCloseTo(-6 - 2, 1)
     expect(box.right).toBeCloseTo(20 * Math.SQRT1_2 + 2, 0)
   })
+
+  describe("in a sharp font", () => {
+    const sharp: OutlinedStyle = {
+      ...style,
+      sharp: true,
+      headBackBow: 0,
+      headSideBow: 0,
+      winkelhakenSideBow: 0,
+    }
+
+    it("ends tails squarely at the end of the wedge", () => {
+      const [outside] = outlinedImpression(
+        parseShape("w 10 50 0 60 30"),
+        90,
+        sharp,
+      )
+      expect(boundingBox(outside!).right).toBeCloseTo(70, 1)
+    })
+
+    it("measures a head between the middles of its lines", () => {
+      const [outside, hole] = outlinedImpression(
+        parseShape("w 10 50 0 60 30"),
+        90,
+        sharp,
+      )
+      const width = (ring: Polygon) => {
+        const box = boundingBox(ring)
+        return box.bottom - box.top
+      }
+      expect((width(outside!) + width(hole!)) / 2).toBeCloseTo(30, 0)
+    })
+
+    it("draws heads equally deep whatever their width, given a depth", () => {
+      const deep = { ...sharp, headAspect: undefined, headDepth: 25 }
+      const holeDepth = (head: number) => {
+        const shape = parseShape(`w 0 0 0 60 ${head}`)
+        const box = boundingBox(outlinedImpression(shape, 90, deep)[1]!)
+        // The line eats more of a narrow head's point than of a wide one's.
+        return box.right + 2 / Math.sin(Math.atan(head / 2 / 25))
+      }
+      expect(holeDepth(20)).toBeCloseTo(25, 0)
+      expect(holeDepth(45)).toBeCloseTo(25, 0)
+    })
+
+    it("draws a wedge shorter than that depth as a bare head", () => {
+      const deep = { ...sharp, headAspect: undefined, headDepth: 25 }
+      const [outside] = outlinedImpression(
+        parseShape("w 0 0 0 17 20"),
+        90,
+        deep,
+      )
+      const line = { ...deep, headDepth: 17 }
+      expect(outside).toEqual(
+        outlinedImpression(parseShape("w 0 0 0 17 20"), 90, line)[0],
+      )
+    })
+
+    it("bends a Winkelhaken's back in to a notch", () => {
+      const [, hole] = outlinedImpression(parseShape("k 0 0 0 40"), 90, sharp)
+      // Just the point, the two tips and the notch.
+      expect(hole).toHaveLength(4)
+    })
+  })
 })
