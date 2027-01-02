@@ -62,8 +62,29 @@ const CUNEIFORM_COMPOSITE: SkeletonFont = {
   },
 }
 
+/**
+ * CuneiformNA, from Oracc, which outlines its heads and Winkelhaken with
+ * straight lines. The style is a rough placeholder, to be fitted to
+ * hand-traced skeletons.
+ */
+const CUNEIFORM_NA: SkeletonFont = {
+  path: "oracc/cuneiformNA/CuneiformNA.ttf",
+  style: {
+    kind: "outlined",
+    lineWidth: { base: 0.4, growth: 0.1 },
+    winkelhakenLineWidth: { base: 2.6, growth: 0 },
+    headAspect: 0.8,
+    headBackBow: 0,
+    headSideBow: 0,
+    winkelhakenPoint: 0.13,
+    winkelhakenBackBow: 0.45,
+    winkelhakenSideBow: 0,
+  },
+}
+
 /** The font for each skeleton file in `data/skeletons/`, by the file's name. */
 export const skeletonFonts: Readonly<Record<string, SkeletonFont>> = {
   cuneiformComposite: CUNEIFORM_COMPOSITE,
+  cuneiformNA: CUNEIFORM_NA,
   noto: NOTO,
 }
