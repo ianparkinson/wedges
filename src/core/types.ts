@@ -20,7 +20,7 @@ export interface SkeletonFile {
   readonly comments?: string
   /** Whether the font's wedges have a head then a tail, or taper to a point. */
   readonly wedges: "headed" | "tapered"
-  /** A wedge head's depth divided by its size, in a headed font. */
+  /** A wedge head's depth divided by its size, in a headed font where that's roughly constant. */
   readonly headAspect?: number
   /** The angle of a wedge head's back edge from square to its tail, in degrees, anticlockwise. */
   readonly headLean: number

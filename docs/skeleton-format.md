@@ -10,7 +10,7 @@ The format assumes that a font draws cuneiform from two kinds of shape.
 
 A _wedge_ has a triangular _head_ and a straight _tail_:
 
-- The head's _aspect_, its depth divided by the width of its back edge, is roughly constant throughout a font.
+- The head's _aspect_, its depth divided by the width of its back edge, is roughly constant throughout most fonts.
 - In some fonts, the head's back edge isn't square to the tail, but leans by a roughly constant angle.
 - Some fonts have no distinct head: their wedges taper over their whole length. These fonts are called _tapered_; the others are _headed_.
 - A wedge can be a bare head, with no tail.
@@ -26,7 +26,7 @@ The format doesn't cover curved strokes, which a few signs have.
 
 These assumptions come from measuring the glyphs of fonts that Wedges might use: Noto Sans Cuneiform; the Oracc fonts CuneiformOB, CuneiformComposite, and CuneiformNA; Sinacherib; and Sylvie Vanséveren's Assurbanipal, Esagil, Santakku, SantakkuM, and UllikummiA. A script fitted wedges and Winkelhaken to each font's rendered glyphs, and found the following:
 
-- A wedge head's aspect is about 0.84 in CuneiformNA, 0.80 in Sinacherib, 0.86 in CuneiformOB, and 0.6–0.7 in the Vanséveren fonts. Noto's wedges taper over their whole length.
+- A wedge head's aspect is about 0.80 in Sinacherib, 0.86 in CuneiformOB, and 0.6–0.7 in the Vanséveren fonts. CuneiformNA's heads are all about as deep, whatever their width, so their aspect runs from about 0.6 to 1.4. Noto's wedges taper over their whole length.
 - In the Vanséveren fonts, a head's back edge leans by about −3° to −8°. Elsewhere, it's square.
 - Tails are straight, and often exactly horizontal or vertical.
 - Winkelhaken have legs of equal length when measured along their center lines, even in the Vanséveren fonts, whose Winkelhaken look lopsided from the outside. The angle between the legs is from about 70° to 105°, depending on the font.
@@ -63,7 +63,7 @@ w x y dir length head
 
 The file's per-font values describe the rest of the wedge:
 
-- In a headed font, the head's depth is `headAspect × head`. A wedge whose `length` equals its head depth is a bare head. A `length` less than the head depth isn't valid.
+- In a headed font, the head's depth is `headAspect × head`, if the file gives a `headAspect`. Then, a wedge whose `length` equals its head depth is a bare head. A `length` less than the head depth isn't valid.
 - In a tapered font, the wedge narrows from `head` at the start to a point at the end of the tail.
 - The head's back edge runs at `dir + 90 + headLean` degrees.
 
@@ -153,7 +153,7 @@ To replace a font's skeletons a batch at a time, build the new ones up in a seco
 | `credit`               | Optional. Where the skeletons come from: the font they were traced over, its makers and its license, so that the file still says so when it's used on its own. |
 | `comments`             | Optional. Notes on the file, such as who or what made it, and when.                                                                                            |
 | `wedges`               | `"headed"` or `"tapered"`.                                                                                                                                     |
-| `headAspect`           | A wedge head's depth divided by its size. Required in a headed font, and not allowed in a tapered one.                                                         |
+| `headAspect`           | A wedge head's depth divided by its size. Leave it out if the font's heads have no constant aspect, as in CuneiformNA. Not allowed in a tapered font.          |
 | `headLean`             | The angle of a wedge head's back edge from square to its tail, in degrees, counterclockwise. Usually 0.                                                        |
 | `winkelhakenAngle`     | The angle between a Winkelhaken's legs, in degrees.                                                                                                            |
 | `templates`            | Optional. Groups of shapes that several entries use. See [Parts and templates](#parts-and-templates).                                                          |
@@ -242,6 +242,6 @@ The schema is `data/schemas/skeletons.schema.json`. The tests in `test/data/skel
 - Each `text` has at most one entry.
 - Each template's name is unique, every template is used, and every template use names a template in the file.
 - Every direction is at least 0 and less than 360.
-- Every `length` and `leg` is greater than 0, every `head` is at least 0, and every wedge is at least as long as its head is deep.
+- Every `length` and `leg` is greater than 0, every `head` is at least 0, and, if the file gives a `headAspect`, every wedge is at least as long as its head is deep.
 - Every Winkelhaken's own `angle` is greater than 0 and less than 180.
 - Every headless line starts at the end that this document specifies.

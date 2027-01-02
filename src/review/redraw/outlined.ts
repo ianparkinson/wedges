@@ -14,7 +14,9 @@ import { distance, type Point, type Polygon } from "@/lib/geometry"
  * Lengths in proportion to the shape are fractions of it. Line widths grow
  * more slowly than that: see {@link LineWidth}.
  */
-export interface OutlinedStyle {
+export type OutlinedStyle = OutlinedLines & (HeadAspect | HeadDepth)
+
+interface OutlinedLines {
   readonly kind: "outlined"
   /**
    * The width of a wedge's lines, its tail and the outline of its head, by
@@ -23,11 +25,6 @@ export interface OutlinedStyle {
   readonly lineWidth: LineWidth
   /** The width of a Winkelhaken's outline, by the length of its leg. */
   readonly winkelhakenLineWidth: LineWidth
-  /**
-   * A head's depth, from the middle of its back stroke to its point, over
-   * its width: the skeleton file's `headAspect`.
-   */
-  readonly headAspect: number
   /** How far a head's back edge bows in, as a fraction of its length. */
   readonly headBackBow: number
   /** How far each of a head's sides bows in, as a fraction of its length. */
@@ -43,6 +40,33 @@ export interface OutlinedStyle {
   readonly winkelhakenBackBow: number
   /** How far each side of a Winkelhaken, from its point to a tip, bows in. */
   readonly winkelhakenSideBow: number
+  /**
+   * Whether the font draws only straight lines, with sharp corners and square
+   * ends: a side that bows in bends at its middle instead. Skeletons of such
+   * a font measure a head's width between the middles of its lines, not
+   * outside them.
+   */
+  readonly sharp?: boolean
+}
+
+/** For a font whose heads are all about the same shape. */
+interface HeadAspect {
+  /**
+   * A head's depth, from the middle of its back stroke to its point, over
+   * its width: the skeleton file's `headAspect`.
+   */
+  readonly headAspect: number
+  readonly headDepth?: undefined
+}
+
+/** For a font whose heads are all about as deep, whatever their width. */
+interface HeadDepth {
+  /**
+   * A head's depth, measured as for `headAspect`. A shorter wedge is a bare
+   * head as deep as it's long.
+   */
+  readonly headDepth: number
+  readonly headAspect?: undefined
 }
 
 /** How wide a shape's lines are: `base + growth * size`. */
@@ -56,6 +80,12 @@ const SIDE_STEPS = 8
 
 /** Decimal places Clipper keeps: a hundredth of a unit. */
 const PRECISION = 2
+
+/**
+ * How far a sharp corner may reach, over half the line's width: far enough for
+ * the narrow tips of a Winkelhaken.
+ */
+const MITER_LIMIT = 12
 
 /** How far a rounded corner or end may stray from a true arc, in units. */
 const ARC_TOLERANCE = 0.02
@@ -77,16 +107,22 @@ export function outlinedImpression(
         Point,
       ]
       const lineWidth = widthAt(shape.head, style.lineWidth)
-      if (shape.head === 0) return widened([start, end], lineWidth)
+      const sharp = style.sharp ?? false
+      if (shape.head === 0) return widened([start, end], lineWidth, sharp)
       const [, ahead] = shapeKeyPoints({ ...shape, length: 1 }, 0) as [
         Point,
         Point,
       ]
       const along = minus(ahead, start)
       const across = { x: -along.y, y: along.x }
-      const tip = offset(start, along, style.headAspect * shape.head)
-      // `head` is the back edge's width outside its rounded corners.
-      const corner = Math.max((shape.head - lineWidth) / 2, 0)
+      const headDepth =
+        style.headDepth === undefined
+          ? style.headAspect * shape.head
+          : Math.min(style.headDepth, shape.length)
+      const tip = offset(start, along, headDepth)
+      // Unless the font is sharp, `head` is the back edge's width outside its
+      // rounded corners.
+      const corner = Math.max((shape.head - (sharp ? 0 : lineWidth)) / 2, 0)
       // The back edge bows in by half as much as its curve's control point
       // does, so setting its corners back by that much puts its middle at
       // the start, in the middle of the back stroke.
@@ -95,12 +131,13 @@ export function outlinedImpression(
         [tip, offset(back, across, corner), offset(back, across, -corner)],
         style.headSideBow,
         style.headBackBow,
+        sharp,
       )
       // With a tail, one line runs from the point around the head, back to
       // the point and on to the end, so head and tail make one outline.
       return distance(start, end) > distance(start, tip)
-        ? widened([...head, tip, end], lineWidth)
-        : widened(head, lineWidth, true)
+        ? widened([...head, tip, end], lineWidth, sharp)
+        : widened(head, lineWidth, sharp, true)
     }
     case "winkelhaken": {
       const [vertex, tip, otherTip] = shapeKeyPoints(
@@ -110,7 +147,8 @@ export function outlinedImpression(
       const middle = scaled(plus(tip, otherTip), 1 / 2)
       const depth = distance(vertex, middle)
       const lineWidth = widthAt(shape.leg, style.winkelhakenLineWidth)
-      if (depth === 0) return widened([tip, otherTip], lineWidth)
+      const sharp = style.sharp ?? false
+      if (depth === 0) return widened([tip, otherTip], lineWidth, sharp)
       const opening = scaled(minus(middle, vertex), 1 / depth)
       const point = offset(vertex, opening, -style.winkelhakenPoint * shape.leg)
       return widened(
@@ -118,8 +156,10 @@ export function outlinedImpression(
           [point, tip, otherTip],
           style.winkelhakenSideBow,
           style.winkelhakenBackBow,
+          sharp,
         ),
         lineWidth,
+        sharp,
         true,
       )
     }
@@ -132,16 +172,21 @@ function widthAt(size: number, { base, growth }: LineWidth): number {
 
 /**
  * A line `width` wide along `line`, with its corners and ends rounded, or
- * around it when `closed`: the outside, and any holes, which Clipper leaves
+ * `sharp` and square, or around it when `closed`: the outside, and any holes, which Clipper leaves
  * out where the line fills them.
  */
-function widened(line: Point[], width: number, closed = false): Polygon[] {
+function widened(
+  line: Point[],
+  width: number,
+  sharp: boolean,
+  closed = false,
+): Polygon[] {
   return inflatePathsD(
     [line],
     width / 2,
-    JoinType.Round,
-    closed ? EndType.Joined : EndType.Round,
-    undefined,
+    sharp ? JoinType.Miter : JoinType.Round,
+    closed ? EndType.Joined : sharp ? EndType.Butt : EndType.Round,
+    MITER_LIMIT,
     PRECISION,
     ARC_TOLERANCE,
   )
@@ -150,13 +195,15 @@ function widened(line: Point[], width: number, closed = false): Polygon[] {
 /**
  * Points around a triangle from its apex, whose sides bow in towards its
  * middle: from the apex to each other corner by `sideBow`, and between
- * those corners by `backBow`, each a fraction of the side's length, each
- * side drawn as a quadratic curve.
+ * those corners by `backBow`, each a fraction of the side's length. Each
+ * side is drawn as a quadratic curve with its control point that far in, or,
+ * when `sharp`, as two straight lines that meet there.
  */
 function bowedTriangle(
   corners: readonly [Point, Point, Point],
   sideBow: number,
   backBow: number,
+  sharp: boolean,
 ): Point[] {
   const centre = scaled(plus(plus(corners[0], corners[1]), corners[2]), 1 / 3)
   return corners.flatMap((from, i) => {
@@ -170,6 +217,7 @@ function bowedTriangle(
     )
     if (dot(normal, minus(centre, middle)) < 0) normal = scaled(normal, -1)
     const control = offset(middle, normal, bow * length)
+    if (sharp) return bow === 0 ? [from] : [from, control]
     return Array.from({ length: SIDE_STEPS }, (_, step) => {
       const t = step / SIDE_STEPS
       return plus(

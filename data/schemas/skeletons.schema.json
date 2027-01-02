@@ -44,7 +44,7 @@
       "enum": ["headed", "tapered"]
     },
     "headAspect": {
-      "description": "A wedge head's depth divided by its size, in a headed font.",
+      "description": "A wedge head's depth divided by its size, in a headed font where that's roughly constant.",
       "type": "number",
       "exclusiveMinimum": 0
     },
@@ -156,9 +156,8 @@
       }
     }
   },
-  "if": { "properties": { "wedges": { "const": "headed" } } },
-  "then": { "required": ["headAspect"] },
-  "else": { "not": { "required": ["headAspect"] } },
+  "if": { "properties": { "wedges": { "const": "tapered" } } },
+  "then": { "not": { "required": ["headAspect"] } },
   "$defs": {
     "shapes": {
       "description": "Shapes, one string each, in the order docs/skeleton-format.md defines.",
