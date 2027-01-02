@@ -169,7 +169,7 @@ The commonest confusions are signs that look identical: DIŠ, ONE GEŠ₂, and O
 ## Tests
 
 - Unit tests beside each file: pair costs, normalization, hand-written pairings in `match()` (stroke order, reversed wedges, extra and missing strokes, a wedge against a Winkelhaken, the cutoff), and ranking with and without a limit.
-- `test/ranking.test.ts`: every skeleton, drawn cleanly in a random stroke order, must be among the three candidates shown. A failure names the sign.
+- `test/ranking.test.ts`: in every skeleton file, every skeleton, drawn with no noise or flicks in a random stroke order, must be among the three candidates shown. A failure names the sign. To test one file, run `npm test -- test/ranking.test.ts -t <file name>`, such as `-t noto`.
 
 ## Known weaknesses and ideas
 

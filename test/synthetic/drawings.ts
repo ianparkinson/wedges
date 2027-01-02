@@ -10,12 +10,13 @@ import { synthesizeTrace } from "./traces"
 /**
  * A drawing of `skeleton`, normalised strokes 1 across as `skeletonStrokes()`
  * gives them, at a random size and position on the pad. `noise` is a fraction
- * of the sign's size.
+ * of the sign's size. Some wedges end with a flick unless `flicks` is false.
  */
 export function synthesizeDrawing(
   skeleton: readonly Stroke[],
   noise: number,
   random: Random,
+  { flicks = true }: { flicks?: boolean } = {},
 ): Stroke[] {
   const placement = {
     scale: random.between(200, 350),
@@ -24,7 +25,9 @@ export function synthesizeDrawing(
   return random
     .shuffle(skeleton)
     .map((stroke) =>
-      classifyTrace(synthesizeTrace(stroke, placement, noise, random)),
+      classifyTrace(
+        synthesizeTrace(stroke, placement, noise, random, { flicks }),
+      ),
     )
     .filter((stroke) => stroke !== null)
 }
