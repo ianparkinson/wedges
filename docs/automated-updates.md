@@ -59,7 +59,7 @@ The pull request's description reports what changed, from `build/usage/usageRepo
 
 `npm run usage-report -- <folder>` prints the same report for `data/usage/` against the files in another folder.
 
-Oracc's server doesn't send the intermediate certificate that signed its own, so curl can't verify it. The script downloads that intermediate from the address in the server's certificate, as browsers do, and checks it against the system's trusted roots before using it. Storing the certificate in the repository instead would mean replacing it whenever Oracc renews. If Oracc's server starts sending its full certificate chain, this step can go.
+Oracc's server doesn't send the intermediate certificate that signed its own, so curl can't verify it. `scripts/oracc.sh`, which the font check also uses, downloads that intermediate from the address in the server's certificate, as browsers do, and checks it against the system's trusted roots before using it. Storing the certificate in the repository instead would mean replacing it whenever Oracc renews. If Oracc's server starts sending its full certificate chain, this step can go.
 
 ## Unicode
 
@@ -73,7 +73,7 @@ To update by hand, run `scripts/updateUnicode.sh body.md`, and then run `npm run
 
 The fonts in `data/fonts/` are copies of upstream releases, and the skeletons are pinned to the exact files they were traced over. See [Skeleton format](skeleton-format.md#font).
 
-Every Monday, `check-fonts.yml` runs `scripts/checkFonts.sh`, which lists each font in `data/fonts/` with the URL of its upstream copy, and compares the two. When they differ, it opens an issue for that font, titled with the new version, giving both versions and their SHA-256 hashes. If an issue for an earlier version is still open, it updates that issue, so each font has at most one.
+Every Monday, `check-fonts.yml` runs `scripts/checkFonts.sh`, which lists fonts in `data/fonts/` with the URL of each one's upstream copy, and compares the two. When they differ, it opens an issue for that font, titled with the new version, giving both versions and their SHA-256 hashes. If an issue for an earlier version is still open, it updates that issue, so each font has at most one. CuneiformComposite isn't checked, because its URL names its version, so a new version would be at a new URL.
 
 The workflow opens an issue, not a pull request, because a pull request with only the new font could never pass CI: the font hash test fails until someone checks the skeletons against the new font. Updating the hashes automatically would skip that check. Because it opens no pull requests, the workflow needs only its own `GITHUB_TOKEN`.
 
