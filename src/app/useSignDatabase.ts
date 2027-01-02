@@ -78,8 +78,35 @@ async function loadSkeletons(typeface: Typeface): Promise<SkeletonFile> {
       { import: "default" },
     )
     const load = files[`../../data/skeletons/${id}.json`]
-    if (load) return load()
+    if (load) {
+      const file = await load()
+      await showDraftFont(file.font.family)
+      return file
+    }
   }
 
   return typeface.loadSkeletons()
+}
+
+/**
+ * Shows signs in the font that a skeleton file was traced over, when that
+ * isn't a typeface's. Its TTF in `data/fonts/` is named after its family.
+ */
+async function showDraftFont(family: string) {
+  const fonts = import.meta.glob<string>("/data/fonts/**/*.ttf", {
+    query: "?url",
+    import: "default",
+  })
+  const fileName = family.replaceAll(" ", "")
+  const path = Object.keys(fonts).find((path) => path.includes(`/${fileName}`))
+  if (!path) return
+
+  const url = await fonts[path]!()
+  // As in fonts.css, the font covers the space, to set the lines' height.
+  const unicodeRange = "U+0020, U+12000-1254F"
+  const face = new FontFace(family, `url("${url}")`, { unicodeRange })
+  document.fonts.add(await face.load())
+  const { style } = document.documentElement
+  const stack = style.getPropertyValue("--font-cuneiform")
+  style.setProperty("--font-cuneiform", `"${family}", ${stack}`)
 }
