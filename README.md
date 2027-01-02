@@ -20,3 +20,4 @@ Wedges is released under the [MIT License](LICENSE), code and skeletons alike.
 - Fonts:
   - [Noto Sans Cuneiform](https://fonts.google.com/noto/specimen/Noto+Sans+Cuneiform), licensed under the SIL Open Font License 1.1, from [notofonts/cuneiform](https://github.com/notofonts/cuneiform).
   - [CuneiformComposite](https://oracc.museum.upenn.edu/doc/help/visitingoracc/fonts/), © Steve Tinney and Michael Everson, licensed under the SIL Open Font License 1.0, from [Oracc](https://oracc.museum.upenn.edu/doc/help/visitingoracc/fonts/).
+  - [CuneiformNA](https://oracc.museum.upenn.edu/doc/help/visitingoracc/fonts/), © Steve Tinney, based on fonts by Karel Píška, licensed under the SIL Open Font License, from [Oracc](https://oracc.museum.upenn.edu/doc/help/visitingoracc/fonts/).
